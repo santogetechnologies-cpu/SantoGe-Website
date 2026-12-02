@@ -4,9 +4,10 @@ html.sg-home-root {
   --ink: #111111;
   --ink-2: #6B6B6B;
   --ink-3: #C9C8C2;
-  --display: #EFEEE8;
-  --accent: #2F5BFF;
-  --accent-glow: rgba(47, 91, 255, 0.35);
+  --display: #F0ECEA;
+  --accent: #E01E1E;
+  --accent-2: #FF6B8B;
+  --accent-glow: rgba(224, 30, 30, 0.30);
   --sans: var(--font-inter-tight), "Inter Tight", system-ui, -apple-system, "Segoe UI", sans-serif;
   --mono: var(--font-jetbrains-mono), "JetBrains Mono", ui-monospace, Consolas, monospace;
   --gut: clamp(16px, 3vw, 40px);
@@ -14,7 +15,6 @@ html.sg-home-root {
   background: var(--paper);
   -webkit-text-size-adjust: 100%;
   scroll-behavior: auto !important;
-  font-family: var(--sans);
 }
 
 html.sg-home-root.locked {
@@ -24,14 +24,13 @@ html.sg-home-root.locked {
 html.sg-home-root body {
   background: var(--paper) !important;
   color: var(--ink) !important;
-  font-family: var(--sans) !important;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
 }
 
 html.sg-home-root ::selection {
-  color: #ffffff;
-  background-color: #2F5BFF;
+  color: #e01e1e;
+  background-color: #fff5f5;
 }
 
 html.sg-home-root.fine,
@@ -39,10 +38,13 @@ html.sg-home-root.fine * {
   cursor: none !important;
 }
 
+.sg-home {
+  font-family: var(--sans);
+  color: var(--ink);
+}
+
 .sg-home * {
   box-sizing: border-box;
-  margin: 0;
-  padding: 0;
 }
 
 .sg-home .mono {
@@ -53,7 +55,7 @@ html.sg-home-root.fine * {
   color: var(--ink-2);
 }
 
-/* studio backdrop: soft key-light falloff, no grid */
+/* studio backdrop: soft key-light falloff with subtle warm rose tint */
 .sg-home #backdrop {
   position: fixed;
   inset: 0;
@@ -61,7 +63,8 @@ html.sg-home-root.fine * {
   pointer-events: none;
   background:
     radial-gradient(ellipse 60% 55% at 50% 42%, #FFFFFF 0%, rgba(255, 255, 255, 0) 70%),
-    radial-gradient(ellipse 120% 90% at 50% 110%, #EFEEE9 0%, rgba(239, 238, 233, 0) 60%),
+    radial-gradient(ellipse 90% 60% at 85% 18%, rgba(224, 30, 30, 0.04) 0%, rgba(224, 30, 30, 0) 65%),
+    radial-gradient(ellipse 120% 90% at 50% 110%, #F2EAE9 0%, rgba(242, 234, 233, 0) 60%),
     var(--paper);
 }
 
@@ -139,8 +142,8 @@ html.sg-home-root.fine * {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: var(--ink);
-  box-shadow: 0 0 0 4px rgba(17, 17, 17, 0.08);
+  background: var(--accent);
+  box-shadow: 0 0 0 4px rgba(224, 30, 30, 0.12);
 }
 
 .sg-home .chip s {
@@ -161,15 +164,15 @@ html.sg-home-root.fine * {
   color: var(--ink);
   padding: 9px 12px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.82);
+  background: rgba(255, 255, 255, 0.85);
   -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
-  box-shadow: 0 10px 30px -12px rgba(17, 17, 17, 0.3), inset 0 0 0 1px rgba(17, 17, 17, 0.06);
+  box-shadow: 0 10px 30px -12px rgba(17, 17, 17, 0.3), inset 0 0 0 1px rgba(224, 30, 30, 0.12);
 }
 
 .sg-home .chip b em {
   font-style: normal;
-  color: var(--ink-2);
+  color: var(--accent);
   margin-right: 8px;
 }
 
@@ -204,10 +207,10 @@ html.sg-home-root.fine * {
   gap: 12px;
   padding: 12px 20px 12px 12px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.85);
+  background: rgba(255, 255, 255, 0.88);
   -webkit-backdrop-filter: blur(14px);
   backdrop-filter: blur(14px);
-  box-shadow: 0 24px 60px -24px rgba(17, 17, 17, 0.35), inset 0 0 0 1px rgba(17, 17, 17, 0.06);
+  box-shadow: 0 24px 60px -24px rgba(17, 17, 17, 0.35), inset 0 0 0 1px rgba(224, 30, 30, 0.12);
   font-weight: 600;
   font-size: 15px;
 }
@@ -216,7 +219,7 @@ html.sg-home-root.fine * {
   width: 30px;
   height: 30px;
   border-radius: 50%;
-  background: var(--accent);
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
   display: grid;
   place-items: center;
   box-shadow: 0 6px 18px var(--accent-glow);
@@ -235,48 +238,24 @@ html.sg-home-root.fine * {
   margin-top: 4px;
 }
 
-/* chrome */
-.sg-home #bar {
+/* stage indicator pill positioned cleanly below the site Header */
+.sg-home #ind-bar {
   position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: var(--bar);
-  min-height: 0;
+  top: 96px;
+  left: 50%;
+  transform: translateX(-50%);
   z-index: 20;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 var(--gut);
   opacity: 0;
-  background-color: transparent !important;
-  border-bottom: none;
-  box-shadow: none;
-}
-
-.sg-home .brand {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-weight: 600;
-  font-size: 17px;
-  letter-spacing: -0.015em;
-  color: var(--ink);
-  text-decoration: none;
-}
-
-.sg-home .brand i {
-  width: 20px;
-  height: 20px;
-  border-radius: 50%;
-  background: conic-gradient(from 200deg, #111, #6b6b6b, #111);
-  box-shadow: inset 0 0 0 4px var(--paper), 0 0 0 1px #111;
+  pointer-events: none;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.78);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 10px 30px -15px rgba(17, 17, 17, 0.2), inset 0 0 0 1px rgba(224, 30, 30, 0.12);
 }
 
 .sg-home #ind {
-  position: absolute;
-  left: 50%;
-  transform: translateX(-50%);
   white-space: nowrap;
   display: flex;
   gap: 10px;
@@ -292,30 +271,8 @@ html.sg-home-root.fine * {
   display: block;
   width: 28px;
   height: 1px;
-  background: var(--ink-3);
+  background: rgba(224, 30, 30, 0.35);
   text-decoration: none;
-}
-
-.sg-home .toplink {
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--ink);
-  text-decoration: none;
-  display: inline-flex;
-  gap: 8px;
-  align-items: center;
-  padding: 10px 16px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.7);
-  box-shadow: inset 0 0 0 1px rgba(17, 17, 17, 0.1);
-  transition: background 0.25s, color 0.25s, box-shadow 0.25s;
-}
-
-.sg-home .toplink:hover,
-.sg-home .toplink:focus-visible {
-  background: var(--accent);
-  color: #fff;
-  box-shadow: 0 8px 24px -8px var(--accent-glow);
 }
 
 .sg-home a:focus-visible,
@@ -344,7 +301,7 @@ html.sg-home-root.fine * {
   top: 0;
   width: 100%;
   height: 100%;
-  background: var(--accent);
+  background: linear-gradient(180deg, var(--accent), var(--accent-2));
   border-radius: 2px;
   transform-origin: 50% 0;
   transform: scaleY(0);
@@ -404,7 +361,7 @@ html.sg-home-root.fine * {
   content: "";
   width: 18px;
   height: 1px;
-  background: var(--ink-2);
+  background: var(--accent);
 }
 
 .sg-home .tags {
@@ -419,15 +376,15 @@ html.sg-home-root.fine * {
   text-transform: uppercase;
   padding: 8px 11px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.75);
+  background: rgba(255, 255, 255, 0.8);
   box-shadow: inset 0 0 0 1px rgba(17, 17, 17, 0.08);
   color: var(--ink);
 }
 
 .sg-home .tags.ai span {
   color: var(--accent);
-  box-shadow: inset 0 0 0 1px rgba(47, 91, 255, 0.25);
-  background: rgba(47, 91, 255, 0.05);
+  box-shadow: inset 0 0 0 1px rgba(224, 30, 30, 0.25);
+  background: rgba(224, 30, 30, 0.05);
 }
 
 .sg-home .pos-bl {
@@ -475,7 +432,7 @@ html.sg-home-root.fine * {
   height: 6px;
   margin-left: -1px;
   border-radius: 2px;
-  background: var(--ink);
+  background: var(--accent);
   animation: sg-wheel 1.8s ease-in-out infinite;
 }
 
@@ -536,15 +493,15 @@ html.sg-home-root.fine * {
   bottom: 12px;
   width: 3px;
   border-radius: 3px;
-  background: var(--accent);
+  background: linear-gradient(180deg, var(--accent), var(--accent-2));
   transform: scaleY(0);
   transition: transform 0.35s cubic-bezier(0.3, 1.6, 0.5, 1);
 }
 
 .sg-home .steps li.on {
-  background: rgba(255, 255, 255, 0.85);
+  background: rgba(255, 255, 255, 0.88);
   color: var(--ink);
-  box-shadow: 0 14px 34px -18px rgba(17, 17, 17, 0.3), inset 0 0 0 1px rgba(17, 17, 17, 0.05);
+  box-shadow: 0 14px 34px -18px rgba(17, 17, 17, 0.3), inset 0 0 0 1px rgba(224, 30, 30, 0.1);
 }
 
 .sg-home .steps li.on::before {
@@ -576,10 +533,10 @@ html.sg-home-root.fine * {
 
 .sg-home .card {
   border-radius: 20px;
-  background: rgba(255, 255, 255, 0.72);
+  background: rgba(255, 255, 255, 0.78);
   -webkit-backdrop-filter: blur(16px);
   backdrop-filter: blur(16px);
-  box-shadow: 0 40px 80px -40px rgba(17, 17, 17, 0.35), inset 0 0 0 1px rgba(17, 17, 17, 0.06);
+  box-shadow: 0 40px 80px -40px rgba(17, 17, 17, 0.35), inset 0 0 0 1px rgba(224, 30, 30, 0.08);
   display: grid;
   grid-template-columns: 1fr 1fr;
   margin: 22px 0 0;
@@ -637,7 +594,7 @@ html.sg-home-root.fine * {
   position: relative;
   font: 600 15px/1 var(--sans);
   color: #fff;
-  background: var(--accent);
+  background: linear-gradient(135deg, var(--accent), #ff4b66);
   border: 0;
   border-radius: 999px;
   padding: 18px 26px;
@@ -660,7 +617,7 @@ html.sg-home-root.fine * {
 .sg-home .cta:hover,
 .sg-home .cta:focus-visible {
   transform: translateY(-2px);
-  box-shadow: 0 22px 44px -14px rgba(47, 91, 255, 0.55);
+  box-shadow: 0 22px 44px -14px rgba(224, 30, 30, 0.5);
 }
 
 .sg-home .cta:hover::after {
@@ -674,11 +631,11 @@ html.sg-home-root.fine * {
 @keyframes sg-ripple {
   0% {
     opacity: 1;
-    box-shadow: 0 0 0 0 rgba(47, 91, 255, 0.45);
+    box-shadow: 0 0 0 0 rgba(224, 30, 30, 0.45);
   }
   100% {
     opacity: 0;
-    box-shadow: 0 0 0 22px rgba(47, 91, 255, 0);
+    box-shadow: 0 0 0 22px rgba(224, 30, 30, 0);
   }
 }
 
@@ -695,7 +652,7 @@ html.sg-home-root.fine * {
   transform: translateX(-8px);
   transition: max-width 0.6s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.4s 0.1s, transform 0.5s 0.1s;
   padding: 6px 0;
-  border-bottom: 1px solid rgba(47, 91, 255, 0.4);
+  border-bottom: 1px solid rgba(224, 30, 30, 0.4);
 }
 
 .sg-home .mail.open {
@@ -786,19 +743,16 @@ html.sg-home-root.fine * {
 .sg-home .ld-b i {
   display: block;
   height: 100%;
-  background: var(--ink);
+  background: var(--accent);
   transform-origin: 0 50%;
   transform: scaleX(0);
 }
 
 @media (max-width: 767px) {
-  html.sg-home-root {
-    --bar: 54px;
-  }
   .sg-home .word {
     top: 34%;
   }
-  .sg-home #ind {
+  .sg-home #ind-bar {
     display: none;
   }
   .sg-home .copy,
@@ -813,7 +767,7 @@ html.sg-home-root.fine * {
     max-width: none;
     padding: 18px 18px 20px;
     border-radius: 18px;
-    background: rgba(255, 255, 255, 0.8);
+    background: rgba(255, 255, 255, 0.85);
     -webkit-backdrop-filter: blur(14px);
     backdrop-filter: blur(14px);
     box-shadow: 0 20px 50px -24px rgba(17, 17, 17, 0.3);
@@ -865,7 +819,7 @@ html.sg-home-root.fine * {
   }
   .sg-home #badge {
     right: 16px;
-    top: 16%;
+    top: 84px;
   }
   .sg-home .chip b {
     font-size: 9.5px;
@@ -880,13 +834,6 @@ html.sg-home-root.fine * {
   }
   .sg-home .chip.l b {
     right: 34px;
-  }
-}
-
-@media (max-width: 480px) {
-  .sg-home .toplink {
-    padding: 9px 13px;
-    font-size: 13px;
   }
 }
 

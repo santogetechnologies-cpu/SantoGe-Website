@@ -2,14 +2,143 @@
 
 import type React from "react"
 import { useEffect, useRef, useState } from "react"
-import * as THREE from "three"
-import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js"
-import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js"
-import gsap from "gsap"
-import { ScrollTrigger } from "gsap/ScrollTrigger"
+import type * as THREE_NS from "three"
+import * as THREE_FALLBACK from "three"
+import { RoomEnvironment as RoomEnvFallback } from "three/examples/jsm/environments/RoomEnvironment.js"
+import { RoundedBoxGeometry as RoundedBoxFallback } from "three/examples/jsm/geometries/RoundedBoxGeometry.js"
 import "@/app/home.css"
 
-gsap.registerPlugin(ScrollTrigger)
+const THREE_160_BASE = "https://cdn.jsdelivr.net/npm/three@0.160.0"
+const THREE_160_CORE = `${THREE_160_BASE}/build/three.module.min.js`
+
+interface ThreeBundle {
+  THREE: typeof THREE_NS
+  RoomEnvironment: { new (renderer?: THREE_NS.WebGLRenderer): THREE_NS.Scene }
+  RoundedBoxGeometry: {
+    new (w?: number, h?: number, d?: number, segments?: number, radius?: number): THREE_NS.BufferGeometry
+  }
+  is160: boolean
+}
+
+let three160Promise: Promise<ThreeBundle> | null = null
+
+async function loadJsmFrom160(addonPath: string): Promise<Record<string, unknown>> {
+  const res = await fetch(`${THREE_160_BASE}/examples/jsm/${addonPath}`)
+  if (!res.ok) throw new Error(`Failed to fetch ${addonPath}`)
+  const src = (await res.text()).replace(/from\s+(['"])three\1/g, `from '${THREE_160_CORE}'`)
+  const blobUrl = URL.createObjectURL(new Blob([src], { type: "text/javascript" }))
+  try {
+    return (await import(/* webpackIgnore: true */ blobUrl)) as Record<string, unknown>
+  } finally {
+    URL.revokeObjectURL(blobUrl)
+  }
+}
+
+function ensureThree160(): Promise<ThreeBundle> {
+  if (three160Promise) return three160Promise
+  three160Promise = (async () => {
+    try {
+      const [core, envMod, boxMod] = await Promise.all([
+        import(/* webpackIgnore: true */ THREE_160_CORE),
+        loadJsmFrom160("environments/RoomEnvironment.js"),
+        loadJsmFrom160("geometries/RoundedBoxGeometry.js"),
+      ])
+      return {
+        THREE: core as typeof THREE_NS,
+        RoomEnvironment: envMod.RoomEnvironment as ThreeBundle["RoomEnvironment"],
+        RoundedBoxGeometry: boxMod.RoundedBoxGeometry as ThreeBundle["RoundedBoxGeometry"],
+        is160: true,
+      }
+    } catch {
+      return {
+        THREE: THREE_FALLBACK,
+        RoomEnvironment: RoomEnvFallback as unknown as ThreeBundle["RoomEnvironment"],
+        RoundedBoxGeometry: RoundedBoxFallback as unknown as ThreeBundle["RoundedBoxGeometry"],
+        is160: false,
+      }
+    }
+  })()
+  return three160Promise
+}
+
+interface GsapTimeline {
+  addLabel: (label: string, position: number) => GsapTimeline
+  fromTo: (
+    target: unknown,
+    fromVars: Record<string, unknown>,
+    toVars: Record<string, unknown>,
+    position?: number,
+  ) => GsapTimeline
+  to: (target: unknown, vars: Record<string, unknown>, position?: number) => GsapTimeline
+  set: (target: unknown, vars: Record<string, unknown>, position?: number) => GsapTimeline
+  time: (value?: number) => number
+  kill: () => void
+}
+
+interface GsapScrollTriggerInstance {
+  kill: () => void
+}
+
+interface GsapScrollTriggerStatic {
+  create: (config: Record<string, unknown>) => GsapScrollTriggerInstance
+  refresh: () => void
+}
+
+interface GsapStatic {
+  registerPlugin: (plugin: unknown) => void
+  timeline: (vars?: Record<string, unknown>) => GsapTimeline
+  set: (target: unknown, vars: Record<string, unknown>) => void
+  ticker: {
+    add: (fn: () => void) => void
+    remove: (fn: () => void) => void
+  }
+}
+
+function loadScript(src: string): Promise<void> {
+  return new Promise((resolve, reject) => {
+    const existing = document.querySelector(`script[src="${src}"]`) as HTMLScriptElement | null
+    if (existing) {
+      if (existing.dataset.loaded === "1") {
+        resolve()
+        return
+      }
+      existing.addEventListener("load", () => resolve(), { once: true })
+      existing.addEventListener("error", () => reject(new Error(`Failed to load ${src}`)), { once: true })
+      return
+    }
+    const s = document.createElement("script")
+    s.src = src
+    s.async = true
+    s.addEventListener(
+      "load",
+      () => {
+        s.dataset.loaded = "1"
+        resolve()
+      },
+      { once: true },
+    )
+    s.addEventListener("error", () => reject(new Error(`Failed to load ${src}`)), { once: true })
+    document.head.appendChild(s)
+  })
+}
+
+async function ensureGsap(): Promise<{ gsap: GsapStatic; ScrollTrigger: GsapScrollTriggerStatic }> {
+  const w = window as unknown as {
+    gsap?: GsapStatic
+    ScrollTrigger?: GsapScrollTriggerStatic
+  }
+  if (!w.gsap) {
+    await loadScript("https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js")
+  }
+  if (!w.ScrollTrigger) {
+    await loadScript("https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js")
+  }
+  if (!w.gsap || !w.ScrollTrigger) {
+    throw new Error("GSAP failed to initialize")
+  }
+  w.gsap.registerPlugin(w.ScrollTrigger)
+  return { gsap: w.gsap, ScrollTrigger: w.ScrollTrigger }
+}
 
 const DEG = Math.PI / 180
 const TAU = Math.PI * 2
@@ -105,41 +234,50 @@ export default function HomeExperience() {
     }
     const intro = { sphere: 0 }
 
-    let renderer: THREE.WebGLRenderer
-    let scene: THREE.Scene
-    let camera: THREE.PerspectiveCamera
-    let rig: THREE.Group
-    let machine: THREE.Group
-    let tl: gsap.core.Timeline
-    let loaderTl: gsap.core.Timeline | null = null
-    let introTl: gsap.core.Timeline | null = null
-    let scrollTriggerInst: ScrollTrigger | null = null
-    let points: THREE.Points
-    let pkGeo: THREE.BufferGeometry
-    let key: THREE.DirectionalLight
-    let floor: THREE.Mesh
-    let cobaltLight: THREE.PointLight
-    let pulseG: THREE.Group
-    let halo: THREE.Sprite
-    let haloTex: THREE.CanvasTexture | null = null
-    let envRT: THREE.WebGLRenderTarget | null = null
-    let cutViz: THREE.Group
-    let railG: THREE.Group
-    let heroG: THREE.Group
+    let renderer: THREE_NS.WebGLRenderer | null = null
+    let scene: THREE_NS.Scene | null = null
+    let camera: THREE_NS.PerspectiveCamera
+    let rig: THREE_NS.Group
+    let machine: THREE_NS.Group
+    let tl: GsapTimeline
+    let loaderTl: GsapTimeline | null = null
+    let introTl: GsapTimeline | null = null
+    let scrollTriggerInst: GsapScrollTriggerInstance | null = null
+    let gsapApi: GsapStatic | null = null
+    let tickerFnRef: (() => void) | null = null
+    let points: THREE_NS.Points
+    let pkGeo: THREE_NS.BufferGeometry
+    let key: THREE_NS.DirectionalLight
+    let floor: THREE_NS.Mesh
+    let cobaltLight: THREE_NS.PointLight
+    let pulseG: THREE_NS.Group
+    let halo: THREE_NS.Sprite
+    let haloTex: THREE_NS.CanvasTexture | null = null
+    let envRT: THREE_NS.WebGLRenderTarget | null = null
+    let cutViz: THREE_NS.Group
+    let railG: THREE_NS.Group
+    let heroG: THREE_NS.Group
+
+    let THREE: typeof THREE_NS = THREE_FALLBACK
+    let RoomEnvironment: ThreeBundle["RoomEnvironment"] =
+      RoomEnvFallback as unknown as ThreeBundle["RoomEnvironment"]
+    let RoundedBoxGeometry: ThreeBundle["RoundedBoxGeometry"] =
+      RoundedBoxFallback as unknown as ThreeBundle["RoundedBoxGeometry"]
+    let is160 = false
 
     interface GlowPart {
-      o: THREE.Mesh
+      o: THREE_NS.Mesh
       mode: "draw" | "scale" | "grow"
       count?: number
     }
 
     interface MachinePart {
-      g: THREE.Group
+      g: THREE_NS.Group
       d: number
       glows: GlowPart[]
       a?: number
       wf?: number
-      curve?: THREE.Curve<THREE.Vector3>
+      curve?: THREE_NS.Curve<THREE_NS.Vector3>
     }
 
     interface WindowItem extends MachinePart {
@@ -148,7 +286,7 @@ export default function HomeExperience() {
       web: [number, number, number]
       cy: number
       ey: number
-      els: THREE.Object3D[]
+      els: THREE_NS.Object3D[]
       i: number
     }
 
@@ -162,13 +300,13 @@ export default function HomeExperience() {
       y: number
       z: number
       mat: string
-      mesh?: THREE.InstancedMesh
+      mesh?: THREE_NS.InstancedMesh
       idx?: number
-      flat: THREE.Vector3
-      p: THREE.Vector3
-      dir: THREE.Vector3
-      off: THREE.Vector3
-      axis: THREE.Vector3
+      flat: THREE_NS.Vector3
+      p: THREE_NS.Vector3
+      dir: THREE_NS.Vector3
+      off: THREE_NS.Vector3
+      axis: THREE_NS.Vector3
       delay: number
       phase: number
       flip: number
@@ -178,16 +316,17 @@ export default function HomeExperience() {
     const parts: MachinePart[] = []
     const pipes: PipeItem[] = []
     const MACH: MachinePart[] = []
-    const PK: { p: { m: MachinePart; curve: THREE.Curve<THREE.Vector3>; line?: boolean }; u: number; s: number }[] = []
-    const PATHS: { m: MachinePart; curve: THREE.Curve<THREE.Vector3>; line?: boolean }[] = []
-    const MLIST: { m: THREE.MeshStandardMaterial; c: THREE.Color; me: number; ro: number }[] = []
+    const PK: { p: { m: MachinePart; curve: THREE_NS.Curve<THREE_NS.Vector3>; line?: boolean }; u: number; s: number }[] =
+      []
+    const PATHS: { m: MachinePart; curve: THREE_NS.Curve<THREE_NS.Vector3>; line?: boolean }[] = []
+    const MLIST: { m: THREE_NS.MeshStandardMaterial; c: THREE_NS.Color; me: number; ro: number }[] = []
     const BLOCKS: BlockItem[] = []
-    const HERO_MESHES: THREE.InstancedMesh[] = []
-    const DUMMY = new THREE.Object3D()
-    const HERO_BASE = new THREE.Quaternion().setFromEuler(
-      new THREE.Euler(Math.atan(1 / Math.SQRT2) * 0.62, Math.PI / 4, 0, "XYZ"),
-    )
-    const cutPlane = new THREE.Plane(new THREE.Vector3(1, 0, 0), 1e4)
+    const HERO_MESHES: THREE_NS.InstancedMesh[] = []
+    let DUMMY = new THREE_FALLBACK.Object3D() as THREE_NS.Object3D
+    let HERO_BASE = new THREE_FALLBACK.Quaternion().setFromEuler(
+      new THREE_FALLBACK.Euler(Math.atan(1 / Math.SQRT2) * 0.62, Math.PI / 4, 0, "XYZ"),
+    ) as THREE_NS.Quaternion
+    let cutPlane = new THREE_FALLBACK.Plane(new THREE_FALLBACK.Vector3(1, 0, 0), 1e4) as THREE_NS.Plane
 
     let spin = 0
     let time = 0
@@ -199,10 +338,11 @@ export default function HomeExperience() {
     let my = 0
     const tilt = { x: 0, y: 0 }
 
-    const M: Record<string, THREE.Material> = {}
-    const GC: Record<string, THREE.BufferGeometry> = {}
+    const M: Record<string, THREE_NS.Material> = {}
+    const GC: Record<string, THREE_NS.BufferGeometry> = {}
 
     function adaptQuality(dt: number) {
+      if (!renderer) return
       perfAcc += dt
       perfN++
       if (perfN < 45) return
@@ -219,12 +359,12 @@ export default function HomeExperience() {
         renderer.setPixelRatio(PR)
         renderer.setSize(W, H, false)
         if (points) {
-          ;(points.material as THREE.ShaderMaterial).uniforms.uSize.value = 14 * PR
+          ;(points.material as THREE_NS.ShaderMaterial).uniforms.uSize.value = 14 * PR
         }
       }
     }
 
-    function pbr(name: string, o: THREE.MeshStandardMaterialParameters, clay = true) {
+    function pbr(name: string, o: THREE_NS.MeshStandardMaterialParameters, clay = true) {
       const m = new THREE.MeshStandardMaterial(o)
       m.clippingPlanes = [cutPlane]
       m.clipShadows = true
@@ -246,6 +386,7 @@ export default function HomeExperience() {
       pbr("ceramic", { color: "#F5F4F0", roughness: 0.2 })
       pbr("band", { color: "#3A3B40", metalness: 0.6, roughness: 0.32 })
       pbr("brass", { color: "#D2C29E", metalness: 1, roughness: 0.22 })
+      pbr("crimson", { color: "#E01E1E", metalness: 0.12, roughness: 0.24 })
       pbr("gunmetal", { color: "#35363B", metalness: 0.9, roughness: 0.28 })
       M.glass = new THREE.MeshStandardMaterial({
         color: "#FFFFFF",
@@ -257,7 +398,7 @@ export default function HomeExperience() {
         depthWrite: false,
       })
       const glowMat = new THREE.MeshBasicMaterial({
-        color: "#2F5BFF",
+        color: "#E01E1E",
         toneMapped: false,
         transparent: true,
       })
@@ -300,13 +441,13 @@ export default function HomeExperience() {
       return g
     }
 
-    const mesh = (g: THREE.BufferGeometry, m: THREE.Material, cast = false) => {
+    const mesh = (g: THREE_NS.BufferGeometry, m: THREE_NS.Material, cast = false) => {
       const o = new THREE.Mesh(g, m)
       o.castShadow = cast
       return o
     }
 
-    function loopTube(points3: THREE.Vector3[], radius = 0.014, seg = 220) {
+    function loopTube(points3: THREE_NS.Vector3[], radius = 0.014, seg = 220) {
       const c = new THREE.CatmullRomCurve3(points3, true, "catmullrom", 0.05)
       return { geo: new THREE.TubeGeometry(c, seg, radius, 6, true), curve: c }
     }
@@ -324,6 +465,20 @@ export default function HomeExperience() {
     }
 
     function setupScene() {
+      DUMMY = new THREE.Object3D()
+      HERO_BASE = new THREE.Quaternion().setFromEuler(
+        new THREE.Euler(Math.atan(1 / Math.SQRT2) * 0.62, Math.PI / 4, 0, "XYZ"),
+      )
+      cutPlane = new THREE.Plane(new THREE.Vector3(1, 0, 0), 1e4)
+      _a = new THREE.Vector3()
+      _b = new THREE.Vector3()
+      _r = new THREE.Vector3()
+      I = new THREE.Quaternion()
+      spinQ = new THREE.Quaternion()
+      YAX = new THREE.Vector3(0, 1, 0)
+      CLAY = new THREE.Color("#D9D5CC")
+      deployDir = new THREE.Vector3()
+
       renderer = new THREE.WebGLRenderer({
         canvas,
         antialias: true,
@@ -335,24 +490,26 @@ export default function HomeExperience() {
       renderer.setClearColor(0x000000, 0)
       renderer.localClippingEnabled = true
       renderer.toneMapping = THREE.ACESFilmicToneMapping
-      renderer.toneMappingExposure = 1.05
+      renderer.toneMappingExposure = is160 ? 1.05 : 1.0
       renderer.shadowMap.enabled = true
-      renderer.shadowMap.type = THREE.PCFSoftShadowMap
+      renderer.shadowMap.type = is160 ? THREE.PCFSoftShadowMap : THREE.PCFShadowMap
 
       scene = new THREE.Scene()
       scene.fog = new THREE.Fog(0xfafaf7, D + 1, D + 16)
       const pm = new THREE.PMREMGenerator(renderer)
-      const RoomEnvCtor = RoomEnvironment as unknown as { new (r?: THREE.WebGLRenderer): THREE.Scene }
-      envRT = pm.fromScene(new RoomEnvCtor(renderer), 0.04)
+      envRT = pm.fromScene(new RoomEnvironment(renderer), is160 ? 0.04 : 0.065)
       scene.environment = envRT.texture
+      if (!is160 && "environmentIntensity" in scene) {
+        ;(scene as unknown as { environmentIntensity: number }).environmentIntensity = 0.74
+      }
       pm.dispose()
 
       camera = new THREE.PerspectiveCamera(35, W / H, 0.1, 100)
 
-      key = new THREE.DirectionalLight(0xffffff, 2.2)
+      key = new THREE.DirectionalLight(0xffffff, is160 ? 2.2 : 1.75)
       key.position.set(2.5, 12, 3.5)
       key.castShadow = true
-      key.shadow.mapSize.set(1024, 1024)
+      key.shadow.mapSize.set(is160 ? 1024 : 2048, is160 ? 1024 : 2048)
       Object.assign(key.shadow.camera, {
         left: -8,
         right: 8,
@@ -363,8 +520,8 @@ export default function HomeExperience() {
       })
       key.shadow.bias = -0.0004
       key.shadow.normalBias = 0.025
-      key.shadow.radius = 4
-      scene.add(key, new THREE.HemisphereLight(0xffffff, 0xe9e6de, 0.5))
+      key.shadow.radius = is160 ? 4 : 5
+      scene.add(key, new THREE.HemisphereLight(0xffffff, is160 ? 0xe9e6de : 0xf0ede6, is160 ? 0.5 : 0.72))
 
       floor = new THREE.Mesh(
         new THREE.PlaneGeometry(80, 80),
@@ -391,7 +548,7 @@ export default function HomeExperience() {
           for (let z = -1; z <= 1; z++) {
             if (!x && !y && !z) continue
             const k = Math.abs(x) + Math.abs(y) + Math.abs(z)
-            const mat = k === 1 ? (z === 1 ? "brass" : "graphite") : "porcelain"
+            const mat = k === 1 ? (z === 1 ? "crimson" : "graphite") : "porcelain"
             list.push({
               x,
               y,
@@ -684,7 +841,7 @@ export default function HomeExperience() {
       cutViz.add(
         new THREE.LineSegments(
           new THREE.EdgesGeometry(new THREE.PlaneGeometry(3.4, 5.2)),
-          new THREE.LineBasicMaterial({ color: 0x2f5bff, transparent: true, opacity: 0.7 }),
+          new THREE.LineBasicMaterial({ color: 0xe01e1e, transparent: true, opacity: 0.7 }),
         ),
       )
       cutViz.rotation.y = Math.PI / 2
@@ -722,9 +879,9 @@ export default function HomeExperience() {
       c.width = c.height = 128
       const x = c.getContext("2d")!
       const g = x.createRadialGradient(64, 64, 0, 64, 64, 64)
-      g.addColorStop(0, "rgba(47,91,255,1)")
-      g.addColorStop(0.25, "rgba(47,91,255,.55)")
-      g.addColorStop(1, "rgba(47,91,255,0)")
+      g.addColorStop(0, "rgba(224,30,30,1)")
+      g.addColorStop(0.25, "rgba(224,30,30,.55)")
+      g.addColorStop(1, "rgba(224,30,30,0)")
       x.fillStyle = g
       x.fillRect(0, 0, 128, 128)
       const t = new THREE.CanvasTexture(c)
@@ -738,7 +895,7 @@ export default function HomeExperience() {
       pulseG.add(
         mesh(
           new THREE.SphereGeometry(0.13, 32, 24),
-          new THREE.MeshBasicMaterial({ color: "#2F5BFF", toneMapped: false }),
+          new THREE.MeshBasicMaterial({ color: "#E01E1E", toneMapped: false }),
         ),
       )
       haloTex = glowTexture()
@@ -752,7 +909,7 @@ export default function HomeExperience() {
       )
       halo.scale.setScalar(1.6)
       pulseG.add(halo)
-      cobaltLight = new THREE.PointLight(0x2f5bff, 0, 9, 1.6)
+      cobaltLight = new THREE.PointLight(0xe01e1e, 0, 9, 1.6)
       pulseG.add(cobaltLight)
       pulseG.visible = false
 
@@ -768,14 +925,14 @@ export default function HomeExperience() {
         new THREE.ShaderMaterial({
           transparent: true,
           depthWrite: false,
-          uniforms: { uSize: { value: 14 * renderer.getPixelRatio() } },
+          uniforms: { uSize: { value: 14 * renderer!.getPixelRatio() } },
           vertexShader: `attribute float aA; uniform float uSize; varying float vA;
             void main(){ vA = aA; vec4 mv = modelViewMatrix * vec4(position, 1.0); gl_Position = projectionMatrix * mv; gl_PointSize = uSize * (12.0 / -mv.z); }`,
           fragmentShader: `varying float vA;
             void main(){ float d = length(gl_PointCoord - 0.5);
               float core = smoothstep(0.16, 0.08, d), glow = smoothstep(0.5, 0.0, d) * 0.45;
               float a = max(core, glow) * vA; if (a < 0.01) discard;
-              vec3 c = mix(vec3(0.184, 0.357, 1.0), vec3(0.82, 0.87, 1.0), core * 0.6);
+              vec3 c = mix(vec3(0.878, 0.118, 0.118), vec3(1.0, 0.78, 0.80), core * 0.6);
               gl_FragColor = vec4(c, a); }`,
         }),
       )
@@ -783,10 +940,10 @@ export default function HomeExperience() {
       scene.add(points)
     }
 
-    const _a = new THREE.Vector3()
-    const _b = new THREE.Vector3()
-    const _r = new THREE.Vector3()
-    function proj(v: THREE.Vector3) {
+    let _a = new THREE_FALLBACK.Vector3() as THREE_NS.Vector3
+    let _b = new THREE_FALLBACK.Vector3() as THREE_NS.Vector3
+    let _r = new THREE_FALLBACK.Vector3() as THREE_NS.Vector3
+    function proj(v: THREE_NS.Vector3) {
       _b.copy(v).project(camera)
       return { x: (_b.x * 0.5 + 0.5) * W, y: (-_b.y * 0.5 + 0.5) * H }
     }
@@ -795,7 +952,7 @@ export default function HomeExperience() {
     const ch1 = $("#ch1")
     const ch2 = $("#ch2")
     const ch3 = $("#ch3")
-    const CALL: { el: HTMLElement | null; at: () => THREE.Vector3; v?: number }[] = [
+    const CALL: { el: HTMLElement | null; at: () => THREE_NS.Vector3; v?: number }[] = [
       { el: ch0, at: () => wins[0].g.localToWorld(_a.set(-1.4, 0.8, 0.05)) },
       { el: ch1, at: () => parts[0].g.localToWorld(_a.set(0.62, 0, 0)) },
       { el: ch2, at: () => parts[1].g.localToWorld(_a.set(-0.42, 0.1, 0)) },
@@ -820,11 +977,11 @@ export default function HomeExperience() {
       })
     }
 
-    const I = new THREE.Quaternion()
-    const spinQ = new THREE.Quaternion()
-    const YAX = new THREE.Vector3(0, 1, 0)
-    const CLAY = new THREE.Color("#D9D5CC")
-    const deployDir = new THREE.Vector3()
+    let I = new THREE_FALLBACK.Quaternion() as THREE_NS.Quaternion
+    let spinQ = new THREE_FALLBACK.Quaternion() as THREE_NS.Quaternion
+    let YAX = new THREE_FALLBACK.Vector3(0, 1, 0) as THREE_NS.Vector3
+    let CLAY = new THREE_FALLBACK.Color("#D9D5CC") as THREE_NS.Color
+    let deployDir = new THREE_FALLBACK.Vector3() as THREE_NS.Vector3
     let lastShift: number | null = null
     let lastClay = -1
     let lastEnv = -1
@@ -871,7 +1028,7 @@ export default function HomeExperience() {
           const a = back(ramp(out, b.delay * 0.8, b.delay * 0.8 + 0.45), 1.5)
           const ac = clamp01(a)
           _r.copy(b.p).multiplyScalar(3.2).add(b.off)
-          if (b.mat === "brass") {
+          if (b.mat === "crimson") {
             const bob = RM ? 0 : Math.sin(time * 1.4) * 0.12
             _a.copy(b.p).addScaledVector(b.dir, 1.9 * (1 - slc))
             _a.y += (0.45 + bob) * (1 - slc)
@@ -999,10 +1156,10 @@ export default function HomeExperience() {
         lastEnv = env
         MLIST.forEach((o) => (o.m.envMapIntensity = env))
       }
-      key.intensity = lerp(2.2, 1.1, S.dim * (1 - S.aiOut))
+      key.intensity = lerp(is160 ? 2.2 : 1.75, is160 ? 1.1 : 0.9, S.dim * (1 - S.aiOut))
 
       const breathe = RM ? 1 : 0.85 + 0.15 * Math.sin((time * TAU) / 3)
-      ;(M.glow as THREE.MeshBasicMaterial).opacity = breathe * (1 - S.aiOut)
+      ;(M.glow as THREE_NS.MeshBasicMaterial).opacity = breathe * (1 - S.aiOut)
       MACH.forEach((m) => {
         m.a = ramp(S.signal, m.d, m.d + 0.4)
         const on = m.a > 0.001 && S.aiOut < 1 && (m.wf ?? 0) > 0
@@ -1032,7 +1189,7 @@ export default function HomeExperience() {
       cutViz.visible = S.cut > 0.002
       cutViz.position.set(sg * k, 0, 0)
       cutViz.scale.setScalar(Math.max(0.0001, sm(S.cut)))
-      scene.updateMatrixWorld()
+      scene!.updateMatrixWorld()
       if (S.cut > 0) {
         const n = _a.set(sg, 0, 0).transformDirection(machine.matrixWorld)
         _r.set(sg * k, 0, 0)
@@ -1066,7 +1223,7 @@ export default function HomeExperience() {
       updateCallouts()
     }
 
-    function buildTimeline() {
+    function buildTimeline(gsap: GsapStatic) {
       tl = gsap.timeline({ paused: true, defaults: { ease: "none" } })
       ;["hero", "web", "software", "ai", "process"].forEach((l, i) => tl.addLabel(l, i))
       tl.addLabel("footer", 6)
@@ -1075,8 +1232,8 @@ export default function HomeExperience() {
         tl.fromTo(st, { [k]: a }, { [k]: b, duration: dur, ease, immediateRender: false }, at)
       const DM = (
         target: string,
-        a: gsap.TweenVars,
-        b: gsap.TweenVars,
+        a: Record<string, unknown>,
+        b: Record<string, unknown>,
         at: number,
         dur: number,
         ease = "power2.out",
@@ -1184,7 +1341,7 @@ export default function HomeExperience() {
     }
 
     function frame(now: number) {
-      if (!running) return
+      if (!running || !renderer || !scene) return
       raf = requestAnimationFrame(frame)
       const dt = last ? Math.min(0.05, (now - last) / 1000) : 0.016
       last = now
@@ -1203,12 +1360,13 @@ export default function HomeExperience() {
       W = window.innerWidth
       H = window.innerHeight
       MOBILE = MQ.matches
+      if (!renderer || !camera || !points) return
       renderer.setPixelRatio(PR)
       renderer.setSize(W, H, false)
       camera.aspect = W / H
       camera.updateProjectionMatrix()
       lastShift = null
-      ;(points.material as THREE.ShaderMaterial).uniforms.uSize.value =
+      ;(points.material as THREE_NS.ShaderMaterial).uniforms.uSize.value =
         14 * renderer.getPixelRatio()
       computeRigScale()
       lastScene = -1
@@ -1258,14 +1416,13 @@ export default function HomeExperience() {
       html.classList.add("fine")
       window.addEventListener("pointermove", onPointerMove, { passive: true })
       document.addEventListener("mouseleave", onMouseLeave)
-      gsap.ticker.add(tickerFn)
     }
 
     const onVisibility = () => {
       if (document.hidden) {
         running = false
         cancelAnimationFrame(raf)
-      } else if (!running) {
+      } else if (!running && renderer && scene) {
         running = true
         last = 0
         raf = requestAnimationFrame(frame)
@@ -1275,7 +1432,7 @@ export default function HomeExperience() {
     window.addEventListener("resize", onResize)
     document.addEventListener("visibilitychange", onVisibility)
 
-    function runLoader() {
+    function runLoader(gsap: GsapStatic) {
       return new Promise<void>((res) => {
         const n = $(".ld-n")
         const c = { v: 0 }
@@ -1296,11 +1453,11 @@ export default function HomeExperience() {
           .to($$(".ld-b i"), { scaleX: 1, duration: 1.5, ease: "power2.inOut" }, 0)
           .to($$(".ld"), { y: -24, opacity: 0, duration: 0.5, ease: "power2.in" }, 1.6)
           .to($$("#loader"), { opacity: 0, duration: 0.5 }, 1.85)
-          .to($$("#bar, #prog"), { opacity: 1, duration: 0.6 }, 2.0)
+          .to($$("#ind-bar, #prog"), { opacity: 1, duration: 0.6 }, 2.0)
       })
     }
 
-    function runIntro() {
+    function runIntro(gsap: GsapStatic) {
       introTl = gsap
         .timeline()
         .fromTo(
@@ -1318,78 +1475,98 @@ export default function HomeExperience() {
         )
     }
 
-    setupScene()
-    makeMaterials()
-    buildHero()
-    buildWindows()
-    buildMachine()
-    buildThreads()
-    buildTimeline()
-
-    gsap.set($$("#c-web, #c-sw, #c-ai, #c-proc, #c-foot, #colophon"), { autoAlpha: 0 })
-    update(0)
-    renderer.compile(scene, camera)
-    raf = requestAnimationFrame(frame)
-
     let rmTimeout: number | null = null
     let cancelled = false
 
-    if (RM) {
-      setLoaderDone(true)
-      gsap.set($$("#bar, #prog"), { opacity: 1 })
-      intro.sphere = 1
-      html.classList.remove("locked")
-      const STATIC = [0, 1.75, 2.8, 3.8, 4.55, 7]
-      let curIdx = 0
-      const scrollEl = $("#scroll")
-      if (scrollEl) {
-        scrollTriggerInst = ScrollTrigger.create({
-          trigger: scrollEl,
-          start: "top top",
-          end: "bottom bottom",
-          onUpdate(self) {
-            scrollProg = self.progress
-            const t = self.progress * 7
-            const idx = t < 0.9 ? 0 : t < 1.9 ? 1 : t < 2.9 ? 2 : t < 3.9 ? 3 : t < 5.95 ? 4 : 5
-            if (idx !== curIdx) {
-              curIdx = idx
-              const s = $("#stage")
-              if (s) {
-                s.style.opacity = "0"
-                rmTimeout = window.setTimeout(() => {
-                  tl.time(STATIC[idx])
-                  s.style.opacity = "1"
-                }, 220)
-              }
+    Promise.all([ensureGsap(), ensureThree160()])
+      .then(([{ gsap, ScrollTrigger }, threeBundle]) => {
+        if (cancelled) return
+        THREE = threeBundle.THREE
+        RoomEnvironment = threeBundle.RoomEnvironment
+        RoundedBoxGeometry = threeBundle.RoundedBoxGeometry
+        is160 = threeBundle.is160
+
+        gsapApi = gsap
+        if (FINE) {
+          tickerFnRef = tickerFn
+          gsap.ticker.add(tickerFn)
+        }
+
+        setupScene()
+        makeMaterials()
+        buildHero()
+        buildWindows()
+        buildMachine()
+        buildThreads()
+        buildTimeline(gsap)
+
+        gsap.set($$("#c-web, #c-sw, #c-ai, #c-proc, #c-foot, #colophon"), { autoAlpha: 0 })
+        update(0)
+        renderer!.compile(scene!, camera)
+        raf = requestAnimationFrame(frame)
+
+        if (RM) {
+          setLoaderDone(true)
+          gsap.set($$("#ind-bar, #prog"), { opacity: 1 })
+          intro.sphere = 1
+          html.classList.remove("locked")
+          const STATIC = [0, 1.75, 2.8, 3.8, 4.55, 7]
+          let curIdx = 0
+          const scrollEl = $("#scroll")
+          if (scrollEl) {
+            scrollTriggerInst = ScrollTrigger.create({
+              trigger: scrollEl,
+              start: "top top",
+              end: "bottom bottom",
+              onUpdate(self: { progress: number }) {
+                scrollProg = self.progress
+                const t = self.progress * 7
+                const idx = t < 0.9 ? 0 : t < 1.9 ? 1 : t < 2.9 ? 2 : t < 3.9 ? 3 : t < 5.95 ? 4 : 5
+                if (idx !== curIdx) {
+                  curIdx = idx
+                  const s = $("#stage")
+                  if (s) {
+                    s.style.opacity = "0"
+                    rmTimeout = window.setTimeout(() => {
+                      tl.time(STATIC[idx])
+                      s.style.opacity = "1"
+                    }, 220)
+                  }
+                }
+              },
+            })
+          }
+        } else {
+          gsap.set($$("#w0 span"), { opacity: 0 })
+          gsap.set($$("#c-hero .copy-in"), { opacity: 0 })
+          runLoader(gsap).then(() => {
+            if (cancelled) return
+            setLoaderDone(true)
+            window.scrollTo(0, 0)
+            html.classList.remove("locked")
+            const scrollEl = $("#scroll")
+            if (scrollEl) {
+              scrollTriggerInst = ScrollTrigger.create({
+                trigger: scrollEl,
+                start: "top top",
+                end: "bottom bottom",
+                scrub: 1,
+                animation: tl,
+                onUpdate: (s: { progress: number }) => {
+                  scrollProg = s.progress
+                },
+              })
+              ScrollTrigger.refresh()
             }
-          },
-        })
-      }
-    } else {
-      gsap.set($$("#w0 span"), { opacity: 0 })
-      gsap.set($$("#c-hero .copy-in"), { opacity: 0 })
-      runLoader().then(() => {
+            runIntro(gsap)
+          })
+        }
+      })
+      .catch(() => {
         if (cancelled) return
         setLoaderDone(true)
-        window.scrollTo(0, 0)
         html.classList.remove("locked")
-        const scrollEl = $("#scroll")
-        if (scrollEl) {
-          scrollTriggerInst = ScrollTrigger.create({
-            trigger: scrollEl,
-            start: "top top",
-            end: "bottom bottom",
-            scrub: 1,
-            animation: tl,
-            onUpdate: (s) => {
-              scrollProg = s.progress
-            },
-          })
-          ScrollTrigger.refresh()
-        }
-        runIntro()
       })
-    }
 
     return () => {
       cancelled = true
@@ -1403,22 +1580,23 @@ export default function HomeExperience() {
 
       window.removeEventListener("pointermove", onPointerMove)
       document.removeEventListener("mouseleave", onMouseLeave)
-      gsap.ticker.remove(tickerFn)
+      if (gsapApi && tickerFnRef) gsapApi.ticker.remove(tickerFnRef)
       window.removeEventListener("resize", onResize)
       document.removeEventListener("visibilitychange", onVisibility)
 
       html.classList.remove("sg-home-root", "locked", "fine")
 
-      // Dispose Three.js resources
-      scene.traverse((obj) => {
-        if ((obj as THREE.Mesh).geometry) {
-          ;(obj as THREE.Mesh).geometry.dispose()
-        }
-      })
+      if (scene) {
+        scene.traverse((obj) => {
+          if ((obj as THREE_NS.Mesh).geometry) {
+            ;(obj as THREE_NS.Mesh).geometry.dispose()
+          }
+        })
+      }
       Object.values(GC).forEach((g) => g.dispose())
       Object.values(M).forEach((m) => m.dispose())
       if (points) {
-        ;(points.material as THREE.Material).dispose()
+        ;(points.material as THREE_NS.Material).dispose()
       }
       pkGeo?.dispose()
       haloTex?.dispose()
@@ -1432,24 +1610,6 @@ export default function HomeExperience() {
     window.setTimeout(() => {
       mailRef.current?.focus({ preventScroll: true })
     }, 300)
-  }
-
-  const handleToCta = (e: React.MouseEvent<HTMLAnchorElement>) => {
-    e.preventDefault()
-    const rm = window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    window.scrollTo({
-      top: document.documentElement.scrollHeight,
-      behavior: rm ? "auto" : "smooth",
-    })
-  }
-
-  const handleBrandClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
-    e.preventDefault()
-    const rm = window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    window.scrollTo({
-      top: 0,
-      behavior: rm ? "auto" : "smooth",
-    })
   }
 
   return (
@@ -1528,19 +1688,12 @@ export default function HomeExperience() {
         </div>
       </div>
 
-      <header id="bar">
-        <a className="brand" href="#top" aria-label="SantoGe home" onClick={handleBrandClick}>
-          <i aria-hidden="true"></i>
-          <span>SantoGe</span>
-        </a>
+      <div id="ind-bar">
         <span id="ind" className="mono" aria-live="polite">
           <b ref={indNumRef}>01</b>
           <u></u>06 <b ref={indNameRef}>Build</b>
         </span>
-        <a className="toplink" href="#contact" id="toCta" onClick={handleToCta}>
-          Start a project <span aria-hidden="true">→</span>
-        </a>
-      </header>
+      </div>
       <div id="prog" aria-hidden="true">
         <i></i>
         <span>000</span>

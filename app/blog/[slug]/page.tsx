@@ -3,7 +3,8 @@
 import { useEffect, useState } from "react"
 import Link from "next/link"
 import Image from "next/image"
-import { ArrowLeft, Calendar, User, Facebook, Linkedin, MessageCircle, Copy, Check } from "lucide-react"
+import { ArrowLeft, Calendar, Check, Copy, Facebook, Linkedin, MessageCircle, User } from "lucide-react"
+import { StudioEyebrow, StudioPage } from "@/components/studio-shell"
 
 interface BlogPost {
   title: string
@@ -772,56 +773,62 @@ Big data analytics has shifted from a competitive advantage to a necessity. Orga
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-white pt-32 md:pt-40 flex items-center justify-center">
-        <div className="animate-spin rounded-full h-32 w-32 border-t-2 border-b-2 border-[#e01e1e]"></div>
-      </div>
+      <StudioPage watermark="ARTICLE">
+        <div className="min-h-[60vh] flex items-center justify-center">
+          <div className="animate-spin rounded-full h-14 w-14 border-t-2 border-b-2 border-[#e01e1e]" />
+        </div>
+      </StudioPage>
     )
   }
 
   if (!post) {
     return (
-      <div className="min-h-screen bg-white pt-32 md:pt-40 flex items-center justify-center">
-        <div className="text-center">
-          <h1 className="text-2xl font-bold text-gray-900 mb-4">Post Not Found</h1>
-          <Link href="/blog" className="text-[#e01e1e] hover:underline">
-            Back to Blog
-          </Link>
+      <StudioPage watermark="404">
+        <div className="min-h-[60vh] flex items-center justify-center px-6">
+          <div className="sg-glass p-10 text-center space-y-4">
+            <h1 className="text-2xl font-semibold">Post Not Found</h1>
+            <Link href="/blog" className="sg-pill-btn">
+              Back to Blog
+            </Link>
+          </div>
         </div>
-      </div>
+      </StudioPage>
     )
   }
 
   return (
-    <div className="min-h-screen bg-white pt-32 md:pt-40">
-      <div className="container mx-auto px-4 py-20 relative z-10">
-        <div className="max-w-4xl mx-auto">
-          {/* Back button */}
-          <Link
-            href="/blog"
-            className="inline-flex items-center text-gray-600 hover:text-[#e01e1e] transition-colors duration-300 mb-8"
-          >
-            <ArrowLeft className="w-4 h-4 mr-2" />
-            Back to Blog
-          </Link>
+    <StudioPage watermark="ARTICLE">
+      <div className="max-w-4xl mx-auto px-6 lg:px-8 pb-12">
+        <Link
+          href="/blog"
+          className="inline-flex items-center gap-2 sg-mono hover:text-[#e01e1e] transition-colors mb-10"
+        >
+          <ArrowLeft className="w-3.5 h-3.5" />
+          Back to Journal
+        </Link>
 
-          {/* Article Header */}
-          <header className="mb-8">
-            <div className="mb-4">
-              <span className="px-3 py-1 bg-[#e01e1e] text-white text-sm font-medium rounded-full">
-                {post.category}
-              </span>
-            </div>
+        {/* Article Header */}
+        <header className="mb-10 space-y-6">
+          <div className="flex flex-wrap items-center gap-3">
+            <StudioEyebrow>{post.category}</StudioEyebrow>
+            <span className="sg-tag">{post.readTime}</span>
+          </div>
 
-            <h1 className="text-3xl md:text-5xl font-bold mb-6 heading-font leading-tight">{post.title}</h1>
+          <h1 className="text-3xl sm:text-5xl font-semibold leading-[1.04] tracking-tight">{post.title}</h1>
 
-            <div className="flex flex-wrap items-center gap-6 text-gray-600 mb-6">
-              <div className="flex items-center gap-2">
-                <User className="w-5 h-5" />
-                <span className="font-medium">{post.author}</span>
+          <div className="sg-spec-grid grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-black/10">
+            <div className="p-4 flex items-center gap-3">
+              <User className="w-4 h-4 text-[#e01e1e]" />
+              <div>
+                <span className="sg-mono block">Author</span>
+                <span className="text-sm font-semibold">{post.author}</span>
               </div>
-              <div className="flex items-center gap-2">
-                <Calendar className="w-5 h-5" />
-                <span>
+            </div>
+            <div className="p-4 flex items-center gap-3">
+              <Calendar className="w-4 h-4 text-[#e01e1e]" />
+              <div>
+                <span className="sg-mono block">Published</span>
+                <span className="text-sm font-semibold">
                   {new Date(post.date).toLocaleDateString("en-US", {
                     year: "numeric",
                     month: "long",
@@ -829,169 +836,164 @@ Big data analytics has shifted from a competitive advantage to a necessity. Orga
                   })}
                 </span>
               </div>
-              <span className="text-sm">{post.readTime}</span>
             </div>
-
-            {/* Share buttons */}
-            <div className="flex items-center gap-4 mb-8 flex-wrap">
-              <span className="text-gray-600 font-medium">Share:</span>
-              <div className="flex gap-3">
+            <div className="p-4 flex items-center justify-between gap-2">
+              <span className="sg-mono">Share</span>
+              <div className="flex gap-2">
                 <a
                   href={`https://www.facebook.com/sharer/sharer.php?u=${typeof window !== "undefined" ? window.location.href : ""}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-2 bg-[#1877F2] text-white rounded-full hover:opacity-80 transition-opacity duration-300"
+                  className="p-2 rounded-full bg-black/5 hover:bg-[#1877F2] hover:text-white transition-colors"
                   title="Share on Facebook"
                 >
-                  <Facebook className="w-5 h-5" />
+                  <Facebook className="w-4 h-4" />
                 </a>
                 <a
                   href={`https://x.com/intent/tweet?url=${typeof window !== "undefined" ? window.location.href : ""}&text=${post?.title}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-2 bg-[#000000] text-white rounded-full hover:opacity-80 transition-opacity duration-300 flex items-center justify-center"
+                  className="p-2 rounded-full bg-black/5 hover:bg-black hover:text-white transition-colors flex items-center justify-center"
                   title="Share on X"
                 >
-                  <Image
-                    src="/images/x-icon.png"
-                    alt="X"
-                    width={20}
-                    height={20}
-                    className="w-5 h-5"
-                  />
+                  <Image src="/images/x-icon.png" alt="X" width={16} height={16} className="w-4 h-4" />
                 </a>
                 <a
                   href={`https://www.linkedin.com/sharing/share-offsite/?url=${typeof window !== "undefined" ? window.location.href : ""}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-2 bg-[#0A66C2] text-white rounded-full hover:opacity-80 transition-opacity duration-300"
+                  className="p-2 rounded-full bg-black/5 hover:bg-[#0A66C2] hover:text-white transition-colors"
                   title="Share on LinkedIn"
                 >
-                  <Linkedin className="w-5 h-5" />
+                  <Linkedin className="w-4 h-4" />
                 </a>
                 <a
                   href={`https://wa.me/?text=${post?.title}%20${typeof window !== "undefined" ? window.location.href : ""}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-2 bg-[#25D366] text-white rounded-full hover:opacity-80 transition-opacity duration-300"
+                  className="p-2 rounded-full bg-black/5 hover:bg-[#25D366] hover:text-white transition-colors"
                   title="Share on WhatsApp"
                 >
-                  <MessageCircle className="w-5 h-5" />
+                  <MessageCircle className="w-4 h-4" />
                 </a>
                 <button
+                  type="button"
                   onClick={() => {
                     navigator.clipboard.writeText(typeof window !== "undefined" ? window.location.href : "")
                     setCopied(true)
                     setTimeout(() => setCopied(false), 2000)
                   }}
-                  className="p-2 bg-gray-600 text-white rounded-full hover:opacity-80 transition-opacity duration-300"
+                  className="p-2 rounded-full bg-black/5 hover:bg-[#e01e1e] hover:text-white transition-colors"
                   title="Copy link"
                 >
-                  {copied ? <Check className="w-5 h-5" /> : <Copy className="w-5 h-5" />}
+                  {copied ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
                 </button>
               </div>
             </div>
-          </header>
+          </div>
+        </header>
 
-          {/* Featured Image */}
-          <div className="relative h-64 md:h-96 mb-8 rounded-2xl overflow-hidden">
-            <Image src={post.image || "/placeholder.svg"} alt={post.title} fill className="object-cover" />
+        {/* Featured Image */}
+        <div className="relative h-64 sm:h-96 mb-10 rounded-3xl overflow-hidden shadow-lg border border-black/10">
+          <Image src={post.image || "/placeholder.svg"} alt={post.title} fill className="object-cover" />
+        </div>
+
+        {/* Article Content */}
+        <article className="sg-glass p-7 sm:p-12">
+          <div className="text-lg sm:text-xl text-[#111111] font-medium mb-8 leading-relaxed pb-8 border-b border-black/10">
+            {post.summary}
           </div>
 
-          {/* Article Content */}
-          <article className="max-w-none">
-            <div className="text-lg text-gray-600 mb-8 leading-relaxed">{post.summary}</div>
+          <div className="space-y-5">
+            {post.content.split("\n\n").map((paragraph, idx) => {
+              const trimmed = paragraph.trim()
+              if (!trimmed) return null
 
-            <div className="space-y-6 body-font">
-              {post.content.split("\n\n").map((paragraph, idx) => {
-                const trimmed = paragraph.trim()
-                if (!trimmed) return null
-                
-                // Check if it's a table (starts with |)
-                if (trimmed.startsWith("|")) {
-                  const rows = trimmed.split("\n").filter(row => row.trim().startsWith("|"))
-                  return (
-                    <div key={idx} className="overflow-x-auto my-6">
-                      <table className="w-full border-collapse border border-gray-300">
-                        <tbody>
-                          {rows.map((row, rowIdx) => (
-                            <tr key={rowIdx} className={rowIdx === 0 ? "bg-gray-100" : rowIdx === 1 ? "hidden" : ""}>
-                              {row.split("|").filter(cell => cell.trim()).map((cell, cellIdx) => (
-                                <td key={cellIdx} className={`border border-gray-300 px-4 py-2 text-gray-700 ${rowIdx === 0 ? "font-bold" : ""}`}>
+              if (trimmed.startsWith("|")) {
+                const rows = trimmed.split("\n").filter((row) => row.trim().startsWith("|"))
+                return (
+                  <div key={idx} className="overflow-x-auto my-6 rounded-2xl border border-black/10">
+                    <table className="w-full border-collapse text-sm">
+                      <tbody>
+                        {rows.map((row, rowIdx) => (
+                          <tr
+                            key={rowIdx}
+                            className={rowIdx === 0 ? "bg-black/5" : rowIdx === 1 ? "hidden" : "border-t border-black/5"}
+                          >
+                            {row
+                              .split("|")
+                              .filter((cell) => cell.trim())
+                              .map((cell, cellIdx) => (
+                                <td
+                                  key={cellIdx}
+                                  className={`px-4 py-3 text-[#3a3a3a] ${rowIdx === 0 ? "font-semibold text-[#111111]" : ""}`}
+                                >
                                   {cell.trim()}
                                 </td>
                               ))}
-                            </tr>
-                          ))}
-                        </tbody>
-                      </table>
-                    </div>
-                  )
-                }
-                
-                // Check if it's a heading (all caps or title case with specific patterns)
-                const isHeading = /^[A-Z][A-Za-z\s:&'-]*$/.test(trimmed) && trimmed.length < 100 && !trimmed.includes(".")
-                
-                if (isHeading) {
-                  return (
-                    <h2 key={idx} className="text-2xl font-bold mt-8 mb-4 text-gray-900">
-                      {trimmed}
-                    </h2>
-                  )
-                }
-
-                // Check if it's a numbered list item
-                if (/^\d+\./.test(trimmed)) {
-                  return (
-                    <div key={idx} className="text-gray-700 leading-relaxed ml-6 list-decimal">
-                      {trimmed}
-                    </div>
-                  )
-                }
-
-                // Check if it's a bullet point
-                if (trimmed.startsWith("-")) {
-                  return (
-                    <div key={idx} className="text-gray-700 leading-relaxed ml-6 list-disc">
-                      {trimmed}
-                    </div>
-                  )
-                }
-
-                return (
-                  <p key={idx} className="text-gray-700 leading-relaxed">
-                    {trimmed}
-                  </p>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
                 )
-              })}
-            </div>
-          </article>
+              }
 
-          {/* CTA Section */}
-          <div className="mt-16 p-8 bg-gradient-to-r from-gray-50 to-white rounded-2xl border border-gray-100">
-            <div className="text-center">
-              <h3 className="text-2xl font-bold mb-4 heading-font">Ready to Transform Your Business with AI?</h3>
-              <p className="text-gray-600 body-font mb-6">
-                Let's discuss how our AI solutions can revolutionize your operations.
-              </p>
-              <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                <Link
-                  href="/contact"
-                  className="px-6 py-3 bg-gradient-to-r from-[#e01e1e] to-[#ff6b8b] text-white rounded-lg hover:shadow-lg transition-all duration-300 font-medium heading-font"
-                >
-                  Get Started Today
-                </Link>
-                <Link
-                  href="/case-studies"
-                  className="px-6 py-3 border-2 border-gray-300 text-gray-700 rounded-lg hover:border-[#e01e1e] hover:text-[#e01e1e] transition-all duration-300 font-medium heading-font"
-                >
-                  View Case Studies
-                </Link>
-              </div>
-            </div>
+              const isHeading =
+                /^[A-Z][A-Za-z\s:&'-]*$/.test(trimmed) && trimmed.length < 100 && !trimmed.includes(".")
+
+              if (isHeading) {
+                return (
+                  <h2 key={idx} className="text-2xl font-semibold pt-6 pb-1 text-[#111111]">
+                    {trimmed}
+                  </h2>
+                )
+              }
+
+              if (/^\d+\./.test(trimmed)) {
+                return (
+                  <div key={idx} className="text-[#3a3a3a] leading-relaxed pl-4 border-l-2 border-[#e01e1e]/40">
+                    {trimmed}
+                  </div>
+                )
+              }
+
+              if (trimmed.startsWith("-")) {
+                return (
+                  <div key={idx} className="text-[#3a3a3a] leading-relaxed pl-4">
+                    {trimmed}
+                  </div>
+                )
+              }
+
+              return (
+                <p key={idx} className="text-[#3a3a3a] leading-relaxed">
+                  {trimmed}
+                </p>
+              )
+            })}
+          </div>
+        </article>
+
+        {/* CTA Section */}
+        <div className="mt-12 sg-glass p-8 sm:p-12 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+          <div className="space-y-2 max-w-lg">
+            <StudioEyebrow>Next Step</StudioEyebrow>
+            <h3 className="text-2xl font-semibold">Ready to transform your business with AI?</h3>
+            <p className="text-sm text-[#4a4a4a]">
+              Let&apos;s discuss how our software and automation systems can elevate your operations.
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-3 shrink-0">
+            <Link href="/contact" className="sg-pill-btn">
+              Get Started Today
+            </Link>
+            <Link href="/case-studies" className="sg-pill-btn-outline">
+              Case Studies
+            </Link>
           </div>
         </div>
       </div>
-    </div>
+    </StudioPage>
   )
 }

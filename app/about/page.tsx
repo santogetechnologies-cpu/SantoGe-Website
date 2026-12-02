@@ -1,263 +1,265 @@
 "use client"
 
-import { useEffect, useRef } from "react"
 import Link from "next/link"
-import Image from "next/image"
-import { ArrowLeft, Bot, Brain, Zap, Target, Users, Award, ChevronRight } from "lucide-react"
+import { ArrowLeft, ArrowRight, Brain, Globe2, Mail, MapPin, Phone, Target } from "lucide-react"
 import KineticBloom from "@/components/kinetic-bloom"
+import { StudioEyebrow, StudioPage, StudioReveal } from "@/components/studio-shell"
+
+const stats = [
+  { label: "Deployments", value: "500+", detail: "AI Systems Deployed" },
+  { label: "Reliability", value: "99.9%", detail: "Uptime Achieved" },
+  { label: "Operations", value: "24/7", detail: "AI Monitoring" },
+  { label: "Impact", value: "300%", detail: "Avg ROI Increase" },
+]
+
+const pillars = [
+  "24/7 AI-powered systems that never sleep",
+  "Custom AI solutions tailored to your business",
+  "Proven track record with 500+ deployments",
+  "99.9% uptime guarantee with real-time monitoring",
+  "Expert team specializing in AI infrastructure",
+  "Comprehensive support and maintenance",
+]
 
 export default function AboutPage() {
-  const pageRef = useRef<HTMLDivElement>(null)
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("animate-in")
-          }
-        })
-      },
-      { threshold: 0.1 },
-    )
-
-    if (pageRef.current) observer.observe(pageRef.current)
-
-    return () => {
-      if (pageRef.current) observer.unobserve(pageRef.current)
-    }
-  }, [])
-
   return (
-    <div ref={pageRef} className="min-h-screen bg-white pt-32 md:pt-40">
-      {/* Background elements */}
-      <div className="fixed inset-0 pointer-events-none">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-gradient-to-br from-[#ff6b8b]/10 to-[#e01e1e]/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/3"></div>
-        <div className="absolute bottom-0 left-0 w-96 h-96 bg-gradient-to-tr from-[#e01e1e]/5 to-[#ff6b8b]/10 rounded-full blur-3xl translate-y-1/2 -translate-x-1/3"></div>
-      </div>
-
-      <div className="container mx-auto px-4 py-20 relative z-10">
-        {/* Back button */}
+    <StudioPage watermark="STUDIO">
+      <div className="max-w-7xl mx-auto px-6 lg:px-8 pb-12">
         <Link
           href="/"
-          className="inline-flex items-center text-gray-600 hover:text-[#e01e1e] transition-colors duration-300 mb-8"
+          className="inline-flex items-center gap-2 sg-mono hover:text-[#e01e1e] transition-colors mb-10"
         >
-          <ArrowLeft className="w-4 h-4 mr-2" />
+          <ArrowLeft className="w-3.5 h-3.5" />
           Back to Home
         </Link>
 
-        <div className="max-w-6xl mx-auto">
-          {/* Hero section */}
-          <div className="text-center mb-16 opacity-0 transform translate-y-10 transition-all duration-1000 ease-out animate-in">
-            <KineticBloom />
-            <h1 className="text-4xl md:text-6xl font-bold mb-6 heading-font">
-              About <span className="gradient-text">SantoGe Technologies</span>
-            </h1>
-            <p className="text-xl text-gray-600 max-w-3xl mx-auto body-font">
-              Pioneering the future of business automation with cutting-edge AI infrastructure and intelligent digital
-              ecosystems in Thiruvananthapuram, Kerala.
-            </p>
-          </div>
-
-          {/* Mission & Vision */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 mb-20">
-            <div className="opacity-0 transform translate-y-10 transition-all duration-1000 ease-out delay-100 animate-in">
-              <div className="bg-white p-8 rounded-2xl shadow-lg border border-gray-100">
-                <div className="w-16 h-16 bg-gradient-to-br from-[#e01e1e] to-[#ff6b8b] rounded-xl flex items-center justify-center mb-6">
-                  <Target className="w-8 h-8 text-white" />
-                </div>
-                <h2 className="text-2xl font-bold mb-4 heading-font">Our Mission</h2>
-                <p className="text-gray-600 body-font leading-relaxed">
-                  To empower businesses with AI-driven digital infrastructure that automates processes, scales
-                  operations, and creates intelligent ecosystems that work 24/7. We believe every business deserves
-                  access to cutting-edge AI technology that transforms how they operate and grow.
-                </p>
+        {/* Hero */}
+        <StudioReveal>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center mb-20">
+            <div className="lg:col-span-7 space-y-6">
+              <StudioEyebrow>01 — About SantoGe</StudioEyebrow>
+              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-semibold leading-[1.02] tracking-tight">
+                Engineering intelligent infrastructure for modern enterprises.
+              </h1>
+              <p className="text-base sm:text-lg text-[#4a4a4a] leading-relaxed max-w-2xl">
+                Pioneering the future of business automation with cutting-edge AI infrastructure and intelligent digital
+                ecosystems from Thiruvananthapuram, Kerala to global markets.
+              </p>
+              <div className="flex flex-wrap gap-3 pt-2">
+                <Link href="/services-industries" className="sg-pill-btn">
+                  Explore Capabilities
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
+                <Link href="/contact" className="sg-pill-btn-outline">
+                  Start a Conversation
+                </Link>
               </div>
             </div>
 
-            <div className="opacity-0 transform translate-y-10 transition-all duration-1000 ease-out delay-200 animate-in">
-              <div className="bg-white p-8 rounded-2xl shadow-lg border border-gray-100">
-                <div className="w-16 h-16 bg-gradient-to-br from-blue-500 to-purple-500 rounded-xl flex items-center justify-center mb-6">
-                  <Brain className="w-8 h-8 text-white" />
+            <div className="lg:col-span-5">
+              <div className="sg-glass p-6 sm:p-8 flex flex-col items-center justify-center relative overflow-hidden">
+                <div className="w-full flex items-center justify-between mb-2">
+                  <span className="sg-mono">Identity · Kinetic Emblem</span>
+                  <span className="sg-tag sg-tag-accent">Live</span>
                 </div>
-                <h2 className="text-2xl font-bold mb-4 heading-font">Our Vision</h2>
-                <p className="text-gray-600 body-font leading-relaxed">
-                  To be the leading provider of AI-powered digital ecosystems, creating a world where intelligent
-                  automation drives business success. We envision a future where every business process is optimized by
-                  AI, enabling unprecedented growth and efficiency.
-                </p>
+                <KineticBloom />
               </div>
             </div>
           </div>
+        </StudioReveal>
 
-          {/* Global Presence */}
-          <div className="mb-20 opacity-0 transform translate-y-10 transition-all duration-1000 ease-out delay-300 animate-in">
-            <div className="text-center mb-12">
-              <h2 className="text-3xl md:text-4xl font-bold mb-4 heading-font">
-                Global <span className="gradient-text">Excellence</span>
-              </h2>
-              <p className="text-lg text-gray-600 body-font">
-                Registered in the United Kingdom and India with a dedicated delivery center in Thiruvananthapuram
+        {/* 4-cell Bento Spec Metrics */}
+        <StudioReveal delay={80}>
+          <div className="sg-spec-grid grid grid-cols-2 lg:grid-cols-4 mb-20">
+            {stats.map((stat, idx) => (
+              <div
+                key={stat.label}
+                className={`p-7 sm:p-8 flex flex-col gap-2 border-black/10 ${
+                  idx < 3 ? "lg:border-r" : ""
+                } ${idx % 2 === 0 ? "border-r lg:border-r" : ""} ${idx < 2 ? "border-b lg:border-b-0" : ""}`}
+              >
+                <span className="sg-mono">{stat.label}</span>
+                <strong className="text-3xl sm:text-4xl font-semibold tracking-tight text-[#e01e1e]">
+                  {stat.value}
+                </strong>
+                <span className="text-sm text-[#4a4a4a]">{stat.detail}</span>
+              </div>
+            ))}
+          </div>
+        </StudioReveal>
+
+        {/* Mission & Vision */}
+        <StudioReveal delay={120}>
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-24">
+            <div className="sg-glass sg-glass-hover p-8 sm:p-10 space-y-5">
+              <div className="flex items-center justify-between">
+                <span className="sg-mono">01 — Mission</span>
+                <div className="w-11 h-11 rounded-full bg-[#e01e1e]/10 flex items-center justify-center">
+                  <Target className="w-5 h-5 text-[#e01e1e]" />
+                </div>
+              </div>
+              <h2 className="sg-card-title text-2xl sm:text-3xl font-semibold">Our Mission</h2>
+              <p className="text-[#4a4a4a] leading-relaxed">
+                To empower businesses with AI-driven digital infrastructure that automates processes, scales
+                operations, and creates intelligent ecosystems that work 24/7. We believe every business deserves access
+                to cutting-edge AI technology that transforms how they operate and grow.
               </p>
             </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-              <div className="bg-white p-8 rounded-2xl shadow-lg border border-gray-100 hover:shadow-xl transition-all duration-300">
-                <div className="w-16 h-16 bg-gradient-to-br from-[#e01e1e] to-[#ff6b8b] rounded-xl flex items-center justify-center mb-6 overflow-hidden">
-                  <svg className="w-10 h-10" viewBox="0 0 100 100" fill="none">
-                    <image href="/images/uk-map.png" width="100" height="100" />
-                  </svg>
+            <div className="sg-glass sg-glass-hover p-8 sm:p-10 space-y-5">
+              <div className="flex items-center justify-between">
+                <span className="sg-mono">02 — Vision</span>
+                <div className="w-11 h-11 rounded-full bg-black/5 flex items-center justify-center">
+                  <Brain className="w-5 h-5 text-[#111111]" />
                 </div>
-                <h3 className="text-xl font-bold mb-3 heading-font">United Kingdom</h3>
-                <p className="text-gray-600 body-font">
-                  Officially registered and authorized to deliver world-class AI and digital solutions to international markets.
-                </p>
               </div>
-
-              <div className="bg-white p-8 rounded-2xl shadow-lg border border-gray-100 hover:shadow-xl transition-all duration-300">
-                <div className="w-16 h-16 bg-gradient-to-br from-[#e01e1e] to-[#ff6b8b] rounded-xl flex items-center justify-center mb-6 overflow-hidden">
-                  <svg className="w-10 h-10" viewBox="0 0 100 100" fill="none">
-                    <image href="/images/india-map.png" width="100" height="100" />
-                  </svg>
-                </div>
-                <h3 className="text-xl font-bold mb-3 heading-font">India</h3>
-                <p className="text-gray-600 body-font">
-                  Registered entity in India to serve the growing demand for AI-driven digital transformation across the region.
-                </p>
-              </div>
-
-              <div className="bg-white p-8 rounded-2xl shadow-lg border border-gray-100 hover:shadow-xl transition-all duration-300">
-                <div className="w-16 h-16 bg-gradient-to-br from-[#e01e1e] to-[#ff6b8b] rounded-xl flex items-center justify-center mb-6">
-                  <svg className="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 20 20">
-                    <path fillRule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clipRule="evenodd" />
-                  </svg>
-                </div>
-                <h3 className="text-xl font-bold mb-3 heading-font">Delivery Center</h3>
-                <p className="text-gray-600 body-font">
-                  Thiruvananthapuram, Kerala serves as our strategic hub for development, innovation, and 24/7 operations.
-                </p>
-              </div>
+              <h2 className="sg-card-title text-2xl sm:text-3xl font-semibold">Our Vision</h2>
+              <p className="text-[#4a4a4a] leading-relaxed">
+                To be the leading provider of AI-powered digital ecosystems, creating a world where intelligent
+                automation drives business success. We envision a future where every business process is optimized by
+                AI, enabling unprecedented growth and efficiency.
+              </p>
             </div>
           </div>
+        </StudioReveal>
 
-          {/* Company Stats */}
-          <div className="bg-gradient-to-r from-gray-50 to-white p-8 md:p-12 rounded-2xl shadow-lg border border-gray-100 mb-20 opacity-0 transform translate-y-10 transition-all duration-1000 ease-out delay-400 animate-in">
-            <div className="text-center mb-8">
-              <h2 className="text-2xl md:text-3xl font-bold mb-4 heading-font">Driving AI Innovation</h2>
-              <p className="text-gray-600 body-font">Our impact in numbers</p>
+        {/* Global Presence */}
+        <StudioReveal delay={160}>
+          <div className="mb-24">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+              <div className="space-y-3">
+                <StudioEyebrow>02 — Global Excellence</StudioEyebrow>
+                <h2>Registered across UK &amp; India.</h2>
+              </div>
+              <p className="text-sm sm:text-base text-[#4a4a4a] max-w-md">
+                Registered in the United Kingdom and India with a dedicated 24/7 engineering delivery center in
+                Thiruvananthapuram.
+              </p>
             </div>
 
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
-              <div className="text-center">
-                <div className="text-3xl md:text-4xl font-bold text-[#e01e1e] mb-2 heading-font">500+</div>
-                <div className="text-gray-600 body-font">AI Systems Deployed</div>
-              </div>
-              <div className="text-center">
-                <div className="text-3xl md:text-4xl font-bold text-[#e01e1e] mb-2 heading-font">99.9%</div>
-                <div className="text-gray-600 body-font">Uptime Achieved</div>
-              </div>
-              <div className="text-center">
-                <div className="text-3xl md:text-4xl font-bold text-[#e01e1e] mb-2 heading-font">24/7</div>
-                <div className="text-gray-600 body-font">AI Monitoring</div>
-              </div>
-              <div className="text-center">
-                <div className="text-3xl md:text-4xl font-bold text-[#e01e1e] mb-2 heading-font">300%</div>
-                <div className="text-gray-600 body-font">Avg ROI Increase</div>
-              </div>
-            </div>
-          </div>
-
-          {/* Location & Contact */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 opacity-0 transform translate-y-10 transition-all duration-1000 ease-out delay-500 animate-in">
-            <div className="bg-white p-8 rounded-2xl shadow-lg border border-gray-100">
-              <h2 className="text-2xl font-bold mb-6 heading-font">Delivery Center</h2>
-              <div className="space-y-6">
-                <div className="flex items-start">
-                  <div className="bg-gradient-to-r from-[#e01e1e] to-[#ff6b8b] p-2 rounded-lg text-white mr-4 mt-1 flex-shrink-0">
-                    <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
-                      <path
-                        fillRule="evenodd"
-                        d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z"
-                        clipRule="evenodd"
-                      />
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+              <div className="sg-glass sg-glass-hover p-8 space-y-5">
+                <div className="flex items-center justify-between">
+                  <span className="sg-mono">Region 01</span>
+                  <div className="w-12 h-12 rounded-2xl bg-[#e01e1e]/10 flex items-center justify-center overflow-hidden p-2">
+                    <svg className="w-8 h-8" viewBox="0 0 100 100" fill="none">
+                      <image href="/images/uk-map.png" width="100" height="100" />
                     </svg>
                   </div>
+                </div>
+                <h3 className="text-xl font-semibold">United Kingdom</h3>
+                <p className="text-sm text-[#4a4a4a] leading-relaxed">
+                  Officially registered and authorized to deliver world-class AI and digital solutions to international
+                  markets.
+                </p>
+              </div>
+
+              <div className="sg-glass sg-glass-hover p-8 space-y-5">
+                <div className="flex items-center justify-between">
+                  <span className="sg-mono">Region 02</span>
+                  <div className="w-12 h-12 rounded-2xl bg-[#e01e1e]/10 flex items-center justify-center overflow-hidden p-2">
+                    <svg className="w-8 h-8" viewBox="0 0 100 100" fill="none">
+                      <image href="/images/india-map.png" width="100" height="100" />
+                    </svg>
+                  </div>
+                </div>
+                <h3 className="text-xl font-semibold">India</h3>
+                <p className="text-sm text-[#4a4a4a] leading-relaxed">
+                  Registered entity in India to serve the growing demand for AI-driven digital transformation across the
+                  region.
+                </p>
+              </div>
+
+              <div className="sg-glass sg-glass-hover p-8 space-y-5">
+                <div className="flex items-center justify-between">
+                  <span className="sg-mono">Hub 03</span>
+                  <div className="w-12 h-12 rounded-2xl bg-[#e01e1e] flex items-center justify-center text-white">
+                    <Globe2 className="w-5 h-5" />
+                  </div>
+                </div>
+                <h3 className="text-xl font-semibold">Delivery Center</h3>
+                <p className="text-sm text-[#4a4a4a] leading-relaxed">
+                  Thiruvananthapuram, Kerala serves as our strategic hub for development, innovation, and 24/7
+                  operations.
+                </p>
+              </div>
+            </div>
+          </div>
+        </StudioReveal>
+
+        {/* Delivery Center + Why Choose Us */}
+        <StudioReveal delay={200}>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            <div className="lg:col-span-5 sg-glass p-8 sm:p-10 flex flex-col justify-between space-y-8">
+              <div className="space-y-4">
+                <StudioEyebrow>03 — Headquarters</StudioEyebrow>
+                <h2 className="text-3xl font-semibold">Delivery Center</h2>
+              </div>
+
+              <div className="sg-spec-grid grid grid-cols-1 divide-y divide-black/10">
+                <div className="p-5 flex items-start gap-3.5">
+                  <MapPin className="w-4 h-4 text-[#e01e1e] mt-1 shrink-0" />
                   <div>
-                    <h3 className="font-semibold text-gray-900 heading-font mb-1">Thiruvananthapuram, Kerala</h3>
-                    <p className="text-gray-600 body-font text-sm">
-                      4th Floor, Capital Towers
-                      <br />
-                      Statue, Palayam
-                      <br />
-                      Thiruvananthapuram, Kerala 695001
+                    <span className="sg-mono block mb-1">Thiruvananthapuram, Kerala</span>
+                    <p className="text-sm text-[#3a3a3a] leading-relaxed">
+                      4th Floor, Capital Towers, Statue, Palayam, Thiruvananthapuram, Kerala 695001
                     </p>
                   </div>
                 </div>
-
-                <div className="flex items-start">
-                  <div className="bg-gradient-to-r from-[#e01e1e] to-[#ff6b8b] p-2 rounded-lg text-white mr-4 mt-1 flex-shrink-0">
-                    <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
-                      <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z" />
-                    </svg>
-                  </div>
-                  <div>
-                    <h3 className="font-semibold text-gray-900 heading-font mb-1">Contact</h3>
-                    <p className="text-gray-600 body-font text-sm">9965050878</p>
+                <div className="p-5 flex items-center justify-between gap-3">
+                  <div className="flex items-center gap-3.5">
+                    <Phone className="w-4 h-4 text-[#e01e1e] shrink-0" />
+                    <div>
+                      <span className="sg-mono block">Phone</span>
+                      <span className="text-sm font-semibold">9965050878</span>
+                    </div>
                   </div>
                 </div>
-
-                <div className="flex items-start">
-                  <div className="bg-gradient-to-r from-[#e01e1e] to-[#ff6b8b] p-2 rounded-lg text-white mr-4 mt-1 flex-shrink-0">
-                    <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
-                      <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z" />
-                      <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z" />
-                    </svg>
+                <div className="p-5 flex items-center justify-between gap-3">
+                  <div className="flex items-center gap-3.5">
+                    <Mail className="w-4 h-4 text-[#e01e1e] shrink-0" />
+                    <div>
+                      <span className="sg-mono block">Email</span>
+                      <a href="mailto:hello@santoge.com" className="text-sm font-semibold hover:text-[#e01e1e]">
+                        hello@santoge.com
+                      </a>
+                    </div>
                   </div>
-                  <div>
-                    <h3 className="font-semibold text-gray-900 heading-font mb-1">Email</h3>
-                    <p className="text-gray-600 body-font text-sm">hello@santoge.com</p>
-                  </div>
-                </div>
-
-                <div className="bg-gradient-to-r from-[#fff5f5] to-[#fff0f0] p-4 rounded-lg border border-gray-100 mt-4">
-                  <p className="text-sm text-gray-700 body-font italic">
-                    Operating 24/7 with a dedicated team focused on delivering excellence in AI-driven digital solutions.
-                  </p>
                 </div>
               </div>
+
+              <p className="text-xs text-[#6b6b6b] leading-relaxed border-l-2 border-[#e01e1e] pl-4">
+                Operating 24/7 with a dedicated team focused on delivering excellence in AI-driven digital solutions.
+              </p>
             </div>
 
-            <div className="bg-white p-8 rounded-2xl shadow-lg border border-gray-100">
-              <h2 className="text-2xl font-bold mb-6 heading-font">Why Choose Us?</h2>
-              <div className="space-y-4">
-                {[
-                  "24/7 AI-powered systems that never sleep",
-                  "Custom AI solutions tailored to your business",
-                  "Proven track record with 500+ deployments",
-                  "99.9% uptime guarantee with real-time monitoring",
-                  "Expert team specializing in AI infrastructure",
-                  "Comprehensive support and maintenance",
-                ].map((item, index) => (
-                  <div key={index} className="flex items-center">
-                    <ChevronRight className="w-5 h-5 text-[#e01e1e] mr-3 flex-shrink-0" />
-                    <span className="text-gray-700 body-font">{item}</span>
+            <div className="lg:col-span-7 sg-glass p-8 sm:p-10 space-y-6">
+              <div className="space-y-3">
+                <StudioEyebrow>04 — Standards</StudioEyebrow>
+                <h2>Why Choose Us</h2>
+              </div>
+
+              <div className="grid gap-3">
+                {pillars.map((item, index) => (
+                  <div key={index} className="sg-step-row px-5 py-4 pl-6 flex items-center justify-between gap-4">
+                    <div className="flex items-center gap-4">
+                      <span className="sg-mono text-[#e01e1e]">0{index + 1}</span>
+                      <span className="text-sm sm:text-base font-medium text-[#111111]">{item}</span>
+                    </div>
                   </div>
                 ))}
               </div>
 
-              <div className="mt-8">
-                <Link
-                  href="/contact"
-                  className="inline-flex items-center px-6 py-3 bg-gradient-to-r from-[#e01e1e] to-[#ff6b8b] text-white rounded-lg hover:shadow-lg transition-all duration-300 font-medium heading-font"
-                >
+              <div className="pt-2">
+                <Link href="/contact" className="sg-pill-btn">
                   Get Started Today
-                  <ChevronRight className="ml-2 w-4 h-4" />
+                  <ArrowRight className="w-4 h-4" />
                 </Link>
               </div>
             </div>
           </div>
-        </div>
+        </StudioReveal>
       </div>
-    </div>
+    </StudioPage>
   )
 }
