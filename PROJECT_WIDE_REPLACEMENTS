@@ -1,0 +1,11 @@
+const PROJECT_WIDE_REPLACEMENTS = {
+  "9965050878": "7708807842",
+  files: [
+    "app/contact/page.tsx",
+    "components/contact.tsx",
+    "components/header.tsx",
+    "components/navbar.tsx",
+    "components/footer.tsx",
+    "components/futuristic-footer.tsx"
+  ]
+};
