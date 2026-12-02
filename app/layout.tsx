@@ -1,6 +1,6 @@
 import type React from "react"
 import type { Metadata } from "next"
-import { Urbanist } from "next/font/google"
+import { Urbanist, Inter_Tight, JetBrains_Mono } from "next/font/google"
 import "./globals.css"
 import Header from "@/components/header"
 
@@ -8,6 +8,22 @@ const urbanist = Urbanist({
   subsets: ["latin"],
   weight: ["300", "400", "500", "600", "700", "800", "900"],
   variable: "--font-urbanist",
+  display: "swap",
+  preload: true,
+})
+
+const interTight = Inter_Tight({
+  subsets: ["latin"],
+  weight: ["200", "600"],
+  variable: "--font-inter-tight",
+  display: "swap",
+  preload: true,
+})
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  weight: ["400"],
+  variable: "--font-jetbrains-mono",
   display: "swap",
   preload: true,
 })
@@ -62,7 +78,10 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" className={`${urbanist.className} ${urbanist.variable} scroll-smooth`}>
+    <html
+      lang="en"
+      className={`${urbanist.className} ${urbanist.variable} ${interTight.variable} ${jetbrainsMono.variable} scroll-smooth`}
+    >
       <head>
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
         <link rel="icon" href="/favicon.ico" sizes="any" />

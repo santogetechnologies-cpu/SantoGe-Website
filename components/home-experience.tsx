@@ -1,0 +1,1702 @@
+"use client"
+
+import type React from "react"
+import { useEffect, useRef, useState } from "react"
+import * as THREE from "three"
+import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js"
+import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js"
+import gsap from "gsap"
+import { ScrollTrigger } from "gsap/ScrollTrigger"
+import "@/app/home.css"
+
+gsap.registerPlugin(ScrollTrigger)
+
+const DEG = Math.PI / 180
+const TAU = Math.PI * 2
+const EL0 = 14 * DEG
+const D = 12
+const NAMES = ["Build", "Interface", "System", "Intelligence", "Method", "Contact"]
+
+const clamp01 = (v: number) => (v < 0 ? 0 : v > 1 ? 1 : v)
+const lerp = (a: number, b: number, t: number) => a + (b - a) * t
+const ramp = (v: number, a: number, b: number) => clamp01((v - a) / (b - a))
+const sm = (t: number) => t * t * (3 - 2 * t)
+const back = (x: number, s = 1.4) => {
+  if (x <= 0) return 0
+  if (x >= 1) return 1
+  const c3 = s + 1
+  const y = x - 1
+  return 1 + c3 * y * y * y + s * y * y
+}
+const f1 = (n: number) => n.toFixed(1)
+
+export default function HomeExperience() {
+  const rootRef = useRef<HTMLDivElement>(null)
+  const canvasRef = useRef<HTMLCanvasElement>(null)
+  const mailRef = useRef<HTMLAnchorElement>(null)
+  const indNumRef = useRef<HTMLElement>(null)
+  const indNameRef = useRef<HTMLElement>(null)
+
+  const [today, setToday] = useState("—")
+  const [loaderDone, setLoaderDone] = useState(false)
+  const [mailOpen, setMailOpen] = useState(false)
+
+  useEffect(() => {
+    const root = rootRef.current
+    const canvas = canvasRef.current
+    if (!root || !canvas) return
+
+    const html = document.documentElement
+    html.classList.add("sg-home-root", "locked")
+
+    setToday(
+      new Date().toLocaleDateString("en-GB", {
+        day: "2-digit",
+        month: "short",
+        year: "numeric",
+      }),
+    )
+
+    if ("scrollRestoration" in history) {
+      history.scrollRestoration = "manual"
+    }
+    window.scrollTo(0, 0)
+
+    const $ = <T extends HTMLElement = HTMLElement>(s: string) =>
+      root.querySelector(s) as T | null
+    const $$ = <T extends HTMLElement = HTMLElement>(s: string) =>
+      Array.from(root.querySelectorAll(s)) as T[]
+
+    const RM = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    const FINE = window.matchMedia("(hover: hover) and (pointer: fine)").matches
+    const MQ = window.matchMedia("(max-width: 767px)")
+
+    let W = window.innerWidth
+    let H = window.innerHeight
+    let MOBILE = MQ.matches
+    let RS = 1
+    let PR = Math.min(window.devicePixelRatio, 1.5)
+    let perfAcc = 0
+    let perfN = 0
+
+    const st = {
+      shift: 0,
+      flat: 0,
+      ringFade: 0,
+      win: 0,
+      iso: 0,
+      explode: 0,
+      parts: 0,
+      callouts: 0,
+      calloutsOut: 0,
+      dim: 0,
+      pulse: 0,
+      signal: 0,
+      packets: 0,
+      aiOut: 0,
+      orbit: 0,
+      clay: 0,
+      cut: 0,
+      rail: 0,
+      deploy: 0,
+      retract: 0,
+      outro: 0,
+      slot: 0,
+    }
+    const intro = { sphere: 0 }
+
+    let renderer: THREE.WebGLRenderer
+    let scene: THREE.Scene
+    let camera: THREE.PerspectiveCamera
+    let rig: THREE.Group
+    let machine: THREE.Group
+    let tl: gsap.core.Timeline
+    let loaderTl: gsap.core.Timeline | null = null
+    let introTl: gsap.core.Timeline | null = null
+    let scrollTriggerInst: ScrollTrigger | null = null
+    let points: THREE.Points
+    let pkGeo: THREE.BufferGeometry
+    let key: THREE.DirectionalLight
+    let floor: THREE.Mesh
+    let cobaltLight: THREE.PointLight
+    let pulseG: THREE.Group
+    let halo: THREE.Sprite
+    let haloTex: THREE.CanvasTexture | null = null
+    let envRT: THREE.WebGLRenderTarget | null = null
+    let cutViz: THREE.Group
+    let railG: THREE.Group
+    let heroG: THREE.Group
+
+    interface GlowPart {
+      o: THREE.Mesh
+      mode: "draw" | "scale" | "grow"
+      count?: number
+    }
+
+    interface MachinePart {
+      g: THREE.Group
+      d: number
+      glows: GlowPart[]
+      a?: number
+      wf?: number
+      curve?: THREE.Curve<THREE.Vector3>
+    }
+
+    interface WindowItem extends MachinePart {
+      w: number
+      h: number
+      web: [number, number, number]
+      cy: number
+      ey: number
+      els: THREE.Object3D[]
+      i: number
+    }
+
+    interface PipeItem extends MachinePart {
+      x: number
+      z: number
+    }
+
+    interface BlockItem {
+      x: number
+      y: number
+      z: number
+      mat: string
+      mesh?: THREE.InstancedMesh
+      idx?: number
+      flat: THREE.Vector3
+      p: THREE.Vector3
+      dir: THREE.Vector3
+      off: THREE.Vector3
+      axis: THREE.Vector3
+      delay: number
+      phase: number
+      flip: number
+    }
+
+    const wins: WindowItem[] = []
+    const parts: MachinePart[] = []
+    const pipes: PipeItem[] = []
+    const MACH: MachinePart[] = []
+    const PK: { p: { m: MachinePart; curve: THREE.Curve<THREE.Vector3>; line?: boolean }; u: number; s: number }[] = []
+    const PATHS: { m: MachinePart; curve: THREE.Curve<THREE.Vector3>; line?: boolean }[] = []
+    const MLIST: { m: THREE.MeshStandardMaterial; c: THREE.Color; me: number; ro: number }[] = []
+    const BLOCKS: BlockItem[] = []
+    const HERO_MESHES: THREE.InstancedMesh[] = []
+    const DUMMY = new THREE.Object3D()
+    const HERO_BASE = new THREE.Quaternion().setFromEuler(
+      new THREE.Euler(Math.atan(1 / Math.SQRT2) * 0.62, Math.PI / 4, 0, "XYZ"),
+    )
+    const cutPlane = new THREE.Plane(new THREE.Vector3(1, 0, 0), 1e4)
+
+    let spin = 0
+    let time = 0
+    let last = 0
+    let raf = 0
+    let running = true
+    let scrollProg = 0
+    let mx = 0
+    let my = 0
+    const tilt = { x: 0, y: 0 }
+
+    const M: Record<string, THREE.Material> = {}
+    const GC: Record<string, THREE.BufferGeometry> = {}
+
+    function adaptQuality(dt: number) {
+      perfAcc += dt
+      perfN++
+      if (perfN < 45) return
+      const avg = perfAcc / perfN
+      perfAcc = 0
+      perfN = 0
+      let next = PR
+      if (avg > 0.024 && PR > 0.75) next = Math.max(0.75, PR - 0.25)
+      else if (avg < 0.0135 && PR < Math.min(window.devicePixelRatio, 1.5)) {
+        next = Math.min(Math.min(window.devicePixelRatio, 1.5), PR + 0.25)
+      }
+      if (next !== PR) {
+        PR = next
+        renderer.setPixelRatio(PR)
+        renderer.setSize(W, H, false)
+        if (points) {
+          ;(points.material as THREE.ShaderMaterial).uniforms.uSize.value = 14 * PR
+        }
+      }
+    }
+
+    function pbr(name: string, o: THREE.MeshStandardMaterialParameters, clay = true) {
+      const m = new THREE.MeshStandardMaterial(o)
+      m.clippingPlanes = [cutPlane]
+      m.clipShadows = true
+      M[name] = m
+      if (clay) MLIST.push({ m, c: m.color.clone(), me: m.metalness, ro: m.roughness })
+      return m
+    }
+
+    function makeMaterials() {
+      pbr("porcelain", { color: "#FFFFFF", roughness: 0.24 })
+      pbr("panel", { color: "#EEECE6", roughness: 0.5 })
+      pbr("panel2", { color: "#E2E0D9", roughness: 0.55 })
+      pbr("ink", { color: "#18181A", roughness: 0.3 })
+      pbr("inkSoft", { color: "#9A978F", roughness: 0.6 })
+      pbr("dot", { color: "#D2CFC7", roughness: 0.35 })
+      pbr("metal", { color: "#C9CCD1", metalness: 1, roughness: 0.26 })
+      pbr("chrome", { color: "#EDEEF0", metalness: 1, roughness: 0.07 })
+      pbr("graphite", { color: "#2B2C30", metalness: 0.45, roughness: 0.38 })
+      pbr("ceramic", { color: "#F5F4F0", roughness: 0.2 })
+      pbr("band", { color: "#3A3B40", metalness: 0.6, roughness: 0.32 })
+      pbr("brass", { color: "#D2C29E", metalness: 1, roughness: 0.22 })
+      pbr("gunmetal", { color: "#35363B", metalness: 0.9, roughness: 0.28 })
+      M.glass = new THREE.MeshStandardMaterial({
+        color: "#FFFFFF",
+        metalness: 0.1,
+        roughness: 0,
+        transparent: true,
+        opacity: 0.2,
+        envMapIntensity: 2.6,
+        depthWrite: false,
+      })
+      const glowMat = new THREE.MeshBasicMaterial({
+        color: "#2F5BFF",
+        toneMapped: false,
+        transparent: true,
+      })
+      glowMat.clippingPlanes = [cutPlane]
+      M.glow = glowMat
+    }
+
+    function rr(w: number, h: number, r: number) {
+      const s = new THREE.Shape()
+      const x = -w / 2
+      const y = -h / 2
+      s.moveTo(x + r, y)
+      s.lineTo(x + w - r, y)
+      s.quadraticCurveTo(x + w, y, x + w, y + r)
+      s.lineTo(x + w, y + h - r)
+      s.quadraticCurveTo(x + w, y + h, x + w - r, y + h)
+      s.lineTo(x + r, y + h)
+      s.quadraticCurveTo(x, y + h, x, y + h - r)
+      s.lineTo(x, y + r)
+      s.quadraticCurveTo(x, y, x + r, y)
+      return s
+    }
+
+    function slab(w: number, h: number, d: number, r: number, bev = 0.012) {
+      const k = [w, h, d, r, bev].map((v) => v.toFixed(3)).join("|")
+      if (GC[k]) return GC[k]
+      const g = new THREE.ExtrudeGeometry(
+        rr(w, h, Math.min(r, w / 2 - 0.001, h / 2 - 0.001)),
+        {
+          depth: d,
+          bevelEnabled: true,
+          bevelThickness: bev,
+          bevelSize: bev,
+          bevelSegments: 3,
+          curveSegments: 8,
+        },
+      )
+      g.translate(0, 0, -d / 2)
+      GC[k] = g
+      return g
+    }
+
+    const mesh = (g: THREE.BufferGeometry, m: THREE.Material, cast = false) => {
+      const o = new THREE.Mesh(g, m)
+      o.castShadow = cast
+      return o
+    }
+
+    function loopTube(points3: THREE.Vector3[], radius = 0.014, seg = 220) {
+      const c = new THREE.CatmullRomCurve3(points3, true, "catmullrom", 0.05)
+      return { geo: new THREE.TubeGeometry(c, seg, radius, 6, true), curve: c }
+    }
+
+    const circlePts = (r: number, y: number, n = 64) =>
+      Array.from(
+        { length: n },
+        (_, i) => new THREE.Vector3(r * Math.cos((i / n) * TAU), y, r * Math.sin((i / n) * TAU)),
+      )
+
+    function computeRigScale() {
+      RS = MOBILE
+        ? Math.max(0.42, Math.min(0.7, (W / H) * 0.95))
+        : Math.max(0.5, Math.min(1, W / H / 1.55))
+    }
+
+    function setupScene() {
+      renderer = new THREE.WebGLRenderer({
+        canvas,
+        antialias: true,
+        alpha: true,
+        powerPreference: "high-performance",
+      })
+      renderer.setPixelRatio(PR)
+      renderer.setSize(W, H, false)
+      renderer.setClearColor(0x000000, 0)
+      renderer.localClippingEnabled = true
+      renderer.toneMapping = THREE.ACESFilmicToneMapping
+      renderer.toneMappingExposure = 1.05
+      renderer.shadowMap.enabled = true
+      renderer.shadowMap.type = THREE.PCFSoftShadowMap
+
+      scene = new THREE.Scene()
+      scene.fog = new THREE.Fog(0xfafaf7, D + 1, D + 16)
+      const pm = new THREE.PMREMGenerator(renderer)
+      const RoomEnvCtor = RoomEnvironment as unknown as { new (r?: THREE.WebGLRenderer): THREE.Scene }
+      envRT = pm.fromScene(new RoomEnvCtor(renderer), 0.04)
+      scene.environment = envRT.texture
+      pm.dispose()
+
+      camera = new THREE.PerspectiveCamera(35, W / H, 0.1, 100)
+
+      key = new THREE.DirectionalLight(0xffffff, 2.2)
+      key.position.set(2.5, 12, 3.5)
+      key.castShadow = true
+      key.shadow.mapSize.set(1024, 1024)
+      Object.assign(key.shadow.camera, {
+        left: -8,
+        right: 8,
+        top: 8,
+        bottom: -8,
+        near: 1,
+        far: 30,
+      })
+      key.shadow.bias = -0.0004
+      key.shadow.normalBias = 0.025
+      key.shadow.radius = 4
+      scene.add(key, new THREE.HemisphereLight(0xffffff, 0xe9e6de, 0.5))
+
+      floor = new THREE.Mesh(
+        new THREE.PlaneGeometry(80, 80),
+        new THREE.ShadowMaterial({ opacity: 0.09 }),
+      )
+      floor.rotation.x = -Math.PI / 2
+      floor.receiveShadow = true
+      scene.add(floor)
+
+      rig = new THREE.Group()
+      scene.add(rig)
+      computeRigScale()
+    }
+
+    function buildHero() {
+      heroG = new THREE.Group()
+      rig.add(heroG)
+      const S = 0.94
+      const step = S + 0.08
+      const geo = new RoundedBoxGeometry(S, S, S, 5, 0.15)
+      const list: BlockItem[] = []
+      for (let x = -1; x <= 1; x++) {
+        for (let y = -1; y <= 1; y++) {
+          for (let z = -1; z <= 1; z++) {
+            if (!x && !y && !z) continue
+            const k = Math.abs(x) + Math.abs(y) + Math.abs(z)
+            const mat = k === 1 ? (z === 1 ? "brass" : "graphite") : "porcelain"
+            list.push({
+              x,
+              y,
+              z,
+              mat,
+              flat: new THREE.Vector3(),
+              p: new THREE.Vector3(),
+              dir: new THREE.Vector3(),
+              off: new THREE.Vector3(),
+              axis: new THREE.Vector3(),
+              delay: 0,
+              phase: 0,
+              flip: 0,
+            })
+          }
+        }
+      }
+      const groups: Record<string, BlockItem[]> = {}
+      list.forEach((b) => {
+        if (!groups[b.mat]) groups[b.mat] = []
+        groups[b.mat].push(b)
+      })
+      Object.entries(groups).forEach(([mat, arr]) => {
+        const im = new THREE.InstancedMesh(geo, M[mat], arr.length)
+        im.castShadow = true
+        im.frustumCulled = false
+        im.instanceMatrix.setUsage(THREE.DynamicDrawUsage)
+        heroG.add(im)
+        HERO_MESHES.push(im)
+        arr.forEach((b, idx) => {
+          b.mesh = im
+          b.idx = idx
+        })
+      })
+      const order = list.slice().sort((a, b) => a.x - b.x || a.y - b.y || a.z - b.z)
+      order.forEach((b, j) => {
+        const col = j % 13
+        const row = Math.floor(j / 13)
+        b.flat = new THREE.Vector3((col - 6) * 0.62, (row - 0.5) * 0.62 - 0.2, 0)
+      })
+      let seed = 7
+      const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647
+      list.forEach((b) => {
+        b.p = new THREE.Vector3(b.x * step, b.y * step, b.z * step)
+        b.dir = b.p.clone().normalize()
+        b.off = new THREE.Vector3(rnd() - 0.5, rnd() * 0.6, rnd() - 0.5).multiplyScalar(4)
+        b.axis = new THREE.Vector3(rnd() - 0.5, rnd() - 0.5, rnd() - 0.5).normalize()
+        b.delay = (b.y + 1) * 0.12 + rnd() * 0.12
+        b.phase = (b.x * 1.1 + b.y * 1.6 + b.z * 0.7) * 0.9
+        b.flip = (rnd() > 0.5 ? 1 : -1) * Math.PI * 2
+        BLOCKS.push(b)
+      })
+    }
+
+    function windowModel(w: number, h: number, front: boolean) {
+      const g = new THREE.Group()
+      const els: THREE.Object3D[] = []
+      const add = (o: THREE.Object3D, x: number, y: number, z: number, kind = "pop") => {
+        o.position.set(x, y, z)
+        o.userData = { x, y, z, kind, h: 0 }
+        g.add(o)
+        els.push(o)
+        return o
+      }
+      const L = -w / 2
+      const T = h / 2
+      const B = -h / 2
+      const m = 0.16
+      const iw = w - 2 * m
+      add(mesh(slab(w, h, 0.08, 0.14), M.porcelain, true), 0, 0, 0, "frame")
+      add(mesh(slab(w - 0.1, 0.2, 0.014, 0.07), M.panel), 0, T - 0.15, 0.066)
+      for (let i = 0; i < 3; i++) {
+        const d = mesh(new THREE.CylinderGeometry(0.032, 0.032, 0.02, 24), M.dot)
+        d.rotation.x = Math.PI / 2
+        add(d, L + 0.17 + i * 0.12, T - 0.15, 0.08)
+      }
+      add(mesh(slab(w * 0.42, 0.095, 0.01, 0.047), M.porcelain), 0.15, T - 0.15, 0.08)
+      add(mesh(slab(iw, 0.15, 0.012, 0.05), M.panel2), 0, T - 0.42, 0.066)
+      const ct = T - 0.58
+      const ch = ct - (B + m)
+      const hw = iw * 0.55
+      const hh = ch * 0.48
+      add(mesh(slab(hw, hh, 0.018, 0.07), M.panel), L + m + hw / 2, ct - hh / 2, 0.07)
+      add(mesh(slab(hw * 0.68, 0.055, 0.01, 0.027), M.ink), L + m + 0.1 + hw * 0.34, ct - 0.17, 0.088)
+      add(
+        mesh(slab(hw * 0.45, 0.055, 0.01, 0.027), M.inkSoft),
+        L + m + 0.1 + hw * 0.225,
+        ct - 0.29,
+        0.088,
+      )
+      add(mesh(slab(0.5, 0.14, 0.016, 0.07), M.ink), L + m + 0.25, ct - hh - 0.17, 0.072)
+      for (let i = 0; i < 3; i++) {
+        const lw = iw * 0.48 * (1 - i * 0.18)
+        add(mesh(slab(lw, 0.04, 0.008, 0.02), M.panel2), L + m + lw / 2, ct - hh - 0.38 - i * 0.1, 0.07)
+      }
+      const cx1 = L + m + iw * 0.62
+      const cw = w / 2 - m - cx1
+      add(mesh(slab(cw, ch, 0.02, 0.08), M.panel), cx1 + cw / 2, ct - ch / 2, 0.068)
+      const bl = B + m + 0.14
+      const avail = ct - bl - 0.22
+      const bw = cw / 6
+      ;[0.45, 0.82, 0.62].forEach((f, i) => {
+        const bh = avail * f
+        const b = mesh(new RoundedBoxGeometry(bw, bh, 0.06, 2, 0.02), [M.ink, M.metal, M.inkSoft][i], false)
+        add(b, cx1 + bw * (1 + i * 1.6), bl + bh / 2, 0.1, "bar").userData.h = bh
+      })
+      if (front) {
+        add(mesh(new THREE.SphereGeometry(0.05, 24, 16), M.chrome), w / 2 - 0.25, T - 0.42, 0.09)
+      }
+      return { g, els }
+    }
+
+    function buildWindows() {
+      machine = new THREE.Group()
+      rig.add(machine)
+      const defs: { w: number; h: number; web: [number, number, number]; cy: number; ey: number; d: number }[] = [
+        { w: 3.8, h: 2.4, web: [0, -0.05, 0.7], cy: 0.3, ey: 2.0, d: 0.3 },
+        { w: 3.0, h: 1.9, web: [-2.3, 0.45, -1.4], cy: 0, ey: 0, d: 0 },
+        { w: 3.0, h: 1.9, web: [2.2, -0.4, -1.0], cy: -0.3, ey: -2.0, d: 0.3 },
+      ]
+      defs.forEach((d, i) => {
+        const { g, els } = windowModel(d.w, d.h, i === 0)
+        machine.add(g)
+        const pts = rr(d.w + 0.02, d.h + 0.02, 0.15)
+          .getPoints(10)
+          .map((p) => new THREE.Vector3(p.x, p.y, 0))
+        pts.pop()
+        const t = loopTube(pts, 0.018, 260)
+        const glow = mesh(t.geo, M.glow)
+        g.add(glow)
+        const wn: WindowItem = { ...d, g, els, glows: [{ o: glow, mode: "draw" }], i }
+        wins.push(wn)
+        MACH.push(wn)
+        PATHS.push({ m: wn, curve: t.curve })
+      })
+    }
+
+    function gearGeo() {
+      const s = new THREE.Shape()
+      const n = 14
+      const ri = 0.48
+      const ro = 0.62
+      const p = TAU / n
+      for (let k = 0; k < n; k++) {
+        const a = k * p
+        ;[
+          [ri, a],
+          [ro, a + 0.17 * p],
+          [ro, a + 0.43 * p],
+          [ri, a + 0.6 * p],
+        ].forEach(([r, an], j) => {
+          const x = r * Math.cos(an)
+          const y = r * Math.sin(an)
+          if (k === 0 && j === 0) s.moveTo(x, y)
+          else s.lineTo(x, y)
+        })
+      }
+      const hole = new THREE.Path()
+      hole.absarc(0, 0, 0.09, 0, TAU, true)
+      s.holes.push(hole)
+      for (let k = 0; k < 5; k++) {
+        const a = (k / 5) * TAU
+        const h = new THREE.Path()
+        h.absarc(0.29 * Math.cos(a), 0.29 * Math.sin(a), 0.07, 0, TAU, true)
+        s.holes.push(h)
+      }
+      const g = new THREE.ExtrudeGeometry(s, {
+        depth: 0.12,
+        bevelEnabled: true,
+        bevelThickness: 0.02,
+        bevelSize: 0.015,
+        bevelSegments: 3,
+        curveSegments: 10,
+      })
+      g.translate(0, 0, -0.06)
+      g.rotateX(-Math.PI / 2)
+      return g
+    }
+
+    function buildMachine() {
+      const gear = new THREE.Group()
+      machine.add(gear)
+      gear.add(mesh(gearGeo(), M.metal, true))
+      gear.add(mesh(new THREE.CylinderGeometry(0.14, 0.14, 0.2, 32), M.chrome, true))
+      const gt = loopTube(circlePts(0.7, 0), 0.016, 160)
+      const gg = mesh(gt.geo, M.glow)
+      gear.add(gg)
+
+      const db = new THREE.Group()
+      machine.add(db)
+      const dbGlows: GlowPart[] = []
+      for (let c = 0; c < 3; c++) {
+        const y = -0.28 + c * 0.28
+        const cyl = mesh(new THREE.CylinderGeometry(0.42, 0.42, 0.22, 64), M.ceramic, true)
+        cyl.position.y = y
+        db.add(cyl)
+        const band = mesh(new THREE.CylinderGeometry(0.43, 0.43, 0.035, 64), M.band, true)
+        band.position.y = y + 0.14
+        db.add(band)
+        const t = loopTube(circlePts(0.445, y + 0.14), 0.014, 120)
+        const o = mesh(t.geo, M.glow)
+        db.add(o)
+        dbGlows.push({ o, mode: "draw" })
+      }
+      const cap = mesh(new THREE.CylinderGeometry(0.3, 0.3, 0.02, 48), M.metal)
+      cap.position.y = 0.41
+      db.add(cap)
+
+      const sv = new THREE.Group()
+      machine.add(sv)
+      sv.add(mesh(new RoundedBoxGeometry(0.95, 0.62, 0.62, 4, 0.06), M.graphite, true))
+      for (let i = 0; i < 5; i++) {
+        const v = mesh(new RoundedBoxGeometry(0.5, 0.028, 0.02, 1, 0.01), M.band)
+        v.position.set(-0.13, 0.17 - i * 0.07, 0.31)
+        sv.add(v)
+      }
+      const ledBase = mesh(new RoundedBoxGeometry(0.18, 0.035, 0.018, 1, 0.01), M.inkSoft)
+      ledBase.position.set(0.3, 0.17, 0.312)
+      sv.add(ledBase)
+      const led = mesh(new RoundedBoxGeometry(0.18, 0.035, 0.02, 1, 0.012), M.glow)
+      led.position.set(0.3, 0.17, 0.315)
+      sv.add(led)
+      const sp = [
+        [-0.49, 0.33, -0.33],
+        [0.49, 0.33, -0.33],
+        [0.49, 0.33, 0.33],
+        [-0.49, 0.33, 0.33],
+      ].map((a) => new THREE.Vector3(a[0], a[1], a[2]))
+      const stt = loopTube(sp, 0.014, 120)
+      const sg = mesh(stt.geo, M.glow)
+      sv.add(sg)
+
+      const machineDefs: { g: THREE.Group; d: number; glows: GlowPart[]; curve: THREE.Curve<THREE.Vector3> }[] = [
+        { g: gear, d: 0.15, glows: [{ o: gg, mode: "draw" }], curve: gt.curve },
+        { g: db, d: 0.15, glows: dbGlows, curve: new THREE.CatmullRomCurve3(circlePts(0.445, 0.42), true) },
+        {
+          g: sv,
+          d: 0.22,
+          glows: [
+            { o: sg, mode: "draw" },
+            { o: led, mode: "scale" },
+          ],
+          curve: stt.curve,
+        },
+      ]
+      machineDefs.forEach((p) => {
+        parts.push(p)
+        MACH.push(p)
+        PATHS.push({ m: p, curve: p.curve })
+      })
+
+      ;[
+        { x: 0, z: 0, d: 0.06 },
+        { x: -0.8, z: 0.1, d: 0.08 },
+        { x: 0.8, z: -0.1, d: 0.1 },
+      ].forEach((d) => {
+        const g = new THREE.Group()
+        machine.add(g)
+        const pipe = mesh(new THREE.CylinderGeometry(0.04, 0.04, 1, 24, 1, true), M.chrome, true)
+        pipe.position.y = 0.5
+        g.add(pipe)
+        const cg = new THREE.CylinderGeometry(0.046, 0.046, 1, 24, 1, true)
+        cg.translate(0, 0.5, 0)
+        const core = mesh(cg, M.glow)
+        g.add(core)
+        const pp: PipeItem = { ...d, g, glows: [{ o: core, mode: "grow" }] }
+        pipes.push(pp)
+        MACH.push(pp)
+        PATHS.push({
+          m: pp,
+          curve: new THREE.LineCurve3(new THREE.Vector3(0, 0, 0), new THREE.Vector3(0, 1, 0)),
+          line: true,
+        })
+      })
+
+      cutViz = new THREE.Group()
+      cutViz.add(
+        mesh(
+          new THREE.PlaneGeometry(3.4, 5.2),
+          new THREE.MeshStandardMaterial({
+            color: "#ffffff",
+            transparent: true,
+            opacity: 0.28,
+            roughness: 0.1,
+            side: THREE.DoubleSide,
+            depthWrite: false,
+          }),
+        ),
+      )
+      cutViz.add(
+        new THREE.LineSegments(
+          new THREE.EdgesGeometry(new THREE.PlaneGeometry(3.4, 5.2)),
+          new THREE.LineBasicMaterial({ color: 0x2f5bff, transparent: true, opacity: 0.7 }),
+        ),
+      )
+      cutViz.rotation.y = Math.PI / 2
+      machine.add(cutViz)
+
+      railG = new THREE.Group()
+      rig.add(railG)
+      const rodGeo = new THREE.CylinderGeometry(0.035, 0.035, 1, 16)
+      rodGeo.rotateZ(Math.PI / 2)
+      rodGeo.translate(0.5, 0, 0)
+      ;[-0.5, 0.5].forEach((z) => {
+        const r = mesh(rodGeo, M.chrome, true)
+        r.position.z = z
+        r.scale.x = 18
+        railG.add(r)
+      })
+      for (let x = 0; x < 18; x += 0.9) {
+        const s = mesh(new RoundedBoxGeometry(0.12, 0.05, 1.25, 1, 0.02), M.graphite, true)
+        s.position.set(x, -0.05, 0)
+        railG.add(s)
+      }
+
+      MACH.forEach((m) => {
+        m.a = 0
+        m.wf = 0
+        m.glows.forEach((gl) => {
+          gl.o.visible = false
+          gl.count = gl.o.geometry.index ? gl.o.geometry.index.count : 0
+        })
+      })
+    }
+
+    function glowTexture() {
+      const c = document.createElement("canvas")
+      c.width = c.height = 128
+      const x = c.getContext("2d")!
+      const g = x.createRadialGradient(64, 64, 0, 64, 64, 64)
+      g.addColorStop(0, "rgba(47,91,255,1)")
+      g.addColorStop(0.25, "rgba(47,91,255,.55)")
+      g.addColorStop(1, "rgba(47,91,255,0)")
+      x.fillStyle = g
+      x.fillRect(0, 0, 128, 128)
+      const t = new THREE.CanvasTexture(c)
+      t.colorSpace = THREE.SRGBColorSpace
+      return t
+    }
+
+    function buildThreads() {
+      pulseG = new THREE.Group()
+      machine.add(pulseG)
+      pulseG.add(
+        mesh(
+          new THREE.SphereGeometry(0.13, 32, 24),
+          new THREE.MeshBasicMaterial({ color: "#2F5BFF", toneMapped: false }),
+        ),
+      )
+      haloTex = glowTexture()
+      halo = new THREE.Sprite(
+        new THREE.SpriteMaterial({
+          map: haloTex,
+          transparent: true,
+          depthWrite: false,
+          toneMapped: false,
+        }),
+      )
+      halo.scale.setScalar(1.6)
+      pulseG.add(halo)
+      cobaltLight = new THREE.PointLight(0x2f5bff, 0, 9, 1.6)
+      pulseG.add(cobaltLight)
+      pulseG.visible = false
+
+      const N = MOBILE ? 44 : 80
+      for (let i = 0; i < N; i++) {
+        PK.push({ p: PATHS[i % PATHS.length], u: Math.random(), s: 0.05 + Math.random() * 0.11 })
+      }
+      pkGeo = new THREE.BufferGeometry()
+      pkGeo.setAttribute("position", new THREE.BufferAttribute(new Float32Array(N * 3), 3))
+      pkGeo.setAttribute("aA", new THREE.BufferAttribute(new Float32Array(N), 1))
+      points = new THREE.Points(
+        pkGeo,
+        new THREE.ShaderMaterial({
+          transparent: true,
+          depthWrite: false,
+          uniforms: { uSize: { value: 14 * renderer.getPixelRatio() } },
+          vertexShader: `attribute float aA; uniform float uSize; varying float vA;
+            void main(){ vA = aA; vec4 mv = modelViewMatrix * vec4(position, 1.0); gl_Position = projectionMatrix * mv; gl_PointSize = uSize * (12.0 / -mv.z); }`,
+          fragmentShader: `varying float vA;
+            void main(){ float d = length(gl_PointCoord - 0.5);
+              float core = smoothstep(0.16, 0.08, d), glow = smoothstep(0.5, 0.0, d) * 0.45;
+              float a = max(core, glow) * vA; if (a < 0.01) discard;
+              vec3 c = mix(vec3(0.184, 0.357, 1.0), vec3(0.82, 0.87, 1.0), core * 0.6);
+              gl_FragColor = vec4(c, a); }`,
+        }),
+      )
+      points.frustumCulled = false
+      scene.add(points)
+    }
+
+    const _a = new THREE.Vector3()
+    const _b = new THREE.Vector3()
+    const _r = new THREE.Vector3()
+    function proj(v: THREE.Vector3) {
+      _b.copy(v).project(camera)
+      return { x: (_b.x * 0.5 + 0.5) * W, y: (-_b.y * 0.5 + 0.5) * H }
+    }
+
+    const ch0 = $("#ch0")
+    const ch1 = $("#ch1")
+    const ch2 = $("#ch2")
+    const ch3 = $("#ch3")
+    const CALL: { el: HTMLElement | null; at: () => THREE.Vector3; v?: number }[] = [
+      { el: ch0, at: () => wins[0].g.localToWorld(_a.set(-1.4, 0.8, 0.05)) },
+      { el: ch1, at: () => parts[0].g.localToWorld(_a.set(0.62, 0, 0)) },
+      { el: ch2, at: () => parts[1].g.localToWorld(_a.set(-0.42, 0.1, 0)) },
+      { el: ch3, at: () => parts[2].g.localToWorld(_a.set(0.48, 0.3, 0.3)) },
+    ]
+
+    function updateCallouts() {
+      CALL.forEach((c, i) => {
+        if (!c.el) return
+        const t = ramp(st.callouts, i * 0.12, i * 0.12 + 0.6) * (1 - st.calloutsOut)
+        if (t <= 0.001) {
+          if (c.v !== 0) {
+            c.el.style.opacity = "0"
+            c.v = 0
+          }
+          return
+        }
+        c.v = 1
+        const p = proj(c.at())
+        c.el.style.opacity = t.toFixed(3)
+        c.el.style.transform = `translate3d(${f1(p.x)}px,${f1(p.y)}px,0) scale(${lerp(0.85, 1, back(t)).toFixed(3)})`
+      })
+    }
+
+    const I = new THREE.Quaternion()
+    const spinQ = new THREE.Quaternion()
+    const YAX = new THREE.Vector3(0, 1, 0)
+    const CLAY = new THREE.Color("#D9D5CC")
+    const deployDir = new THREE.Vector3()
+    let lastShift: number | null = null
+    let lastClay = -1
+    let lastEnv = -1
+
+    function update(dt: number) {
+      const S = st
+      const range = MOBILE ? Math.PI : TAU
+      const el = lerp(lerp(EL0, 6 * DEG, S.flat), 30 * DEG, S.iso)
+      const az = 45 * DEG * S.iso + S.orbit * range
+      camera.position.set(
+        D * Math.cos(el) * Math.sin(az),
+        D * Math.sin(el),
+        D * Math.cos(el) * Math.cos(az),
+      )
+      camera.lookAt(0, 0, 0)
+      const dx = MOBILE ? 0 : S.shift * W
+      if (dx !== lastShift) {
+        camera.setViewOffset(W, H, -dx, 0, W, H)
+        camera.updateProjectionMatrix()
+        lastShift = dx
+      }
+      camera.updateMatrixWorld()
+
+      const rt = sm(S.retract)
+      rig.scale.setScalar(RS)
+      rig.rotation.set(tilt.x, tilt.y, 0)
+      rig.position.set(0, MOBILE ? 1.05 : 0, 0)
+      floor.position.y = rig.position.y - 3.15 * RS
+
+      const f = S.flat
+      const XM = MOBILE ? 0.5 : 1
+      const sf = sm(f)
+      const fade = sm(S.ringFade)
+      const out = S.outro
+      heroG.visible = fade < 0.999 || out > 0.001
+
+      if (heroG.visible && out > 0.001) {
+        spinQ.setFromAxisAngle(YAX, spin)
+        heroG.quaternion.copy(spinQ).multiply(HERO_BASE)
+        const sl = S.slot
+        const slc = clamp01(sl)
+        heroG.scale.setScalar(0.86 * (1 + Math.sin(Math.PI * ramp(sl, 0.55, 1)) * 0.045))
+        BLOCKS.forEach((b) => {
+          const a = back(ramp(out, b.delay * 0.8, b.delay * 0.8 + 0.45), 1.5)
+          const ac = clamp01(a)
+          _r.copy(b.p).multiplyScalar(3.2).add(b.off)
+          if (b.mat === "brass") {
+            const bob = RM ? 0 : Math.sin(time * 1.4) * 0.12
+            _a.copy(b.p).addScaledVector(b.dir, 1.9 * (1 - slc))
+            _a.y += (0.45 + bob) * (1 - slc)
+            _a.lerpVectors(_r, _a, ac)
+            DUMMY.quaternion.setFromAxisAngle(YAX, (RM ? 0.4 : time * 0.7) * (1 - slc) + (1 - ac) * 2.4)
+          } else {
+            const wave = RM ? 0 : Math.pow(Math.max(0, Math.sin(time * 1.1 - b.phase)), 6) * 0.12 * slc
+            _a.copy(b.p).addScaledVector(b.dir, wave)
+            _a.lerpVectors(_r, _a, ac)
+            DUMMY.quaternion.setFromAxisAngle(b.axis, (1 - ac) * 2.4)
+          }
+          DUMMY.position.copy(_a)
+          DUMMY.scale.setScalar(Math.max(0.0001, a))
+          DUMMY.updateMatrix()
+          b.mesh!.setMatrixAt(b.idx!, DUMMY.matrix)
+        })
+        HERO_MESHES.forEach((m) => (m.instanceMatrix.needsUpdate = true))
+      } else if (heroG.visible) {
+        spinQ.setFromAxisAngle(YAX, spin)
+        heroG.scale.setScalar(1)
+        heroG.quaternion.copy(spinQ).multiply(HERO_BASE).slerp(I, sf)
+        BLOCKS.forEach((b) => {
+          const a = back(ramp(intro.sphere, b.delay, b.delay + 0.42), 1.5)
+          const ac = clamp01(a)
+          const wave = RM ? 0 : Math.pow(Math.max(0, Math.sin(time * 1.1 - b.phase)), 6) * 0.16
+          _a.copy(b.p).addScaledVector(b.dir, wave)
+          _r.copy(b.p).multiplyScalar(3.2).add(b.off)
+          _a.lerpVectors(_r, _a, ac)
+          _r.set(b.flat.x * XM, b.flat.y, b.flat.z)
+          _a.lerp(_r, sf)
+          DUMMY.position.copy(_a)
+          DUMMY.quaternion.setFromAxisAngle(b.axis, (1 - ac) * 2.4 + sf * b.flip)
+          DUMMY.scale.setScalar(Math.max(0.0001, a * lerp(1, 0.52, sf) * (1 - fade)))
+          DUMMY.updateMatrix()
+          b.mesh!.setMatrixAt(b.idx!, DUMMY.matrix)
+        })
+        HERO_MESHES.forEach((m) => (m.instanceMatrix.needsUpdate = true))
+      }
+
+      const iso = S.iso
+      const ex = S.explode
+      wins.forEach((w, i) => {
+        const wfRaw = ramp(S.win, i * 0.18, i * 0.18 + 0.64)
+        const wf = wfRaw * (1 - S.retract)
+        const ys = lerp(w.cy, w.ey, ex)
+        const bob = RM ? 0 : Math.sin(time * 0.9 + i * 1.7) * 0.05 * (1 - iso)
+        w.g.position.set(
+          lerp(w.web[0] * XM, 0, iso),
+          lerp(w.web[1] - (1 - sm(wfRaw)) * 0.8 + bob, ys, iso),
+          lerp(w.web[2], 0, iso),
+        )
+        w.g.rotation.set(
+          (-Math.PI / 2) * iso + (1 - iso) * Math.sin(time * 0.6 + i) * 0.03 * (RM ? 0 : 1),
+          (1 - iso) * (i - 1) * -0.12,
+          0,
+        )
+        w.wf = wf
+        const n = w.els.length
+        w.els.forEach((e, k) => {
+          const u = e.userData
+          const lt = ramp(wf, (k / n) * 0.55, (k / n) * 0.55 + 0.45)
+          const b = back(lt)
+          e.visible = lt > 0.001
+          if (u.kind === "frame") e.scale.setScalar(Math.max(0.0001, b))
+          else if (u.kind === "bar") {
+            const s = Math.max(0.0001, sm(lt))
+            e.scale.set(1, s, 1)
+            e.position.y = u.y - (u.h / 2) * (1 - s)
+            e.position.z = u.z
+          } else {
+            e.scale.setScalar(Math.max(0.0001, b))
+            e.position.z = lerp(-0.02, u.z, clamp01(b))
+          }
+        })
+      })
+      const yL = wins.map((w) => w.g.position.y)
+
+      const pS = Math.max(0.0001, S.parts)
+      const pD = clamp01(S.parts) * (1 - S.retract)
+      parts[0].g.position.set(0, (yL[0] + yL[1]) / 2, 0)
+      parts[1].g.position.set(-0.8, (yL[1] + yL[2]) / 2, 0.1)
+      parts[2].g.position.set(0.8, (yL[1] + yL[2]) / 2, -0.1)
+      parts.forEach((p) => {
+        p.g.scale.setScalar(pS)
+        p.g.visible = S.parts > 0.002
+        p.wf = pD
+      })
+      if (!RM) parts[0].g.rotation.y += dt * 0.45
+      ;(
+        [
+          [0, 1],
+          [2, 1],
+          [2, 1],
+        ] as [number, number][]
+      ).forEach(([a, b], i) => {
+        const p = pipes[i]
+        p.g.position.set(p.x, yL[a], p.z)
+        p.g.scale.set(pS, Math.max(0.0001, (yL[b] - yL[a]) * clamp01(S.parts)), pS)
+        p.g.visible = S.parts > 0.002
+        p.wf = pD
+      })
+
+      const azD = 45 * DEG + 0.75 * range
+      deployDir.set(Math.cos(azD), 0, -Math.sin(azD))
+      machine.position.copy(deployDir).multiplyScalar(Math.pow(S.deploy, 2) * 12)
+      machine.position.y += Math.sin(S.deploy * Math.PI) * 0.15
+      railG.rotation.y = azD
+      railG.position.copy(deployDir).multiplyScalar(-2.5)
+      railG.position.y = -2.7
+      const rl = S.rail * (1 - S.retract)
+      railG.visible = rl > 0.002
+      railG.scale.set(Math.max(0.0001, rl), 1, Math.max(0.0001, clamp01(rl * 3)))
+      machine.visible = rt < 0.999
+
+      if (Math.abs(S.clay - lastClay) > 0.002) {
+        lastClay = S.clay
+        MLIST.forEach((o) => {
+          o.m.color.copy(o.c).lerp(CLAY, S.clay)
+          o.m.metalness = lerp(o.me, 0, S.clay)
+          o.m.roughness = lerp(o.ro, 0.92, S.clay)
+        })
+      }
+      const env = lerp(1, 0.4, S.dim * (1 - S.aiOut))
+      if (Math.abs(env - lastEnv) > 0.002) {
+        lastEnv = env
+        MLIST.forEach((o) => (o.m.envMapIntensity = env))
+      }
+      key.intensity = lerp(2.2, 1.1, S.dim * (1 - S.aiOut))
+
+      const breathe = RM ? 1 : 0.85 + 0.15 * Math.sin((time * TAU) / 3)
+      ;(M.glow as THREE.MeshBasicMaterial).opacity = breathe * (1 - S.aiOut)
+      MACH.forEach((m) => {
+        m.a = ramp(S.signal, m.d, m.d + 0.4)
+        const on = m.a > 0.001 && S.aiOut < 1 && (m.wf ?? 0) > 0
+        m.glows.forEach((gl) => {
+          gl.o.visible = on
+          if (!on) return
+          if (gl.mode === "draw") gl.o.geometry.setDrawRange(0, Math.floor(((gl.count || 0) * m.a!) / 3) * 3)
+          else if (gl.mode === "grow") gl.o.scale.set(1, Math.max(0.0001, m.a!), 1)
+          else gl.o.scale.setScalar(Math.max(0.0001, m.a!))
+        })
+      })
+      const p = S.pulse
+      pulseG.visible = p > 0 && S.aiOut < 1
+      if (pulseG.visible) {
+        const s = p < 0.6 ? 1.4 * (p / 0.6) : 1.4 - 0.4 * ((p - 0.6) / 0.4)
+        pulseG.position.set(0, yL[1], 0)
+        pulseG.children[0].scale.setScalar(Math.max(0.0001, s * (1 - S.aiOut)))
+        halo.scale.setScalar(
+          Math.max(0.0001, (1.2 + s * 1.2 + (RM ? 0 : Math.sin(time * 3) * 0.1)) * (1 - S.aiOut)),
+        )
+        halo.material.opacity = (1 - S.aiOut) * 0.9
+        cobaltLight.intensity = (s * 14 + S.signal * 10) * breathe * (1 - S.aiOut)
+      }
+
+      const sg = -Math.sign(Math.sin(45 * DEG + 0.5 * range)) || 1
+      const k = -6 * (1 - sm(S.cut))
+      cutViz.visible = S.cut > 0.002
+      cutViz.position.set(sg * k, 0, 0)
+      cutViz.scale.setScalar(Math.max(0.0001, sm(S.cut)))
+      scene.updateMatrixWorld()
+      if (S.cut > 0) {
+        const n = _a.set(sg, 0, 0).transformDirection(machine.matrixWorld)
+        _r.set(sg * k, 0, 0)
+        machine.localToWorld(_r)
+        cutPlane.setFromNormalAndCoplanarPoint(n, _r)
+      } else {
+        cutPlane.set(_a.set(1, 0, 0), 1e4)
+      }
+
+      const pkVis = S.packets > 0 && S.aiOut < 1
+      points.visible = pkVis
+      if (pkVis) {
+        const pos = pkGeo.attributes.position.array as Float32Array
+        const al = pkGeo.attributes.aA.array as Float32Array
+        PK.forEach((q, i) => {
+          if (!RM) q.u = (q.u + dt * q.s) % 1
+          const pth = q.p
+          const u = pth.line ? 1 - Math.abs(1 - 2 * q.u) : q.u
+          pth.curve.getPointAt(u, _a)
+          pth.m.g.localToWorld(_a)
+          pos[i * 3] = _a.x
+          pos[i * 3 + 1] = _a.y
+          pos[i * 3 + 2] = _a.z
+          al[i] =
+            ramp(pth.m.a ?? 0, 0.6, 1) * S.packets * (1 - S.aiOut) * ((pth.m.wf ?? 0) > 0 ? 1 : 0)
+        })
+        pkGeo.attributes.position.needsUpdate = true
+        pkGeo.attributes.aA.needsUpdate = true
+      }
+
+      updateCallouts()
+    }
+
+    function buildTimeline() {
+      tl = gsap.timeline({ paused: true, defaults: { ease: "none" } })
+      ;["hero", "web", "software", "ai", "process"].forEach((l, i) => tl.addLabel(l, i))
+      tl.addLabel("footer", 6)
+
+      const T = (k: keyof typeof st, a: number, b: number, at: number, dur: number, ease = "none") =>
+        tl.fromTo(st, { [k]: a }, { [k]: b, duration: dur, ease, immediateRender: false }, at)
+      const DM = (
+        target: string,
+        a: gsap.TweenVars,
+        b: gsap.TweenVars,
+        at: number,
+        dur: number,
+        ease = "power2.out",
+      ) => {
+        const els = $$(target)
+        if (!els.length) return
+        tl.fromTo(els, a, { ...b, duration: dur, ease, immediateRender: false }, at)
+      }
+
+      const wIn = [null, 0.85, 1.95, 2.95, 4.0, 6.05]
+      const wOut = [0.75, 1.85, 2.85, 3.9, 5.95, null]
+      wIn.forEach((t, i) => {
+        if (t !== null) DM("#w" + i, { opacity: 0 }, { opacity: 1 }, t, 0.25, "power1.out")
+        if (wOut[i] !== null) DM("#w" + i, { opacity: 1 }, { opacity: 0 }, wOut[i]!, 0.2, "power1.in")
+      })
+
+      const cIn = (id: string, at: number) => {
+        DM(id, { autoAlpha: 0 }, { autoAlpha: 1 }, at, 0.2, "power1.out")
+        DM(id + " .copy-in", { y: 28 }, { y: 0 }, at, 0.25, "power3.out")
+      }
+      const cOut = (id: string, at: number) => DM(id, { autoAlpha: 1 }, { autoAlpha: 0 }, at, 0.12, "power1.in")
+
+      cOut("#c-hero", 0.6)
+      cIn("#c-web", 1.3)
+      cOut("#c-web", 1.85)
+      cIn("#c-sw", 2.3)
+      cOut("#c-sw", 2.9)
+      cIn("#c-ai", 3.35)
+      cOut("#c-ai", 3.9)
+      cIn("#c-proc", 4.05)
+      cOut("#c-proc", 5.9)
+      cIn("#c-foot", 6.4)
+      DM("#c-foot .card", { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0 }, 6.55, 0.25, "power3.out")
+      DM("#c-foot .cta", { scale: 0.85 }, { scale: 1 }, 6.78, 0.15, "back.out(2)")
+      DM("#colophon", { autoAlpha: 0 }, { autoAlpha: 1 }, 6.7, 0.2)
+
+      // web
+      T("shift", 0, -0.12, 0.8, 0.5, "power2.inOut")
+      T("flat", 0, 1, 0.8, 0.5, "power2.inOut")
+      T("win", 0, 1, 1.05, 0.55)
+      T("ringFade", 0, 1, 1.3, 0.35)
+      // software
+      T("shift", -0.12, 0.12, 2.0, 0.4, "power2.inOut")
+      T("iso", 0, 1, 2.0, 0.35, "power2.inOut")
+      T("explode", 0, 1, 2.35, 0.4, "power1.inOut")
+      T("parts", 0, 1, 2.45, 0.25, "back.out(1.4)")
+      T("callouts", 0, 1, 2.55, 0.2)
+      T("calloutsOut", 0, 1, 2.92, 0.1)
+      // AI
+      T("shift", 0.12, -0.12, 3.0, 0.3, "power2.inOut")
+      T("dim", 0, 1, 3.0, 0.12)
+      T("pulse", 0, 1, 3.1, 0.15)
+      T("signal", 0, 1, 3.25, 0.45)
+      T("packets", 0, 1, 3.4, 0.2)
+      // process
+      T("shift", -0.12, 0.12, 4.0, 0.2, "power2.inOut")
+      T("aiOut", 0, 1, 4.0, 0.15)
+      T("clay", 0, 1, 4.02, 0.12)
+      T("orbit", 0, 0.25, 4.15, 0.3, "power2.inOut")
+      T("clay", 1, 0, 4.4, 0.15)
+      T("orbit", 0.25, 0.5, 4.6, 0.3, "power2.inOut")
+      T("cut", 0, 1, 4.85, 0.2, "power2.out")
+      T("cut", 1, 0, 5.3, 0.1)
+      T("orbit", 0.5, 0.75, 5.15, 0.3, "power2.inOut")
+      T("rail", 0, 1, 5.42, 0.18, "power2.out")
+      T("deploy", 0, 1, 5.6, 0.3, "power1.in")
+      T("orbit", 0.75, 1, 5.6, 0.35, "power2.inOut")
+      DM("#badge", { autoAlpha: 0, scale: 0.6, y: 20 }, { autoAlpha: 1, scale: 1, y: 0 }, 5.72, 0.12, "back.out(1.6)")
+      DM("#badge", { autoAlpha: 1 }, { autoAlpha: 0 }, 5.95, 0.1, "power1.in")
+      // footer
+      T("shift", 0.12, -0.15, 6.0, 0.35, "power2.inOut")
+      T("outro", 0, 1, 6.15, 0.5, "power1.out")
+      T("slot", 0, 1, 6.72, 0.2, "back.out(1.8)")
+      T("rail", 1, 0, 6.0, 0.25, "power2.in")
+      T("retract", 0, 1, 6.0, 0.4, "power2.inOut")
+      tl.set({}, {}, 7)
+    }
+
+    const stepRows = $$(".steps li")
+    const progBar = $("#prog i")
+    const progNum = $("#prog span")
+    let lastScene = -1
+    let lastRev = -2
+    let lastProg = -1
+
+    function updUI() {
+      const t = tl.time()
+      const sc = t < 0.9 ? 0 : t < 1.9 ? 1 : t < 2.9 ? 2 : t < 3.9 ? 3 : t < 5.95 ? 4 : 5
+      if (sc !== lastScene) {
+        lastScene = sc
+        if (indNumRef.current) indNumRef.current.textContent = `0${sc + 1}`
+        if (indNameRef.current) indNameRef.current.textContent = NAMES[sc]
+      }
+      const rv = t < 4 || t > 5.97 ? -1 : t < 4.4 ? 0 : t < 4.8 ? 1 : t < 5.35 ? 2 : 3
+      if (rv !== lastRev) {
+        lastRev = rv
+        stepRows.forEach((r, i) => r.classList.toggle("on", i === rv))
+      }
+      const p = Math.round(scrollProg * 1000) / 1000
+      if (p !== lastProg) {
+        lastProg = p
+        if (progBar) progBar.style.transform = `scaleY(${p})`
+        if (progNum) progNum.textContent = String(Math.round(p * 100)).padStart(3, "0")
+      }
+    }
+
+    function frame(now: number) {
+      if (!running) return
+      raf = requestAnimationFrame(frame)
+      const dt = last ? Math.min(0.05, (now - last) / 1000) : 0.016
+      last = now
+      time += dt
+      if (!RM) spin += dt * 0.1 * intro.sphere
+      const allow = FINE && !MOBILE && !RM
+      tilt.x += ((allow ? my * 6 * DEG : 0) - tilt.x) * 0.06
+      tilt.y += ((allow ? mx * 6 * DEG : 0) - tilt.y) * 0.06
+      update(dt)
+      updUI()
+      renderer.render(scene, camera)
+      adaptQuality(dt)
+    }
+
+    function onResize() {
+      W = window.innerWidth
+      H = window.innerHeight
+      MOBILE = MQ.matches
+      renderer.setPixelRatio(PR)
+      renderer.setSize(W, H, false)
+      camera.aspect = W / H
+      camera.updateProjectionMatrix()
+      lastShift = null
+      ;(points.material as THREE.ShaderMaterial).uniforms.uSize.value =
+        14 * renderer.getPixelRatio()
+      computeRigScale()
+      lastScene = -1
+    }
+
+    const cur = $("#cur")
+    const ring = $("#ring")
+    let rx = 0
+    let ry = 0
+    let cx = 0
+    let cy = 0
+    let pointerOn = false
+
+    const onPointerMove = (e: PointerEvent) => {
+      if (e.pointerType !== "mouse") return
+      cx = e.clientX
+      cy = e.clientY
+      mx = (cx / W) * 2 - 1
+      my = (cy / H) * 2 - 1
+      if (!pointerOn && cur && ring) {
+        pointerOn = true
+        rx = cx
+        ry = cy
+        cur.style.opacity = "1"
+        ring.style.opacity = "1"
+      }
+      if (cur) cur.style.transform = `translate3d(${cx}px,${cy}px,0)`
+      if (ring) {
+        ring.classList.toggle("hot", !!(e.target as Element | null)?.closest("a,button"))
+      }
+    }
+
+    const onMouseLeave = () => {
+      pointerOn = false
+      if (cur) cur.style.opacity = "0"
+      if (ring) ring.style.opacity = "0"
+    }
+
+    const tickerFn = () => {
+      if (!ring) return
+      rx += (cx - rx) * 0.16
+      ry += (cy - ry) * 0.16
+      ring.style.transform = `translate3d(${f1(rx)}px,${f1(ry)}px,0)`
+    }
+
+    if (FINE) {
+      html.classList.add("fine")
+      window.addEventListener("pointermove", onPointerMove, { passive: true })
+      document.addEventListener("mouseleave", onMouseLeave)
+      gsap.ticker.add(tickerFn)
+    }
+
+    const onVisibility = () => {
+      if (document.hidden) {
+        running = false
+        cancelAnimationFrame(raf)
+      } else if (!running) {
+        running = true
+        last = 0
+        raf = requestAnimationFrame(frame)
+      }
+    }
+
+    window.addEventListener("resize", onResize)
+    document.addEventListener("visibilitychange", onVisibility)
+
+    function runLoader() {
+      return new Promise<void>((res) => {
+        const n = $(".ld-n")
+        const c = { v: 0 }
+        loaderTl = gsap
+          .timeline({ onComplete: res })
+          .to(
+            c,
+            {
+              v: 100,
+              duration: 1.5,
+              ease: "power2.inOut",
+              onUpdate: () => {
+                if (n) n.textContent = String(Math.round(c.v)).padStart(3, "0")
+              },
+            },
+            0,
+          )
+          .to($$(".ld-b i"), { scaleX: 1, duration: 1.5, ease: "power2.inOut" }, 0)
+          .to($$(".ld"), { y: -24, opacity: 0, duration: 0.5, ease: "power2.in" }, 1.6)
+          .to($$("#loader"), { opacity: 0, duration: 0.5 }, 1.85)
+          .to($$("#bar, #prog"), { opacity: 1, duration: 0.6 }, 2.0)
+      })
+    }
+
+    function runIntro() {
+      introTl = gsap
+        .timeline()
+        .fromTo(
+          $$("#w0 span"),
+          { opacity: 0, y: 50 },
+          { opacity: 1, y: 0, duration: 1.1, stagger: 0.06, ease: "power3.out" },
+          0,
+        )
+        .to(intro, { sphere: 1, duration: 2.2, ease: "power1.out" }, 0.1)
+        .fromTo(
+          $$("#c-hero .copy-in"),
+          { opacity: 0, y: 28 },
+          { opacity: 1, y: 0, duration: 0.9, ease: "power3.out" },
+          1.1,
+        )
+    }
+
+    setupScene()
+    makeMaterials()
+    buildHero()
+    buildWindows()
+    buildMachine()
+    buildThreads()
+    buildTimeline()
+
+    gsap.set($$("#c-web, #c-sw, #c-ai, #c-proc, #c-foot, #colophon"), { autoAlpha: 0 })
+    update(0)
+    renderer.compile(scene, camera)
+    raf = requestAnimationFrame(frame)
+
+    let rmTimeout: number | null = null
+    let cancelled = false
+
+    if (RM) {
+      setLoaderDone(true)
+      gsap.set($$("#bar, #prog"), { opacity: 1 })
+      intro.sphere = 1
+      html.classList.remove("locked")
+      const STATIC = [0, 1.75, 2.8, 3.8, 4.55, 7]
+      let curIdx = 0
+      const scrollEl = $("#scroll")
+      if (scrollEl) {
+        scrollTriggerInst = ScrollTrigger.create({
+          trigger: scrollEl,
+          start: "top top",
+          end: "bottom bottom",
+          onUpdate(self) {
+            scrollProg = self.progress
+            const t = self.progress * 7
+            const idx = t < 0.9 ? 0 : t < 1.9 ? 1 : t < 2.9 ? 2 : t < 3.9 ? 3 : t < 5.95 ? 4 : 5
+            if (idx !== curIdx) {
+              curIdx = idx
+              const s = $("#stage")
+              if (s) {
+                s.style.opacity = "0"
+                rmTimeout = window.setTimeout(() => {
+                  tl.time(STATIC[idx])
+                  s.style.opacity = "1"
+                }, 220)
+              }
+            }
+          },
+        })
+      }
+    } else {
+      gsap.set($$("#w0 span"), { opacity: 0 })
+      gsap.set($$("#c-hero .copy-in"), { opacity: 0 })
+      runLoader().then(() => {
+        if (cancelled) return
+        setLoaderDone(true)
+        window.scrollTo(0, 0)
+        html.classList.remove("locked")
+        const scrollEl = $("#scroll")
+        if (scrollEl) {
+          scrollTriggerInst = ScrollTrigger.create({
+            trigger: scrollEl,
+            start: "top top",
+            end: "bottom bottom",
+            scrub: 1,
+            animation: tl,
+            onUpdate: (s) => {
+              scrollProg = s.progress
+            },
+          })
+          ScrollTrigger.refresh()
+        }
+        runIntro()
+      })
+    }
+
+    return () => {
+      cancelled = true
+      running = false
+      cancelAnimationFrame(raf)
+      if (rmTimeout !== null) clearTimeout(rmTimeout)
+      loaderTl?.kill()
+      introTl?.kill()
+      scrollTriggerInst?.kill()
+      tl?.kill()
+
+      window.removeEventListener("pointermove", onPointerMove)
+      document.removeEventListener("mouseleave", onMouseLeave)
+      gsap.ticker.remove(tickerFn)
+      window.removeEventListener("resize", onResize)
+      document.removeEventListener("visibilitychange", onVisibility)
+
+      html.classList.remove("sg-home-root", "locked", "fine")
+
+      // Dispose Three.js resources
+      scene.traverse((obj) => {
+        if ((obj as THREE.Mesh).geometry) {
+          ;(obj as THREE.Mesh).geometry.dispose()
+        }
+      })
+      Object.values(GC).forEach((g) => g.dispose())
+      Object.values(M).forEach((m) => m.dispose())
+      if (points) {
+        ;(points.material as THREE.Material).dispose()
+      }
+      pkGeo?.dispose()
+      haloTex?.dispose()
+      envRT?.dispose()
+      renderer?.dispose()
+    }
+  }, [])
+
+  const handleCtaClick = () => {
+    setMailOpen(true)
+    window.setTimeout(() => {
+      mailRef.current?.focus({ preventScroll: true })
+    }, 300)
+  }
+
+  const handleToCta = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    e.preventDefault()
+    const rm = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    window.scrollTo({
+      top: document.documentElement.scrollHeight,
+      behavior: rm ? "auto" : "smooth",
+    })
+  }
+
+  const handleBrandClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    e.preventDefault()
+    const rm = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    window.scrollTo({
+      top: 0,
+      behavior: rm ? "auto" : "smooth",
+    })
+  }
+
+  return (
+    <div ref={rootRef} className="sg-home">
+      <div id="backdrop" aria-hidden="true"></div>
+
+      <div id="stage" aria-hidden="true">
+        <div id="words">
+          <div className="word" id="w0" style={{ "--n": 5 } as React.CSSProperties}>
+            <span>B</span>
+            <span>U</span>
+            <span>I</span>
+            <span>L</span>
+            <span>D</span>
+          </div>
+          <div className="word" id="w1" style={{ "--n": 9 } as React.CSSProperties}>
+            INTERFACE
+          </div>
+          <div className="word" id="w2" style={{ "--n": 6 } as React.CSSProperties}>
+            SYSTEM
+          </div>
+          <div className="word" id="w3" style={{ "--n": 12 } as React.CSSProperties}>
+            INTELLIGENCE
+          </div>
+          <div className="word" id="w4" style={{ "--n": 6 } as React.CSSProperties}>
+            METHOD
+          </div>
+          <div className="word" id="w5" style={{ "--n": 7 } as React.CSSProperties}>
+            CONTACT
+          </div>
+        </div>
+        <canvas id="gl" ref={canvasRef}></canvas>
+        <div className="chip l" id="ch0">
+          <i></i>
+          <s></s>
+          <b>
+            <em>01</em>API GATEWAY
+          </b>
+        </div>
+        <div className="chip r" id="ch1">
+          <i></i>
+          <s></s>
+          <b>
+            <em>02</em>AUTH
+          </b>
+        </div>
+        <div className="chip l" id="ch2">
+          <i></i>
+          <s></s>
+          <b>
+            <em>03</em>DATA LAYER
+          </b>
+        </div>
+        <div className="chip r" id="ch3">
+          <i></i>
+          <s></s>
+          <b>
+            <em>04</em>SERVICES
+          </b>
+        </div>
+        <div id="badge">
+          <i>
+            <svg viewBox="0 0 14 14" fill="none">
+              <path
+                d="M2.5 7.5l3 3 6-7"
+                stroke="#fff"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+          </i>
+          <div>
+            Deployed to production<span>v1.0 · ALL CHECKS PASSED</span>
+          </div>
+        </div>
+      </div>
+
+      <header id="bar">
+        <a className="brand" href="#top" aria-label="SantoGe home" onClick={handleBrandClick}>
+          <i aria-hidden="true"></i>
+          <span>SantoGe</span>
+        </a>
+        <span id="ind" className="mono" aria-live="polite">
+          <b ref={indNumRef}>01</b>
+          <u></u>06 <b ref={indNameRef}>Build</b>
+        </span>
+        <a className="toplink" href="#contact" id="toCta" onClick={handleToCta}>
+          Start a project <span aria-hidden="true">→</span>
+        </a>
+      </header>
+      <div id="prog" aria-hidden="true">
+        <i></i>
+        <span>000</span>
+      </div>
+
+      <main id="scroll">
+        <span id="top"></span>
+        <section className="copy pos-bl" id="c-hero" aria-labelledby="h-hero">
+          <div className="copy-in">
+            <h1 id="h-hero">We engineer software that thinks.</h1>
+            <p>Web apps, custom software and AI — designed and built with precision.</p>
+            <span className="mono hint">
+              <i aria-hidden="true"></i>Scroll to explore
+            </span>
+          </div>
+        </section>
+        <section className="copy pos-r" id="c-web" aria-labelledby="h-web">
+          <div className="copy-in">
+            <span className="mono eyebrow">02 — Interface</span>
+            <h2 id="h-web">Web Applications</h2>
+            <p>Fast, accessible interfaces engineered from the grid up and built to carry real traffic.</p>
+            <div className="tags">
+              <span>React</span>
+              <span>Next</span>
+              <span>Node</span>
+            </div>
+          </div>
+        </section>
+        <section className="copy pos-l" id="c-sw" aria-labelledby="h-sw">
+          <div className="copy-in">
+            <span className="mono eyebrow">03 — System</span>
+            <h2 id="h-sw">Custom Software</h2>
+            <p>
+              Systems shaped around how you actually operate: APIs, data layers and services that fit together.
+            </p>
+            <div className="tags">
+              <span>APIs</span>
+              <span>Data</span>
+              <span>Cloud</span>
+              <span>Integrations</span>
+            </div>
+          </div>
+        </section>
+        <section className="copy pos-r" id="c-ai" aria-labelledby="h-ai">
+          <div className="copy-in">
+            <span className="mono eyebrow">04 — Intelligence</span>
+            <h2 id="h-ai">AI Development</h2>
+            <p>Models, agents and automation woven into the systems you already run.</p>
+            <div className="tags ai">
+              <span>LLMs</span>
+              <span>Agents</span>
+              <span>RAG</span>
+              <span>Automation</span>
+            </div>
+          </div>
+        </section>
+        <section className="copy pos-l" id="c-proc" aria-labelledby="h-proc">
+          <div className="copy-in">
+            <span className="mono eyebrow">05 — Method</span>
+            <h2 id="h-proc">Four stages, one standard.</h2>
+            <p>Every project moves through the same disciplined process, from first sketch to production.</p>
+            <ol className="steps">
+              <li>
+                <em>01</em>
+                <strong>Discover</strong>
+                <small>WK 01</small>
+              </li>
+              <li>
+                <em>02</em>
+                <strong>Design</strong>
+                <small>WK 02–03</small>
+              </li>
+              <li>
+                <em>03</em>
+                <strong>Develop</strong>
+                <small>WK 04–10</small>
+              </li>
+              <li>
+                <em>04</em>
+                <strong>Deploy</strong>
+                <small>WK 11</small>
+              </li>
+            </ol>
+          </div>
+        </section>
+        <section className="copy" id="c-foot" aria-labelledby="h-foot">
+          <div className="copy-in" id="contact">
+            <span className="mono eyebrow">06 — Contact</span>
+            <h2 id="h-foot">
+              Your idea is the
+              <br />
+              missing piece.
+            </h2>
+            <p>
+              Tell us what you&apos;re building. We&apos;ll come back within one working day with a plan, a team
+              and a timeline.
+            </p>
+            <div className="cta-row">
+              <button
+                className="cta"
+                id="cta"
+                type="button"
+                aria-controls="mail"
+                onClick={handleCtaClick}
+              >
+                Start a project <span aria-hidden="true">→</span>
+              </button>
+              <a
+                ref={mailRef}
+                className={`mail${mailOpen ? " open" : ""}`}
+                id="mail"
+                href="mailto:hello@santoge.com"
+                tabIndex={mailOpen ? 0 : -1}
+              >
+                hello@santoge.com →
+              </a>
+            </div>
+            <div className="card">
+              <div>
+                <span className="mono">Project</span>
+                <strong>Your idea</strong>
+              </div>
+              <div>
+                <span className="mono">Built by</span>
+                <strong>SantoGe</strong>
+              </div>
+              <div>
+                <span className="mono">Contact</span>
+                <a href="mailto:hello@santoge.com">hello@santoge.com</a>
+              </div>
+              <div>
+                <span className="mono">Date</span>
+                <strong id="today">{today}</strong>
+              </div>
+            </div>
+          </div>
+        </section>
+        <p id="colophon" className="mono">
+          © SantoGe — Rendered live in code, no images
+        </p>
+      </main>
+
+      <div id="ring" aria-hidden="true"></div>
+      <div id="cur" aria-hidden="true"></div>
+
+      {!loaderDone && (
+        <div id="loader" aria-hidden="true">
+          <div className="ld">
+            <div className="ld-n">000</div>
+            <div className="ld-b">
+              <i></i>
+            </div>
+            <div className="mono">SantoGe</div>
+          </div>
+        </div>
+      )}
+    </div>
+  )
+}
