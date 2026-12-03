@@ -22,6 +22,16 @@ const nextConfig = {
         destination: "/ae/:path*",
         statusCode: 301,
       },
+      {
+        source: "/internships",
+        destination: "/services",
+        statusCode: 301,
+      },
+      {
+        source: "/internships/:path*",
+        destination: "/services",
+        statusCode: 301,
+      },
     ]
   },
 }

@@ -49,29 +49,6 @@ export const servicesFaqs: FaqItem[] = [
   },
 ]
 
-export const internshipFaqs: FaqItem[] = [
-  {
-    question: "What is the duration and format of SantoGe certification programs?",
-    answer:
-      "Each certification program runs for 3 months with hands-on, mentor-led engineering projects, code reviews, and real-world deployment training in Thiruvananthapuram or hybrid remote formats.",
-  },
-  {
-    question: "How does the guaranteed paid internship placement work?",
-    answer:
-      "Graduates who complete all 3-month project milestones receive direct paid internship placement and referrals through SantoGe's hiring network across India, backed by a 95% placement track record.",
-  },
-  {
-    question: "Which courses are available right now?",
-    answer:
-      "We enroll cohorts in Full Stack Development (React, Next.js, Node.js, Python), Data Analytics & Data Science (SQL, Python, Power BI, Tableau), AI & Machine Learning Engineering, Cloud Engineering & DevOps (AWS, Docker, Kubernetes), and Medical Coding (ICD-10, CPT).",
-  },
-  {
-    question: "Who is eligible to apply and how fast will admissions respond?",
-    answer:
-      "Final-year students, fresh graduates, and career switchers from any technical or analytical background can apply. Our admissions team reviews applications and calls back within 24 hours.",
-  },
-]
-
 export const hireHubFaqs: FaqItem[] = [
   {
     question: "How does SantoGe deploy vetted developers without recruiting fees?",

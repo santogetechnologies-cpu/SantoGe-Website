@@ -311,52 +311,47 @@ export default function CareersPage() {
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div className="space-y-1.5">
-                  <label className="sg-mono block">Education Level *</label>
+                  <label className="sg-mono block">Primary Track *</label>
                   <select name="education_level" required className="sg-input">
-                    <option value="">Select Education Level</option>
-                    <option value="High School">High School</option>
-                    <option value="Bachelor's Degree">Bachelor&apos;s Degree</option>
-                    <option value="Master's Degree">Master&apos;s Degree</option>
-                    <option value="PhD">PhD</option>
-                    <option value="Diploma">Diploma</option>
-                    <option value="Self-Taught">Self-Taught</option>
+                    <option value="">Select Engineering Track</option>
+                    <option value="Full-Stack Software Engineering">Full-Stack Software Engineering</option>
+                    <option value="AI / ML & RAG Engineering">AI / ML &amp; RAG Engineering</option>
+                    <option value="Enterprise ERP & Backend Systems">Enterprise ERP &amp; Backend Systems</option>
+                    <option value="Cloud, DevOps & Kubernetes">Cloud, DevOps &amp; Kubernetes</option>
+                    <option value="Automated QA & Playwright">Automated QA &amp; Playwright</option>
+                    <option value="Product UI/UX Design">Product UI/UX Design</option>
                   </select>
                 </div>
                 <div className="space-y-1.5">
-                  <label className="sg-mono block">Graduation Year *</label>
+                  <label className="sg-mono block">Degree / Credentials *</label>
                   <select name="graduation_year" required className="sg-input">
-                    <option value="">Select Year</option>
-                    <option value="Pursuing">Pursuing</option>
-                    {[2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019, 2018, 2017, 2016, 2015].map((year) => (
-                      <option key={year} value={year}>
-                        {year}
-                      </option>
-                    ))}
+                    <option value="">Select Highest Degree</option>
+                    <option value="B.Tech / B.E. Computer Science">B.Tech / B.E. Computer Science</option>
+                    <option value="M.Tech / MCA / Master's CS">M.Tech / MCA / Master&apos;s CS</option>
+                    <option value="B.Sc / BCA / Engineering">B.Sc / BCA / Engineering</option>
+                    <option value="Equivalent Production Track Record">Equivalent Production Track Record</option>
                   </select>
                 </div>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div className="space-y-1.5">
-                  <label className="sg-mono block">Years of Experience *</label>
+                  <label className="sg-mono block">Years of Production Experience *</label>
                   <select name="experience_level" required className="sg-input">
                     <option value="">Select Experience Level</option>
-                    <option value="Fresher (0-1 years)">Fresher (0-1 years)</option>
-                    <option value="1-2 years">1-2 years</option>
-                    <option value="2-5 years">2-5 years</option>
-                    <option value="5-10 years">5-10 years</option>
-                    <option value="10+ years">10+ years</option>
+                    <option value="2-4 years (Mid-Level)">2–4 years (Mid-Level)</option>
+                    <option value="4-7 years (Senior Engineer)">4–7 years (Senior Engineer)</option>
+                    <option value="7-10 years (Staff / Tech Lead)">7–10 years (Staff / Tech Lead)</option>
+                    <option value="10+ years (Principal Architect)">10+ years (Principal Architect)</option>
                   </select>
                 </div>
                 <div className="space-y-1.5">
-                  <label className="sg-mono block">Employment Type *</label>
+                  <label className="sg-mono block">Role Preference *</label>
                   <select name="employment_type" required className="sg-input">
-                    <option value="">Select Employment Type</option>
-                    <option value="Full-Time">Full-Time</option>
-                    <option value="Part-Time">Part-Time</option>
-                    <option value="Contract">Contract</option>
-                    <option value="Freelance">Freelance</option>
-                    <option value="Internship">Internship</option>
+                    <option value="">Select Role Type</option>
+                    <option value="Full-Time Permanent (India Hub)">Full-Time Permanent (India Hub)</option>
+                    <option value="Senior Tech Lead / Architect">Senior Tech Lead / Architect</option>
+                    <option value="Dedicated Client Squad Role">Dedicated Client Squad Role</option>
                   </select>
                 </div>
               </div>

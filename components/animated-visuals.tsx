@@ -170,3 +170,53 @@ export function LiveOverlapTimelineSvg({
     </div>
   )
 }
+
+export function SprintRoadmapSvg({
+  countryShort = "GLOBAL",
+  timeline = "6–14 weeks",
+}: {
+  countryShort?: string
+  timeline?: string
+}) {
+  const milestones = [
+    { x: 24, num: "PHASE 01", title: "Mutual NDA & ERD", sub: "Week 1 · Scope Lock" },
+    { x: 236, num: "PHASE 02", title: "Figma & Schema", sub: "Wks 2–3 · API Specs" },
+    { x: 448, num: "PHASE 03", title: "Bi-Weekly Sprints", sub: "Staging + Playwright QA" },
+    { x: 660, num: "PHASE 04", title: `${countryShort} Cloud Live`, sub: "100% Git IP Transfer" },
+  ]
+
+  return (
+    <div className="w-full rounded-2xl bg-gradient-to-br from-white via-[#FAFAF7] to-[#f8f0f0] border border-black/10 p-5 sm:p-7 space-y-4 overflow-hidden">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <span className="inline-flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-wider text-[#e01e1e]">
+          <span className="w-2 h-2 rounded-full bg-[#e01e1e] sg-svg-pulse" />
+          Transparent 4-Stage Execution Cadence
+        </span>
+        <span className="text-[11px] font-mono text-[#6b6b6b]">Target Rollout: {timeline}</span>
+      </div>
+
+      <svg viewBox="0 0 860 150" className="w-full h-auto select-none" role="img" aria-label="4-stage software engineering roadmap">
+        {/* Progress rail */}
+        <line x1="80" y1="36" x2="770" y2="36" stroke="#111111" strokeOpacity="0.1" strokeWidth="3" strokeLinecap="round" />
+        <line x1="80" y1="36" x2="770" y2="36" stroke="#E01E1E" strokeWidth="3" strokeLinecap="round" className="sg-svg-dash" />
+
+        {milestones.map((m, idx) => (
+          <g key={m.num}>
+            <circle cx={m.x + 88} cy="36" r="14" fill="#FFFFFF" stroke="#E01E1E" strokeWidth="2.5" />
+            <circle cx={m.x + 88} cy="36" r="5" fill="#E01E1E" className={idx % 2 === 0 ? "sg-svg-pulse" : ""} />
+            <rect x={m.x} y="62" width="176" height="76" rx="16" fill="#FFFFFF" stroke="#111111" strokeOpacity="0.09" />
+            <text x={m.x + 16} y="85" fontSize="9.5" fontWeight="700" fill="#E01E1E" fontFamily="monospace">
+              {m.num}
+            </text>
+            <text x={m.x + 16} y="106" fontSize="13.5" fontWeight="600" fill="#111111">
+              {m.title}
+            </text>
+            <text x={m.x + 16} y="124" fontSize="10.5" fill="#6B6B6B">
+              {m.sub}
+            </text>
+          </g>
+        ))}
+      </svg>
+    </div>
+  )
+}

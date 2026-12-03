@@ -1,12 +1,17 @@
 import Link from "next/link"
-import { ArrowRight, CheckCircle2, Globe2, Layers, ShieldAlert, ShieldCheck } from "lucide-react"
+import { ArrowRight, Calendar, CheckCircle2, Globe2, Layers, MessageCircle, ShieldAlert, ShieldCheck } from "lucide-react"
 import { StudioEyebrow, StudioPage } from "@/components/studio-shell"
 import TrustStrip from "@/components/trust-strip"
 import MultiStepEnquiryForm from "@/components/multi-step-enquiry-form"
 import GlobalCostCalculatorWidget from "@/components/global-cost-calculator-widget"
 import HeroAuditWidget from "@/components/hero-audit-widget"
 import FaqSection from "@/components/faq-section"
-import { ArchitecturePipelineSvg, ConversionCostRadialSvg, LiveOverlapTimelineSvg } from "@/components/animated-visuals"
+import {
+  ArchitecturePipelineSvg,
+  ConversionCostRadialSvg,
+  LiveOverlapTimelineSvg,
+  SprintRoadmapSvg,
+} from "@/components/animated-visuals"
 import { COUNTRY_CONFIGS, type CountryCode, type CountryProgrammaticPage, getCountryPageBySlug, getCountryPages } from "@/lib/global-seo-data"
 
 export default function CountryProgrammaticView({
@@ -39,9 +44,11 @@ export default function CountryProgrammaticView({
     .map((s) => allCountryPages.find((p) => p.slug === s))
     .filter((p): p is NonNullable<typeof p> => Boolean(p))
 
+  const calendlyUrl = process.env.NEXT_PUBLIC_CALENDLY_URL || "https://calendly.com/santoge"
+
   return (
     <StudioPage watermark={`${cfg.shortName} HUB`}>
-      <div className="max-w-7xl mx-auto px-6 lg:px-8 pb-16 space-y-14">
+      <div className="max-w-7xl mx-auto px-6 lg:px-8 pb-16 space-y-12">
         {/* Breadcrumb */}
         <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 sg-mono">
           <Link href={`/${code}`} className="hover:text-[#e01e1e]">
@@ -52,27 +59,49 @@ export default function CountryProgrammaticView({
         </nav>
 
         {/* Split Hero + Instant 15-Point Audit Input */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          <div className="lg:col-span-7 space-y-6">
-            <StudioEyebrow>{page.badge}</StudioEyebrow>
-            <h1 className="text-3xl sm:text-5xl font-semibold leading-[1.04] tracking-tight">{page.h1}</h1>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start sg-hero-spotlight">
+          <div className="lg:col-span-7 space-y-5">
+            <div className="flex flex-wrap items-center gap-2.5">
+              <StudioEyebrow>{page.badge}</StudioEyebrow>
+              <span className="sg-tag sg-tag-accent">UK-Registered · 80+ In-House Staff</span>
+            </div>
+            <h1 className="text-3xl sm:text-5xl font-semibold leading-[1.03] tracking-tight">{page.h1}</h1>
 
-            <div className="p-5 sm:p-6 rounded-2xl bg-white border border-black/10 text-sm sm:text-base text-[#3a3a3a] leading-relaxed">
+            <div className="p-5 sm:p-6 rounded-2xl bg-white/95 border border-black/10 text-sm sm:text-base text-[#3a3a3a] leading-relaxed shadow-sm">
               <strong className="text-[#111111] block mb-1">
                 {cfg.shortName} Executive Summary ({cfg.currencyCode})
               </strong>
               {page.answerFirst}
             </div>
 
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+              {[
+                { val: "80+", label: "Permanent Staff" },
+                { val: "100%", label: "Git IP Ownership" },
+                { val: "48h", label: "Free Tech Audit" },
+                { val: cfg.currencyCode, label: "Transparent Billing" },
+              ].map((stat) => (
+                <div key={stat.label} className="p-3 rounded-2xl bg-white/85 border border-black/10 text-center">
+                  <strong className="block text-base sm:text-lg font-semibold text-[#e01e1e] sg-tabular">{stat.val}</strong>
+                  <span className="text-[11px] font-mono text-[#6b6b6b]">{stat.label}</span>
+                </div>
+              ))}
+            </div>
+
             <HeroAuditWidget countryName={cfg.name} topic={page.badge} />
 
-            <div className="flex flex-wrap gap-3">
+            <div className="flex flex-wrap gap-3 pt-1">
               <a href="#build-price-calculator" className="sg-pill-btn">
                 Build &amp; Price in {cfg.currencyCode} <ArrowRight className="w-4 h-4" />
               </a>
-              <Link href="/reports/global-it-outsourcing-cost-index-2026" className="sg-pill-btn-outline">
-                2026 Global Cost Index
-              </Link>
+              <a
+                href={calendlyUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="sg-pill-btn-outline"
+              >
+                <Calendar className="w-4 h-4 text-[#e01e1e]" /> Book {cfg.timezoneLabel} Call
+              </a>
             </div>
           </div>
 
@@ -80,6 +109,17 @@ export default function CountryProgrammaticView({
             <MultiStepEnquiryForm compact formId={`${code}_hero_${page.slug}`} sourceLabel={`${code}_${page.slug}`} />
           </div>
         </div>
+
+        {/* Fast Buyer Section Jump Bar */}
+        <nav aria-label="Page sections" className="sg-quicknav">
+          <a href="#architecture-flow">Architecture &amp; Overlap</a>
+          <a href="#compliance-pricing">{cfg.currencyCode} Pricing &amp; Laws</a>
+          <a href="#salary-benchmark">Cost Benchmarks</a>
+          <a href="#build-price-calculator">Interactive Calculator</a>
+          <a href="#sprint-roadmap">4-Stage Roadmap</a>
+          <a href="#case-blueprint">Blueprint</a>
+          <a href="#page-faqs">FAQs</a>
+        </nav>
 
         {/* Country Key Specs */}
         <div className="sg-spec-grid grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-black/10">
@@ -100,7 +140,7 @@ export default function CountryProgrammaticView({
         <TrustStrip />
 
         {/* Subtle Animated Architecture Topology & Overlap Flow */}
-        <div className="space-y-4">
+        <div id="architecture-flow" className="space-y-4 scroll-mt-28">
           <ArchitecturePipelineSvg
             countryShort={cfg.shortName}
             cloudRegion={cfg.cloudRegion}
@@ -111,7 +151,7 @@ export default function CountryProgrammaticView({
         </div>
 
         {/* Country-Specific Compliance Laws & Cloud Sovereignty + Local Pricing Table */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <div id="compliance-pricing" className="grid grid-cols-1 lg:grid-cols-12 gap-8 scroll-mt-28">
           <div className="lg:col-span-5 sg-glass sg-glass-hover p-7 sm:p-9 space-y-4">
             <div className="flex items-center gap-2 sg-mono text-[#e01e1e]">
               <ShieldCheck className="w-4 h-4" /> {cfg.name} Compliance &amp; Residency
@@ -162,7 +202,7 @@ export default function CountryProgrammaticView({
         </div>
 
         {/* Regional Tech Salary Benchmark Comparison (40%+ Unique Regional Data) */}
-        <section className="sg-glass p-7 sm:p-10 space-y-6">
+        <section id="salary-benchmark" className="sg-glass p-7 sm:p-10 space-y-6 scroll-mt-28">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
             <div className="lg:col-span-8 space-y-2">
               <StudioEyebrow>{cfg.shortName} Tech Compensation vs. Dedicated Delivery Pod</StudioEyebrow>
@@ -209,6 +249,11 @@ export default function CountryProgrammaticView({
         {/* Interactive Build & Price Calculator (Work Email + Phone/WA Gate) */}
         <GlobalCostCalculatorWidget defaultCountry={code} contextLabel={page.badge} />
 
+        {/* Animated 4-Stage Sprint Execution Roadmap */}
+        <section id="sprint-roadmap" className="scroll-mt-28 space-y-4">
+          <SprintRoadmapSvg countryShort={cfg.shortName} timeline={page.timeline} />
+        </section>
+
         {/* Buyer Pain Points + Deliverables + Case Blueprint */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
           <div className="lg:col-span-6 sg-glass p-7 sm:p-9 space-y-5">
@@ -238,7 +283,7 @@ export default function CountryProgrammaticView({
           </div>
         </div>
 
-        <section className="sg-glass p-7 sm:p-10 space-y-5">
+        <section id="case-blueprint" className="sg-glass p-7 sm:p-10 space-y-5 scroll-mt-28">
           <div className="flex items-center gap-2 sg-mono text-[#e01e1e]">
             <Layers className="w-4 h-4" /> Reference Architecture Case Study Blueprint
           </div>
@@ -298,7 +343,39 @@ export default function CountryProgrammaticView({
           </div>
         </section>
 
-        <FaqSection items={page.faqs} title={`FAQs: ${page.badge}`} />
+        <div id="page-faqs" className="scroll-mt-28">
+          <FaqSection items={page.faqs} title={`FAQs: ${page.badge}`} />
+        </div>
+
+        {/* High-Contrast Dark Executive Conversion Climax */}
+        <section className="rounded-3xl bg-gradient-to-br from-[#111111] via-[#191919] to-[#261113] text-white p-8 sm:p-12 shadow-2xl border border-white/10 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+          <div className="space-y-3 max-w-2xl">
+            <span className="inline-flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-wider text-[#ff6b8b]">
+              <span className="w-2 h-2 rounded-full bg-[#e01e1e] sg-svg-pulse" />
+              Ready to Execute · {cfg.name} Engineering Desk
+            </span>
+            <h2 className="text-2xl sm:text-4xl font-semibold !text-white leading-tight">
+              Launch your {page.badge} build under mutual NDA
+            </h2>
+            <p className="text-sm sm:text-base text-white/75 leading-relaxed">
+              Skip agency markups and lock predictable {cfg.currencyCode} milestones ({page.priceRangeLocal}) with 80+
+              in-house developers, AI engineers &amp; Playwright QA.
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-3 shrink-0">
+            <a href={calendlyUrl} target="_blank" rel="noopener noreferrer" className="sg-pill-btn text-sm">
+              Book {cfg.timezoneLabel} Call <ArrowRight className="w-4 h-4" />
+            </a>
+            <a
+              href={`https://wa.me/917708807942?text=${encodeURIComponent(`Hi SantoGe ${cfg.name} Desk, let's scope ${page.h1}.`)}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="px-6 py-4 rounded-full bg-[#25D366] hover:bg-[#20bd5a] text-white text-sm font-semibold inline-flex items-center gap-2 transition-colors"
+            >
+              <MessageCircle className="w-4 h-4" /> WhatsApp Now
+            </a>
+          </div>
+        </section>
 
         <div className="pt-2">
           <MultiStepEnquiryForm formId={`${code}_bottom_${page.slug}`} sourceLabel={`${code}_bottom_${page.slug}`} />
