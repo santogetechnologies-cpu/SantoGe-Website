@@ -6,7 +6,7 @@ import { StudioEyebrow, StudioPage, StudioReveal } from "@/components/studio-she
 import TrustStrip from "@/components/trust-strip"
 import MultiStepEnquiryForm from "@/components/multi-step-enquiry-form"
 import FaqSection from "@/components/faq-section"
-import { pricingFaqs } from "@/app/pricing/layout"
+import { pricingFaqs } from "@/lib/faq-data"
 
 const models = [
   {

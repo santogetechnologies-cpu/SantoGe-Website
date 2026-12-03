@@ -1,19 +1,6 @@
 import type React from "react"
 import type { Metadata } from "next"
-import { buildFaqSchema } from "@/lib/faq-data"
-
-export const whyFaqs = [
-  {
-    question: "What makes an 80-person UK-registered India delivery firm ideal for mid-market companies?",
-    answer:
-      "You are never pushed down to junior B-teams like at 100,000-person consultancies, never exposed to solo freelancer disappearance risk, and avoid 2–3x onshore agency markups while keeping clean UK corporate governance.",
-  },
-  {
-    question: "Can we speak directly with your engineers and Business Analysts?",
-    answer:
-      "Yes — no middle-layer gatekeepers. You collaborate directly on Slack/Teams, Jira/Linear, and GitHub with your assigned engineering squad.",
-  },
-]
+import { buildFaqSchema, whyFaqs } from "@/lib/faq-data"
 
 export const metadata: Metadata = {
   title: "Why SantoGe | 80+ India Engineers + UK Governance vs Agencies",

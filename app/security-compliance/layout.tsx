@@ -1,24 +1,6 @@
 import type React from "react"
 import type { Metadata } from "next"
-import { buildFaqSchema } from "@/lib/faq-data"
-
-export const securityFaqs = [
-  {
-    question: "Does SantoGe sign a mutual NDA before viewing code repositories or product decks?",
-    answer:
-      "Yes. Check 'Send mutual NDA first' in any estimate form and our UK-registered entity prepares NDA documentation before technical discovery begins.",
-  },
-  {
-    question: "Can all databases and AI inference stay inside EU, UK, US, Australia, Canada, or UAE regions?",
-    answer:
-      "Yes. Infrastructure deploys inside your own AWS, Azure, or GCP accounts pinned strictly to your required compliance region (e.g., Frankfurt eu-central-1, London eu-west-2, Stockholm eu-north-1, Sydney ap-southeast-2, or US East).",
-  },
-  {
-    question: "How does AI code avoid training public LLM weights?",
-    answer:
-      "We integrate enterprise zero-data-retention APIs (Azure OpenAI, AWS Bedrock, Anthropic Enterprise, or self-hosted VPC endpoints) with PII redaction and role-level ACL filters.",
-  },
-]
+import { buildFaqSchema, securityFaqs } from "@/lib/faq-data"
 
 export const metadata: Metadata = {
   title: "Security, GDPR, SOC 2 & IP Ownership Governance | SantoGe",

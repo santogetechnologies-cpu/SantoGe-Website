@@ -1,24 +1,6 @@
 import type React from "react"
 import type { Metadata } from "next"
-import { buildFaqSchema } from "@/lib/faq-data"
-
-export const hireHubFaqs = [
-  {
-    question: "How does SantoGe deploy vetted developers without recruiting fees?",
-    answer:
-      "Because we employ 80+ full-time engineers, AI/ML specialists, QA, designers, PMs, BAs, and DevOps in our India delivery centre, you skip agency markups and long job-board sourcing cycles.",
-  },
-  {
-    question: "Do our engineers overlap with UK, US, Australia, Canada, UAE, and Europe hours?",
-    answer:
-      "Yes. Engineers align daily standup and collaboration hours to match GMT/BST (UK), CET (EU), EST/PST (USA/Canada), GST (UAE), and AEST (Australia).",
-  },
-  {
-    question: "Do we keep full IP and source code ownership?",
-    answer:
-      "Yes. Contracting with our UK-registered entity includes mutual NDA protection and 100% source code ownership on every pull request.",
-  },
-]
+import { buildFaqSchema, hireHubFaqs } from "@/lib/faq-data"
 
 export const metadata: Metadata = {
   title: "Hire Pre-Vetted Developers & AI Engineers | 80+ India Bench",

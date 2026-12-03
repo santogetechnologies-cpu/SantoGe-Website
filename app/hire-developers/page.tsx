@@ -7,7 +7,7 @@ import TrustStrip from "@/components/trust-strip"
 import MultiStepEnquiryForm from "@/components/multi-step-enquiry-form"
 import FaqSection from "@/components/faq-section"
 import { hireRoles } from "@/lib/hire-data"
-import { hireHubFaqs } from "@/app/hire-developers/layout"
+import { hireHubFaqs } from "@/lib/faq-data"
 
 export default function HireDevelopersPage() {
   return (

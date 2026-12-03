@@ -6,7 +6,7 @@ import { StudioEyebrow, StudioPage } from "@/components/studio-shell"
 import TrustStrip from "@/components/trust-strip"
 import MultiStepEnquiryForm from "@/components/multi-step-enquiry-form"
 import FaqSection from "@/components/faq-section"
-import { whyFaqs } from "@/app/why-santoge/layout"
+import { whyFaqs } from "@/lib/faq-data"
 
 const tableRows = [
   {

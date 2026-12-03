@@ -72,6 +72,78 @@ export const internshipFaqs: FaqItem[] = [
   },
 ]
 
+export const hireHubFaqs: FaqItem[] = [
+  {
+    question: "How does SantoGe deploy vetted developers without recruiting fees?",
+    answer:
+      "Because we employ 80+ full-time engineers, AI/ML specialists, QA, designers, PMs, BAs, and DevOps in our India delivery centre, you skip agency markups and long job-board sourcing cycles.",
+  },
+  {
+    question: "Do our engineers overlap with UK, US, Australia, Canada, UAE, and Europe hours?",
+    answer:
+      "Yes. Engineers align daily standup and collaboration hours to match GMT/BST (UK), CET (EU), EST/PST (USA/Canada), GST (UAE), and AEST (Australia).",
+  },
+  {
+    question: "Do we keep full IP and source code ownership?",
+    answer:
+      "Yes. Contracting with our UK-registered entity includes mutual NDA protection and 100% source code ownership on every pull request.",
+  },
+]
+
+export const pricingFaqs: FaqItem[] = [
+  {
+    question: "What are your engagement models and starting prices?",
+    answer:
+      "We offer Fixed-Scope Delivery (ideal for well-defined MVPs), Dedicated Engineering Teams (monthly retainer billed per sprint), Staff Augmentation (rapid onboarding), and Managed Support SLAs. Final quotes follow technical discovery.",
+  },
+  {
+    question: "How do UK-registered billing and India engineering delivery work together?",
+    answer:
+      "You contract with our UK-registered company with clear IP assignment and international invoicing in GBP, USD, AUD, CAD, EUR, or AED, while our 80+ full-time engineers execute from our delivery centre in India.",
+  },
+  {
+    question: "Are there hidden fees for PMs, QA, or DevOps?",
+    answer:
+      "No. Dedicated pods and fixed-scope proposals itemize engineering, QA, UI/UX, and project management effort transparently before kickoff.",
+  },
+  {
+    question: "Can we switch from Fixed-Price to a Dedicated Team after launch?",
+    answer:
+      "Yes. Many international clients launch v1 fixed-scope and transition seamlessly to a 2–5 person dedicated team for ongoing iterations and AI workflows.",
+  },
+]
+
+export const securityFaqs: FaqItem[] = [
+  {
+    question: "Does SantoGe sign a mutual NDA before viewing code repositories or product decks?",
+    answer:
+      "Yes. Check 'Send mutual NDA first' in any estimate form and our UK-registered entity prepares NDA documentation before technical discovery begins.",
+  },
+  {
+    question: "Can all databases and AI inference stay inside EU, UK, US, Australia, Canada, or UAE regions?",
+    answer:
+      "Yes. Infrastructure deploys inside your own AWS, Azure, or GCP accounts pinned strictly to your required compliance region (e.g., Frankfurt eu-central-1, London eu-west-2, Stockholm eu-north-1, Sydney ap-southeast-2, or US East).",
+  },
+  {
+    question: "How does AI code avoid training public LLM weights?",
+    answer:
+      "We integrate enterprise zero-data-retention APIs (Azure OpenAI, AWS Bedrock, Anthropic Enterprise, or self-hosted VPC endpoints) with PII redaction and role-level ACL filters.",
+  },
+]
+
+export const whyFaqs: FaqItem[] = [
+  {
+    question: "What makes an 80-person UK-registered India delivery firm ideal for mid-market companies?",
+    answer:
+      "You are never pushed down to junior B-teams like at 100,000-person consultancies, never exposed to solo freelancer disappearance risk, and avoid 2–3x onshore agency markups while keeping clean UK corporate governance.",
+  },
+  {
+    question: "Can we speak directly with your engineers and Business Analysts?",
+    answer:
+      "Yes — no middle-layer gatekeepers. You collaborate directly on Slack/Teams, Jira/Linear, and GitHub with your assigned engineering squad.",
+  },
+]
+
 export function buildFaqSchema(faqs: FaqItem[]) {
   return {
     "@context": "https://schema.org",
