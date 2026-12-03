@@ -11,7 +11,7 @@ import { pricingFaqs } from "@/app/pricing/layout"
 const models = [
   {
     name: "Fixed-Scope MVP / Feature",
-    fromPrice: "[NEED: e.g. From $12,000 USD]",
+    fromPrice: "Fixed Milestone Proposal",
     bestFor: "Defined web apps, AI agents, or Phase 1 ERPs with locked deliverables.",
     bullets: [
       "Detailed specification & wireframe sign-off upfront",
@@ -22,24 +22,24 @@ const models = [
   },
   {
     name: "Dedicated Engineering Team",
-    fromPrice: "[NEED: e.g. From $X,XXX / mo per pod]",
+    fromPrice: "Flexible Monthly Pod Retainer",
     bestFor: "Scaleups & enterprises needing continuous product velocity with our 80+ staff.",
     bullets: [
       "Cross-functional pod: Devs + AI/ML + QA + PM/BA",
-      "Daily standups overlapping US/UK/AU/UAE hours",
+      "Daily standups overlapping US/UK/AU/UAE/CET hours",
       "Flexible scaling up/down with monthly cadence",
       "Direct Slack/Teams & Jira/Linear collaboration",
     ],
   },
   {
     name: "Hire Individual Engineers",
-    fromPrice: "[NEED: e.g. From $XX / hr]",
+    fromPrice: "Monthly / Dedicated Allocation",
     bestFor: "Filling React, Python, AI/ML, Node.js, or Flutter capacity fast.",
     bullets: [
       "Pre-vetted engineers from our 80-person India hub",
       "Backed by senior internal architects & code review",
       "Zero recruitment fees or payroll overhead",
-      "Onboarding target: [NEED: 48–72 hours if confirmed]",
+      "Rapid technical interview & sprint onboarding",
     ],
   },
 ]

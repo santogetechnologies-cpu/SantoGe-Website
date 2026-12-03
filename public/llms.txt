@@ -36,10 +36,13 @@
 - Software & AI Cost Estimator: https://santoge.com/cost-estimator
 - Software & AI ROI Calculator: https://santoge.com/roi-calculator
 - Instant RFP / Scope Generator: https://santoge.com/rfp-scope-generator
+- 2-Minute Software & AI Readiness Quiz: https://santoge.com/project-readiness-quiz
 - Pricing & Engagement Models: https://santoge.com/pricing
 - Free 1-Page Architecture Audit: https://santoge.com/free-architecture-audit
 - How We Work (4-Stage Sprints): https://santoge.com/how-we-work
 - Core Technology Practices (Next.js, Python, Node.js, Flutter, AWS): https://santoge.com/tech
+- Security, GDPR, SOC 2 & IP Ownership Standards: https://santoge.com/security-compliance
+- Why Choose SantoGe (UK + 80 India Engineers): https://santoge.com/why-santoge
 - Build vs Buy Comparisons: https://santoge.com/compare
 ## High-Demand Technical Niches
 - Specialist Niches Hub: https://santoge.com/niches
@@ -51,13 +54,29 @@
 - B2B Wholesale Portals & Shopify ERP Middleware: https://santoge.com/niches/shopify-plus-b2b-wholesale-erp-middleware
 - Legacy PHP / Laravel / .NET Codebase Rescue: https://santoge.com/niches/legacy-php-laravel-dotnet-to-nextjs-python
 - Multilingual Voice & Chat Support Agents (EN/AR/DE/FR): https://santoge.com/niches/voice-ai-multilingual-support-agents
+- Dedicated Engineering Pods for Funded Startups: https://santoge.com/niches/dedicated-engineering-team-for-funded-startups
+- Custom CRM & ERP Webhook Middleware: https://santoge.com/niches/crm-erp-data-sync-and-webhook-middleware
+- Private Azure OpenAI & AWS Bedrock Corporate Portal: https://santoge.com/niches/azure-openai-private-chatgpt-for-enterprises
+- Offline Field-Service & Logistics Flutter Apps: https://santoge.com/niches/flutter-field-service-logistics-app-development
+- Multi-Tenant SaaS Auth, RBAC & Stripe Billing Spine: https://santoge.com/niches/saas-billing-stripe-multi-tenant-architecture
+- Playwright Automated QA & Regression Pods: https://santoge.com/niches/automated-qa-playwright-testing-as-a-service
 
-## CET & International Regional Hubs
-- United Kingdom (GBP): https://santoge.com/uk
-- United States (USD): https://santoge.com/us
-- Australia (AUD): https://santoge.com/au
-- Canada (CAD): https://santoge.com/ca
-- UAE & Dubai (AED/USD): https://santoge.com/uae
+## 2026 Research Index, Agency Comparisons & Free Engineering Tools
+- 2026 Global IT Outsourcing & Software Cost Index (US vs UK vs UAE vs CA vs AU vs India): https://santoge.com/reports/global-it-outsourcing-cost-index-2026
+- Toptal vs BairesDev vs SantoGe Honest Comparison: https://santoge.com/compare/toptal-vs-bairesdev-vs-santoge
+- Top Custom Software Models in Austin TX (2026): https://santoge.com/compare/top-custom-software-companies-austin-2026
+- UK (FCA) & UAE (DIFC) FinTech Software Comparison: https://santoge.com/compare/top-fintech-software-agencies-uk-uae-2026
+- Free Browser Tools Hub (Schema Generator, AWS vs Azure Estimator, Compliance Checklist): https://santoge.com/tools
+- Free JSON-LD Schema Generator: https://santoge.com/tools/json-ld-schema-generator
+- AWS vs Azure Monthly Cloud Cost Estimator: https://santoge.com/tools/aws-vs-azure-cost-estimator
+- GDPR, HIPAA, FINRA & DIFC Technical Compliance Checklist: https://santoge.com/tools/compliance-readiness-checklist
+
+## International Country Engineering Folders (1,100+ Programmatic Pages)
+- United Kingdom (GBP, UK GDPR, NHS DTAC, FCA): https://santoge.com/uk
+- United States Hub (USD, HIPAA, FINRA, 10 Tier-2 Cities & Cost Calculator): https://santoge.com/us
+- UAE / Dubai & Abu Dhabi (AED, DIFC, ADGM, PDPL): https://santoge.com/ae
+- Canada (CAD, PIPEDA, PHIPA, Law 25, Toronto ERP Cost): https://santoge.com/ca
+- Australia (AUD, Privacy Act, APRA CPS 234, Brisbane/Perth): https://santoge.com/au
 - Europe Overview (EUR): https://santoge.com/eu
 - DACH Germany / Austria / Switzerland (CET): https://santoge.com/eu-dach
 - Nordics Sweden / Norway / Denmark / Finland (CET): https://santoge.com/eu-nordics

@@ -36,27 +36,30 @@ export default function HireRolePage({ params }: { params: { role: string } }) {
           <span className="text-[#111111]">{role.roleName}</span>
         </nav>
 
-        {/* Section 1: Hero + Answer-First */}
+        {/* Section 1: Above-the-Fold Split Hero */}
         <StudioReveal>
-          <div className="max-w-4xl space-y-6 mb-12">
-            <StudioEyebrow>Staff Augmentation · 80+ India Pool</StudioEyebrow>
-            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-semibold leading-[1.03] tracking-tight">
-              {role.h1}
-            </h1>
-            <div className="p-6 rounded-2xl bg-white border border-black/10 text-sm sm:text-base text-[#3a3a3a] leading-relaxed">
-              <strong className="text-[#111111] block mb-1">Answer-First Summary</strong>
-              {role.answerFirst}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start mb-12">
+            <div className="lg:col-span-7 space-y-6">
+              <StudioEyebrow>Staff Augmentation · 80+ India Pool</StudioEyebrow>
+              <h1 className="text-3xl sm:text-5xl font-semibold leading-[1.03] tracking-tight">
+                {role.h1}
+              </h1>
+              <div className="p-5 sm:p-6 rounded-2xl bg-white border border-black/10 text-sm sm:text-base text-[#3a3a3a] leading-relaxed">
+                <strong className="text-[#111111] block mb-1">Answer-First Summary</strong>
+                {role.answerFirst}
+              </div>
+              <div className="flex flex-wrap gap-3">
+                <Link href="/cost-estimator" className="sg-pill-btn">
+                  Cost Estimator <ArrowRight className="w-4 h-4" />
+                </Link>
+                <Link href={`/services/${role.relatedService}`} className="sg-pill-btn-outline">
+                  Or Fixed-Scope Project →
+                </Link>
+              </div>
             </div>
-            <div className="flex flex-wrap gap-3">
-              <a href="#estimate" className="sg-pill-btn">
-                Request Candidate Profiles <ArrowRight className="w-4 h-4" />
-              </a>
-              <Link href="/cost-estimator" className="sg-pill-btn-outline">
-                Cost Estimator
-              </Link>
-              <Link href={`/services/${role.relatedService}`} className="sg-pill-btn-outline">
-                Or Fixed-Scope Project →
-              </Link>
+
+            <div className="lg:col-span-5">
+              <MultiStepEnquiryForm compact defaultService="Hire Developers" sourceLabel={`hero_hire_${role.slug}`} />
             </div>
           </div>
         </StudioReveal>

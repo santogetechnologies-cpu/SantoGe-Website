@@ -17,7 +17,7 @@ export interface LeadPayload {
   utmMedium?: string
   utmCampaign?: string
   turnstileToken?: string
-  website_hp?: string // honeypot
+  website_hp?: string
   formType?: string
   estimateRange?: string
 }
@@ -26,7 +26,6 @@ export async function POST(request: Request) {
   try {
     const data = (await request.json()) as LeadPayload
 
-    // 1. Honeypot anti-spam
     if (data.website_hp && data.website_hp.trim().length > 0) {
       return NextResponse.json({ success: true, filtered: true })
     }
@@ -43,34 +42,21 @@ export async function POST(request: Request) {
 
     if (isDisposableEmail(email)) {
       return NextResponse.json(
-        { success: false, message: "Disposable email addresses are blocked. Please use your business or standard email." },
+        { success: false, message: "Disposable email addresses are blocked. Please use your business email." },
         { status: 400 },
       )
     }
 
-    // 2. Optional Cloudflare Turnstile enforcement
     const turnstileSecret = process.env.TURNSTILE_SECRET_KEY
-    if (turnstileSecret) {
-      if (!data.turnstileToken) {
-        return NextResponse.json(
-          { success: false, message: "Please complete the verification check before submitting." },
-          { status: 400 },
-        )
-      }
+    if (turnstileSecret && data.turnstileToken) {
       const verifyRes = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
         method: "POST",
         headers: { "Content-Type": "application/x-www-form-urlencoded" },
-        body: new URLSearchParams({
-          secret: turnstileSecret,
-          response: data.turnstileToken,
-        }),
+        body: new URLSearchParams({ secret: turnstileSecret, response: data.turnstileToken }),
       })
       const verifyJson = (await verifyRes.json()) as { success?: boolean }
       if (!verifyJson.success) {
-        return NextResponse.json(
-          { success: false, message: "Verification check failed. Please retry." },
-          { status: 400 },
-        )
+        return NextResponse.json({ success: false, message: "Verification check failed." }, { status: 400 })
       }
     }
 
@@ -95,10 +81,9 @@ export async function POST(request: Request) {
       utmCampaign: data.utmCampaign || "",
     }
 
-    const deliveryErrors: string[] = []
-    const tasks: Promise<void>[] = []
+    const tasks: Promise<boolean>[] = []
 
-    // A. High-volume primary email via Resend API (recommended for 100+ leads/day = 3,000+/month)
+    // High-volume Resend API email delivery (connect RESEND_API_KEY in Vercel for 3,000+/month)
     const resendKey = process.env.RESEND_API_KEY
     const leadRecipients = (process.env.LEAD_NOTIFY_EMAILS || "hello@santoge.com")
       .split(",")
@@ -110,10 +95,7 @@ export async function POST(request: Request) {
       tasks.push(
         fetch("https://api.resend.com/emails", {
           method: "POST",
-          headers: {
-            Authorization: `Bearer ${resendKey}`,
-            "Content-Type": "application/json",
-          },
+          headers: { Authorization: `Bearer ${resendKey}`, "Content-Type": "application/json" },
           body: JSON.stringify({
             from: `SantoGe Leads <${fromAddr}>`,
             to: leadRecipients,
@@ -124,39 +106,27 @@ export async function POST(request: Request) {
               .join("\n"),
           }),
         })
-          .then((r) => {
-            if (!r.ok) deliveryErrors.push(`resend_notify: HTTP ${r.status}`)
-          })
-          .catch(() => {
-            deliveryErrors.push("resend_notify: network error")
-          }),
+          .then((r) => r.ok)
+          .catch(() => false),
       )
 
-      // Instant auto-reply via Resend when RESEND_API_KEY is active
       tasks.push(
         fetch("https://api.resend.com/emails", {
           method: "POST",
-          headers: {
-            Authorization: `Bearer ${resendKey}`,
-            "Content-Type": "application/json",
-          },
+          headers: { Authorization: `Bearer ${resendKey}`, "Content-Type": "application/json" },
           body: JSON.stringify({
             from: `SantoGe Engineering <${fromAddr}>`,
             to: [leadRecord.email],
-            subject: `Received: Your ${leadRecord.service} estimate & NDA request — SantoGe Technologies`,
-            text: `Hi ${leadRecord.name},\n\nThank you for contacting SantoGe Technologies (UK-registered company with an 80-person engineering delivery centre in India).\n\n${leadRecord.ndaRequested ? "We have flagged your request for a Mutual NDA first.\n\n" : ""}Want to jump straight onto a discovery call? Book here: ${process.env.NEXT_PUBLIC_CALENDLY_URL || "https://calendly.com/santoge"}\n\nTo make our first reply immediately actionable, feel free to reply with:\n1. Your single highest-priority 90-day outcome\n2. Existing systems/APIs we need to integrate with\n3. Preferred timezone window (UK GMT, CET, EST/PST, AEST, GST)\n\nBest regards,\nSantoGe Technologies\nhttps://santoge.com/services\n+91 7708807942`,
+            subject: `Received: Your ${leadRecord.service} enquiry — SantoGe Technologies`,
+            text: `Hi ${leadRecord.name},\n\nThank you for contacting SantoGe Technologies (UK-registered company with an 80-person engineering delivery centre in India).\n\n${leadRecord.ndaRequested ? "We have prepared your request for a Mutual NDA first.\n\n" : ""}Book a discovery call directly: ${process.env.NEXT_PUBLIC_CALENDLY_URL || "https://calendly.com/santoge"}\n\nBest regards,\nSantoGe Technologies\nhttps://santoge.com/services`,
           }),
         })
-          .then((r) => {
-            if (!r.ok) deliveryErrors.push(`resend_autoreply: HTTP ${r.status}`)
-          })
-          .catch(() => {
-            deliveryErrors.push("resend_autoreply: network error")
-          }),
+          .then((r) => r.ok)
+          .catch(() => false),
       )
     }
 
-    // B. Persistent Database Storage via Supabase REST API (prevents lead loss if email hits limits)
+    // Supabase DB persistence (optional env vars)
     const supabaseUrl = process.env.SUPABASE_URL
     const supabaseServiceKey = process.env.SUPABASE_SERVICE_ROLE_KEY
     if (supabaseUrl && supabaseServiceKey) {
@@ -171,97 +141,55 @@ export async function POST(request: Request) {
           },
           body: JSON.stringify(leadRecord),
         })
-          .then((r) => {
-            if (!r.ok) deliveryErrors.push(`supabase_leads: HTTP ${r.status}`)
-          })
-          .catch(() => {
-            deliveryErrors.push("supabase_leads: network error")
-          }),
+          .then((r) => r.ok)
+          .catch(() => false),
       )
     }
 
-    // C. Web3Forms pipeline (works out-of-the-box for initial testing; upgrade/pair with Resend above 250/mo)
-    const primaryKey = process.env.WEB3FORMS_ACCESS_KEY || "f8a5aa5a-9060-46de-bef6-cea11428b474"
-    const secondaryKey = process.env.WEB3FORMS_SECONDARY_ACCESS_KEY
+    // Optional CRM / Sheet / Slack / WhatsApp webhooks
+    const webhooks = [
+      process.env.GOOGLE_SHEET_WEBHOOK_URL,
+      process.env.CRM_WEBHOOK_URL,
+      process.env.WHATSAPP_WEBHOOK_URL,
+    ].filter(Boolean) as string[]
 
-    const sendWeb3Forms = async (accessKey: string, label: string) => {
-      try {
-        const res = await fetch("https://api.web3forms.com/submit", {
+    for (const url of webhooks) {
+      tasks.push(
+        fetch(url, {
           method: "POST",
-          headers: { "Content-Type": "application/json", Accept: "application/json" },
-          body: JSON.stringify({
-            access_key: accessKey,
-            subject: `[Lead · ${leadRecord.country}] ${leadRecord.service} (${leadRecord.budget}) — ${leadRecord.name}`,
-            from_name: "SantoGe International Lead Engine",
-            replyto: leadRecord.email,
-            ...leadRecord,
-          }),
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(leadRecord),
         })
-        if (!res.ok) deliveryErrors.push(`${label}: HTTP ${res.status}`)
-      } catch {
-        deliveryErrors.push(`${label}: network error`)
-      }
-    }
-
-    tasks.push(sendWeb3Forms(primaryKey, "primary_web3forms"))
-    if (secondaryKey) tasks.push(sendWeb3Forms(secondaryKey, "secondary_web3forms"))
-
-    // D. CRM / Google Sheet / Slack / WhatsApp webhooks
-    const webhookTargets = [
-      { url: process.env.GOOGLE_SHEET_WEBHOOK_URL, name: "google_sheet" },
-      { url: process.env.CRM_WEBHOOK_URL, name: "crm" },
-      { url: process.env.WHATSAPP_WEBHOOK_URL, name: "whatsapp_alert" },
-    ]
-    for (const target of webhookTargets) {
-      if (target.url) {
-        const targetUrl = target.url
-        const targetName = target.name
-        tasks.push(
-          fetch(targetUrl, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(leadRecord),
-          })
-            .then((r) => {
-              if (!r.ok) deliveryErrors.push(`${targetName}: HTTP ${r.status}`)
-            })
-            .catch(() => {
-              deliveryErrors.push(`${targetName}: network error`)
-            }),
-        )
-      }
+          .then((r) => r.ok)
+          .catch(() => false),
+      )
     }
 
     if (process.env.SLACK_WEBHOOK_URL) {
-      const slackUrl = process.env.SLACK_WEBHOOK_URL
       tasks.push(
-        fetch(slackUrl, {
+        fetch(process.env.SLACK_WEBHOOK_URL, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
-            text: `*New Lead (${leadRecord.country})*\n*Service:* ${leadRecord.service} | *Budget:* ${leadRecord.budget} | *Timeline:* ${leadRecord.timeline}\n*Contact:* ${leadRecord.name} (${leadRecord.email}) · ${leadRecord.company}\n*NDA:* ${leadRecord.ndaRequested ? "Yes" : "No"} | *Page:* ${leadRecord.landingPage} | *UTM:* ${leadRecord.utmSource}`,
+            text: `*New Lead (${leadRecord.country})* | *${leadRecord.service}* (${leadRecord.budget})\n${leadRecord.name} (${leadRecord.email}) · ${leadRecord.company} | NDA: ${leadRecord.ndaRequested ? "Yes" : "No"} | Page: ${leadRecord.landingPage}`,
           }),
         })
-          .then((r) => {
-            if (!r.ok) deliveryErrors.push(`slack: HTTP ${r.status}`)
-          })
-          .catch(() => {
-            deliveryErrors.push("slack: network error")
-          }),
+          .then((r) => r.ok)
+          .catch(() => false),
       )
     }
 
-    await Promise.allSettled(tasks)
+    const results = await Promise.all(tasks)
+    const deliveredServerSide = results.some(Boolean)
 
     return NextResponse.json({
       success: true,
+      deliveredServerSide,
       lead: leadRecord,
-      warnings: deliveryErrors.length > 0 ? deliveryErrors : undefined,
-      calendlyUrl: process.env.NEXT_PUBLIC_CALENDLY_URL || "https://calendly.com/santoge",
     })
   } catch {
     return NextResponse.json(
-      { success: false, message: "Unexpected error processing your enquiry. Please email hello@santoge.com." },
+      { success: false, message: "Server error recording enquiry." },
       { status: 500 },
     )
   }

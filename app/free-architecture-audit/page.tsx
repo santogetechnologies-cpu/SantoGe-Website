@@ -24,9 +24,9 @@ export default function FreeArchitectureAuditPage() {
               Get a Free 1-Page Software, AI &amp; Cloud Architecture Audit.
             </h1>
             <p className="text-base sm:text-lg text-[#4a4a4a] leading-relaxed max-w-3xl">
-              <strong>Answer-first overview:</strong> Before spending $15k–$100k+ on software development or AI agents,
-              have a Principal Architect from our 80-person studio review your goal or existing stack under mutual NDA
-              and return a clear 1-page action roadmap within <strong>[NEED: X business hours]</strong>.
+              <strong>Answer-first overview:</strong> Before committing $15k–$100k+ to custom software or AI systems,
+              have a Principal Architect from our 80-person studio review your requirements under mutual NDA and return
+              a practical 1-page technical roadmap and budget range.
             </p>
             <div className="flex flex-wrap gap-3">
               <a href="#estimate" className="sg-pill-btn">

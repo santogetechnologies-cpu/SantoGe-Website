@@ -16,6 +16,7 @@ export async function generateMetadata({ params }: { params: { slug: string } })
     description: niche.metaDescription,
     alternates: { canonical },
     openGraph: { title: niche.metaTitle, description: niche.metaDescription, url: canonical, type: "website" },
+    twitter: { card: "summary_large_image", title: niche.metaTitle, description: niche.metaDescription },
   }
 }
 

@@ -21,6 +21,11 @@ export async function generateMetadata({ params }: { params: { role: string } })
       url: canonical,
       type: "website",
     },
+    twitter: {
+      card: "summary_large_image",
+      title: role.metaTitle,
+      description: role.metaDescription,
+    },
   }
 }
 

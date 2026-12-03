@@ -30,8 +30,8 @@ export const serviceDetails: ServiceDetail[] = [
     h1: "Custom Software Development Company — 80+ Engineers, Fixed-Price or Dedicated Team",
     eyebrow: "Service 01 — Custom Software",
     answerFirst:
-      "We design, engineer, and scale custom B2B software platforms, internal portals, and APIs for companies in the USA, UK, Australia, Canada, UAE, and Europe. Indicative builds start from [NEED: Minimum Budget e.g. $15k USD] with kickoff within [NEED: 1–2 weeks] under mutual NDA and 100% IP transfer.",
-    costRange: "[NEED: e.g. $15k–$120k+ USD depending on modules & integrations]",
+      "We design, engineer, and scale custom B2B software platforms, internal portals, and APIs for companies in the USA, UK, Australia, Canada, UAE, and Europe — scoped transparently under mutual NDA with 100% IP transfer.",
+    costRange: "Custom-scoped fixed milestone or dedicated monthly pod (40–60% below onshore)",
     timelineRange: "8–20 weeks for Phase 1 production release",
     startingTeam: "1 Solution Architect, 2–4 Engineers, 1 QA, 1 UI/UX, 1 PM",
     idealFor: [
@@ -79,7 +79,7 @@ export const serviceDetails: ServiceDetail[] = [
       },
       {
         question: "How fast can your team start after signing an NDA?",
-        answer: "Discovery typically begins within [NEED: 3–5 business days] of NDA and initial scope confirmation.",
+        answer: "Discovery typically begins promptly after mutual NDA and initial scope confirmation.",
       },
       {
         question: "Should we choose Fixed-Price or a Dedicated Team?",
@@ -99,8 +99,8 @@ export const serviceDetails: ServiceDetail[] = [
     h1: "AI Integration Services — Embed LLMs, RAG & Automation Into Existing Software",
     eyebrow: "Service 02 — AI Integration",
     answerFirst:
-      "We connect production LLMs, Model Context Protocol (MCP) tool servers, and semantic RAG search directly into your existing ERP, CRM, support desk, or SaaS platform without disrupting live operations. Pilots ship in 4–8 weeks starting from [NEED: Minimum Budget].",
-    costRange: "[NEED: e.g. $10k–$45k USD per workflow / pilot]",
+      "We connect production LLMs, Model Context Protocol (MCP) tool servers, and semantic RAG search directly into your existing ERP, CRM, support desk, or SaaS platform without disrupting live operations. Production pilots ship cleanly in 4–8 weeks.",
+    costRange: "Fixed-scope AI pilot or embedded engineering allocation (Request quote)",
     timelineRange: "4–8 weeks for production pilot + evals",
     startingTeam: "1 AI/ML Architect, 1–2 AI Engineers, 1 Backend/API Engineer, 1 QA",
     idealFor: [
@@ -167,8 +167,8 @@ export const serviceDetails: ServiceDetail[] = [
     h1: "Custom AI Development — Production AI Agents, RAG Systems & Predictive ML",
     eyebrow: "Service 03 — Custom AI Systems",
     answerFirst:
-      "Our AI/ML engineers design standalone intelligent systems: multi-step autonomous agents, enterprise RAG knowledge engines, customer support/sales bots, computer vision inspection, and predictive demand/churn ML pipelines. Kickoff under mutual NDA from [NEED: Minimum Budget].",
-    costRange: "[NEED: e.g. $18k–$95k+ USD based on data pipelines & model complexity]",
+      "Our AI/ML engineers design standalone intelligent systems: multi-step autonomous agents, enterprise RAG knowledge engines, customer support/sales bots, computer vision inspection, and predictive demand/churn ML pipelines under mutual NDA.",
+    costRange: "Custom-quoted by data readiness, VPC topology & model pipelines",
     timelineRange: "6–16 weeks from data readiness audit to production",
     startingTeam: "1 Lead AI/ML Engineer, 2 ML/Backend Engineers, 1 Data Engineer, 1 QA",
     idealFor: [
@@ -235,8 +235,8 @@ export const serviceDetails: ServiceDetail[] = [
     h1: "Custom ERP Development — Tailored Modules, Integrations & Legacy Migration",
     eyebrow: "Service 04 — Custom ERP",
     answerFirst:
-      "We architect custom ERP platforms, unify fragmented inventory/finance/HR/operations modules, and execute phased migrations off rigid legacy ERPs without halting daily business. Modular builds start around [NEED: Minimum Budget] with our dedicated BA + engineering pods.",
-    costRange: "[NEED: e.g. $30k–$150k+ USD phased by operational modules]",
+      "We architect custom ERP platforms, unify fragmented inventory/finance/HR/operations modules, and execute phased migrations off rigid legacy ERPs without halting daily business, powered by dedicated Business Analysts and engineers.",
+    costRange: "Phased modular investment (eliminate perpetual per-seat SaaS taxes)",
     timelineRange: "12–26 weeks via phased module rollouts",
     startingTeam: "1 Business Analyst, 1 ERP Architect, 3–5 Engineers, 1 QA, 1 PM",
     idealFor: [
@@ -303,8 +303,8 @@ export const serviceDetails: ServiceDetail[] = [
     h1: "Web Application Development — High-Speed Portals, Dashboards & B2B Platforms",
     eyebrow: "Service 05 — Web Applications",
     answerFirst:
-      "We build fast, accessible, SEO-ready web applications, B2B customer portals, and real-time dashboards using React, Next.js, TypeScript, Node.js, and Python. Production v1 launches in 6–14 weeks from [NEED: Minimum Budget] under NDA.",
-    costRange: "[NEED: e.g. $12k–$75k+ USD]",
+      "We build fast, accessible, SEO-ready web applications, B2B customer portals, and real-time dashboards using React, Next.js, TypeScript, Node.js, and Python — targeting Core Web Vitals performance in 6–14 weeks under NDA.",
+    costRange: "Fixed milestone v1 launch or dedicated frontend/full-stack pod",
     timelineRange: "6–14 weeks for Phase 1 launch",
     startingTeam: "1 UI/UX Designer, 2–3 Full Stack Engineers, 1 QA, 1 PM",
     idealFor: [
@@ -371,8 +371,8 @@ export const serviceDetails: ServiceDetail[] = [
     h1: "Mobile App Development — iOS, Android & Cross-Platform Flutter Systems",
     eyebrow: "Service 06 — Mobile Apps",
     answerFirst:
-      "We build consumer, field-service, healthcare, logistics, and fintech mobile apps for iOS and Android using Flutter, React Native, or native Swift/Kotlin, backed by scalable cloud APIs. Phase 1 launches in 8–16 weeks starting from [NEED: Minimum Budget].",
-    costRange: "[NEED: e.g. $15k–$80k+ USD]",
+      "We build consumer, field-service, healthcare, logistics, and fintech mobile apps for iOS and Android using Flutter, React Native, or native Swift/Kotlin, backed by scalable cloud APIs in 8–16 weeks.",
+    costRange: "Single-codebase Flutter savings vs separate native teams",
     timelineRange: "8–16 weeks to App Store & Google Play release",
     startingTeam: "1 Mobile UI/UX Designer, 2 Flutter/Mobile Devs, 1 Backend Dev, 1 QA",
     idealFor: [
@@ -439,8 +439,8 @@ export const serviceDetails: ServiceDetail[] = [
     h1: "SaaS & MVP Development — Go From Concept to Paying Customers Quickly",
     eyebrow: "Service 07 — SaaS & MVP",
     answerFirst:
-      "We help funded startups and enterprise innovation teams launch multi-tenant SaaS products and focused MVPs in 6–10 weeks — including tenant isolation, Stripe billing, RBAC auth, analytics, and optional AI features — starting from [NEED: Minimum Budget].",
-    costRange: "[NEED: e.g. $12k–$45k USD for Phase 1 SaaS MVP]",
+      "We help funded startups and enterprise innovation teams launch multi-tenant SaaS products and focused MVPs in 6–10 weeks — including tenant isolation, Stripe billing, RBAC auth, analytics, and optional AI features.",
+    costRange: "Fixed-scope Phase 1 MVP or founder-aligned sprint pod",
     timelineRange: "6–10 weeks to paying-user beta",
     startingTeam: "1 Product Architect/UI, 2 Full Stack Devs, 1 QA, 1 PM",
     idealFor: [
@@ -507,8 +507,8 @@ export const serviceDetails: ServiceDetail[] = [
     h1: "Cloud & DevOps Engineering — Scalable Infrastructure, CI/CD & Cost Optimization",
     eyebrow: "Service 08 — Cloud & DevOps",
     answerFirst:
-      "Our DevOps & Cloud engineers architect zero-downtime AWS, Azure, and GCP environments, automate CI/CD deployments, build Infrastructure-as-Code (Terraform), and cut wasted cloud spend. Audits and initial hardening start within 1–2 weeks from [NEED: Minimum Budget].",
-    costRange: "[NEED: e.g. $5k–$35k USD fixed setup or ongoing SRE retainer]",
+      "Our DevOps & Cloud engineers architect zero-downtime AWS, Azure, and GCP environments, automate CI/CD deployments, build Infrastructure-as-Code (Terraform), and optimize cloud compute spend.",
+    costRange: "Fixed cloud modernization setup or ongoing SRE retainer",
     timelineRange: "2–8 weeks for infrastructure modernization & CI/CD",
     startingTeam: "1–2 Senior DevOps / Cloud Architects + Security QA",
     idealFor: [
@@ -575,8 +575,8 @@ export const serviceDetails: ServiceDetail[] = [
     h1: "UI/UX Design Services — B2B Product Interfaces That Convert & Scale",
     eyebrow: "Service 09 — UI/UX Design",
     answerFirst:
-      "Our product designers craft clear, conversion-focused interfaces, interactive Figma prototypes, and scalable component systems for SaaS platforms, ERPs, AI copilots, and mobile apps. UI/UX sprints run 2–6 weeks starting from [NEED: Minimum Budget].",
-    costRange: "[NEED: e.g. $4k–$25k USD standalone UX sprint]",
+      "Our product designers craft clear, conversion-focused interfaces, interactive Figma prototypes, and scalable component systems for SaaS platforms, ERPs, AI copilots, and mobile apps in 2–6 week sprints.",
+    costRange: "Standalone 2–6 week UX sprint or embedded pod designer",
     timelineRange: "2–6 weeks for UX audit, flows & Figma design system",
     startingTeam: "1 Lead Product Designer, 1 UI Systems Designer + Technical PM review",
     idealFor: [
@@ -630,7 +630,7 @@ export const serviceDetails: ServiceDetail[] = [
       },
       {
         question: "How fast can a UX sprint start?",
-        answer: "Typically within [NEED: 3–5 business days] of discovery alignment.",
+        answer: "Discovery kicks off promptly once UX scope and user flows are confirmed.",
       },
     ],
   },
@@ -642,8 +642,8 @@ export const serviceDetails: ServiceDetail[] = [
     h1: "QA & Software Testing — Ship Faster Without Production Regressions",
     eyebrow: "Service 10 — QA & Testing",
     answerFirst:
-      "Protect revenue and brand trust with dedicated manual + automated QA engineers embedded in your release cycle. We build Playwright/Cypress E2E suites, API contract tests, and performance checks starting from [NEED: Minimum Budget / Hourly Rate].",
-    costRange: "[NEED: e.g. Dedicated QA pods or fixed automation setup]",
+      "Protect revenue and brand trust with dedicated manual + automated QA engineers embedded in your release cycle — building Playwright/Cypress E2E suites, API contract tests, and performance checks.",
+    costRange: "Dedicated QA pod or fixed automation framework setup",
     timelineRange: "2–4 weeks to establish automated critical-path coverage",
     startingTeam: "1 QA Automation Lead + 1–2 QA Engineers",
     idealFor: [
@@ -704,8 +704,8 @@ export const serviceDetails: ServiceDetail[] = [
     h1: "Maintenance & Support — Reliable SLA Engineering for Live Applications",
     eyebrow: "Service 11 — Maintenance & SLA Support",
     answerFirst:
-      "Take over aging codebases, keep dependencies patched, monitor production uptime, and ship ongoing feature enhancements under predictable monthly retainers from our 80-person engineering team. Onboard existing apps in [NEED: 1–2 weeks].",
-    costRange: "[NEED: e.g. Monthly retainer tiers based on SLA & dev hours]",
+      "Take over aging codebases, keep dependencies patched, monitor production uptime, and ship ongoing feature enhancements under predictable monthly retainers from our 80-person engineering team.",
+    costRange: "Predictable monthly SLA engineering retainer tiers",
     timelineRange: "1–2 weeks structured codebase takeover & audit",
     startingTeam: "Allocated Support Lead + On-call DevOps / Full Stack Engineers",
     idealFor: [
@@ -745,7 +745,7 @@ export const serviceDetails: ServiceDetail[] = [
       },
       {
         question: "What response SLAs do you offer?",
-        answer: "Custom business-hour and P1 critical outage SLAs tuned to your country ([NEED: confirm exact SLA response minutes/hours]).",
+        answer: "Custom business-hour and P1 critical outage SLAs tailored to your regional operating hours.",
       },
       {
         question: "Can retainer hours be used for small new features too?",

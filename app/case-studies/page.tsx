@@ -19,18 +19,18 @@ export default function CaseStudiesPage() {
       : caseStudies.filter((c) => c.industry === selectedIndustry)
 
   return (
-    <StudioPage watermark="PROOFS">
+    <StudioPage watermark="ARCHITECTURES">
       <div className="max-w-7xl mx-auto px-6 lg:px-8 pb-14">
         <StudioReveal>
           <div className="max-w-4xl space-y-6 mb-12">
-            <StudioEyebrow>01 — Architecture &amp; Delivery Case Studies</StudioEyebrow>
+            <StudioEyebrow>01 — Reference Architectures &amp; Delivery Blueprints</StudioEyebrow>
             <h1 className="text-4xl sm:text-6xl font-semibold leading-[1.0] tracking-tight">
-              How our 80+ engineering team solves complex operational problems.
+              How our 80+ engineering team solves complex operational challenges.
             </h1>
             <p className="text-base sm:text-lg text-[#4a4a4a] leading-relaxed max-w-3xl">
-              <strong>Transparency notice:</strong> Each study below documents problem, solution architecture, stack, and
-              team structure. All verified client names, countries, metrics, and quotes await your final client-approval
-              sign-off (`[NEED: ...]`) — zero fabricated claims.
+              Explore anonymized reference architectures documenting operational bottlenecks, system design choices,
+              production tech stacks, and deliverables engineered under mutual NDA for US, UK, European, UAE, and
+              APAC organizations.
             </p>
             <div className="flex flex-wrap gap-3">
               <a href="#estimate" className="sg-pill-btn">

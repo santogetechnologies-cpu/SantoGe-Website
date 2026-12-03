@@ -86,8 +86,8 @@ export default function CostEstimatorPage() {
             </h1>
             <p className="text-base sm:text-lg text-[#4a4a4a] leading-relaxed max-w-3xl">
               <strong>Answer-first summary:</strong> UK-registered SantoGe delivers from our 80+ engineer India
-              delivery centre. Configure your scope below for an indicative range, then request an exact architecture PDF
-              signed under NDA (`[NEED: confirm final rate bands]`).
+              delivery centre. Configure your scope below for an indicative budget range, then request an itemized
+              architecture breakdown under NDA.
             </p>
           </div>
         </StudioReveal>
@@ -200,8 +200,7 @@ export default function CostEstimatorPage() {
                 <span className="text-xs text-[#6b6b6b] block">Estimated Investment Band</span>
                 <div className="text-3xl sm:text-4xl font-semibold text-[#111111] mt-1">{calculation.rangeLabel}</div>
                 <span className="text-xs text-[#6b6b6b] mt-1 block">
-                  Estimated Delivery: <strong className="text-[#e01e1e]">{calculation.timelineLabel}</strong> · [NEED:
-                  confirm your exact rate card]
+                  Estimated Delivery: <strong className="text-[#e01e1e]">{calculation.timelineLabel}</strong> · Scoped to exact APIs &amp; workflows
                 </span>
               </div>
 

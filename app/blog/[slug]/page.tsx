@@ -144,19 +144,27 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
                 }
 
                 const isHeading =
-                  /^[A-Z][A-Za-z0-9\s:&'/-]*$/.test(trimmed) && trimmed.length < 110 && !trimmed.includes(".")
+                  trimmed.length < 115 &&
+                  !trimmed.includes("\n") &&
+                  !trimmed.endsWith(".") &&
+                  !/^\d+\./.test(trimmed) &&
+                  /^[A-Z0-9][A-Za-z0-9\s:&'(),—/-]+$/.test(trimmed)
 
                 if (isHeading) {
                   return <h2 className="text-2xl font-semibold pt-4 pb-1 text-[#111111]">{trimmed}</h2>
                 }
 
                 if (/^\d+\./.test(trimmed)) {
+                  const [firstLine, ...rest] = trimmed.split("\n")
                   return (
-                    <div className="text-[#3a3a3a] leading-relaxed pl-4 border-l-2 border-[#e01e1e]/40">{trimmed}</div>
+                    <div className="text-[#3a3a3a] leading-relaxed pl-4 border-l-2 border-[#e01e1e]/40 space-y-1">
+                      <h3 className="text-base font-semibold text-[#111111]">{firstLine}</h3>
+                      {rest.length > 0 && <p>{rest.join(" ")}</p>}
+                    </div>
                   )
                 }
 
-                return <p className="text-[#3a3a3a] leading-relaxed">{trimmed}</p>
+                return <p className="text-[#3a3a3a] leading-relaxed whitespace-pre-line">{trimmed}</p>
               })()
 
               return (

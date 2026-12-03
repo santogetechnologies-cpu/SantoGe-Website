@@ -181,7 +181,7 @@ export default function RoiCalculatorPage() {
                   {fmt(calc.combinedAnnualImpact)} / yr
                 </div>
                 <p className="text-xs text-white/75 mt-1">
-                  Indicative scenario based on your inputs vs {fmt(calc.onshoreAnnual)}/yr onshore baseline. [NEED: confirm exact Santos/SantoGe rates via proposal]
+                  Indicative scenario based on your inputs vs {fmt(calc.onshoreAnnual)}/yr onshore baseline. Request a tailored proposal below for exact team pricing.
                 </p>
               </div>
             </div>

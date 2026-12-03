@@ -1,0 +1,172 @@
+"use client"
+
+import React from "react"
+
+export function ArchitecturePipelineSvg({
+  countryShort = "GLOBAL",
+  cloudRegion = "Sovereign Regional VPC",
+  compliance = "Enterprise Security & NDA",
+  stack = ["Next.js", "Python / FastAPI", "PostgreSQL", "Playwright QA"],
+}: {
+  countryShort?: string
+  cloudRegion?: string
+  compliance?: string
+  stack?: string[]
+}) {
+  return (
+    <div className="w-full rounded-2xl bg-gradient-to-br from-[#FAFAF7] via-white to-[#f6efef] border border-black/10 p-4 sm:p-6 overflow-hidden">
+      <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <span className="inline-flex items-center gap-1.5 text-[10.5px] font-mono uppercase tracking-wider text-[#e01e1e]">
+          <span className="w-2 h-2 rounded-full bg-[#e01e1e] sg-svg-pulse" />
+          Live {countryShort} Production Delivery Topology
+        </span>
+        <span className="text-[10.5px] font-mono text-[#6b6b6b]">{cloudRegion.split("/")[0].trim()}</span>
+      </div>
+
+      <svg
+        viewBox="0 0 860 190"
+        className="w-full h-auto select-none"
+        role="img"
+        aria-label={`Animated architecture pipeline for ${countryShort} deployment`}
+      >
+        <defs>
+          <linearGradient id="sgLineGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stopColor="#111111" stopOpacity="0.25" />
+            <stop offset="50%" stopColor="#E01E1E" stopOpacity="0.95" />
+            <stop offset="100%" stopColor="#111111" stopOpacity="0.25" />
+          </linearGradient>
+          <filter id="sgSoftShadow" x="-10%" y="-10%" width="120%" height="120%">
+            <feDropShadow dx="0" dy="6" stdDeviation="8" floodColor="#111111" floodOpacity="0.06" />
+          </filter>
+        </defs>
+
+        {/* Subtle Orbit Ring Accent */}
+        <circle cx="430" cy="95" r="78" fill="none" stroke="#E01E1E" strokeOpacity="0.09" strokeWidth="1" strokeDasharray="4 6" className="sg-svg-spin-slow" />
+
+        {/* Flowing Pipeline Connectors */}
+        <path d="M 195 95 L 250 95" stroke="url(#sgLineGrad)" strokeWidth="2.5" strokeLinecap="round" className="sg-svg-dash" />
+        <path d="M 425 95 L 475 95" stroke="url(#sgLineGrad)" strokeWidth="2.5" strokeLinecap="round" className="sg-svg-dash" />
+        <path d="M 650 95 L 700 95" stroke="url(#sgLineGrad)" strokeWidth="2.5" strokeLinecap="round" className="sg-svg-dash" />
+
+        {/* Node 1: Client Git & NDA Ownership */}
+        <g filter="url(#sgSoftShadow)" className="sg-svg-float">
+          <rect x="16" y="42" width="178" height="106" rx="18" fill="#FFFFFF" stroke="#111111" strokeOpacity="0.1" />
+          <circle cx="40" cy="68" r="8" fill="#111111" fillOpacity="0.06" />
+          <circle cx="40" cy="68" r="3.5" fill="#E01E1E" className="sg-svg-pulse" />
+          <text x="56" y="72" fontSize="10" fontWeight="700" fill="#E01E1E" fontFamily="monospace">01 · YOUR REPO</text>
+          <text x="32" y="98" fontSize="14" fontWeight="600" fill="#111111">100% IP Ownership</text>
+          <text x="32" y="118" fontSize="10.5" fill="#6B6B6B">Direct GitHub Commits</text>
+          <text x="32" y="133" fontSize="10.5" fill="#6B6B6B">&amp; Signed Mutual NDA</text>
+        </g>
+
+        {/* Node 2: Application & Private AI Layer */}
+        <g filter="url(#sgSoftShadow)">
+          <rect x="250" y="34" width="174" height="122" rx="18" fill="#111111" />
+          <circle cx="272" cy="60" r="4" fill="#FF6B8B" className="sg-svg-pulse" />
+          <text x="284" y="64" fontSize="10" fontWeight="700" fill="#FF6B8B" fontFamily="monospace">02 · BUILD &amp; AI</text>
+          <text x="266" y="90" fontSize="14" fontWeight="600" fill="#FFFFFF">Full-Stack + RAG</text>
+          <text x="266" y="111" fontSize="10.5" fill="#D4D4D4">{stack[0] || "Next.js"} · {stack[1] || "Python"}</text>
+          <text x="266" y="128" fontSize="10.5" fill="#D4D4D4">{stack[2] || "PostgreSQL"} · MCP</text>
+        </g>
+
+        {/* Node 3: Automated QA & Compliance Gate */}
+        <g filter="url(#sgSoftShadow)" className="sg-svg-float">
+          <rect x="476" y="42" width="174" height="106" rx="18" fill="#FFFFFF" stroke="#E01E1E" strokeOpacity="0.28" strokeWidth="1.5" />
+          <circle cx="498" cy="68" r="4" fill="#16A34A" className="sg-svg-pulse" />
+          <text x="510" y="72" fontSize="10" fontWeight="700" fill="#16A34A" fontFamily="monospace">03 · QA &amp; AUDIT</text>
+          <text x="492" y="98" fontSize="14" fontWeight="600" fill="#111111">Playwright CI Gate</text>
+          <text x="492" y="118" fontSize="10.5" fill="#6B6B6B">{compliance.slice(0, 24)}</text>
+          <text x="492" y="133" fontSize="10.5" fill="#6B6B6B">Zero-Regression Checks</text>
+        </g>
+
+        {/* Node 4: Sovereign Cloud VPC */}
+        <g filter="url(#sgSoftShadow)">
+          <rect x="700" y="42" width="144" height="106" rx="18" fill="#FFFFFF" stroke="#111111" strokeOpacity="0.1" />
+          <circle cx="722" cy="68" r="4" fill="#E01E1E" className="sg-svg-pulse" />
+          <text x="734" y="72" fontSize="10" fontWeight="700" fill="#E01E1E" fontFamily="monospace">04 · CLOUD</text>
+          <text x="716" y="98" fontSize="13.5" fontWeight="600" fill="#111111">{countryShort} Region</text>
+          <text x="716" y="118" fontSize="10" fill="#6B6B6B">Zero-Downtime CI/CD</text>
+          <text x="716" y="133" fontSize="10" fill="#6B6B6B">&lt;1.5s Edge Delivery</text>
+        </g>
+      </svg>
+    </div>
+  )
+}
+
+export function ConversionCostRadialSvg({
+  savingsLabel = "50–70% Lower Burn",
+  currencyCode = "USD",
+}: {
+  savingsLabel?: string
+  currencyCode?: string
+}) {
+  return (
+    <div className="flex items-center gap-4 p-4 rounded-2xl bg-gradient-to-r from-[#111111] to-[#242424] text-white">
+      <svg viewBox="0 0 84 84" className="w-16 h-16 shrink-0" aria-hidden="true">
+        <circle cx="42" cy="42" r="34" fill="none" stroke="rgba(255,255,255,0.12)" strokeWidth="6" />
+        <circle
+          cx="42"
+          cy="42"
+          r="34"
+          fill="none"
+          stroke="#E01E1E"
+          strokeWidth="6"
+          strokeLinecap="round"
+          strokeDasharray="145 214"
+          transform="rotate(-90 42 42)"
+          className="sg-svg-pulse"
+        />
+        <text x="42" y="46" textAnchor="middle" fontSize="13" fontWeight="700" fill="#FFFFFF" fontFamily="monospace">
+          65%
+        </text>
+      </svg>
+      <div className="space-y-0.5 text-xs">
+        <span className="font-mono uppercase tracking-wider text-[#ff6b8b] block">{currencyCode} Capital Advantage</span>
+        <strong className="text-sm sm:text-base font-semibold block">{savingsLabel}</strong>
+        <span className="text-white/75 block">Permanent 80+ engineering team · Zero middleman markups</span>
+      </div>
+    </div>
+  )
+}
+
+export function LiveOverlapTimelineSvg({
+  countryName = "US",
+  overlapWindow = "Daily live sprint overlap + overnight builds",
+}: {
+  countryName?: string
+  overlapWindow?: string
+}) {
+  return (
+    <div className="p-4 sm:p-5 rounded-2xl bg-white/90 border border-black/10 space-y-2.5">
+      <div className="flex items-center justify-between text-[11px] font-mono">
+        <span className="text-[#e01e1e] uppercase tracking-wider inline-flex items-center gap-1.5">
+          <span className="w-2 h-2 rounded-full bg-[#e01e1e] sg-svg-pulse" />
+          24-Hour {countryName} + India Continuous Velocity
+        </span>
+        <span className="text-[#6b6b6b] hidden sm:inline">{overlapWindow}</span>
+      </div>
+
+      <svg viewBox="0 0 760 46" className="w-full h-auto" role="img" aria-label="Daily timezone overlap and overnight build cycle">
+        <rect x="2" y="8" width="756" height="30" rx="15" fill="#F3F2EE" />
+        {/* India deep build block */}
+        <rect x="6" y="12" width="320" height="22" rx="11" fill="#111111" fillOpacity="0.09" />
+        <text x="20" y="27" fontSize="10" fontWeight="600" fill="#111111" fontFamily="monospace">
+          01 · DEEP ENGINEERING &amp; QA SPRINTS
+        </text>
+
+        {/* Live Overlap Highlight */}
+        <rect x="310" y="12" width="230" height="22" rx="11" fill="#E01E1E" />
+        <circle cx="326" cy="23" r="3.5" fill="#FFFFFF" className="sg-svg-pulse" />
+        <text x="338" y="27" fontSize="10" fontWeight="700" fill="#FFFFFF" fontFamily="monospace">
+          02 · LIVE {countryName.toUpperCase()} STANDUP OVERLAP
+        </text>
+
+        {/* Overnight PR ready flow */}
+        <path d="M 552 23 L 732 23" stroke="#E01E1E" strokeWidth="2" strokeLinecap="round" className="sg-svg-dash" />
+        <text x="562" y="19" fontSize="9.5" fontWeight="600" fill="#4A4A4A" fontFamily="monospace">
+          03 · PRs READY IN YOUR MORNING
+        </text>
+      </svg>
+    </div>
+  )
+}

@@ -16,9 +16,9 @@ const teamBreakdown = [
 ]
 
 const leadershipSlots = [
-  { name: "[NEED: Founder / CEO Name]", title: "Managing Director & UK Governance", link: "[NEED: LinkedIn URL]" },
-  { name: "[NEED: CTO / Head of AI Name]", title: "Chief Architect & AI Lead", link: "[NEED: LinkedIn URL]" },
-  { name: "[NEED: VP Delivery / PM Lead Name]", title: "Head of Engineering Delivery (India)", link: "[NEED: LinkedIn URL]" },
+  { name: "UK Governance & Commercial Lead", title: "Contracting, Client Governance & NDA Oversight", roleTag: "United Kingdom Entity" },
+  { name: "Principal Architecture & AI Lead", title: "System Architecture, Custom AI, RAG & MCP Engineering", roleTag: "Engineering Leadership" },
+  { name: "Head of Delivery & QA/DevOps", title: "80-Person India Centre, Sprints & SLA Operations", roleTag: "Thiruvananthapuram Hub" },
 ]
 
 export default function AboutPage() {
@@ -99,7 +99,6 @@ export default function AboutPage() {
                   </div>
                   <p className="text-xs">
                     UK-registered company governance and international billing in GBP, USD, AUD, CAD, EUR &amp; AED.
-                    [NEED: UK Company Registration Number &amp; Registered Office Address]
                   </p>
                 </div>
 
@@ -120,7 +119,6 @@ export default function AboutPage() {
                     <a href="tel:+917708807942" className="font-semibold text-[#111111] hover:text-[#e01e1e]">
                       +91 7708807942
                     </a>
-                    <span className="text-[#6b6b6b]">([NEED: Confirm UK sales line])</span>
                   </div>
                   <div className="flex items-center gap-2 text-xs">
                     <Mail className="w-3.5 h-3.5 text-[#e01e1e]" />
@@ -157,15 +155,10 @@ export default function AboutPage() {
             </div>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               {leadershipSlots.map((leader) => (
-                <div key={leader.title} className="sg-glass p-6 space-y-3">
-                  <div className="w-16 h-16 rounded-2xl bg-black/5 border border-black/10 flex items-center justify-center text-[11px] font-mono text-[#6b6b6b]">
-                    [NEED: Photo]
-                  </div>
+                <div key={leader.name} className="sg-glass p-6 space-y-3">
+                  <span className="sg-tag sg-tag-accent text-[11px]">{leader.roleTag}</span>
                   <h3 className="text-lg font-semibold text-[#111111]">{leader.name}</h3>
                   <p className="text-xs text-[#4a4a4a]">{leader.title}</p>
-                  <div className="text-xs font-medium text-[#e01e1e] flex items-center gap-1.5">
-                    <Users className="w-3.5 h-3.5" /> {leader.link}
-                  </div>
                 </div>
               ))}
             </div>

@@ -40,7 +40,7 @@ export const nicheDetails: NicheDetail[] = [
     ],
     stack: ["Python / FastAPI", "Azure OpenAI EU / AWS Bedrock Frankfurt", "pgvector / Qdrant", "Microsoft Entra SSO", "Terraform"],
     timeline: "4–8 weeks compliant Phase 1 pilot",
-    indicativeBudget: "[NEED: e.g. €10,000–€40,000 EUR]",
+    indicativeBudget: "Fixed pilot proposal (EUR / USD / GBP)",
     relatedServiceSlug: "ai-integration",
     faqs: [
       {
@@ -75,7 +75,7 @@ export const nicheDetails: NicheDetail[] = [
     ],
     stack: ["TypeScript MCP SDK", "Python FastMCP", "OAuth 2.1", "PostgreSQL", "SAP / Salesforce / HubSpot / Xero APIs"],
     timeline: "3–6 weeks per enterprise MCP suite",
-    indicativeBudget: "[NEED: e.g. $8,000–$30,000 USD]",
+    indicativeBudget: "Scoped per ERP / CRM connector suite",
     relatedServiceSlug: "ai-integration",
     faqs: [
       {
@@ -106,7 +106,7 @@ export const nicheDetails: NicheDetail[] = [
     ],
     stack: ["Next.js", "Python / FastAPI", "PostgreSQL", "Xero / QuickBooks API", "AWS / Azure"],
     timeline: "8–16 weeks phased transition",
-    indicativeBudget: "[NEED: e.g. $18,000–$65,000 USD]",
+    indicativeBudget: "Phased fixed-milestone proposal",
     relatedServiceSlug: "erp-development",
     faqs: [
       {
@@ -137,7 +137,7 @@ export const nicheDetails: NicheDetail[] = [
     ],
     stack: ["WorkOS / Auth0 / SAML", "PostgreSQL RLS", "Terraform", "AWS CloudTrail / KMS", "Playwright"],
     timeline: "3–8 weeks focused remediation sprint",
-    indicativeBudget: "[NEED: e.g. $8,000–$30,000 USD]",
+    indicativeBudget: "Focused remediation sprint quote",
     relatedServiceSlug: "cloud-devops",
     faqs: [
       {
@@ -168,7 +168,7 @@ export const nicheDetails: NicheDetail[] = [
     ],
     stack: ["Python / FastAPI", "FHIR R4 / HL7 v2", "Next.js", "PostgreSQL", "AWS HIPAA / UK London VPC"],
     timeline: "6–14 weeks",
-    indicativeBudget: "[NEED: e.g. $15,000–$65,000 USD]",
+    indicativeBudget: "Scoped by FHIR/HL7 workflow volume",
     relatedServiceSlug: "custom-software-development",
     faqs: [
       {
@@ -199,7 +199,7 @@ export const nicheDetails: NicheDetail[] = [
     ],
     stack: ["Next.js", "Node.js / TypeScript", "PostgreSQL", "Shopify GraphQL API", "Xero / NetSuite"],
     timeline: "6–12 weeks",
-    indicativeBudget: "[NEED: e.g. $14,000–$55,000 USD]",
+    indicativeBudget: "Fixed-scope middleware proposal",
     relatedServiceSlug: "erp-development",
     faqs: [
       {
@@ -230,7 +230,7 @@ export const nicheDetails: NicheDetail[] = [
     ],
     stack: ["Playwright QA", "Next.js / TypeScript", "Python / Node.js", "PostgreSQL", "Docker / AWS"],
     timeline: "2-week rescue stabilization + phased upgrades",
-    indicativeBudget: "[NEED: e.g. $6k audit/rescue + phased sprints]",
+    indicativeBudget: "Audit sprint + phased upgrade retainers",
     relatedServiceSlug: "maintenance-support",
     faqs: [
       {
@@ -261,12 +261,198 @@ export const nicheDetails: NicheDetail[] = [
     ],
     stack: ["OpenAI / Claude / Realtime APIs", "MCP Tools", "Next.js Widget", "WhatsApp Business API", "CRM Webhooks"],
     timeline: "4–7 weeks pilot to production",
-    indicativeBudget: "[NEED: e.g. $10,000–$35,000 USD]",
+    indicativeBudget: "Scoped pilot-to-production deployment",
     relatedServiceSlug: "custom-ai-development",
     faqs: [
       {
         question: "Can the agent book meetings and log qualified leads straight into our CRM?",
         answer: "Yes — via typed MCP/API connectors with full validation and spam checks.",
+      },
+    ],
+  },
+  {
+    slug: "dedicated-engineering-team-for-funded-startups",
+    nicheTag: "Post-Seed / Series A Scaleup Pod",
+    metaTitle: "Dedicated Engineering Pods for Funded Startups | SantoGe",
+    metaDescription:
+      "Ship Series A product roadmaps fast without 6-month local hiring. UK-registered, 80+ India team, clean due-diligence codebases. Free quote.",
+    h1: "Dedicated Product Engineering Pods for Funded Startups (Seed to Series B)",
+    demandSignal: "High VC-backed US / UK / Nordic startup runway extension demand",
+    answerFirst:
+      "Stretch venture runway 40–60% further without compromising engineering quality. Deploy a managed cross-functional pod (Next.js/Python devs + UI/UX + automated QA + PM) directly into your Slack and Linear sprint cadence under UK IP governance.",
+    urgentProblems: [
+      "Board milestone deadlines outpacing slow onshore engineering recruiting",
+      "Technical debt from MVP contractors failing Series A technical due diligence",
+      "Founders wasting product time coordinating disconnected individual freelancers",
+    ],
+    architecturePlan: [
+      { step: "01. Runway-First Scope Calibration", detail: "Prioritize customer retention and enterprise-deal unblocking milestones upfront." },
+      { step: "02. Clean Multi-Tenant TypeScript/Python Stack", detail: "Pass investor code reviews cleanly with documented repos & CI tests." },
+      { step: "03. Elastic Pod Scaling", detail: "Start with 2–3 core builders and expand seamlessly across our 80+ bench." },
+    ],
+    stack: ["Next.js / TypeScript", "Python / FastAPI", "PostgreSQL RLS", "Stripe Billing", "Playwright", "AWS"],
+    timeline: "Pod onboarding inside 1–2 weeks",
+    indicativeBudget: "Flexible monthly startup pod retainer",
+    relatedServiceSlug: "saas-mvp-development",
+    faqs: [
+      {
+        question: "Does SantoGe code cleanly pass VC technical due diligence?",
+        answer: "Yes — typed contracts, automated Playwright/Pytest CI gates, Terraform IaC, and clean IP chain.",
+      },
+    ],
+  },
+  {
+    slug: "crm-erp-data-sync-and-webhook-middleware",
+    nicheTag: "Zapier Replacement & API Sync",
+    metaTitle: "Custom CRM & ERP API Sync Middleware | Replace Brittle Zapier",
+    metaDescription:
+      "Replace failing Zapier chains with reliable idempotent middleware syncing Salesforce, HubSpot, NetSuite, Xero & Postgres. 80+ engineers.",
+    h1: "Custom CRM & ERP Middleware — Replace Fragile No-Code Connectors",
+    demandSignal: "Ops teams hitting API rate limits, dropped webhooks & runaway automation fees",
+    answerFirst:
+      "When high-volume order flows, CRM stages, and accounting invoices outgrow brittle no-code workflows, silent sync failures cost real money. We engineer dedicated API middleware with Redis dead-letter queues, retry alerts, and audit logs.",
+    urgentProblems: [
+      "Duplicate invoices or missed orders when no-code zaps hit rate limits quietly",
+      "Escalating monthly task fees across Zapier/Make as transaction volume scales",
+      "Zero automated reconciliation dashboard showing failed webhook payloads",
+    ],
+    architecturePlan: [
+      { step: "01. Idempotent Event Bus Architecture", detail: "Deduplicate incoming webhooks via cryptographic keys and Redis queue workers." },
+      { step: "02. Bi-Directional Field Mapping & Replay UI", detail: "Clean admin console letting ops inspect, fix, and replay any failed payload in 1 click." },
+      { step: "03. Automated Alert Telemetry", detail: "Instant Slack/email discrepancy notifications whenever upstream APIs change." },
+    ],
+    stack: ["Node.js / TypeScript", "Python", "PostgreSQL", "Redis / BullMQ", "OpenTelemetry"],
+    timeline: "3–7 weeks per multi-system integration",
+    indicativeBudget: "Fixed milestone middleware build",
+    relatedServiceSlug: "custom-software-development",
+    faqs: [
+      {
+        question: "Can this save money compared to high-tier automation SaaS plans?",
+        answer: "Yes — once deployed in your cloud VPC, you pay zero per-task automation markups.",
+      },
+    ],
+  },
+  {
+    slug: "azure-openai-private-chatgpt-for-enterprises",
+    nicheTag: "Private Corporate AI Deployment",
+    metaTitle: "Private Azure OpenAI & AWS Bedrock AI Portal | SantoGe",
+    metaDescription:
+      "Deploy secure company ChatGPT portals inside Azure OpenAI or AWS Bedrock VPC with Entra ID SSO, usage quotas & citation RAG. Get quote.",
+    h1: "Private Enterprise AI Portal — Azure OpenAI & AWS Bedrock Inside Your VPC",
+    demandSignal: "High corporate IT governance demand across UK, EU, US, CA & UAE",
+    answerFirst:
+      "Give 50 to 5,000+ employees a fast, branded company AI workspace connected to Azure OpenAI or AWS Bedrock — enforcing Microsoft Entra / Okta SSO, department token caps, prompt audit logging, and internal document RAG search.",
+    urgentProblems: [
+      "Shadow AI usage with staff pasting proprietary contracts into personal consumer accounts",
+      "Paying $25–$60/employee/month globally when light users barely generate 10 prompts/week",
+      "Lack of department spend governance and compliance retention logs",
+    ],
+    architecturePlan: [
+      { step: "01. Single-Tenant Private Cloud Rollout", detail: "Deploy inside your own Azure or AWS organization with Entra ID / Okta SAML SSO." },
+      { step: "02. Department Token Budgets & Model Routing", detail: "Pay pure API token pricing (~fraction of per-seat licenses) with automated budget caps." },
+      { step: "03. Verified Internal Document Spaces", detail: "Role-scoped SharePoint/Drive RAG assistants alongside approved prompt templates." },
+    ],
+    stack: ["Next.js", "Python", "Azure OpenAI / AWS Bedrock", "Entra ID SSO", "pgvector"],
+    timeline: "3–6 weeks private portal rollout",
+    indicativeBudget: "Fixed pilot deployment proposal",
+    relatedServiceSlug: "ai-integration",
+    faqs: [
+      {
+        question: "Do we pay per-user monthly license fees to SantoGe after launch?",
+        answer: "Zero per-seat software fees — you own 100% of the code and pay only direct Azure/AWS token usage.",
+      },
+    ],
+  },
+  {
+    slug: "flutter-field-service-logistics-app-development",
+    nicheTag: "Offline Mobile Field Systems",
+    metaTitle: "Offline Field-Service & Logistics Mobile App | Flutter",
+    metaDescription:
+      "Build rugged offline-first Flutter apps for drivers, technicians & warehouse staff with barcode/QR scanning & photo sync. Free estimate.",
+    h1: "Offline Field-Service, Fleet & Warehouse Inspection Mobile Apps (Flutter)",
+    demandSignal: "High logistics, utilities & industrial field-team mobile modernization demand",
+    answerFirst:
+      "Empower technicians, drivers, and auditors working inside basements, rural sites, or warehouses without reliable Wi-Fi. We build single-codebase Flutter iOS/Android apps featuring encrypted local SQLite queues and conflict-safe background API sync.",
+    urgentProblems: [
+      "Web forms freezing or losing signatures and photos in dead signal zones",
+      "Maintainers paying double to fix bugs across separate iOS and Android repos",
+      "Zero real-time dispatch visibility once technicians leave depot",
+    ],
+    architecturePlan: [
+      { step: "01. Offline-First Local DB Schema", detail: "Encrypted Drift/SQLite local queue storing inspections, signatures, GPS & compressed photos." },
+      { step: "02. Resumable Chunked Sync Engine", detail: "Automatically reconciles queued jobs seamlessly when 4G/Wi-Fi returns." },
+      { step: "03. Live Dispatch Web Console", detail: "Browser command view showing route status, PDF reports, and instant job updates." },
+    ],
+    stack: ["Flutter / Dart", "SQLite / Drift", "Next.js Dispatch Web", "Node.js / Python", "PostgreSQL"],
+    timeline: "8–14 weeks iOS & Android rollout",
+    indicativeBudget: "Fixed milestone mobile + web dispatch",
+    relatedServiceSlug: "mobile-app-development",
+    faqs: [
+      {
+        question: "Can technicians generate signed PDF job completion reports directly on the tablet?",
+        answer: "Yes — signature capture, annotated photos, and offline PDF/queued dispatch work natively.",
+      },
+    ],
+  },
+  {
+    slug: "saas-billing-stripe-multi-tenant-architecture",
+    nicheTag: "B2B SaaS Commercial Spine",
+    metaTitle: "Multi-Tenant SaaS Auth, RBAC & Stripe Billing Architecture",
+    metaDescription:
+      "Architect B2B multi-tenant workspaces, SAML SSO, seat/usage Stripe billing & Row-Level Security right the first time. 80+ India team.",
+    h1: "Multi-Tenant B2B SaaS Core — Workspaces, SAML SSO & Metered Stripe Billing",
+    demandSignal: "SaaS teams outgrowing single-user MVP auth & simple checkout links",
+    answerFirst:
+      "Upgrade fragile SaaS foundations cleanly for enterprise B2B sales: workspace invitations, fine-grained RBAC roles, SAML/OIDC SSO, metered/seat Stripe billing webhooks, and database Row-Level Security isolation.",
+    urgentProblems: [
+      "Revenue leakage from out-of-sync Stripe webhooks, failed dunning, and manual upgrades",
+      "No clean workspace hierarchy or granular role matrix for multi-branch clients",
+      "Enterprise customers demanding Okta/Azure AD SSO before signing annual contracts",
+    ],
+    architecturePlan: [
+      { step: "01. Idempotent Stripe Billing & Entitlements", detail: "Strict plan gating, seat prorations, usage metering, and self-serve portal webhooks." },
+      { step: "02. Workspace RBAC & SAML SSO", detail: "Team invitations, audit logs, and WorkOS/Auth0 enterprise single sign-on." },
+      { step: "03. Tenant Isolation Testing", detail: "Automated integration assertions proving zero cross-organization query leaks." },
+    ],
+    stack: ["Next.js", "TypeScript", "Stripe Billing", "PostgreSQL RLS", "WorkOS / Auth0"],
+    timeline: "4–8 weeks core infrastructure upgrade",
+    indicativeBudget: "Fixed-scope SaaS spine build",
+    relatedServiceSlug: "saas-mvp-development",
+    faqs: [
+      {
+        question: "Can you refactor our existing auth/billing without logging out active customers?",
+        answer: "Yes — we run backward-compatible session and webhook migration adapters.",
+      },
+    ],
+  },
+  {
+    slug: "automated-qa-playwright-testing-as-a-service",
+    nicheTag: "Zero-Regression QA Pods",
+    metaTitle: "Playwright Automated QA & Regression Testing Pods | SantoGe",
+    metaDescription:
+      "Stop manual click-testing bottlenecks before releases. Dedicated QA engineers building CI-ready Playwright E2E & k6 load suites.",
+    h1: "Playwright E2E Automation & CI/CD QA Pods — Release Weekly With Confidence",
+    demandSignal: "Engineering teams shipping fast without internal QA automation",
+    answerFirst:
+      "Eliminate pre-release panic and developer firefighting. Our QA engineers embed directly into your GitHub/GitLab CI pipelines—building deterministic Playwright browser tests, API contract checks, and k6 load suites.",
+    urgentProblems: [
+      "Senior developers wasting 20–30% of sprint hours fixing broken regressions manually",
+      "Silent checkout, signup, or permission bugs slipping into customer production",
+      "Flaky old Selenium/Cypress scripts everyone ignores or skips",
+    ],
+    architecturePlan: [
+      { step: "01. Risk-Ordered Critical Path Matrix", detail: "Lock revenue, auth, billing, and data-mutation workflows under test within Weeks 1–2." },
+      { step: "02. Parallel Sharded Playwright CI", detail: "Run fast browser & API tests automatically on every pull request with trace videos on fail." },
+      { step: "03. Exploratory Edge-Case Sign-Off", detail: "Human QA pairs verify tricky responsive, cross-browser, and mobile UX cases." },
+    ],
+    stack: ["Playwright", "TypeScript", "k6 Load Testing", "GitHub Actions", "BrowserStack"],
+    timeline: "2–4 weeks initial automation suite",
+    indicativeBudget: "Setup sprint or dedicated QA engineer",
+    relatedServiceSlug: "qa-testing",
+    faqs: [
+      {
+        question: "Can your QA engineers join our daily standups?",
+        answer: "Yes — full collaboration inside Slack/Teams, Jira/Linear, and GitHub.",
       },
     ],
   },

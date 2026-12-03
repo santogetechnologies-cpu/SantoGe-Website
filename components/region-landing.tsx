@@ -1,39 +1,50 @@
 "use client"
 
+import type React from "react"
 import Link from "next/link"
 import { ArrowRight, CheckCircle2 } from "lucide-react"
 import { StudioEyebrow, StudioPage, StudioReveal } from "@/components/studio-shell"
 import TrustStrip from "@/components/trust-strip"
 import MultiStepEnquiryForm from "@/components/multi-step-enquiry-form"
 import FaqSection from "@/components/faq-section"
+import { ArchitecturePipelineSvg } from "@/components/animated-visuals"
 import type { CountryProfile } from "@/lib/countries-data"
 
-export default function RegionLanding({ region }: { region: CountryProfile }) {
+export default function RegionLanding({
+  region,
+  extraContent,
+}: {
+  region: CountryProfile
+  extraContent?: React.ReactNode
+}) {
   return (
     <StudioPage watermark={region.code.toUpperCase()}>
       <div className="max-w-7xl mx-auto px-6 lg:px-8 pb-14">
         <StudioReveal>
-          <div className="max-w-4xl space-y-6 mb-12">
-            <StudioEyebrow>
-              {region.countryName} Delivery · Billing in {region.currency}
-            </StudioEyebrow>
-            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-semibold leading-[1.03] tracking-tight">
-              {region.h1}
-            </h1>
-            <div className="p-6 rounded-2xl bg-white border border-black/10 text-sm sm:text-base text-[#3a3a3a] leading-relaxed">
-              <strong className="text-[#111111] block mb-1">Answer-First Regional Summary</strong>
-              {region.answerFirst}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start mb-12">
+            <div className="lg:col-span-7 space-y-6">
+              <StudioEyebrow>
+                {region.countryName} Delivery · Billing in {region.currency}
+              </StudioEyebrow>
+              <h1 className="text-3xl sm:text-5xl font-semibold leading-[1.03] tracking-tight">
+                {region.h1}
+              </h1>
+              <div className="p-5 sm:p-6 rounded-2xl bg-white border border-black/10 text-sm sm:text-base text-[#3a3a3a] leading-relaxed">
+                <strong className="text-[#111111] block mb-1">Answer-First Regional Summary</strong>
+                {region.answerFirst}
+              </div>
+              <div className="flex flex-wrap gap-3">
+                <Link href="/cost-estimator" className="sg-pill-btn">
+                  Open Cost Estimator <ArrowRight className="w-4 h-4" />
+                </Link>
+                <Link href="/hire-developers" className="sg-pill-btn-outline">
+                  Hire Dedicated Engineers
+                </Link>
+              </div>
             </div>
-            <div className="flex flex-wrap gap-3">
-              <a href="#estimate" className="sg-pill-btn">
-                Get Estimate in {region.currency} <ArrowRight className="w-4 h-4" />
-              </a>
-              <Link href="/cost-estimator" className="sg-pill-btn-outline">
-                Open Cost Estimator
-              </Link>
-              <Link href="/hire-developers" className="sg-pill-btn-outline">
-                Hire Dedicated Engineers
-              </Link>
+
+            <div className="lg:col-span-5">
+              <MultiStepEnquiryForm compact sourceLabel={`hero_region_${region.code}`} />
             </div>
           </div>
         </StudioReveal>
@@ -55,8 +66,12 @@ export default function RegionLanding({ region }: { region: CountryProfile }) {
 
         <TrustStrip />
 
+        <div className="mb-14">
+          <ArchitecturePipelineSvg countryShort={region.code.toUpperCase()} cloudRegion={`${region.countryName} Cloud VPC`} compliance={region.complianceFocus[0] || "Mutual NDA"} />
+        </div>
+
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-16">
-          <div className="lg:col-span-7 sg-glass p-8 space-y-5">
+          <div className="lg:col-span-7 sg-glass sg-glass-hover p-8 space-y-5">
             <StudioEyebrow>02 — Built For {region.countryName} Buyers</StudioEyebrow>
             <h2 className="text-2xl font-semibold">Why {region.countryName} teams work with SantoGe</h2>
             <div className="space-y-4">
@@ -69,7 +84,7 @@ export default function RegionLanding({ region }: { region: CountryProfile }) {
             </div>
           </div>
 
-          <div className="lg:col-span-5 sg-glass p-8 space-y-5">
+          <div className="lg:col-span-5 sg-glass sg-glass-hover p-8 space-y-5">
             <StudioEyebrow>03 — Regional Budgets &amp; Compliance</StudioEyebrow>
             <h2 className="text-2xl font-semibold">Indicative {region.currency} ranges</h2>
             <div className="space-y-3">
@@ -91,7 +106,33 @@ export default function RegionLanding({ region }: { region: CountryProfile }) {
           </div>
         </div>
 
+        {extraContent && <div className="mb-16 space-y-12">{extraContent}</div>}
+
         <FaqSection eyebrow="04 — Local FAQs" heading={`${region.countryName} Engagement Questions`} items={region.faqs} />
+
+        {/* Cross-Region & CET Corridor Switcher */}
+        <div className="sg-glass p-6 mb-14 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <span className="sg-mono text-[#e01e1e]">Regional &amp; CET Corridors</span>
+          <div className="flex flex-wrap gap-2">
+            {[
+              { code: "uk", label: "UK (GBP)", href: "/uk" },
+              { code: "us", label: "USA (USD)", href: "/us" },
+              { code: "eu-dach", label: "DACH (CET)", href: "/eu-dach" },
+              { code: "eu-nordics", label: "Nordics (CET)", href: "/eu-nordics" },
+              { code: "eu-benelux", label: "Benelux (CET)", href: "/eu-benelux" },
+              { code: "uae", label: "UAE (AED)", href: "/ae" },
+              { code: "au", label: "Australia (AUD)", href: "/au" },
+              { code: "ca", label: "Canada (CAD)", href: "/ca" },
+              { code: "eu", label: "Europe (EUR)", href: "/eu" },
+            ]
+              .filter((r) => r.code !== region.code)
+              .map((r) => (
+                <Link key={r.code} href={r.href} className="sg-tag text-xs hover:text-[#e01e1e]">
+                  {r.label}
+                </Link>
+              ))}
+          </div>
+        </div>
 
         <MultiStepEnquiryForm sourceLabel={`region_${region.code}`} />
       </div>

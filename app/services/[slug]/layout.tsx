@@ -23,6 +23,11 @@ export async function generateMetadata({ params }: { params: { slug: string } })
       url: canonical,
       type: "website",
     },
+    twitter: {
+      card: "summary_large_image",
+      title: service.metaTitle,
+      description: service.metaDescription,
+    },
   }
 }
 

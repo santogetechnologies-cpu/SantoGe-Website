@@ -32,15 +32,15 @@ export default function ThankYouPage() {
             Thank you, {leadName}. Your {service} brief is with our engineering lead.
           </h1>
           <p className="text-base sm:text-lg text-[#4a4a4a] leading-relaxed">
-            We reply within <strong>[NEED: e.g., 4 business hours / 24 hours]</strong>.{" "}
+            Our Principal Engineering Lead responds promptly on working days.{" "}
             {nda && "A mutual NDA will be prepared alongside your architecture response."}
           </p>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
             <div className="p-4 rounded-2xl bg-black/[0.03] border border-black/10 space-y-1">
               <Clock className="w-4 h-4 text-[#e01e1e]" />
-              <strong className="block text-sm">Fast Response SLA</strong>
-              <span className="text-xs text-[#4a4a4a]">Reply within [NEED: X] hours</span>
+              <strong className="block text-sm">Priority Discovery SLA</strong>
+              <span className="text-xs text-[#4a4a4a]">Prompt engineering follow-up</span>
             </div>
             <div className="p-4 rounded-2xl bg-black/[0.03] border border-black/10 space-y-1">
               <ShieldCheck className="w-4 h-4 text-[#e01e1e]" />

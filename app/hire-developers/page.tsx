@@ -93,7 +93,7 @@ export default function HireDevelopersPage() {
                   <td className="py-3.5 pr-4 font-semibold">Time to Start</td>
                   <td className="py-3.5 pr-4">2–5 months recruiting</td>
                   <td className="py-3.5 pr-4">1–2 weeks vetting risk</td>
-                  <td className="py-3.5 font-medium">[NEED: 48–72 hrs if confirmed]</td>
+                  <td className="py-3.5 font-medium">Rapid shortlist &amp; direct onboarding</td>
                 </tr>
                 <tr>
                   <td className="py-3.5 pr-4 font-semibold">Total Cost</td>

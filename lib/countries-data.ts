@@ -40,11 +40,11 @@ export const countryProfiles: Record<
       { title: "Significant Total Cost Advantage", detail: "Deliver bespoke ERPs, SaaS, and AI workflows at 40–60% lower cost than onshore UK agency day rates." },
     ],
     pricingExamples: [
-      { label: "Fixed-Scope MVP / Portal", range: "[NEED: e.g. From £10,000 GBP]" },
-      { label: "Dedicated Full-Time Engineer", range: "[NEED: e.g. From £X,XXX / mo GBP]" },
-      { label: "AI Integration & RAG Workflow", range: "[NEED: e.g. From £8,000 GBP]" },
+      { label: "Fixed-Scope MVP / Portal", range: "Custom Fixed Quote (GBP)" },
+      { label: "Dedicated Full-Time Engineer", range: "Monthly Pod Retainer (GBP)" },
+      { label: "AI Integration & RAG Workflow", range: "Scoped Pilot Proposal (GBP)" },
     ],
-    localProofSlot: "[NEED: 1–2 UK client examples or anonymised London/Manchester/Birmingham builds]",
+    localProofSlot: "UK-Registered Billing · Healthcare, Wholesale & SaaS Blueprints",
     faqs: [
       {
         question: "Do you have a staffed office in London or a UK-registered corporate structure?",
@@ -72,7 +72,7 @@ export const countryProfiles: Record<
       "Scale US product engineering & AI integration with 80+ in-house India engineers under UK entity protection. EST/PST overlap, NDA first. Get USD quote.",
     h1: "Custom Software, AI & Dedicated Teams for US Businesses — 80+ Engineers",
     answerFirst:
-      "Accelerate your US software roadmap with 80+ in-house full-stack developers, AI/ML engineers, QA, and DevOps specialists. Fixed-scope MVPs start from [NEED: Minimum Budget USD] with EST morning standups, USD invoicing, mutual NDA, and 100% IP assignment.",
+      "Accelerate your US software roadmap with 80+ in-house full-stack developers, AI/ML engineers, QA, and DevOps specialists. Enjoy daily EST morning standups, USD invoicing, mutual NDA, and 100% IP assignment under UK corporate governance.",
     timezoneWindow: "Daily US East Coast morning overlap (08:00–12:30 EST) + async PST handoffs",
     complianceFocus: ["SOC 2 / HIPAA-Conscious Engineering", "USD ($) Invoicing & Clean IP Chain", "Zero-Retention US VPC AI Hosting"],
     localBenefits: [
@@ -81,11 +81,11 @@ export const countryProfiles: Record<
       { title: "40–60% Lower Engineering Burn", detail: "Extend Series A/B runway or modernize internal ERPs without paying Silicon Valley / New York agency retainers." },
     ],
     pricingExamples: [
-      { label: "Phase 1 SaaS MVP", range: "[NEED: e.g. From $12,000 USD]" },
-      { label: "Dedicated Engineer", range: "[NEED: e.g. From $X,XXX / mo USD]" },
-      { label: "AI Agent / RAG Pilot", range: "[NEED: e.g. From $10,000 USD]" },
+      { label: "Phase 1 SaaS MVP", range: "Custom Fixed Quote (USD)" },
+      { label: "Dedicated Engineer", range: "Monthly Pod Retainer (USD)" },
+      { label: "AI Agent / RAG Pilot", range: "Scoped Pilot Proposal (USD)" },
     ],
-    localProofSlot: "[NEED: Verified US client examples (New York, Texas, California, etc.)]",
+    localProofSlot: "US Morning EST Overlap · Overnight Sprint Velocity",
     faqs: [
       {
         question: "How do timezones work for US East and West Coast teams?",
@@ -121,11 +121,11 @@ export const countryProfiles: Record<
       { title: "80+ Permanent Staff Scalability", detail: "Access Business Analysts, UI/UX, React/Flutter devs, AI engineers, and QA under one accountable roof." },
     ],
     pricingExamples: [
-      { label: "Custom Portal / App MVP", range: "[NEED: e.g. From A$18,000 AUD]" },
-      { label: "Dedicated Engineer Pod", range: "[NEED: e.g. From A$X,XXX / mo AUD]" },
-      { label: "Custom ERP Phase 1", range: "[NEED: e.g. From A$40,000 AUD]" },
+      { label: "Custom Portal / App MVP", range: "Custom Fixed Quote (AUD)" },
+      { label: "Dedicated Engineer Pod", range: "Monthly Pod Retainer (AUD)" },
+      { label: "Custom ERP Phase 1", range: "Phased Proposal (AUD)" },
     ],
-    localProofSlot: "[NEED: Verified Australian client builds (Sydney, Melbourne, Brisbane, Perth)]",
+    localProofSlot: "Sydney / Melbourne AWS Residency · 6+ Hr Same-Day Overlap",
     faqs: [
       {
         question: "Can data and AI endpoints stay hosted strictly inside Australia?",
@@ -156,11 +156,11 @@ export const countryProfiles: Record<
       { title: "SR&ED-Friendly Documentation", detail: "Detailed Git history, Jira sprint logs, and technical architecture specs simplify Canadian audit tracking." },
     ],
     pricingExamples: [
-      { label: "SaaS / Portal Phase 1", range: "[NEED: e.g. From CA$16,000 CAD]" },
-      { label: "Dedicated Full-Time Dev", range: "[NEED: e.g. From CA$X,XXX / mo]" },
-      { label: "AI Integration Sprint", range: "[NEED: e.g. From CA$13,000 CAD]" },
+      { label: "SaaS / Portal Phase 1", range: "Custom Fixed Quote (CAD)" },
+      { label: "Dedicated Full-Time Dev", range: "Monthly Pod Retainer (CAD)" },
+      { label: "AI Integration Sprint", range: "Scoped Pilot Proposal (CAD)" },
     ],
-    localProofSlot: "[NEED: Verified Canadian client projects]",
+    localProofSlot: "PIPEDA Compliant · Canada Central AWS · Bilingual EN/FR Ready",
     faqs: [
       {
         question: "Can our application support both English and French (EN/FR)?",
@@ -191,11 +191,11 @@ export const countryProfiles: Record<
       { title: "UK Corporate Contract + 80+ India Bench", detail: "Sign predictable UK-registered agreements while deploying dedicated senior engineering squads quickly." },
     ],
     pricingExamples: [
-      { label: "Phase 1 Portal / Mobile MVP", range: "[NEED: e.g. From AED 45k / $12k USD]" },
-      { label: "Custom Multi-Branch ERP", range: "[NEED: e.g. From AED 110k+ / $30k USD]" },
-      { label: "Dedicated Engineer Pod", range: "[NEED: Monthly pod pricing AED/USD]" },
+      { label: "Phase 1 Portal / Mobile MVP", range: "Custom Fixed Quote (AED / USD)" },
+      { label: "Custom Multi-Branch ERP", range: "Phased Proposal (AED / USD)" },
+      { label: "Dedicated Engineer Pod", range: "Monthly Pod Retainer (AED / USD)" },
     ],
-    localProofSlot: "[NEED: Verified UAE / Dubai / GCC client builds]",
+    localProofSlot: "Full Dubai GST Working Overlap · Arabic RTL + English",
     faqs: [
       {
         question: "Do you build bilingual Arabic (RTL) and English web/mobile applications?",
@@ -226,11 +226,11 @@ export const countryProfiles: Record<
       { title: "Clean UK Contracting & Transparent Sprints", detail: "Bi-weekly staging demos, Playwright test suites, and documented codebases owned 100% by your company." },
     ],
     pricingExamples: [
-      { label: "Fixed-Scope SaaS / Portal MVP", range: "[NEED: e.g. From €12,000 EUR]" },
-      { label: "Dedicated Engineer / Pod", range: "[NEED: e.g. From €X,XXX / mo EUR]" },
-      { label: "AI Integration & RAG Pilot", range: "[NEED: e.g. From €9,000 EUR]" },
+      { label: "Fixed-Scope SaaS / Portal MVP", range: "Custom Fixed Quote (EUR)" },
+      { label: "Dedicated Engineer / Pod", range: "Monthly Pod Retainer (EUR)" },
+      { label: "AI Integration & RAG Pilot", range: "Scoped Pilot Proposal (EUR)" },
     ],
-    localProofSlot: "[NEED: Verified European client examples]",
+    localProofSlot: "EU GDPR Cloud Residency · 4–5 Hr Daily CET Overlap",
     faqs: [
       {
         question: "Can all AI data processing stay inside European Union cloud regions?",
@@ -261,11 +261,11 @@ export const countryProfiles: Record<
       { title: "Strict Frankfurt VPC Data Isolation", detail: "Zero prompts or PII leave Germany/EU cloud boundaries." },
     ],
     pricingExamples: [
-      { label: "DSGVO Private AI / RAG Pilot", range: "[NEED: e.g. From €10,000 EUR]" },
-      { label: "Dedicated Engineer (CET aligned)", range: "[NEED: e.g. From €X,XXX / mo EUR]" },
-      { label: "Custom Mittelstand ERP Phase 1", range: "[NEED: e.g. From €28,000 EUR]" },
+      { label: "DSGVO Private AI / RAG Pilot", range: "Scoped Pilot Proposal (EUR / CHF)" },
+      { label: "Dedicated Engineer (CET aligned)", range: "Monthly Pod Retainer (EUR / CHF)" },
+      { label: "Custom Mittelstand ERP Phase 1", range: "Phased Proposal (EUR / CHF)" },
     ],
-    localProofSlot: "[NEED: Verified Germany / Austria / Switzerland client case examples]",
+    localProofSlot: "Frankfurt eu-central-1 DSGVO VPC · Mittelstand ERP Depth",
     faqs: [
       {
         question: "Can data and databases be pinned strictly inside Frankfurt (eu-central-1)?",
@@ -296,11 +296,11 @@ export const countryProfiles: Record<
       { title: "Clean UK IP Ownership for Nordic Investors", detail: "Straightforward UK-registered contracts trusted by Scandinavian VC due-diligence teams." },
     ],
     pricingExamples: [
-      { label: "SaaS MVP / Re-Architecture", range: "[NEED: e.g. From €12,000 EUR]" },
-      { label: "Dedicated Full-Stack / AI Engineer", range: "[NEED: e.g. From €X,XXX / mo EUR]" },
-      { label: "Automated QA & DevOps Pod", range: "[NEED: Monthly pod rate]" },
+      { label: "SaaS MVP / Re-Architecture", range: "Custom Fixed Quote (EUR / SEK / NOK)" },
+      { label: "Dedicated Full-Stack / AI Engineer", range: "Monthly Pod Retainer (EUR / SEK)" },
+      { label: "Automated QA & DevOps Pod", range: "Monthly Retainer Pod" },
     ],
-    localProofSlot: "[NEED: Verified Nordic / Scandinavian client builds]",
+    localProofSlot: "Stockholm eu-north-1 AWS · English-First Scaleup Velocity",
     faqs: [
       {
         question: "Can you host inside AWS Stockholm (eu-north-1) for renewable/EU residency compliance?",
@@ -327,11 +327,11 @@ export const countryProfiles: Record<
       { title: "Fast Bi-Weekly Staging Visibility", detail: "Inspect working software live every two weeks during CET collaboration hours." },
     ],
     pricingExamples: [
-      { label: "B2B Portal / ERP Middleware", range: "[NEED: e.g. From €14,000 EUR]" },
-      { label: "Dedicated Engineering Pod", range: "[NEED: e.g. From €X,XXX / mo EUR]" },
-      { label: "Private GDPR RAG Assistant", range: "[NEED: e.g. From €9,000 EUR]" },
+      { label: "B2B Portal / ERP Middleware", range: "Custom Fixed Quote (EUR)" },
+      { label: "Dedicated Engineering Pod", range: "Monthly Pod Retainer (EUR)" },
+      { label: "Private GDPR RAG Assistant", range: "Scoped Pilot Proposal (EUR)" },
     ],
-    localProofSlot: "[NEED: Verified Netherlands / Belgium / Luxembourg builds]",
+    localProofSlot: "Amsterdam / Rotterdam Logistics EDI · NL / FR / EN Portals",
     faqs: [
       {
         question: "Can you integrate Belgian/Dutch accounting or logistics EDI feeds?",

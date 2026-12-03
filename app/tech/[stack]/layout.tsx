@@ -16,6 +16,7 @@ export async function generateMetadata({ params }: { params: { stack: string } }
     description: item.metaDescription,
     alternates: { canonical },
     openGraph: { title: item.metaTitle, description: item.metaDescription, url: canonical, type: "website" },
+    twitter: { card: "summary_large_image", title: item.metaTitle, description: item.metaDescription },
   }
 }
 

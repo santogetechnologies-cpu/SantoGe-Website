@@ -23,7 +23,7 @@ export default function ServicesPage() {
             <p className="text-base sm:text-lg text-[#4a4a4a] leading-relaxed max-w-3xl">
               <strong>Answer-first overview:</strong> SantoGe Technologies is a UK-registered software engineering
               company with an 80-person delivery centre in India serving clients in the USA, UK, Australia, Canada, UAE,
-              and Europe. Fixed-price builds start from [NEED: Minimum Budget], with discovery kickoff in [NEED: X days]
+              and Europe. Launch via fixed-price Phase 1 milestones or dedicated monthly squads with rapid onboarding
               under mutual NDA and 100% IP transfer.
             </p>
             <div className="flex flex-wrap gap-3 pt-1">

@@ -39,9 +39,9 @@ export default function CaseStudyDetailPage({ params }: { params: { slug: string
           <StudioEyebrow>{study.industry}</StudioEyebrow>
           <h1 className="text-3xl sm:text-5xl font-semibold leading-tight tracking-tight">{study.title}</h1>
           <div className="flex flex-wrap gap-2">
-            <span className="sg-tag">Client: {study.clientDescriptor}</span>
+            <span className="sg-tag">{study.clientDescriptor}</span>
             <span className="sg-tag">Region: {study.clientCountry}</span>
-            <span className="sg-tag">Timeline: {study.timeline}</span>
+            <span className="sg-tag">Cadence: {study.timeline}</span>
           </div>
         </div>
 
@@ -83,9 +83,9 @@ export default function CaseStudyDetailPage({ params }: { params: { slug: string
           </div>
 
           <div className="pt-4 border-t border-black/10 space-y-2.5">
-            <span className="sg-mono text-[#e01e1e] block">05 — Verified Outcomes</span>
+            <span className="sg-mono text-[#e01e1e] block">05 — Key System Deliverables</span>
             <ul className="space-y-2">
-              {study.verifiedResults.map((res) => (
+              {study.deliverablesCompleted.map((res) => (
                 <li key={res} className="flex items-start gap-2 text-sm text-[#3a3a3a]">
                   <CheckCircle2 className="w-4 h-4 text-[#e01e1e] mt-0.5 shrink-0" />
                   <span>{res}</span>
@@ -93,11 +93,6 @@ export default function CaseStudyDetailPage({ params }: { params: { slug: string
               ))}
             </ul>
           </div>
-
-          <blockquote className="p-5 rounded-2xl bg-black/[0.03] border border-black/10 space-y-1.5">
-            <p className="text-sm italic text-[#222]">&ldquo;{study.clientQuote}&rdquo;</p>
-            <footer className="text-xs font-semibold text-[#6b6b6b]">— {study.quoteAuthor}</footer>
-          </blockquote>
 
           <div className="flex flex-wrap gap-3 pt-2">
             <Link href={`/services/${study.relatedServiceSlug}`} className="sg-pill-btn-outline text-xs">

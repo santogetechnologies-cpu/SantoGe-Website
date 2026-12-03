@@ -15,12 +15,15 @@ import {
   FileUp,
   Layers,
   Loader2,
+  MessageCircle,
   ShieldCheck,
   Smartphone,
   Sparkles,
   Users,
 } from "lucide-react"
 import { detectCountryFromBrowser, getStoredUtmParams, isDisposableEmail, trackConversionEvent } from "@/lib/analytics"
+
+const WEB3FORMS_KEY = "f8a5aa5a-9060-46de-bef6-cea11428b474"
 
 const serviceOptions = [
   { id: "Custom Software", label: "Custom Software", sub: "SaaS, portals & backend systems", icon: Code2 },
@@ -44,17 +47,109 @@ const countryOptions = [
   "Other",
 ]
 
+async function dispatchEnquiry(payload: {
+  service: string
+  budget: string
+  timeline: string
+  name: string
+  email: string
+  company: string
+  country: string
+  message: string
+  attachmentName: string
+  ndaRequested: boolean
+  estimateRange: string
+  honeypot: string
+  formType: string
+}) {
+  const utm = getStoredUtmParams()
+  const landingPage = typeof window !== "undefined" ? window.location.pathname : "/"
+
+  // 1. Direct browser-to-Web3Forms dispatch (avoids Cloudflare server-IP blocking)
+  const web3Promise = fetch("https://api.web3forms.com/submit", {
+    method: "POST",
+    headers: { "Content-Type": "application/json", Accept: "application/json" },
+    body: JSON.stringify({
+      access_key: WEB3FORMS_KEY,
+      subject: `[International Lead · ${payload.country}] ${payload.service} (${payload.budget}) — ${payload.name}`,
+      from_name: "SantoGe B2B Lead Engine",
+      replyto: payload.email,
+      name: payload.name,
+      email: payload.email,
+      company: payload.company || "Not provided",
+      country: payload.country,
+      service: payload.service,
+      budget: payload.budget,
+      timeline: payload.timeline,
+      nda_requested: payload.ndaRequested ? "Yes" : "No",
+      estimate_range: payload.estimateRange || "N/A",
+      attachment: payload.attachmentName || "None",
+      landing_page: landingPage,
+      utm_source: utm.utm_source || "direct",
+      utm_medium: utm.utm_medium || "",
+      utm_campaign: utm.utm_campaign || "",
+      message: payload.message || "Requested engineering estimate & proposal.",
+    }),
+  })
+    .then(async (r) => {
+      if (!r.ok) return false
+      const j = (await r.json()) as { success?: boolean }
+      return Boolean(j.success)
+    })
+    .catch(() => false)
+
+  // 2. Parallel server pipeline (/api/lead for Resend / Supabase / CRM / Slack when configured)
+  const apiPromise = fetch("/api/lead", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      service: payload.service,
+      budget: payload.budget,
+      timeline: payload.timeline,
+      name: payload.name,
+      email: payload.email,
+      company: payload.company,
+      country: payload.country,
+      message: payload.message,
+      attachmentName: payload.attachmentName,
+      ndaRequested: payload.ndaRequested,
+      estimateRange: payload.estimateRange,
+      landingPage,
+      utmSource: utm.utm_source || "direct",
+      utmMedium: utm.utm_medium || "",
+      utmCampaign: utm.utm_campaign || "",
+      website_hp: payload.honeypot,
+      formType: payload.formType,
+    }),
+  })
+    .then(async (r) => {
+      if (!r.ok) return { ok: false, serverDelivered: false }
+      const j = (await r.json()) as { success?: boolean; deliveredServerSide?: boolean }
+      return { ok: Boolean(j.success), serverDelivered: Boolean(j.deliveredServerSide) }
+    })
+    .catch(() => ({ ok: false, serverDelivered: false }))
+
+  const [web3Ok, apiRes] = await Promise.all([web3Promise, apiPromise])
+  return {
+    delivered: web3Ok || apiRes.serverDelivered,
+    accepted: web3Ok || apiRes.ok,
+  }
+}
+
 export default function MultiStepEnquiryForm({
   defaultService = "",
   estimateRange = "",
   sourceLabel = "site_form",
   compact = false,
+  formId,
 }: {
   defaultService?: string
   estimateRange?: string
   sourceLabel?: string
   compact?: boolean
+  formId?: string
 }) {
+  const resolvedId = formId !== undefined ? formId : compact ? undefined : "estimate"
   const router = useRouter()
   const [step, setStep] = useState(defaultService ? 2 : 1)
   const [service, setService] = useState(defaultService || "Custom Software")
@@ -81,7 +176,7 @@ export default function MultiStepEnquiryForm({
   const handleFastCallback = async (e: React.FormEvent) => {
     e.preventDefault()
     if (!fastEmail.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(fastEmail.trim())) {
-      setError("Please enter a valid work email for a quick rate card & NDA.")
+      setError("Please enter a valid work email for your rate card & NDA.")
       return
     }
     if (isDisposableEmail(fastEmail)) {
@@ -90,91 +185,82 @@ export default function MultiStepEnquiryForm({
     }
     setError(null)
     setFastSending(true)
-    const utm = getStoredUtmParams()
     try {
-      const response = await fetch("/api/lead", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          service: defaultService || "Quick Rate Card & NDA Request",
-          budget: "To be scoped",
-          timeline: "ASAP",
-          name: "Quick Callback Lead",
-          email: fastEmail.trim(),
-          country,
-          ndaRequested: true,
-          estimateRange,
-          landingPage: typeof window !== "undefined" ? window.location.pathname : "/",
-          utmSource: utm.utm_source || "direct",
-          utmMedium: utm.utm_medium || "",
-          utmCampaign: utm.utm_campaign || "",
-          website_hp: honeypot,
-          formType: `${sourceLabel}_fast_email`,
-        }),
+      const outcome = await dispatchEnquiry({
+        service: defaultService || "Quick Rate Card & NDA Request",
+        budget: "To be scoped",
+        timeline: "ASAP",
+        name: "Quick Callback Lead",
+        email: fastEmail.trim(),
+        company: "Via Fast Rate Bar",
+        country,
+        message: "Requested engagement rates and mutual NDA.",
+        attachmentName: "",
+        ndaRequested: true,
+        estimateRange,
+        honeypot,
+        formType: `${sourceLabel}_fast_email`,
       })
-      const result = (await response.json()) as { success?: boolean; message?: string }
-      if (!response.ok || !result.success) throw new Error(result.message || "Failed")
-      trackConversionEvent("generate_lead", { service: defaultService || "fast_email", country, source_label: sourceLabel })
+
+      if (!outcome.delivered) {
+        throw new Error("Could not reach mail relay right now.")
+      }
+
+      trackConversionEvent("generate_lead", {
+        service: defaultService || "fast_email",
+        country,
+        source_label: sourceLabel,
+      })
+
       router.push(`/thank-you?service=${encodeURIComponent(defaultService || "Quick Estimate")}&nda=1`)
-    } catch (err) {
-      setError(err instanceof Error ? err.message : "Could not send request. Please email hello@santoge.com.")
+    } catch {
+      setError("Instant relay unavailable — tap WhatsApp below or email hello@santoge.com directly.")
     } finally {
       setFastSending(false)
     }
   }
 
-  const validateStep3 = () => {
-    if (!name.trim()) return "Please enter your full name."
-    if (!email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
-      return "Please enter a valid work email address."
-    }
-    if (isDisposableEmail(email)) {
-      return "Temporary/disposable email domains are not accepted. Please use your business or standard email."
-    }
-    if (!company.trim()) return "Please enter your company or organization name."
-    return null
-  }
-
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-    const validationError = validateStep3()
-    if (validationError) {
-      setError(validationError)
+    if (!name.trim()) {
+      setError("Please enter your full name.")
+      return
+    }
+    if (!email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+      setError("Please enter a valid work email address.")
+      return
+    }
+    if (isDisposableEmail(email)) {
+      setError("Temporary/disposable email domains are not accepted.")
+      return
+    }
+    if (!company.trim()) {
+      setError("Please enter your company or organization name.")
       return
     }
 
     setError(null)
     setSubmitting(true)
-    const utm = getStoredUtmParams()
 
     try {
-      const response = await fetch("/api/lead", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          service,
-          budget,
-          timeline,
-          name: name.trim(),
-          email: email.trim(),
-          company: company.trim(),
-          country,
-          message: message.trim(),
-          attachmentName,
-          ndaRequested,
-          estimateRange,
-          landingPage: typeof window !== "undefined" ? window.location.pathname : "/",
-          utmSource: utm.utm_source || "direct",
-          utmMedium: utm.utm_medium || "",
-          utmCampaign: utm.utm_campaign || "",
-          website_hp: honeypot,
-          formType: sourceLabel,
-        }),
+      const outcome = await dispatchEnquiry({
+        service,
+        budget,
+        timeline,
+        name: name.trim(),
+        email: email.trim(),
+        company: company.trim(),
+        country,
+        message: message.trim(),
+        attachmentName,
+        ndaRequested,
+        estimateRange,
+        honeypot,
+        formType: sourceLabel,
       })
 
-      const result = (await response.json()) as { success?: boolean; message?: string; autoReplySummary?: unknown }
-      if (!response.ok || !result.success) {
-        throw new Error(result.message || "Unable to submit enquiry right now.")
+      if (!outcome.delivered) {
+        throw new Error("Delivery confirmation failed.")
       }
 
       trackConversionEvent("generate_lead", {
@@ -191,53 +277,205 @@ export default function MultiStepEnquiryForm({
         country,
       })
       router.push(`/thank-you?${q.toString()}`)
-    } catch (err) {
-      setError(
-        err instanceof Error
-          ? err.message
-          : "Network issue. Please message us on WhatsApp (+91 7708807942) or email hello@santoge.com.",
-      )
+    } catch {
+      setError("Email delivery was interrupted by a network/blocker rule. Use instant WhatsApp or Mailto below so we get your brief right away.")
     } finally {
       setSubmitting(false)
     }
   }
 
-  return (
-    <div id="estimate" className={`sg-glass ${compact ? "p-6 sm:p-7" : "p-7 sm:p-10"} space-y-6 scroll-mt-28`}>
-      {/* Progress Header */}
-      <div className="space-y-3">
+  const whatsappDirectHref = `https://wa.me/917708807942?text=${encodeURIComponent(
+    `Hi SantoGe team (${country}), I'd like an estimate for ${service} (Budget: ${budget}, Timeline: ${timeline}).${name ? ` Name: ${name}` : ""}${email ? ` | Email: ${email}` : ""}`,
+  )}`
+
+  // When compact=true in above-the-fold heroes, render a frictionless 1-screen instant brief (zero extra Next clicks)
+  const [fullWizardMode, setFullWizardMode] = useState(!compact)
+
+  if (compact && !fullWizardMode) {
+    return (
+      <div id={resolvedId} className="sg-glass p-5 sm:p-6 space-y-4 border-[#e01e1e]/20">
         <div className="flex items-center justify-between gap-2">
           <span className="sg-mono text-[#e01e1e] inline-flex items-center gap-1.5">
             <Sparkles className="w-3.5 h-3.5" />
-            Step {step} of 3 · Free Project Estimate
+            8-Second Free Quote &amp; NDA
           </span>
-          <span className="sg-mono text-[#6b6b6b]">{Math.round((step / 3) * 100)}% Complete</span>
+          <button
+            type="button"
+            onClick={() => {
+              setStep(1)
+              setFullWizardMode(true)
+            }}
+            className="text-[11px] font-medium text-[#6b6b6b] hover:text-[#e01e1e] underline cursor-pointer"
+          >
+            Use 3-step brief
+          </button>
+        </div>
+
+        {error && (
+          <div role="alert" className="p-3 rounded-xl bg-[#e01e1e]/10 border border-[#e01e1e]/30 text-xs text-[#991b1b] space-y-2">
+            <p>{error}</p>
+            <div className="flex flex-wrap gap-2">
+              <a
+                href={whatsappDirectHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-[#25D366] text-white text-xs font-semibold"
+              >
+                <MessageCircle className="w-3 h-3" /> WhatsApp Now
+              </a>
+              <a
+                href={`mailto:hello@santoge.com?subject=${encodeURIComponent(`Project Estimate: ${service}`)}`}
+                className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-[#111111] text-white text-xs font-semibold"
+              >
+                Email Directly
+              </a>
+            </div>
+          </div>
+        )}
+
+        <form onSubmit={handleSubmit} className="space-y-3">
+          <input
+            type="text"
+            tabIndex={-1}
+            autoComplete="off"
+            value={honeypot}
+            onChange={(e) => setHoneypot(e.target.value)}
+            aria-hidden="true"
+            className="hidden"
+          />
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <input
+              type="text"
+              required
+              aria-label="Your Name"
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              placeholder="Your Name *"
+              className="sg-input py-2.5 text-sm"
+            />
+            <input
+              type="email"
+              required
+              aria-label="Work Email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              placeholder="Work Email *"
+              className="sg-input py-2.5 text-sm"
+            />
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <input
+              type="text"
+              required
+              aria-label="Company Name"
+              value={company}
+              onChange={(e) => setCompany(e.target.value)}
+              placeholder="Company Name *"
+              className="sg-input py-2.5 text-sm"
+            />
+            <select
+              aria-label="Estimated Budget"
+              value={budget}
+              onChange={(e) => setBudget(e.target.value)}
+              className="sg-input py-2.5 text-sm"
+            >
+              {budgetOptions.map((b) => (
+                <option key={b} value={b}>
+                  Budget: {b}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <textarea
+            rows={2}
+            aria-label="What are you building?"
+            value={message}
+            onChange={(e) => setMessage(e.target.value)}
+            placeholder={`Briefly describe your ${service} goal or timeline...`}
+            className="sg-input py-2 text-sm resize-none"
+          />
+
+          <label className="flex items-center gap-2 px-3 py-2 rounded-xl bg-[#e01e1e]/[0.04] border border-[#e01e1e]/20 cursor-pointer text-xs font-medium text-[#111111]">
+            <input
+              type="checkbox"
+              checked={ndaRequested}
+              onChange={(e) => setNdaRequested(e.target.checked)}
+              className="w-4 h-4 accent-[#e01e1e]"
+            />
+            <ShieldCheck className="w-3.5 h-3.5 text-[#e01e1e] shrink-0" />
+            <span>Send mutual NDA first · 100% IP ownership</span>
+          </label>
+
+          <button type="submit" disabled={submitting} className="sg-pill-btn w-full py-3 disabled:opacity-60">
+            {submitting ? (
+              <>
+                <Loader2 className="w-4 h-4 animate-spin" />
+                Sending Estimate Request...
+              </>
+            ) : (
+              <>
+                Get Free Estimate &amp; Book Call
+                <ArrowRight className="w-4 h-4" />
+              </>
+            )}
+          </button>
+        </form>
+      </div>
+    )
+  }
+
+  return (
+    <div id={resolvedId} className={`sg-glass ${compact ? "p-5 sm:p-6" : "p-7 sm:p-10"} space-y-5 scroll-mt-28`}>
+      {/* Progress Header */}
+      <div className="space-y-2.5">
+        <div className="flex items-center justify-between gap-2">
+          <span className="sg-mono text-[#e01e1e] inline-flex items-center gap-1.5">
+            <Sparkles className="w-3.5 h-3.5" />
+            Step {step} of 3 · Free NDA Proposal
+          </span>
+          <span className="sg-mono text-[#6b6b6b]">{Math.round((step / 3) * 100)}%</span>
         </div>
         <div className="w-full h-1.5 rounded-full bg-black/10 overflow-hidden">
-          <div
-            className="h-full bg-[#e01e1e] transition-all duration-300"
-            style={{ width: `${(step / 3) * 100}%` }}
-          />
+          <div className="h-full bg-[#e01e1e] transition-all duration-300" style={{ width: `${(step / 3) * 100}%` }} />
         </div>
       </div>
 
       {error && (
-        <div role="alert" className="p-3.5 rounded-xl bg-[#e01e1e]/10 border border-[#e01e1e]/30 text-sm text-[#b91c1c]">
-          {error}
+        <div role="alert" className="p-3.5 rounded-xl bg-[#e01e1e]/10 border border-[#e01e1e]/30 text-xs sm:text-sm text-[#991b1b] space-y-2">
+          <p>{error}</p>
+          <div className="flex flex-wrap gap-2">
+            <a
+              href={whatsappDirectHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#25D366] text-white text-xs font-semibold"
+            >
+              <MessageCircle className="w-3.5 h-3.5" /> Send via WhatsApp Now
+            </a>
+            <a
+              href={`mailto:hello@santoge.com?subject=${encodeURIComponent(`Project Estimate: ${service}`)}`}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#111111] text-white text-xs font-semibold"
+            >
+              Email hello@santoge.com
+            </a>
+          </div>
         </div>
       )}
 
       {/* Step 1: Service Selection */}
       {step === 1 && (
-        <div className="space-y-5">
+        <div className="space-y-4">
           <div>
-            <h3 className="text-xl sm:text-2xl font-semibold text-[#111111]">What do you need built or staffed?</h3>
-            <p className="text-sm text-[#4a4a4a] mt-1">
-              UK-registered delivery with 80+ in-house engineers. Select one focus area to continue.
+            <h3 className="text-lg sm:text-xl font-semibold text-[#111111]">What do you need built or staffed?</h3>
+            <p className="text-xs sm:text-sm text-[#4a4a4a] mt-0.5">
+              UK-registered contract · 80+ engineers in India. Pick a track:
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+          <div className={`grid gap-2.5 ${compact ? "grid-cols-2" : "grid-cols-1 sm:grid-cols-2 lg:grid-cols-3"}`}>
             {serviceOptions.map((opt) => {
               const Icon = opt.icon
               const active = service === opt.id
@@ -250,33 +488,31 @@ export default function MultiStepEnquiryForm({
                     setError(null)
                     setStep(2)
                   }}
-                  className={`p-4 rounded-2xl border text-left transition-all cursor-pointer flex flex-col gap-2 ${
-                    active
-                      ? "bg-[#e01e1e]/10 border-[#e01e1e] shadow-sm"
-                      : "bg-white/80 border-black/10 hover:border-[#e01e1e]/50"
+                  className={`p-3.5 rounded-2xl border text-left transition-all cursor-pointer flex flex-col gap-1.5 ${
+                    active ? "bg-[#e01e1e]/10 border-[#e01e1e] shadow-sm" : "bg-white/90 border-black/10 hover:border-[#e01e1e]/50"
                   }`}
                 >
                   <div className="flex items-center justify-between">
-                    <Icon className="w-5 h-5 text-[#e01e1e]" />
-                    <ArrowRight className="w-3.5 h-3.5 text-[#6b6b6b]" />
+                    <Icon className="w-4 h-4 text-[#e01e1e]" />
+                    <ArrowRight className="w-3 h-3 text-[#6b6b6b]" />
                   </div>
-                  <strong className="text-sm font-semibold text-[#111111]">{opt.label}</strong>
-                  <span className="text-xs text-[#4a4a4a] leading-snug">{opt.sub}</span>
+                  <strong className="text-xs sm:text-sm font-semibold text-[#111111]">{opt.label}</strong>
+                  {!compact && <span className="text-xs text-[#4a4a4a] leading-snug">{opt.sub}</span>}
                 </button>
               )
             })}
           </div>
 
-          <div className="pt-3 border-t border-black/10 space-y-3">
-            <form onSubmit={handleFastCallback} className="flex flex-col sm:flex-row gap-2 items-stretch sm:items-center bg-black/[0.03] p-3 rounded-2xl border border-black/10">
-              <span className="text-[11px] font-mono uppercase tracking-wider text-[#111111] shrink-0 px-1">
-                In a hurry? Send rate card + NDA:
-              </span>
+          <div className="pt-2 border-t border-black/10 space-y-2.5">
+            <form
+              onSubmit={handleFastCallback}
+              className="flex flex-col sm:flex-row gap-2 items-stretch sm:items-center bg-black/[0.03] p-2.5 rounded-2xl border border-black/10"
+            >
               <input
                 type="email"
                 value={fastEmail}
                 onChange={(e) => setFastEmail(e.target.value)}
-                placeholder="you@company.com"
+                placeholder="Fast track: enter work email for rate card + NDA"
                 className="flex-1 px-3 py-2 rounded-xl bg-white border border-black/15 text-xs focus:outline-none focus:border-[#e01e1e]"
               />
               <button
@@ -288,17 +524,15 @@ export default function MultiStepEnquiryForm({
               </button>
             </form>
 
-            <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="flex flex-wrap items-center justify-between gap-2">
               <Link
                 href="/careers"
-                className="inline-flex items-center gap-2 text-xs text-[#6b6b6b] hover:text-[#e01e1e] transition-colors"
+                className="inline-flex items-center gap-1.5 text-[11px] text-[#6b6b6b] hover:text-[#e01e1e] transition-colors"
               >
-                <Briefcase className="w-3.5 h-3.5" />
-                I&apos;m looking for a job / internship → Go to Careers
+                <Briefcase className="w-3 h-3" /> Looking for a job? → Careers
               </Link>
-              <button type="button" onClick={() => setStep(2)} className="sg-pill-btn text-xs py-2.5 px-5">
-                Continue 3-Step Brief
-                <ArrowRight className="w-3.5 h-3.5" />
+              <button type="button" onClick={() => setStep(2)} className="sg-pill-btn text-xs py-2 px-4">
+                Next <ArrowRight className="w-3.5 h-3.5" />
               </button>
             </div>
           </div>
@@ -307,72 +541,61 @@ export default function MultiStepEnquiryForm({
 
       {/* Step 2: Budget & Timeline */}
       {step === 2 && (
-        <div className="space-y-5">
+        <div className="space-y-4">
           <div>
-            <h3 className="text-xl sm:text-2xl font-semibold text-[#111111]">Estimated budget &amp; timeline</h3>
-            <p className="text-sm text-[#4a4a4a] mt-1">
-              Selected track: <strong className="text-[#111111]">{service}</strong>
-              {estimateRange ? ` · Estimator: ${estimateRange}` : ""}
+            <h3 className="text-lg sm:text-xl font-semibold text-[#111111]">Estimated budget &amp; timeline</h3>
+            <p className="text-xs text-[#4a4a4a] mt-0.5">
+              Track: <strong className="text-[#111111]">{service}</strong>
+              {estimateRange ? ` · ${estimateRange}` : ""}
             </p>
           </div>
 
-          <div className="space-y-2.5">
-            <span className="sg-mono block">Expected Budget (USD equivalent)</span>
-            <div className="flex flex-wrap gap-2">
-              {budgetOptions.map((item) => {
-                const active = budget === item
-                return (
-                  <button
-                    key={item}
-                    type="button"
-                    onClick={() => setBudget(item)}
-                    className={`px-4 py-2 rounded-full text-xs font-semibold border transition-colors cursor-pointer ${
-                      active
-                        ? "bg-[#e01e1e] text-white border-[#e01e1e]"
-                        : "bg-white text-[#222] border-black/15 hover:border-[#e01e1e]"
-                    }`}
-                  >
-                    {item}
-                  </button>
-                )
-              })}
+          <div className="space-y-2">
+            <span className="sg-mono block">Budget Tier (USD eq.)</span>
+            <div className="flex flex-wrap gap-1.5">
+              {budgetOptions.map((item) => (
+                <button
+                  key={item}
+                  type="button"
+                  onClick={() => setBudget(item)}
+                  className={`px-3.5 py-1.5 rounded-full text-xs font-semibold border transition-colors cursor-pointer ${
+                    budget === item ? "bg-[#e01e1e] text-white border-[#e01e1e]" : "bg-white text-[#222] border-black/15 hover:border-[#e01e1e]"
+                  }`}
+                >
+                  {item}
+                </button>
+              ))}
             </div>
           </div>
 
-          <div className="space-y-2.5">
-            <span className="sg-mono block">Target Kickoff Timeline</span>
-            <div className="flex flex-wrap gap-2">
-              {timelineOptions.map((item) => {
-                const active = timeline === item
-                return (
-                  <button
-                    key={item}
-                    type="button"
-                    onClick={() => setTimeline(item)}
-                    className={`px-4 py-2 rounded-full text-xs font-semibold border transition-colors cursor-pointer ${
-                      active
-                        ? "bg-[#111111] text-white border-[#111111]"
-                        : "bg-white text-[#222] border-black/15 hover:border-[#111111]"
-                    }`}
-                  >
-                    {item}
-                  </button>
-                )
-              })}
+          <div className="space-y-2">
+            <span className="sg-mono block">Target Timeline</span>
+            <div className="flex flex-wrap gap-1.5">
+              {timelineOptions.map((item) => (
+                <button
+                  key={item}
+                  type="button"
+                  onClick={() => setTimeline(item)}
+                  className={`px-3.5 py-1.5 rounded-full text-xs font-semibold border transition-colors cursor-pointer ${
+                    timeline === item ? "bg-[#111111] text-white border-[#111111]" : "bg-white text-[#222] border-black/15 hover:border-[#111111]"
+                  }`}
+                >
+                  {item}
+                </button>
+              ))}
             </div>
           </div>
 
-          <div className="flex items-center justify-between pt-3">
+          <div className="flex items-center justify-between pt-2">
             <button
               type="button"
               onClick={() => setStep(1)}
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-[#4a4a4a] hover:text-[#111111] cursor-pointer"
+              className="inline-flex items-center gap-1.5 text-xs font-medium text-[#4a4a4a] hover:text-[#111111] cursor-pointer"
             >
-              <ArrowLeft className="w-4 h-4" /> Back
+              <ArrowLeft className="w-3.5 h-3.5" /> Change Track
             </button>
-            <button type="button" onClick={() => setStep(3)} className="sg-pill-btn text-sm">
-              Next: Contact Details
-              <ArrowRight className="w-4 h-4" />
+            <button type="button" onClick={() => setStep(3)} className="sg-pill-btn text-xs sm:text-sm py-2.5 px-5">
+              Next: Send Estimate <ArrowRight className="w-4 h-4" />
             </button>
           </div>
         </div>
@@ -380,19 +603,14 @@ export default function MultiStepEnquiryForm({
 
       {/* Step 3: Contact + NDA + Submit */}
       {step === 3 && (
-        <form onSubmit={handleSubmit} className="space-y-4">
+        <form onSubmit={handleSubmit} className="space-y-3.5">
           <div className="flex items-center justify-between">
-            <h3 className="text-xl font-semibold text-[#111111]">Where should we send your estimate?</h3>
-            <button
-              type="button"
-              onClick={() => setStep(2)}
-              className="text-xs font-medium text-[#4a4a4a] hover:text-[#e01e1e] cursor-pointer"
-            >
+            <h3 className="text-lg font-semibold text-[#111111]">Where should we send your proposal?</h3>
+            <button type="button" onClick={() => setStep(2)} className="text-xs font-medium text-[#4a4a4a] hover:text-[#e01e1e] cursor-pointer">
               Edit scope
             </button>
           </div>
 
-          {/* Honeypot */}
           <input
             type="text"
             tabIndex={-1}
@@ -403,90 +621,63 @@ export default function MultiStepEnquiryForm({
             className="hidden"
           />
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div className="space-y-1.5">
-              <label htmlFor="ms-name" className="sg-mono block">
-                Full Name *
-              </label>
-              <input
-                id="ms-name"
-                type="text"
-                required
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-                placeholder="Jane Smith"
-                className="sg-input"
-              />
-            </div>
-
-            <div className="space-y-1.5">
-              <label htmlFor="ms-email" className="sg-mono block">
-                Work Email *
-              </label>
-              <input
-                id="ms-email"
-                type="email"
-                required
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="jane@company.com"
-                className="sg-input"
-              />
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div className="space-y-1.5">
-              <label htmlFor="ms-company" className="sg-mono block">
-                Company Name *
-              </label>
-              <input
-                id="ms-company"
-                type="text"
-                required
-                value={company}
-                onChange={(e) => setCompany(e.target.value)}
-                placeholder="Acme Ltd"
-                className="sg-input"
-              />
-            </div>
-
-            <div className="space-y-1.5">
-              <label htmlFor="ms-country" className="sg-mono block">
-                Country / Region
-              </label>
-              <select
-                id="ms-country"
-                value={country}
-                onChange={(e) => setCountry(e.target.value)}
-                className="sg-input"
-              >
-                {countryOptions.map((c) => (
-                  <option key={c} value={c}>
-                    {c}
-                  </option>
-                ))}
-              </select>
-            </div>
-          </div>
-
-          <div className="space-y-1.5">
-            <label htmlFor="ms-message" className="sg-mono block">
-              Project Goals or Stack Notes (Optional)
-            </label>
-            <textarea
-              id="ms-message"
-              rows={3}
-              value={message}
-              onChange={(e) => setMessage(e.target.value)}
-              placeholder="Tell us about integrations, target users, compliance requirements, or team size..."
-              className="sg-input resize-vertical"
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <input
+              type="text"
+              required
+              aria-label="Full Name"
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              placeholder="Your Full Name *"
+              className="sg-input py-2.5 text-sm"
+            />
+            <input
+              type="email"
+              required
+              aria-label="Work Email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              placeholder="Work Email (name@company.com) *"
+              className="sg-input py-2.5 text-sm"
             />
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 items-center">
-            <label className="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-black/[0.03] border border-black/10 cursor-pointer text-xs text-[#3a3a3a]">
-              <FileUp className="w-4 h-4 text-[#e01e1e] shrink-0" />
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <input
+              type="text"
+              required
+              aria-label="Company Name"
+              value={company}
+              onChange={(e) => setCompany(e.target.value)}
+              placeholder="Company Name *"
+              className="sg-input py-2.5 text-sm"
+            />
+            <select
+              aria-label="Country or Region"
+              value={country}
+              onChange={(e) => setCountry(e.target.value)}
+              className="sg-input py-2.5 text-sm"
+            >
+              {countryOptions.map((c) => (
+                <option key={c} value={c}>
+                  {c}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <textarea
+            rows={compact ? 2 : 3}
+            aria-label="Project Brief"
+            value={message}
+            onChange={(e) => setMessage(e.target.value)}
+            placeholder="Optional: describe integrations, users, compliance, or target launch date..."
+            className="sg-input py-2.5 text-sm resize-vertical"
+          />
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 items-center">
+            <label className="flex items-center gap-2 px-3 py-2 rounded-xl bg-black/[0.03] border border-black/10 cursor-pointer text-xs text-[#3a3a3a]">
+              <FileUp className="w-3.5 h-3.5 text-[#e01e1e] shrink-0" />
               <span className="truncate">{attachmentName || "Attach brief / RFP (optional)"}</span>
               <input
                 type="file"
@@ -499,19 +690,19 @@ export default function MultiStepEnquiryForm({
               />
             </label>
 
-            <label className="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-[#e01e1e]/[0.04] border border-[#e01e1e]/20 cursor-pointer text-xs font-medium text-[#111111]">
+            <label className="flex items-center gap-2 px-3 py-2 rounded-xl bg-[#e01e1e]/[0.04] border border-[#e01e1e]/20 cursor-pointer text-xs font-medium text-[#111111]">
               <input
                 type="checkbox"
                 checked={ndaRequested}
                 onChange={(e) => setNdaRequested(e.target.checked)}
                 className="w-4 h-4 accent-[#e01e1e]"
               />
-              <ShieldCheck className="w-4 h-4 text-[#e01e1e] shrink-0" />
-              <span>Send me a mutual NDA first</span>
+              <ShieldCheck className="w-3.5 h-3.5 text-[#e01e1e] shrink-0" />
+              <span>Send mutual NDA first</span>
             </label>
           </div>
 
-          <button type="submit" disabled={submitting} className="sg-pill-btn w-full disabled:opacity-60">
+          <button type="submit" disabled={submitting} className="sg-pill-btn w-full py-3 disabled:opacity-60">
             {submitting ? (
               <>
                 <Loader2 className="w-4 h-4 animate-spin" />
@@ -525,15 +716,12 @@ export default function MultiStepEnquiryForm({
             )}
           </button>
 
-          <div className="flex flex-wrap items-center justify-center gap-4 text-[11px] text-[#6b6b6b] pt-1">
+          <div className="flex flex-wrap items-center justify-center gap-3 text-[11px] text-[#6b6b6b]">
             <span className="inline-flex items-center gap-1">
-              <CheckCircle2 className="w-3.5 h-3.5 text-[#e01e1e]" /> 100% Code Ownership
+              <CheckCircle2 className="w-3 h-3 text-[#e01e1e]" /> 100% Code Ownership
             </span>
             <span className="inline-flex items-center gap-1">
-              <CheckCircle2 className="w-3.5 h-3.5 text-[#e01e1e]" /> Reply within [NEED: X] hrs
-            </span>
-            <span className="inline-flex items-center gap-1">
-              <CheckCircle2 className="w-3.5 h-3.5 text-[#e01e1e]" /> UK-Registered · 80+ India Team
+              <CheckCircle2 className="w-3 h-3 text-[#e01e1e]" /> UK-Registered · 80+ India Team
             </span>
           </div>
         </form>

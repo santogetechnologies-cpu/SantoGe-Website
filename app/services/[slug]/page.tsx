@@ -38,28 +38,30 @@ export default function ServiceDetailPage({ params }: { params: { slug: string }
           <span className="text-[#111111]">{shortTitle}</span>
         </nav>
 
-        {/* Section 1: Buyer H1 + Answer-First Intro + Hero CTA */}
+        {/* Section 1: Above-the-Fold Split Conversion Hero */}
         <StudioReveal>
-          <div className="max-w-4xl space-y-6 mb-10">
-            <StudioEyebrow>{service.eyebrow}</StudioEyebrow>
-            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-semibold leading-[1.03] tracking-tight">
-              {service.h1}
-            </h1>
-            <div className="p-6 rounded-2xl bg-white border border-black/10 text-sm sm:text-base text-[#3a3a3a] leading-relaxed">
-              <strong className="text-[#111111] block mb-1">Answer-First Executive Summary</strong>
-              {service.answerFirst}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start mb-12">
+            <div className="lg:col-span-7 space-y-6">
+              <StudioEyebrow>{service.eyebrow}</StudioEyebrow>
+              <h1 className="text-3xl sm:text-5xl font-semibold leading-[1.03] tracking-tight">
+                {service.h1}
+              </h1>
+              <div className="p-5 sm:p-6 rounded-2xl bg-white border border-black/10 text-sm sm:text-base text-[#3a3a3a] leading-relaxed">
+                <strong className="text-[#111111] block mb-1">Answer-First Executive Summary</strong>
+                {service.answerFirst}
+              </div>
+              <div className="flex flex-wrap gap-3">
+                <Link href="/cost-estimator" className="sg-pill-btn">
+                  Calculate Cost in 60s <ArrowRight className="w-4 h-4" />
+                </Link>
+                <Link href={`/hire-developers/${service.relatedHire}`} className="sg-pill-btn-outline">
+                  Or Hire Dedicated Team
+                </Link>
+              </div>
             </div>
-            <div className="flex flex-wrap gap-3">
-              <a href="#estimate" className="sg-pill-btn">
-                Get a Free Estimate
-                <ArrowRight className="w-4 h-4" />
-              </a>
-              <Link href="/cost-estimator" className="sg-pill-btn-outline">
-                Calculate Project Budget
-              </Link>
-              <Link href={`/hire-developers/${service.relatedHire}`} className="sg-pill-btn-outline">
-                Or Hire Dedicated Team
-              </Link>
+
+            <div className="lg:col-span-5">
+              <MultiStepEnquiryForm compact defaultService={shortTitle} sourceLabel={`hero_service_${service.slug}`} />
             </div>
           </div>
         </StudioReveal>

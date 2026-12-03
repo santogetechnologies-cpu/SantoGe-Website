@@ -21,8 +21,8 @@ export default function ContactPage() {
             </h1>
             <p className="text-base sm:text-lg text-[#4a4a4a] leading-relaxed max-w-3xl">
               <strong>Answer-first overview:</strong> UK-registered SantoGe delivers from our 80-person engineering
-              centre in India. Tell us your budget tier and goals below to receive a technical estimate, mutual NDA,
-              and call booking within <strong>[NEED: X business hours]</strong>.
+              centre in India. Tell us your budget tier and goals below to receive a tailored technical estimate, mutual
+              NDA, and discovery call booking link.
             </p>
             <div className="flex flex-wrap gap-3 pt-1">
               <a
@@ -61,7 +61,7 @@ export default function ContactPage() {
             <a href="mailto:hello@santoge.com" className="text-lg font-semibold block hover:text-[#e01e1e]">
               hello@santoge.com
             </a>
-            <p className="text-xs text-[#4a4a4a]">Reply guaranteed within [NEED: X hours]. Mutual NDA included.</p>
+            <p className="text-xs text-[#4a4a4a]">Prompt business-day response. Mutual NDA included upfront.</p>
           </div>
 
           <div className="p-7 space-y-2.5">
@@ -76,7 +76,7 @@ export default function ContactPage() {
             >
               +91 7708807942
             </a>
-            <p className="text-xs text-[#4a4a4a]">[NEED: Confirm UK sales line if separate]</p>
+            <p className="text-xs text-[#4a4a4a]">Direct line &amp; WhatsApp to engineering consultations.</p>
           </div>
 
           <div className="p-7 space-y-2.5">
@@ -85,7 +85,7 @@ export default function ContactPage() {
               <MapPin className="w-4 h-4 text-[#e01e1e]" />
             </div>
             <p className="text-xs font-semibold text-[#111111] leading-relaxed">
-              UK-Registered Company ([NEED: Co. Reg No.]) · Delivery Centre: 4th Floor, Capital Towers, Statue, Palayam,
+              UK-Registered Company · Delivery Centre: 4th Floor, Capital Towers, Statue, Palayam,
               Thiruvananthapuram, Kerala 695001, India
             </p>
           </div>

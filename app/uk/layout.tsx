@@ -15,7 +15,7 @@ export const metadata: Metadata = {
       "en-US": "https://santoge.com/us",
       "en-AU": "https://santoge.com/au",
       "en-CA": "https://santoge.com/ca",
-      "en-AE": "https://santoge.com/uae",
+      "en-AE": "https://santoge.com/ae",
       "x-default": "https://santoge.com/eu",
     },
   },

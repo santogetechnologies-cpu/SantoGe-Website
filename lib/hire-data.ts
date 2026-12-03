@@ -26,14 +26,14 @@ export const hireRoles: HireRoleDetail[] = [
     h1: "Hire AI & ML Engineers — Dedicated LLM, RAG & Predictive ML Specialists",
     roleName: "AI & ML Engineers",
     answerFirst:
-      "Scale your product roadmap with full-time AI/ML engineers experienced in Python, PyTorch, LLM evaluation harnesses, RAG vector architectures, and MCP tool integration. Backed by our UK-registered entity and 80-person India engineering hub. Onboarding target: [NEED: 48–72 hours if confirmed].",
-    onboardingTime: "[NEED: e.g. 48–72 hours after shortlist call]",
-    trialNote: "[NEED: Confirm 1–2 week trial option]",
+      "Scale your product roadmap with full-time AI/ML engineers experienced in Python, PyTorch, LLM evaluation harnesses, RAG vector architectures, and MCP tool integration. Backed by our UK-registered entity and 80-person India engineering hub.",
+    onboardingTime: "Rapid shortlist & direct technical interviews",
+    trialNote: "Flexible monthly allocation under UK NDA",
     benchAvailability: "Dedicated AI/ML Engineers + Senior AI Architects",
     rates: [
-      { level: "Mid-Level AI/ML", experience: "2–4 yrs", monthlyRange: "[NEED: $X,XXX/mo]", hourlyRange: "[NEED: $XX/hr]" },
-      { level: "Senior AI/ML", experience: "5–7 yrs", monthlyRange: "[NEED: $X,XXX/mo]", hourlyRange: "[NEED: $XX/hr]" },
-      { level: "Lead AI Architect", experience: "8+ yrs", monthlyRange: "[NEED: $X,XXX/mo]", hourlyRange: "[NEED: $XX/hr]" },
+      { level: "Mid-Level AI/ML", experience: "2–4 yrs", monthlyRange: "Request Rate Card", hourlyRange: "Full-Time Pod" },
+      { level: "Senior AI/ML", experience: "5–7 yrs", monthlyRange: "Request Rate Card", hourlyRange: "Full-Time Pod" },
+      { level: "Lead AI Architect", experience: "8+ yrs", monthlyRange: "Request Rate Card", hourlyRange: "Full-Time / Fractional" },
     ],
     skillsMatrix: [
       { domain: "LLMs & Agent Frameworks", skills: ["OpenAI / Claude / Gemini", "MCP Servers", "LangGraph", "Eval Harnesses"] },
@@ -75,13 +75,13 @@ export const hireRoles: HireRoleDetail[] = [
     roleName: "Python Developers",
     answerFirst:
       "Embed full-time Python engineers from our 80-person delivery hub for high-throughput FastAPI/Django APIs, SaaS multi-tenant logic, ETL data workflows, and AI service backends. Contract cleanly with our UK-registered entity.",
-    onboardingTime: "[NEED: e.g. 48–72 hours if confirmed]",
-    trialNote: "[NEED: Confirm trial policy]",
+    onboardingTime: "Rapid shortlist & direct technical interviews",
+    trialNote: "Flexible monthly allocation under UK NDA",
     benchAvailability: "Mid, Senior & Lead Python Engineers",
     rates: [
-      { level: "Mid-Level Python", experience: "2–4 yrs", monthlyRange: "[NEED: $X,XXX/mo]", hourlyRange: "[NEED: $XX/hr]" },
-      { level: "Senior Python", experience: "5–7 yrs", monthlyRange: "[NEED: $X,XXX/mo]", hourlyRange: "[NEED: $XX/hr]" },
-      { level: "Principal Python", experience: "8+ yrs", monthlyRange: "[NEED: $X,XXX/mo]", hourlyRange: "[NEED: $XX/hr]" },
+      { level: "Mid-Level Python", experience: "2–4 yrs", monthlyRange: "Request Rate Card", hourlyRange: "Full-Time Pod" },
+      { level: "Senior Python", experience: "5–7 yrs", monthlyRange: "Request Rate Card", hourlyRange: "Full-Time Pod" },
+      { level: "Principal Python", experience: "8+ yrs", monthlyRange: "Request Rate Card", hourlyRange: "Full-Time / Advisory" },
     ],
     skillsMatrix: [
       { domain: "Web & Async APIs", skills: ["FastAPI", "Django", "SQLAlchemy", "Pydantic", "Celery / Redis"] },
@@ -119,13 +119,13 @@ export const hireRoles: HireRoleDetail[] = [
     roleName: "React & Next.js Developers",
     answerFirst:
       "Add experienced React, Next.js, and TypeScript engineers from our 80-person permanent staff to accelerate your customer portal, SaaS dashboard, or e-commerce frontend while maintaining strict accessibility and Core Web Vitals.",
-    onboardingTime: "[NEED: e.g. 48–72 hours if confirmed]",
-    trialNote: "[NEED: Confirm trial option]",
+    onboardingTime: "Rapid shortlist & direct technical interviews",
+    trialNote: "Flexible monthly allocation under UK NDA",
     benchAvailability: "Mid, Senior & Lead Frontend Engineers",
     rates: [
-      { level: "Mid-Level React", experience: "2–4 yrs", monthlyRange: "[NEED: $X,XXX/mo]", hourlyRange: "[NEED: $XX/hr]" },
-      { level: "Senior React / Next.js", experience: "5–7 yrs", monthlyRange: "[NEED: $X,XXX/mo]", hourlyRange: "[NEED: $XX/hr]" },
-      { level: "Frontend Architect", experience: "8+ yrs", monthlyRange: "[NEED: $X,XXX/mo]", hourlyRange: "[NEED: $XX/hr]" },
+      { level: "Mid-Level React", experience: "2–4 yrs", monthlyRange: "Request Rate Card", hourlyRange: "Full-Time Pod" },
+      { level: "Senior React / Next.js", experience: "5–7 yrs", monthlyRange: "Request Rate Card", hourlyRange: "Full-Time Pod" },
+      { level: "Frontend Architect", experience: "8+ yrs", monthlyRange: "Request Rate Card", hourlyRange: "Full-Time / Advisory" },
     ],
     skillsMatrix: [
       { domain: "Core Frontend", skills: ["React 18+", "Next.js App Router", "TypeScript", "Tailwind CSS"] },
@@ -163,13 +163,13 @@ export const hireRoles: HireRoleDetail[] = [
     roleName: "Node.js Developers",
     answerFirst:
       "Hire dedicated Node.js and TypeScript backend engineers to build high-concurrency REST/GraphQL APIs, real-time WebSocket engines, SaaS billing pipelines, and ERP connectors backed by our UK-registered governance.",
-    onboardingTime: "[NEED: e.g. 48–72 hours if confirmed]",
-    trialNote: "[NEED: Confirm trial option]",
+    onboardingTime: "Rapid shortlist & direct technical interviews",
+    trialNote: "Flexible monthly allocation under UK NDA",
     benchAvailability: "Mid, Senior & Lead Node.js Engineers",
     rates: [
-      { level: "Mid-Level Node.js", experience: "2–4 yrs", monthlyRange: "[NEED: $X,XXX/mo]", hourlyRange: "[NEED: $XX/hr]" },
-      { level: "Senior Node.js / TS", experience: "5–7 yrs", monthlyRange: "[NEED: $X,XXX/mo]", hourlyRange: "[NEED: $XX/hr]" },
-      { level: "Lead Systems Architect", experience: "8+ yrs", monthlyRange: "[NEED: $X,XXX/mo]", hourlyRange: "[NEED: $XX/hr]" },
+      { level: "Mid-Level Node.js", experience: "2–4 yrs", monthlyRange: "Request Rate Card", hourlyRange: "Full-Time Pod" },
+      { level: "Senior Node.js / TS", experience: "5–7 yrs", monthlyRange: "Request Rate Card", hourlyRange: "Full-Time Pod" },
+      { level: "Lead Systems Architect", experience: "8+ yrs", monthlyRange: "Request Rate Card", hourlyRange: "Full-Time / Advisory" },
     ],
     skillsMatrix: [
       { domain: "Backend & APIs", skills: ["Node.js", "TypeScript", "NestJS / Express / Fastify", "GraphQL / WebSockets"] },
@@ -203,12 +203,12 @@ export const hireRoles: HireRoleDetail[] = [
     roleName: "Flutter Developers",
     answerFirst:
       "Accelerate mobile delivery by hiring dedicated Flutter engineers from our 80-person studio — building native-feeling iOS and Android apps with offline sync, push notifications, and clean state management at up to half the dual-team cost.",
-    onboardingTime: "[NEED: e.g. 48–72 hours if confirmed]",
-    trialNote: "[NEED: Confirm trial policy]",
+    onboardingTime: "Rapid shortlist & direct technical interviews",
+    trialNote: "Flexible monthly allocation under UK NDA",
     benchAvailability: "Mid & Senior Flutter Engineers",
     rates: [
-      { level: "Mid-Level Flutter", experience: "2–4 yrs", monthlyRange: "[NEED: $X,XXX/mo]", hourlyRange: "[NEED: $XX/hr]" },
-      { level: "Senior Flutter Lead", experience: "5+ yrs", monthlyRange: "[NEED: $X,XXX/mo]", hourlyRange: "[NEED: $XX/hr]" },
+      { level: "Mid-Level Flutter", experience: "2–4 yrs", monthlyRange: "Request Rate Card", hourlyRange: "Full-Time Pod" },
+      { level: "Senior Flutter Lead", experience: "5+ yrs", monthlyRange: "Request Rate Card", hourlyRange: "Full-Time Pod" },
     ],
     skillsMatrix: [
       { domain: "Mobile & State", skills: ["Flutter / Dart", "Riverpod / Bloc", "Native Channels (Swift/Kotlin)"] },
@@ -242,13 +242,13 @@ export const hireRoles: HireRoleDetail[] = [
     roleName: "Dedicated Engineering Teams",
     answerFirst:
       "Spin up a complete, self-managed product squad — Full Stack, AI/ML, QA, UI/UX, PM, BA, and DevOps — directly from our 80-person India delivery centre under UK-registered contractual protection, mutual NDA, and 100% IP ownership.",
-    onboardingTime: "[NEED: e.g. 5–10 business days for full pod kickoff]",
-    trialNote: "[NEED: Confirm trial or notice period terms]",
+    onboardingTime: "Structured pod kickoff inside 1–2 weeks",
+    trialNote: "Elastic sprint capacity scaling",
     benchAvailability: "80-Person Full-Time Organization Across All Disciplines",
     rates: [
-      { level: "Starter Pod (2 Devs + shared QA/PM)", experience: "Agile Launch", monthlyRange: "[NEED: $X,XXX/mo]", hourlyRange: "Blended Pod" },
-      { level: "Scale Pod (4 Devs + AI + QA + PM + UI)", experience: "Full Velocity", monthlyRange: "[NEED: $XX,XXX/mo]", hourlyRange: "Blended Pod" },
-      { level: "Enterprise Squad (8+ multi-role)", experience: "Multi-Track ERP/AI", monthlyRange: "[NEED: Custom Quote]", hourlyRange: "Blended Pod" },
+      { level: "Starter Pod (2 Devs + shared QA/PM)", experience: "Agile Launch", monthlyRange: "Request Pod Rate", hourlyRange: "Blended Pod" },
+      { level: "Scale Pod (4 Devs + AI + QA + PM + UI)", experience: "Full Velocity", monthlyRange: "Request Pod Rate", hourlyRange: "Blended Pod" },
+      { level: "Enterprise Squad (8+ multi-role)", experience: "Multi-Track ERP/AI", monthlyRange: "Custom Architecture Quote", hourlyRange: "Blended Pod" },
     ],
     skillsMatrix: [
       { domain: "Engineering & AI", skills: ["React / Next.js", "Python / Node.js", "AI / ML / MCP", "Flutter"] },

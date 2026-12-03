@@ -34,20 +34,26 @@ export default function SolutionDetailPage({ params }: { params: { slug: string 
           <span className="text-[#111111]">{sol.sector}</span>
         </nav>
 
-        <div className="max-w-4xl space-y-6 mb-12">
-          <StudioEyebrow>{sol.sector} Blueprint</StudioEyebrow>
-          <h1 className="text-3xl sm:text-5xl lg:text-6xl font-semibold leading-[1.03] tracking-tight">{sol.h1}</h1>
-          <div className="p-6 rounded-2xl bg-white border border-black/10 text-sm sm:text-base text-[#3a3a3a] leading-relaxed">
-            <strong className="text-[#111111] block mb-1">Answer-First Overview</strong>
-            {sol.answerFirst}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start mb-12">
+          <div className="lg:col-span-7 space-y-6">
+            <StudioEyebrow>{sol.sector} Blueprint</StudioEyebrow>
+            <h1 className="text-3xl sm:text-5xl font-semibold leading-[1.03] tracking-tight">{sol.h1}</h1>
+            <div className="p-5 sm:p-6 rounded-2xl bg-white border border-black/10 text-sm sm:text-base text-[#3a3a3a] leading-relaxed">
+              <strong className="text-[#111111] block mb-1">Answer-First Overview</strong>
+              {sol.answerFirst}
+            </div>
+            <div className="flex flex-wrap gap-3">
+              <Link href="/free-architecture-audit" className="sg-pill-btn">
+                Request Free Architecture Audit <ArrowRight className="w-4 h-4" />
+              </Link>
+              <Link href="/cost-estimator" className="sg-pill-btn-outline">
+                60s Cost Estimator
+              </Link>
+            </div>
           </div>
-          <div className="flex flex-wrap gap-3">
-            <a href="#estimate" className="sg-pill-btn">
-              Get a Tailored Estimate <ArrowRight className="w-4 h-4" />
-            </a>
-            <Link href="/free-architecture-audit" className="sg-pill-btn-outline">
-              Request Free Architecture Audit
-            </Link>
+
+          <div className="lg:col-span-5">
+            <MultiStepEnquiryForm compact sourceLabel={`hero_solution_${sol.slug}`} />
           </div>
         </div>
 

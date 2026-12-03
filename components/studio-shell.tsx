@@ -7,6 +7,7 @@ import { ArrowUpRight, Mail, MapPin, Phone } from "lucide-react"
 import "@/app/studio.css"
 import NonHomeStickyBar from "@/components/non-home-sticky-bar"
 import NonHomeAnalytics from "@/components/non-home-analytics"
+import NonHomeGeoTopBar from "@/components/non-home-geo-topbar"
 import { trackConversionEvent } from "@/lib/analytics"
 
 export function StudioPage({
@@ -17,7 +18,7 @@ export function StudioPage({
   children: React.ReactNode
 }) {
   return (
-    <div className="sg-page pb-16 md:pb-0">
+    <div className="sg-page pb-24 lg:pb-0">
       <NonHomeAnalytics />
       <div className="sg-backdrop" aria-hidden="true" />
       <div
@@ -27,26 +28,37 @@ export function StudioPage({
       >
         {watermark}
       </div>
-      <div className="relative z-10 pt-20 md:pt-20">
-        {/* Non-Home Conversion Availability Bar (Never renders on /) */}
-        <div className="w-full bg-[#111111] text-[#FAFAF7] border-b border-black/15 px-4 py-2 text-center text-[11px] sm:text-xs tracking-wide">
-          <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
-            <span className="inline-flex items-center gap-1.5 font-medium">
-              <span className="w-2 h-2 rounded-full bg-[#e01e1e] animate-pulse" aria-hidden="true" />
-              UK-Registered · 80+ In-House Engineers in India
-            </span>
-            <span className="text-white/50 hidden sm:inline">|</span>
-            <span className="text-white/85 hidden sm:inline">Serving USA, UK, AU, CA, UAE &amp; Europe under Mutual NDA</span>
-            <Link
-              href="/free-architecture-audit"
-              className="text-[#ff6b8b] hover:text-white font-semibold underline underline-offset-2"
-            >
-              Claim Free Architecture Audit →
-            </Link>
-          </div>
-        </div>
+      <div className="relative z-10 pt-16 lg:pt-[69px]">
+        {/* Non-Home Dynamic Geo Conversion Bar (Never renders on /) */}
+        <NonHomeGeoTopBar />
 
-        <div className="pt-8 md:pt-14">{children}</div>
+        <div className="pt-8 md:pt-12">{children}</div>
+
+        {/* Pre-Footer 3-Path Conversion Strip (Excluded from /) */}
+        <section className="max-w-7xl mx-auto px-6 lg:px-8 pt-10" aria-label="Next Step Options">
+          <div className="sg-glass p-6 sm:p-8 border-[#e01e1e]/20 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            <div className="space-y-1.5 max-w-xl">
+              <span className="sg-mono text-[#e01e1e] block">UK-Registered · 80+ In-House Engineers</span>
+              <h2 className="text-xl sm:text-2xl font-semibold text-[#111111]">
+                Need budget numbers, an audit, or engineers this quarter?
+              </h2>
+            </div>
+            <div className="flex flex-wrap gap-2.5 shrink-0">
+              <Link href="/cost-estimator" className="sg-pill-btn text-xs py-3 px-5">
+                60s Cost Estimator
+              </Link>
+              <Link href="/project-readiness-quiz" className="sg-pill-btn-outline text-xs py-3 px-5">
+                Readiness Quiz
+              </Link>
+              <Link href="/free-architecture-audit" className="sg-pill-btn-outline text-xs py-3 px-5">
+                Free 1-Page Audit
+              </Link>
+              <Link href="/contact#estimate" className="sg-pill-btn-outline text-xs py-3 px-5">
+                Get NDA Quote
+              </Link>
+            </div>
+          </div>
+        </section>
       </div>
       <StudioFooter />
       <NonHomeStickyBar />
@@ -173,16 +185,16 @@ export function StudioFooter() {
             </div>
 
             <div>
-              <p className="sg-mono mb-4">Tools &amp; Proof</p>
+              <p className="sg-mono mb-4">Tools &amp; Trust</p>
               <ul className="space-y-2 text-xs sm:text-sm">
                 {[
                   { label: "Cost Estimator", href: "/cost-estimator" },
                   { label: "ROI Calculator", href: "/roi-calculator" },
                   { label: "RFP Scope Generator", href: "/rfp-scope-generator" },
                   { label: "Free Architecture Audit", href: "/free-architecture-audit" },
-                  { label: "Tech Stack Practices", href: "/tech" },
-                  { label: "Case Studies", href: "/case-studies" },
-                  { label: "Pricing & Buyer Guides", href: "/pricing" },
+                  { label: "Security & GDPR / IP", href: "/security-compliance" },
+                  { label: "Why SantoGe (80+ Team)", href: "/why-santoge" },
+                  { label: "Case Studies & Pricing", href: "/case-studies" },
                 ].map((item) => (
                   <li key={item.href}>
                     <Link href={item.href} className="text-[#4a4a4a] hover:text-[#e01e1e] transition-colors">

@@ -4,12 +4,13 @@ import type React from "react"
 import { useState, useEffect } from "react"
 import Link from "next/link"
 import Image from "next/image"
-import { usePathname } from "next/navigation"
+import { usePathname, useRouter } from "next/navigation"
 import { motion, AnimatePresence } from "framer-motion"
 import { ChevronRight } from "lucide-react"
 
 export default function MobileNav() {
   const pathname = usePathname()
+  const router = useRouter()
   const isHome = pathname === "/"
   const [isOpen, setIsOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
@@ -90,10 +91,10 @@ export default function MobileNav() {
   }
 
   return (
-    <div className="md:hidden">
+    <div className={isHome ? "md:hidden" : "lg:hidden"}>
       <div
-        className={`fixed top-0 left-0 right-0 z-50 px-4 py-3 flex items-center justify-between transition-all duration-300 pointer-events-none ${
-          !isHome && scrolled ? "bg-white/90 backdrop-blur-md border-b border-black/5" : "bg-transparent"
+        className={`fixed top-0 left-0 right-0 z-50 px-4 flex items-center justify-between transition-all duration-300 pointer-events-none ${
+          !isHome ? "h-16 bg-white/95 backdrop-blur-md border-b border-black/10 shadow-sm" : "py-3 bg-transparent"
         }`}
       >
         <Link href={isHome ? "/" : "/services"} className="z-50 pointer-events-auto">
@@ -146,10 +147,15 @@ export default function MobileNav() {
                     <button
                       onClick={() => {
                         setClickedItem(item.name)
-                        setTimeout(() => {
+                        if (isHome) {
+                          setTimeout(() => {
+                            setIsOpen(false)
+                            window.location.href = item.href
+                          }, 150)
+                        } else {
                           setIsOpen(false)
-                          window.location.href = item.href
-                        }, 150)
+                          router.push(item.href)
+                        }
                       }}
                       className={`text-2xl font-bold text-gray-800 hover:text-[#e01e1e] transition-colors duration-300 flex items-center group relative overflow-hidden py-1.5 text-left w-full pl-0 ${
                         clickedItem === item.name ? "text-[#e01e1e]" : ""
@@ -168,10 +174,15 @@ export default function MobileNav() {
                 <button
                   onClick={() => {
                     setClickedItem("demo")
-                    setTimeout(() => {
+                    if (isHome) {
+                      setTimeout(() => {
+                        setIsOpen(false)
+                        window.location.href = "/request-demo"
+                      }, 150)
+                    } else {
                       setIsOpen(false)
-                      window.location.href = isHome ? "/request-demo" : "/contact#estimate"
-                    }, 150)
+                      router.push("/contact#estimate")
+                    }
                   }}
                   className="w-full flex items-center justify-center px-8 py-4 bg-gradient-to-r from-[#e01e1e] to-[#ff6b8b] text-white rounded-xl shadow-lg text-base font-bold"
                 >

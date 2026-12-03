@@ -15,7 +15,7 @@ export const metadata: Metadata = {
       "en-US": "https://santoge.com/us",
       "en-AU": "https://santoge.com/au",
       "en-CA": "https://santoge.com/ca",
-      "en-AE": "https://santoge.com/uae",
+      "en-AE": "https://santoge.com/ae",
       "x-default": "https://santoge.com/eu",
     },
   },
@@ -25,7 +25,21 @@ export const metadata: Metadata = {
 const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [
-    { "@type": "Service", name: profile.h1, areaServed: "US", provider: { "@type": "Organization", name: "SantoGe Technologies" } },
+    {
+      "@type": "Organization",
+      "@id": "https://santoge.com/#organization",
+      name: "SantoGe Technologies",
+      url: "https://santoge.com",
+      email: "contact@santoge.com",
+      telephone: "+91-7708807942",
+      areaServed: ["US", "GB", "CA", "AU", "AE", "EU"],
+    },
+    {
+      "@type": "Service",
+      name: profile.h1,
+      areaServed: { "@type": "Country", name: "United States" },
+      provider: { "@id": "https://santoge.com/#organization" },
+    },
     buildFaqSchema(profile.faqs),
   ],
 }
