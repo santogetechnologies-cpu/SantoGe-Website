@@ -144,29 +144,29 @@ export default function NonHomeGeoTopBar() {
   const telHref = `tel:${displayPhone.replace(/[^+\d]/g, "")}`
 
   return (
-    <div className="w-full bg-[#111111] text-[#FAFAF7] border-b border-black/15 px-4 py-2 text-[11px] sm:text-xs tracking-wide">
+    <div className="w-full bg-[#FAFAF7]/90 backdrop-blur-md text-[#3a3a3a] border-b border-black/[0.06] px-4 py-2 text-[11px] sm:text-xs tracking-wide">
       <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-          <span className="inline-flex items-center gap-1.5 font-medium">
+          <span className="inline-flex items-center gap-1.5 font-semibold text-[#111111]">
             <span className="w-2 h-2 rounded-full bg-[#e01e1e] animate-pulse" aria-hidden="true" />
-            <Globe className="w-3.5 h-3.5 text-white/75" />
+            <Globe className="w-3.5 h-3.5 text-[#e01e1e]" />
             <span>{meta.label} Desk · {meta.currency}</span>
           </span>
-          <span className="text-white/40 hidden sm:inline">|</span>
-          <span className="text-white/85 hidden md:inline">
+          <span className="text-black/20 hidden sm:inline">|</span>
+          <span className="text-[#4a4a4a] hidden md:inline">
             {localTime ? `${localTime} · ` : ""}{meta.overlap}
           </span>
-          <span className="text-white/40 hidden lg:inline">|</span>
-          <span className="text-white/75 hidden lg:inline">UK-Registered · 80+ In-House Engineers</span>
+          <span className="text-black/20 hidden lg:inline">|</span>
+          <span className="text-[#6b6b6b] hidden lg:inline">UK-Registered · 80+ In-House Engineers</span>
         </div>
 
         <div className="flex flex-wrap items-center gap-3">
           <a
             href={telHref}
             onClick={() => trackConversionEvent("click_phone", { placement: "non_home_geo_topbar", country: meta.code })}
-            className="inline-flex items-center gap-1 text-white/90 hover:text-white font-mono"
+            className="inline-flex items-center gap-1 text-[#111111] hover:text-[#e01e1e] font-mono font-medium transition-colors"
           >
-            <Phone className="w-3 h-3 text-[#ff6b8b]" />
+            <Phone className="w-3 h-3 text-[#e01e1e]" />
             <span>{displayPhone}</span>
           </a>
           <a
@@ -174,13 +174,13 @@ export default function NonHomeGeoTopBar() {
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => trackConversionEvent("click_whatsapp", { placement: "non_home_geo_topbar", country: meta.code })}
-            className="hidden sm:inline-flex items-center gap-1 text-[#4ade80] hover:text-white font-medium"
+            className="hidden sm:inline-flex items-center gap-1 text-[#16a34a] hover:text-[#15803d] font-medium transition-colors"
           >
             <MessageCircle className="w-3 h-3" /> WhatsApp
           </a>
           <Link
             href="/free-architecture-audit"
-            className="text-[#ff6b8b] hover:text-white font-semibold underline underline-offset-2"
+            className="text-[#e01e1e] hover:text-[#b91c1c] font-semibold underline underline-offset-2 transition-colors"
           >
             Free 48h Audit →
           </Link>

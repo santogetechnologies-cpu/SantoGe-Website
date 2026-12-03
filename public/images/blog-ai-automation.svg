@@ -1,85 +1,78 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750">
   <defs>
-    <radialGradient id="floorShadow" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#111111" stop-opacity="0.16"/>
-      <stop offset="65%" stop-color="#111111" stop-opacity="0.05"/>
-      <stop offset="100%" stop-color="#111111" stop-opacity="0"/>
+    <radialGradient id="aiAmbient" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFE4E8" stop-opacity="0.75"/>
+      <stop offset="65%" stop-color="#FFF5F6" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
     </radialGradient>
-    <linearGradient id="porcelainFace" x1="0%" y1="0%" x2="100%" y2="100%">
+    <linearGradient id="porcelainTile" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#FFFFFF"/>
-      <stop offset="60%" stop-color="#F5F4F0"/>
-      <stop offset="100%" stop-color="#E6E4DD"/>
+      <stop offset="100%" stop-color="#F6F3EE"/>
     </linearGradient>
-    <linearGradient id="graphiteFace" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#3C3E44"/>
-      <stop offset="100%" stop-color="#222327"/>
+    <linearGradient id="crimsonCore" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF5B73"/>
+      <stop offset="100%" stop-color="#E01E1E"/>
     </linearGradient>
-    <linearGradient id="chromeH" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#B8BBC2"/>
-      <stop offset="35%" stop-color="#FFFFFF"/>
-      <stop offset="70%" stop-color="#9A9DA4"/>
-      <stop offset="100%" stop-color="#DCDEE3"/>
+    <linearGradient id="chromeTrack" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#F3EFEA"/>
+      <stop offset="50%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#E8E3DC"/>
     </linearGradient>
-    <linearGradient id="chromeV" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#B8BBC2"/>
-      <stop offset="35%" stop-color="#FFFFFF"/>
-      <stop offset="70%" stop-color="#9A9DA4"/>
-      <stop offset="100%" stop-color="#DCDEE3"/>
-    </linearGradient>
-    <radialGradient id="crimsonLens" cx="38%" cy="35%" r="65%">
-      <stop offset="0%" stop-color="#FF6B78"/>
-      <stop offset="45%" stop-color="#E01E1E"/>
-      <stop offset="100%" stop-color="#8A0E0E"/>
-    </radialGradient>
-    <radialGradient id="crimsonHalo" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#E01E1E" stop-opacity="0.32"/>
-      <stop offset="100%" stop-color="#E01E1E" stop-opacity="0"/>
-    </radialGradient>
-    <filter id="softDrop" x="-15%" y="-15%" width="130%" height="140%">
-      <feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="#111111" flood-opacity="0.1"/>
-    </filter>
   </defs>
-  <rect width="1200" height="750" fill="#FFFFFF"/>
-  <ellipse cx="600" cy="602" rx="280" ry="34" fill="url(#floorShadow)"/>
-  <!-- Chrome lattice rods -->
+
+  <ellipse cx="600" cy="375" rx="440" ry="270" fill="url(#aiAmbient)"/>
+  <circle cx="600" cy="375" r="248" fill="none" stroke="#E01E1E" stroke-opacity="0.12" stroke-width="2" stroke-dasharray="8 8"/>
+  <circle cx="600" cy="375" r="188" fill="none" stroke="#FF6B8B" stroke-opacity="0.2" stroke-width="1.5"/>
+
+  <!-- Precision Lattice Rails -->
   <g>
-    <rect x="405" y="196" width="390" height="18" rx="9" fill="url(#chromeH)"/>
-    <rect x="405" y="366" width="390" height="18" rx="9" fill="url(#chromeH)"/>
-    <rect x="405" y="536" width="390" height="18" rx="9" fill="url(#chromeH)"/>
-    <rect x="421" y="180" width="18" height="390" rx="9" fill="url(#chromeV)"/>
-    <rect x="591" y="180" width="18" height="390" rx="9" fill="url(#chromeV)"/>
-    <rect x="761" y="180" width="18" height="390" rx="9" fill="url(#chromeV)"/>
+    <rect x="370" y="198" width="460" height="14" rx="7" fill="url(#chromeTrack)" stroke="#E5DFD7" stroke-width="1"/>
+    <rect x="370" y="368" width="460" height="14" rx="7" fill="url(#chromeTrack)" stroke="#E5DFD7" stroke-width="1"/>
+    <rect x="370" y="538" width="460" height="14" rx="7" fill="url(#chromeTrack)" stroke="#E5DFD7" stroke-width="1"/>
+    <rect x="423" y="150" width="14" height="450" rx="7" fill="url(#chromeTrack)" stroke="#E5DFD7" stroke-width="1"/>
+    <rect x="593" y="150" width="14" height="450" rx="7" fill="url(#chromeTrack)" stroke="#E5DFD7" stroke-width="1"/>
+    <rect x="763" y="150" width="14" height="450" rx="7" fill="url(#chromeTrack)" stroke="#E5DFD7" stroke-width="1"/>
   </g>
-  <!-- 8 Perimeter Porcelain Cubes -->
-  <g filter="url(#softDrop)">
-    <g fill="url(#porcelainFace)" stroke="#E3E1DA" stroke-width="1.5">
-      <rect x="372" y="148" width="116" height="116" rx="22"/>
-      <rect x="542" y="148" width="116" height="116" rx="22"/>
-      <rect x="712" y="148" width="116" height="116" rx="22"/>
-      <rect x="372" y="317" width="116" height="116" rx="22"/>
-      <rect x="712" y="317" width="116" height="116" rx="22"/>
-      <rect x="372" y="486" width="116" height="116" rx="22"/>
-      <rect x="542" y="486" width="116" height="116" rx="22"/>
-      <rect x="712" y="486" width="116" height="116" rx="22"/>
-    </g>
-    <!-- Specular bevel highlights -->
-    <g fill="none" stroke="#FFFFFF" stroke-width="2" opacity="0.9">
-      <rect x="376" y="152" width="108" height="108" rx="19"/>
-      <rect x="546" y="152" width="108" height="108" rx="19"/>
-      <rect x="716" y="152" width="108" height="108" rx="19"/>
-      <rect x="376" y="321" width="108" height="108" rx="19"/>
-      <rect x="716" y="321" width="108" height="108" rx="19"/>
-      <rect x="376" y="490" width="108" height="108" rx="19"/>
-      <rect x="546" y="490" width="108" height="108" rx="19"/>
-      <rect x="716" y="490" width="108" height="108" rx="19"/>
-    </g>
-    <!-- Central Graphite Core -->
-    <rect x="530" y="305" width="140" height="140" rx="24" fill="url(#graphiteFace)" stroke="#4A4D55" stroke-width="1.5"/>
-    <rect x="534" y="309" width="132" height="132" rx="21" fill="none" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="1.5"/>
+
+  <!-- Perimeter Ceramic Nodes with Warm Soft Elevation -->
+  <g fill="#E01E1E" fill-opacity="0.06">
+    <rect x="376" y="154" width="116" height="116" rx="22"/>
+    <rect x="546" y="154" width="116" height="116" rx="22"/>
+    <rect x="716" y="154" width="116" height="116" rx="22"/>
+    <rect x="376" y="323" width="116" height="116" rx="22"/>
+    <rect x="716" y="323" width="116" height="116" rx="22"/>
+    <rect x="376" y="492" width="116" height="116" rx="22"/>
+    <rect x="546" y="492" width="116" height="116" rx="22"/>
+    <rect x="716" y="492" width="116" height="116" rx="22"/>
   </g>
-  <!-- Crimson Optical Node -->
-  <circle cx="600" cy="375" r="56" fill="url(#crimsonHalo)"/>
-  <circle cx="600" cy="375" r="34" fill="#18181A"/>
-  <circle cx="600" cy="375" r="27" fill="url(#crimsonLens)"/>
-  <ellipse cx="591" cy="364" rx="9" ry="5" transform="rotate(-25 591 364)" fill="#FFFFFF" opacity="0.55"/>
+
+  <g fill="url(#porcelainTile)" stroke="#E8E3DC" stroke-width="1.5">
+    <rect x="372" y="148" width="116" height="116" rx="22"/>
+    <rect x="542" y="148" width="116" height="116" rx="22"/>
+    <rect x="712" y="148" width="116" height="116" rx="22"/>
+    <rect x="372" y="317" width="116" height="116" rx="22"/>
+    <rect x="712" y="317" width="116" height="116" rx="22"/>
+    <rect x="372" y="486" width="116" height="116" rx="22"/>
+    <rect x="542" y="486" width="116" height="116" rx="22"/>
+    <rect x="712" y="486" width="116" height="116" rx="22"/>
+  </g>
+
+  <!-- Subtle Ceramic Node Micro-Indicators -->
+  <g fill="#E01E1E" fill-opacity="0.18">
+    <circle cx="430" cy="206" r="10"/>
+    <circle cx="600" cy="206" r="10"/>
+    <circle cx="770" cy="206" r="10"/>
+    <circle cx="430" cy="375" r="10"/>
+    <circle cx="770" cy="375" r="10"/>
+    <circle cx="430" cy="544" r="10"/>
+    <circle cx="600" cy="544" r="10"/>
+    <circle cx="770" cy="544" r="10"/>
+  </g>
+
+  <!-- Central Luminous Crimson AI Neural Core -->
+  <rect x="534" y="312" width="140" height="140" rx="26" fill="#E01E1E" fill-opacity="0.12"/>
+  <rect x="530" y="305" width="140" height="140" rx="26" fill="url(#crimsonCore)"/>
+  <circle cx="600" cy="375" r="42" fill="#FFFFFF" fill-opacity="0.22"/>
+  <circle cx="600" cy="375" r="24" fill="#FFFFFF"/>
+  <circle cx="600" cy="375" r="10" fill="#E01E1E"/>
 </svg>

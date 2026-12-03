@@ -148,25 +148,25 @@ export default function NonHomeStickyBar() {
   return (
     <>
       {/* Desktop Subtle Conversion Trigger (Excluded from /) */}
-      <div className="hidden md:flex fixed bottom-4 right-4 z-40 items-center gap-2">
+      <div className="hidden md:flex fixed bottom-5 right-5 z-40 items-center gap-2">
         <a
           href="https://wa.me/917708807942?text=Hi%20SantoGe%20engineering%20team%2C%20I%20would%20like%20an%20estimate%20for%20a%20project."
           target="_blank"
           rel="noopener noreferrer"
           onClick={() => trackConversionEvent("click_whatsapp", { placement: "desktop_floating" })}
           aria-label="WhatsApp Engineering Sales"
-          className="h-9 px-3.5 rounded-full bg-[#25D366] text-white shadow-md flex items-center gap-1.5 text-[11px] font-semibold hover:scale-105 transition-transform"
+          className="h-9 px-3.5 rounded-full bg-white/95 backdrop-blur-md text-[#111111] border border-black/10 hover:border-[#25D366] shadow-md flex items-center gap-1.5 text-[11px] font-semibold hover:-translate-y-0.5 transition-all"
         >
-          <MessageCircle className="w-3.5 h-3.5" />
+          <MessageCircle className="w-3.5 h-3.5 text-[#16a34a]" />
           <span>WhatsApp</span>
         </a>
 
         <button
           type="button"
           onClick={() => setDrawerOpen(true)}
-          className="h-9 px-4 rounded-full bg-[#111111]/95 backdrop-blur-sm hover:bg-[#e01e1e] text-white shadow-lg border border-white/15 flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider transition-colors cursor-pointer"
+          className="h-9 px-4 rounded-full bg-gradient-to-r from-[#e01e1e] to-[#ff4b66] hover:shadow-xl text-white shadow-lg shadow-[#e01e1e]/25 flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider hover:-translate-y-0.5 transition-all cursor-pointer"
         >
-          <Sparkles className="w-3 h-3 text-[#e01e1e]" />
+          <Sparkles className="w-3 h-3 text-white" />
           <span>Free Estimate</span>
         </button>
       </div>
@@ -197,9 +197,9 @@ export default function NonHomeStickyBar() {
           <a
             href="tel:+917708807942"
             onClick={() => trackConversionEvent("click_phone", { placement: "mobile_sticky_bar" })}
-            className="flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl bg-[#111111] text-white text-xs font-semibold"
+            className="flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl bg-[#FAFAF7] border border-black/15 text-[#111111] text-xs font-semibold"
           >
-            <Phone className="w-3.5 h-3.5" />
+            <Phone className="w-3.5 h-3.5 text-[#e01e1e]" />
             <span>Call</span>
           </a>
         </div>
@@ -369,9 +369,9 @@ export default function NonHomeStickyBar() {
 
       {/* 60% Scroll-Depth Non-Intrusive Rate Card Micro-Offer (Wide Desktop, Non-home only) */}
       {scrollBarOpen && !exitModalOpen && !drawerOpen && (
-        <div className="hidden xl:block fixed bottom-5 left-5 z-40 w-full max-w-sm rounded-2xl bg-[#111111]/95 backdrop-blur-md text-white border border-white/15 shadow-2xl p-4 space-y-2.5">
+        <div className="hidden xl:block fixed bottom-5 left-5 z-40 w-full max-w-sm rounded-2xl bg-white/95 backdrop-blur-md text-[#111111] border border-black/10 shadow-2xl p-4 space-y-2.5">
           <div className="flex items-start justify-between gap-2">
-            <span className="text-[10px] font-mono uppercase tracking-wider text-[#ff6b8b]">
+            <span className="text-[10px] font-mono uppercase tracking-wider text-[#e01e1e]">
               2026 Tech Stack &amp; Rate Card PDF
             </span>
             <button
@@ -385,14 +385,14 @@ export default function NonHomeStickyBar() {
                 }
               }}
               aria-label="Dismiss rate card bar"
-              className="text-white/60 hover:text-white cursor-pointer"
+              className="text-[#6b6b6b] hover:text-[#111111] cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>
           </div>
           {scrollUnlocked ? (
             <div className="text-xs space-y-2">
-              <p className="text-white/90 font-medium">Rate card unlocked! View full USD / GBP / AED / CAD / AUD index:</p>
+              <p className="text-[#3a3a3a] font-medium">Rate card unlocked! View full USD / GBP / AED / CAD / AUD index:</p>
               <Link
                 href="/reports/global-it-outsourcing-cost-index-2026"
                 onClick={() => setScrollBarOpen(false)}

@@ -33,7 +33,7 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
 
   return (
     <StudioPage watermark="GUIDE">
-      <div className="max-w-4xl mx-auto px-6 lg:px-8 pb-14">
+      <div className="max-w-5xl mx-auto px-6 lg:px-8 pb-14">
         {/* Breadcrumb (Zero links to /) */}
         <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 sg-mono mb-8">
           <Link href="/services" className="hover:text-[#e01e1e] transition-colors">
@@ -53,7 +53,7 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
         </Link>
 
         {/* Article Header */}
-        <header className="mb-8 space-y-6">
+        <div className="mb-8 space-y-6">
           <div className="flex flex-wrap items-center gap-3">
             <StudioEyebrow>{post.category}</StudioEyebrow>
             <span className="sg-tag">{post.readTime}</span>
@@ -80,7 +80,7 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
               </div>
             </div>
           </div>
-        </header>
+        </div>
 
         {/* Answer-First Summary Box */}
         <div className="p-6 sm:p-7 rounded-2xl bg-white border border-[#e01e1e]/25 mb-8 space-y-2">
@@ -99,7 +99,7 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
         </div>
 
         {/* Featured Diagram */}
-        <div className="relative h-60 sm:h-80 mb-10 rounded-3xl overflow-hidden shadow-lg border border-black/10 sg-pure-white">
+        <div className="relative h-60 sm:h-80 mb-10 rounded-3xl overflow-hidden border border-black/[0.06] bg-gradient-to-br from-[#FAFAF7] via-white to-[#FFF5F6]">
           <Image src={post.image || "/placeholder.svg"} alt={post.title} fill className="object-contain p-4" />
         </div>
 

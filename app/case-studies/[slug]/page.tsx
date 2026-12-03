@@ -46,7 +46,7 @@ export default function CaseStudyDetailPage({ params }: { params: { slug: string
           </div>
         </div>
 
-        <div className="relative h-64 sm:h-80 rounded-3xl overflow-hidden border border-black/10 sg-pure-white mb-12">
+        <div className="relative h-64 sm:h-80 rounded-3xl overflow-hidden border border-black/[0.06] bg-gradient-to-br from-[#FAFAF7] via-white to-[#FFF5F6] mb-12">
           <Image src={study.image} alt={study.title} fill className="object-contain p-4" />
         </div>
 

@@ -97,7 +97,7 @@ export default function BlogPage() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-20">
           {filteredPosts.map((post) => (
             <article key={post.slug} className="group sg-glass sg-glass-hover overflow-hidden flex flex-col h-full">
-              <div className="relative h-48 overflow-hidden sg-pure-white border-b border-black/5">
+              <div className="relative h-48 overflow-hidden bg-gradient-to-br from-[#FAFAF7] via-white to-[#FFF5F6] border-b border-black/[0.06]">
                 <Image
                   src={post.image || "/placeholder.svg"}
                   alt={post.title}

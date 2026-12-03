@@ -84,7 +84,7 @@ export default function CaseStudiesPage() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-20">
           {filtered.map((study) => (
             <article key={study.slug} className="group sg-glass sg-glass-hover overflow-hidden flex flex-col">
-              <div className="relative h-48 sg-pure-white border-b border-black/5">
+              <div className="relative h-48 bg-gradient-to-br from-[#FAFAF7] via-white to-[#FFF5F6] border-b border-black/[0.06]">
                 <Image src={study.image} alt={study.title} fill className="object-contain p-3" />
                 <div className="absolute top-3 left-3">
                   <span className="sg-tag bg-white/95 text-[#e01e1e] text-[11px]">{study.industry}</span>
