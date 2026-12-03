@@ -5,6 +5,7 @@ import Image from "next/image"
 import { ArrowLeft, ArrowRight, Calendar, ExternalLink, User } from "lucide-react"
 import { StudioEyebrow, StudioPage } from "@/components/studio-shell"
 import TrustStrip from "@/components/trust-strip"
+import { AnnotatedBlueprintSvg } from "@/components/animated-visuals"
 import MultiStepEnquiryForm from "@/components/multi-step-enquiry-form"
 import { blogPostsBySlug, buyerGuides } from "@/lib/blog-data"
 
@@ -211,6 +212,20 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
         </article>
 
         <TrustStrip />
+
+        <div className="mb-12">
+          <AnnotatedBlueprintSvg
+            eyebrow="Reference Engineering Architecture"
+            title={post.title}
+            layers={[
+              "Architecture & Scope Spec",
+              "Dedicated Senior Pod",
+              "CI/CD & Security Controls",
+              "Production SLA & Telemetry",
+            ]}
+            imageSrc="/images/blog-software-development.svg"
+          />
+        </div>
 
         <div className="mb-14">
           <MultiStepEnquiryForm sourceLabel={`guide_${post.slug}`} />

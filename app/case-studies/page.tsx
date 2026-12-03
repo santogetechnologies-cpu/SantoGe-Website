@@ -6,6 +6,7 @@ import Image from "next/image"
 import { ArrowRight } from "lucide-react"
 import { StudioEyebrow, StudioPage, StudioReveal } from "@/components/studio-shell"
 import TrustStrip from "@/components/trust-strip"
+import { AnnotatedBlueprintSvg } from "@/components/animated-visuals"
 import MultiStepEnquiryForm from "@/components/multi-step-enquiry-form"
 import { caseStudies } from "@/lib/case-studies-data"
 
@@ -44,6 +45,20 @@ export default function CaseStudiesPage() {
         </StudioReveal>
 
         <TrustStrip />
+
+        <div className="mb-12">
+          <AnnotatedBlueprintSvg
+            eyebrow="Production Case Blueprints"
+            title="Verified Engineering Architectures Across Regulated & High-Scale Workloads"
+            layers={[
+              "Next.js & Mobile Clients",
+              "AI Agents & ERP Core",
+              "PostgreSQL & Cloud VPC",
+              "Automated QA & Observability",
+            ]}
+            imageSrc="/images/case-ecommerce.svg"
+          />
+        </div>
 
         {/* Filter */}
         <div className="flex flex-wrap gap-2 mb-10">

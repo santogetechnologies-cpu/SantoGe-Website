@@ -4,6 +4,7 @@ import Link from "next/link"
 import { ArrowRight, CheckCircle2, FileCheck2 } from "lucide-react"
 import { StudioEyebrow, StudioPage, StudioReveal } from "@/components/studio-shell"
 import TrustStrip from "@/components/trust-strip"
+import { AnnotatedBlueprintSvg } from "@/components/animated-visuals"
 import MultiStepEnquiryForm from "@/components/multi-step-enquiry-form"
 
 const auditDeliverables = [
@@ -40,6 +41,20 @@ export default function FreeArchitectureAuditPage() {
         </StudioReveal>
 
         <TrustStrip />
+
+        <div className="mb-12">
+          <AnnotatedBlueprintSvg
+            eyebrow="48-Hour Annotated Audit Deliverable"
+            title="Four-Layer Code, AI, Database & Cloud Bottleneck Map"
+            layers={[
+              "UI & Core Web Vitals",
+              "API & AI Guardrail Audit",
+              "Query & Schema Profiling",
+              "Cloud IAM & Cost Trim",
+            ]}
+            imageSrc="/images/blog-data-analysis.svg"
+          />
+        </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start mb-16">
           <div className="lg:col-span-5 sg-glass p-8 space-y-5">

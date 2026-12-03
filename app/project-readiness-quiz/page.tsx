@@ -5,6 +5,7 @@ import Link from "next/link"
 import { ArrowRight, CheckCircle2, ClipboardCheck } from "lucide-react"
 import { StudioEyebrow, StudioPage } from "@/components/studio-shell"
 import TrustStrip from "@/components/trust-strip"
+import { AnnotatedBlueprintSvg, SprintRoadmapSvg } from "@/components/animated-visuals"
 import MultiStepEnquiryForm from "@/components/multi-step-enquiry-form"
 
 const questions = [
@@ -127,6 +128,25 @@ export default function ProjectReadinessQuizPage() {
               defaultService={selectedGoal.service}
               estimateRange={`Quiz Match: ${selectedGoal.track} | ${matchedModel} | ${selectedRegion.label}`}
               sourceLabel="project_readiness_quiz"
+            />
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 mt-14 items-stretch">
+          <div className="lg:col-span-5">
+            <SprintRoadmapSvg />
+          </div>
+          <div className="lg:col-span-7">
+            <AnnotatedBlueprintSvg
+              eyebrow="Readiness & Delivery Path"
+              title="From Technical Readiness Assessment to Production Release"
+              layers={[
+                "Discovery & Wireframe Signoff",
+                "Pod Assignment & Repo Setup",
+                "Bi-Weekly Staging Demos",
+                "Production Launch & Handover",
+              ]}
+              imageSrc="/images/blog-software-development.svg"
             />
           </div>
         </div>

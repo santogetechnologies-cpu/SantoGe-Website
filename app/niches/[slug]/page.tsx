@@ -4,6 +4,7 @@ import Link from "next/link"
 import { ArrowRight, CheckCircle2, ShieldAlert } from "lucide-react"
 import { StudioEyebrow, StudioPage } from "@/components/studio-shell"
 import TrustStrip from "@/components/trust-strip"
+import { AnnotatedBlueprintSvg, ArchitecturePipelineSvg } from "@/components/animated-visuals"
 import MultiStepEnquiryForm from "@/components/multi-step-enquiry-form"
 import FaqSection from "@/components/faq-section"
 import { nicheDetailsBySlug } from "@/lib/niches-data"
@@ -73,6 +74,20 @@ export default function NicheDetailPage({ params }: { params: { slug: string } }
         </div>
 
         <TrustStrip />
+
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-14 items-stretch">
+          <div className="lg:col-span-7">
+            <AnnotatedBlueprintSvg
+              eyebrow="Niche System Architecture"
+              title="Specialized Domain Workflows & Core Stack"
+              layers={niche.stack.slice(0, 4)}
+              imageSrc="/images/blog-software-development.svg"
+            />
+          </div>
+          <div className="lg:col-span-5">
+            <ArchitecturePipelineSvg />
+          </div>
+        </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-16">
           <div className="lg:col-span-5 sg-glass p-8 space-y-5">

@@ -3,6 +3,7 @@
 import Link from "next/link"
 import { ArrowRight, Calendar, Clock, Mail, MapPin, MessageCircle, Phone } from "lucide-react"
 import { StudioEyebrow, StudioPage, StudioReveal } from "@/components/studio-shell"
+import { AnnotatedBlueprintSvg, LiveOverlapTimelineSvg } from "@/components/animated-visuals"
 import TrustStrip from "@/components/trust-strip"
 import MultiStepEnquiryForm from "@/components/multi-step-enquiry-form"
 import { trackConversionEvent } from "@/lib/analytics"
@@ -137,6 +138,25 @@ export default function ContactPage() {
                 Open Cost Estimator <ArrowRight className="w-3.5 h-3.5" />
               </Link>
             </div>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+          <div className="lg:col-span-5">
+            <LiveOverlapTimelineSvg />
+          </div>
+          <div className="lg:col-span-7">
+            <AnnotatedBlueprintSvg
+              eyebrow="Direct Engineering Onboarding"
+              title="From NDA & Architecture Call to Sprint One"
+              layers={[
+                "24h Response & Mutual NDA",
+                "Principal Tech Lead Scoping",
+                "Fixed Quote or Dedicated Pod",
+                "Weekly Git & Staging Signoff",
+              ]}
+              imageSrc="/images/blog-software-collaboration.svg"
+            />
           </div>
         </div>
       </div>

@@ -4,6 +4,7 @@ import Link from "next/link"
 import { ArrowRight, CheckCircle2 } from "lucide-react"
 import { StudioEyebrow, StudioPage, StudioReveal } from "@/components/studio-shell"
 import TrustStrip from "@/components/trust-strip"
+import { AnnotatedBlueprintSvg, ArchitecturePipelineSvg } from "@/components/animated-visuals"
 import MultiStepEnquiryForm from "@/components/multi-step-enquiry-form"
 import FaqSection from "@/components/faq-section"
 import { serviceDetails } from "@/lib/services-data"
@@ -48,6 +49,25 @@ export default function ServicesIndustriesPage() {
         </StudioReveal>
 
         <TrustStrip />
+
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-16 items-stretch">
+          <div className="lg:col-span-7">
+            <AnnotatedBlueprintSvg
+              eyebrow="Unified Capability Architecture"
+              title="Full-Lifecycle Engineering Across Web, Mobile, AI & ERP"
+              layers={[
+                "Product UI & Design Systems",
+                "AI Agents & API Orchestration",
+                "Cloud, ERP & Data Lakes",
+                "UK Governance & 24/7 SRE",
+              ]}
+              imageSrc="/images/blog-software-collaboration.svg"
+            />
+          </div>
+          <div className="lg:col-span-5">
+            <ArchitecturePipelineSvg />
+          </div>
+        </div>
 
         {/* Services Deep Index */}
         <div className="mb-16 space-y-8">

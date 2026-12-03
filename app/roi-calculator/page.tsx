@@ -5,6 +5,7 @@ import Link from "next/link"
 import { ArrowRight, TrendingUp } from "lucide-react"
 import { StudioEyebrow, StudioPage } from "@/components/studio-shell"
 import TrustStrip from "@/components/trust-strip"
+import { AnnotatedBlueprintSvg, ConversionCostRadialSvg } from "@/components/animated-visuals"
 import MultiStepEnquiryForm from "@/components/multi-step-enquiry-form"
 
 const regionHourlyBenchmarks: Record<string, { label: string; currency: string; onshoreRate: number }> = {
@@ -190,6 +191,25 @@ export default function RoiCalculatorPage() {
               compact
               estimateRange={`ROI Model: ${fmt(calc.combinedAnnualImpact)}/yr impact (${engineersCount} engineers)`}
               sourceLabel="roi_calculator"
+            />
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 mt-14 items-stretch">
+          <div className="lg:col-span-5">
+            <ConversionCostRadialSvg />
+          </div>
+          <div className="lg:col-span-7">
+            <AnnotatedBlueprintSvg
+              eyebrow="UK + India Delivery Economics"
+              title="Predictable Offshore Rate Structure With Onshore Legal Protection"
+              layers={[
+                "Direct Full-Time Senior Pods",
+                "Zero Agency Account Bloat",
+                "Daily Overlap & Git Visibility",
+                "UK Contract & Full IP Transfer",
+              ]}
+              imageSrc="/images/blog-ml-analytics.svg"
             />
           </div>
         </div>

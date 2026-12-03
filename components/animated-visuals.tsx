@@ -367,3 +367,116 @@ export function StudioSvgConstellationBanner() {
     </div>
   )
 }
+
+export function AnnotatedBlueprintSvg({
+  eyebrow = "Annotated Reference Architecture",
+  title = "End-to-End Encrypted Cloud, AI & Product Topology",
+  layers = ["Next.js Edge UI + Auth", "Python / Node API & MCP", "PostgreSQL RLS + pgvector", "Playwright CI & Sovereign VPC"],
+  imageSrc = "/images/blog-software-collaboration.svg",
+}: {
+  eyebrow?: string
+  title?: string
+  layers?: string[]
+  imageSrc?: string
+}) {
+  const uid = useId().replace(/:/g, "")
+  const lineId = `sgAnnoGrad_${uid}`
+
+  return (
+    <section className="sg-glass p-6 sm:p-8 space-y-5">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="space-y-1">
+          <span className="inline-flex items-center gap-1.5 text-[10.5px] font-mono uppercase tracking-wider text-[#e01e1e]">
+            <span className="w-2 h-2 rounded-full bg-[#e01e1e] sg-svg-pulse" />
+            {eyebrow}
+          </span>
+          <h3 className="text-lg sm:text-xl font-semibold text-[#111111]">{title}</h3>
+        </div>
+        <span className="sg-tag text-[10px]">Annotated Callouts · 01–04</span>
+      </div>
+
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+        <div className="lg:col-span-8 rounded-2xl bg-[#FAFAF7] border border-black/10 p-4 sm:p-5">
+          <svg
+            viewBox="0 0 720 250"
+            width={720}
+            height={250}
+            style={{ width: "100%", height: "auto", aspectRatio: "720 / 250" }}
+            className="block w-full h-auto select-none"
+            role="img"
+            aria-label={title}
+          >
+            <defs>
+              <linearGradient id={lineId} x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stopColor="#E01E1E" stopOpacity="0.9" />
+                <stop offset="100%" stopColor="#111111" stopOpacity="0.4" />
+              </linearGradient>
+            </defs>
+
+            {/* Blueprint subtle frame */}
+            <rect x="10" y="10" width="700" height="230" rx="18" fill="#FFFFFF" stroke="#111111" strokeOpacity="0.07" />
+            <circle cx="360" cy="125" r="76" fill="none" stroke="#E01E1E" strokeOpacity="0.1" strokeWidth="1.2" strokeDasharray="4 6" className="sg-svg-spin-slow" />
+
+            {/* Annotated leader connectors */}
+            <path d="M 248 64 L 315 95" stroke={`url(#${lineId})`} strokeWidth="1.8" className="sg-svg-dash" />
+            <path d="M 472 64 L 405 95" stroke={`url(#${lineId})`} strokeWidth="1.8" className="sg-svg-dash" />
+            <path d="M 248 186 L 315 155" stroke={`url(#${lineId})`} strokeWidth="1.8" className="sg-svg-dash" />
+            <path d="M 472 186 L 405 155" stroke={`url(#${lineId})`} strokeWidth="1.8" className="sg-svg-dash" />
+
+            {/* Central Core Engine */}
+            <rect x="302" y="88" width="116" height="74" rx="16" fill="#111111" />
+            <circle cx="360" cy="109" r="5" fill="#E01E1E" className="sg-svg-pulse" />
+            <text x="360" y="129" textAnchor="middle" fontSize="11.5" fontWeight="700" fill="#FFFFFF" fontFamily="ui-monospace, monospace">
+              PRODUCTION
+            </text>
+            <text x="360" y="145" textAnchor="middle" fontSize="9.5" fill="#FF6B8B" fontFamily="ui-monospace, monospace">
+              100% IP CORE
+            </text>
+
+            {/* 4 Annotated Callout Boxes */}
+            {[
+              { x: 24, y: 24, num: "01", title: "Presentation & SSO", sub: layers[0] || "Next.js + RBAC" },
+              { x: 468, y: 24, num: "02", title: "Service & AI Mesh", sub: layers[1] || "FastAPI / MCP Tools" },
+              { x: 24, y: 158, num: "03", title: "Data & Isolation", sub: layers[2] || "PostgreSQL RLS" },
+              { x: 468, y: 158, num: "04", title: "QA & Cloud Gate", sub: layers[3] || "Playwright + VPC" },
+            ].map((c, idx) => (
+              <g key={c.num} className={idx % 2 === 0 ? "sg-svg-float" : ""}>
+                <rect x={c.x + 2} y={c.y + 3} width="228" height="64" rx="14" fill="#111111" fillOpacity="0.05" />
+                <rect x={c.x} y={c.y} width="228" height="64" rx="14" fill="#FFFFFF" stroke="#111111" strokeOpacity="0.12" />
+                <circle cx={c.x + 22} cy={c.y + 22} r="10" fill="#E01E1E" fillOpacity="0.12" />
+                <text x={c.x + 22} y={c.y + 26} textAnchor="middle" fontSize="10" fontWeight="700" fill="#E01E1E" fontFamily="ui-monospace, monospace">
+                  {c.num}
+                </text>
+                <text x={c.x + 40} y={c.y + 25} fontSize="11.5" fontWeight="600" fill="#111111" fontFamily="ui-sans-serif, system-ui, sans-serif">
+                  {c.title}
+                </text>
+                <text x={c.x + 16} y={c.y + 47} fontSize="10.5" fill="#6B6B6B" fontFamily="ui-monospace, monospace">
+                  {c.sub.slice(0, 28)}
+                </text>
+              </g>
+            ))}
+          </svg>
+        </div>
+
+        <div className="lg:col-span-4 rounded-2xl bg-white border border-black/10 p-5 flex flex-col justify-between gap-4">
+          <div className="flex items-center justify-between text-[11px] font-mono">
+            <span className="text-[#e01e1e] uppercase">Visual Schematic</span>
+            <span className="text-[#6b6b6b]">UK + India 80+</span>
+          </div>
+          <div className="flex items-center justify-center py-2">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={imageSrc}
+              alt={title}
+              className="w-full max-h-[165px] object-contain sg-svg-hero-img"
+              loading="lazy"
+            />
+          </div>
+          <p className="text-xs text-[#4a4a4a] leading-relaxed">
+            Every system delivers clean Git repositories, automated Playwright coverage, and mutual NDA governance from Day 1.
+          </p>
+        </div>
+      </div>
+    </section>
+  )
+}

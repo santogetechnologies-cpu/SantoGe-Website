@@ -5,6 +5,7 @@ import Image from "next/image"
 import { ArrowRight, CheckCircle2 } from "lucide-react"
 import { StudioEyebrow, StudioPage } from "@/components/studio-shell"
 import TrustStrip from "@/components/trust-strip"
+import { AnnotatedBlueprintSvg } from "@/components/animated-visuals"
 import MultiStepEnquiryForm from "@/components/multi-step-enquiry-form"
 import { caseStudiesBySlug } from "@/lib/case-studies-data"
 
@@ -26,7 +27,7 @@ export default function CaseStudyDetailPage({ params }: { params: { slug: string
 
   return (
     <StudioPage watermark="DELIVERY">
-      <div className="max-w-5xl mx-auto px-6 lg:px-8 pb-14">
+      <div className="max-w-7xl mx-auto px-6 lg:px-8 pb-14">
         <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 sg-mono mb-8">
           <Link href="/case-studies" className="hover:text-[#e01e1e]">
             Case Studies
@@ -50,6 +51,15 @@ export default function CaseStudyDetailPage({ params }: { params: { slug: string
         </div>
 
         <TrustStrip />
+
+        <div className="mb-10">
+          <AnnotatedBlueprintSvg
+            eyebrow="Delivered System Architecture"
+            title="Production Topology & Verified Stack Layers"
+            layers={study.stack.slice(0, 4)}
+            imageSrc="/images/case-marketing.svg"
+          />
+        </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
           <div className="sg-glass p-7 space-y-3">

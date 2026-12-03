@@ -4,6 +4,7 @@ import { useState } from "react"
 import { Check, Copy, FileText } from "lucide-react"
 import { StudioEyebrow, StudioPage } from "@/components/studio-shell"
 import TrustStrip from "@/components/trust-strip"
+import { AnnotatedBlueprintSvg, SprintRoadmapSvg } from "@/components/animated-visuals"
 import MultiStepEnquiryForm from "@/components/multi-step-enquiry-form"
 
 const domains = ["Custom Web / SaaS Platform", "Custom ERP System", "AI Agent / Private RAG", "Mobile App (iOS & Android)"]
@@ -152,6 +153,25 @@ export default function RfpGeneratorPage() {
               estimateRange={`RFP Brief: ${domain} | ${compliance}`}
               sourceLabel="rfp_generator"
             />
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 mt-14 items-stretch">
+          <div className="lg:col-span-7">
+            <AnnotatedBlueprintSvg
+              eyebrow="RFP Architecture Companion"
+              title="Target Topology Mapped to Your Compliance & Integration Selections"
+              layers={[
+                domain,
+                selectedIntegrations[0] || "SSO & REST Webhooks",
+                compliance,
+                "CI/CD & Staging Telemetry",
+              ]}
+              imageSrc="/images/blog-software-collaboration.svg"
+            />
+          </div>
+          <div className="lg:col-span-5">
+            <SprintRoadmapSvg />
           </div>
         </div>
       </div>

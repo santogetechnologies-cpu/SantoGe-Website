@@ -7,6 +7,7 @@ import GlobalCostCalculatorWidget from "@/components/global-cost-calculator-widg
 import HeroAuditWidget from "@/components/hero-audit-widget"
 import FaqSection from "@/components/faq-section"
 import {
+  AnnotatedBlueprintSvg,
   ArchitecturePipelineSvg,
   ConversionCostRadialSvg,
   HeroOrbitalVisualSvg,
@@ -332,6 +333,17 @@ export default function CountryProgrammaticView({
             <Layers className="w-4 h-4" /> Reference Architecture Case Study Blueprint
           </div>
           <h2 className="text-2xl sm:text-3xl font-semibold">{page.caseBlueprint.title}</h2>
+          <AnnotatedBlueprintSvg
+            eyebrow={`${cfg.shortName} Regional Architecture Blueprint`}
+            title={page.caseBlueprint.title}
+            layers={[
+              page.caseBlueprint.stack[0] || "Edge UI & SSO Auth",
+              page.caseBlueprint.stack[1] || "AI & Domain API Mesh",
+              page.caseBlueprint.stack[2] || "Encrypted Cloud Data",
+              page.caseBlueprint.stack[3] || "CI/CD & Compliance",
+            ]}
+            imageSrc="/images/blog-transformation.svg"
+          />
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm text-[#3a3a3a]">
             <div className="p-5 rounded-2xl bg-white/80 border border-black/10 space-y-1.5">
               <strong className="block text-[#111111]">Problem &amp; Domain Constraints</strong>

@@ -5,6 +5,7 @@ import Link from "next/link"
 import { Calculator, CheckCircle2 } from "lucide-react"
 import { StudioEyebrow, StudioPage, StudioReveal } from "@/components/studio-shell"
 import TrustStrip from "@/components/trust-strip"
+import { AnnotatedBlueprintSvg, ConversionCostRadialSvg } from "@/components/animated-visuals"
 import MultiStepEnquiryForm from "@/components/multi-step-enquiry-form"
 import { trackConversionEvent } from "@/lib/analytics"
 
@@ -217,6 +218,25 @@ export default function CostEstimatorPage() {
               defaultService={selectedType}
               estimateRange={`${calculation.rangeLabel} | ${calculation.timelineLabel}`}
               sourceLabel="cost_estimator"
+            />
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 mt-14 items-stretch">
+          <div className="lg:col-span-5">
+            <ConversionCostRadialSvg />
+          </div>
+          <div className="lg:col-span-7">
+            <AnnotatedBlueprintSvg
+              eyebrow="Cost & Milestone Breakdown"
+              title="How Your Estimated Budget Translates Into Production Deliverables"
+              layers={[
+                "Scope & Wireframe Signoff",
+                "Core App & AI Modules",
+                "QA, Security & Load Tests",
+                "Zero-Downtime Cloud Launch",
+              ]}
+              imageSrc="/images/blog-business-analytics.svg"
             />
           </div>
         </div>

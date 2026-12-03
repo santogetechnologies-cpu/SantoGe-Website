@@ -4,6 +4,7 @@ import Link from "next/link"
 import { ArrowRight, CheckCircle2, Play } from "lucide-react"
 import { StudioEyebrow, StudioPage, StudioReveal } from "@/components/studio-shell"
 import TrustStrip from "@/components/trust-strip"
+import { AnnotatedBlueprintSvg } from "@/components/animated-visuals"
 import MultiStepEnquiryForm from "@/components/multi-step-enquiry-form"
 
 const demoTopics = [
@@ -43,6 +44,20 @@ export default function RequestDemoPage() {
         </StudioReveal>
 
         <TrustStrip />
+
+        <div className="mb-12">
+          <AnnotatedBlueprintSvg
+            eyebrow="30-Minute Live Architecture Demo"
+            title="Production System Walkthrough & Delivery Scoping"
+            layers={[
+              "Live Role-Based UI Demo",
+              "RAG & AI Agent Sandbox",
+              "Tenant Isolation & Security",
+              "Fixed Roadmap & Team Pod",
+            ]}
+            imageSrc="/images/blog-ai-automation.svg"
+          />
+        </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-16 items-start">
           <div className="lg:col-span-5 sg-glass p-8 space-y-5">

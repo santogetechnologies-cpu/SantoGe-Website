@@ -4,6 +4,7 @@ import Link from "next/link"
 import { ArrowRight, CheckCircle2, ShieldAlert } from "lucide-react"
 import { StudioEyebrow, StudioPage } from "@/components/studio-shell"
 import TrustStrip from "@/components/trust-strip"
+import { AnnotatedBlueprintSvg, SprintRoadmapSvg } from "@/components/animated-visuals"
 import MultiStepEnquiryForm from "@/components/multi-step-enquiry-form"
 import FaqSection from "@/components/faq-section"
 import { solutionsBySlug } from "@/lib/solutions-data"
@@ -73,6 +74,20 @@ export default function SolutionDetailPage({ params }: { params: { slug: string 
         </div>
 
         <TrustStrip />
+
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-14 items-stretch">
+          <div className="lg:col-span-7">
+            <AnnotatedBlueprintSvg
+              eyebrow="Sector Architecture Blueprint"
+              title="Reference Cloud, AI & Integration Stack"
+              layers={sol.stack.slice(0, 4)}
+              imageSrc="/images/blog-transformation.svg"
+            />
+          </div>
+          <div className="lg:col-span-5">
+            <SprintRoadmapSvg />
+          </div>
+        </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-16">
           <div className="lg:col-span-5 sg-glass p-8 space-y-5">
