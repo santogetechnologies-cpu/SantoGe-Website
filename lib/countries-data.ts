@@ -1,8 +1,8 @@
 import type { FaqItem } from "@/lib/faq-data"
 
 export interface CountryProfile {
-  code: "uk" | "us" | "au" | "ca"
-  hreflang: "en-GB" | "en-US" | "en-AU" | "en-CA"
+  code: "uk" | "us" | "au" | "ca" | "uae" | "eu"
+  hreflang: "en-GB" | "en-US" | "en-AU" | "en-CA" | "en-AE" | "en"
   countryName: string
   currency: string
   metaTitle: string
@@ -17,7 +17,7 @@ export interface CountryProfile {
   faqs: FaqItem[]
 }
 
-export const countryProfiles: Record<"uk" | "us" | "au" | "ca", CountryProfile> = {
+export const countryProfiles: Record<"uk" | "us" | "au" | "ca" | "uae" | "eu", CountryProfile> = {
   uk: {
     code: "uk",
     hreflang: "en-GB",
@@ -166,6 +166,76 @@ export const countryProfiles: Record<"uk" | "us" | "au" | "ca", CountryProfile> 
       {
         question: "Can hosting stay in AWS Canada (ca-central-1)?",
         answer: "Yes, full Canadian data residency support.",
+      },
+    ],
+  },
+  uae: {
+    code: "uae",
+    hreflang: "en-AE",
+    countryName: "United Arab Emirates",
+    currency: "AED / USD",
+    metaTitle: "Custom Software, ERP & AI Company UAE & Dubai | SantoGe",
+    metaDescription:
+      "Bespoke ERP, AI automation & mobile/web engineering for Dubai & Abu Dhabi firms. UK-registered, 80+ India team, full GST overlap. Free estimate.",
+    h1: "Custom Software, ERP & AI Systems for UAE Enterprises — Full GST Overlap",
+    answerFirst:
+      "Dubai, Abu Dhabi, and Gulf enterprises partner with SantoGe's UK-registered entity and 80-person India engineering hub for custom ERPs, AI customer/internal agents, multilingual EN/AR portals, and mobile apps—with virtually 100% live working-hour overlap and AED/USD invoicing.",
+    timezoneWindow: "Full business-day overlap (09:00–17:30 GST / Dubai time)",
+    complianceFocus: ["UAE PDPL & DIFC / ADGM Hosting Options", "RTL Arabic + English UI Architecture", "AED / USD Invoicing & UK NDA"],
+    localBenefits: [
+      { title: "Real-Time Dubai & Abu Dhabi Working Overlap", detail: "IST and GST sit just 1.5 hours apart, enabling instant daily Slack/Teams collaboration and rapid production releases." },
+      { title: "Bilingual EN / AR & Multi-Branch ERP Depth", detail: "Right-to-left Arabic/English interfaces, multi-entity VAT-compliant ERPs, real estate, logistics, and healthcare platforms." },
+      { title: "UK Corporate Contract + 80+ India Bench", detail: "Sign predictable UK-registered agreements while deploying dedicated senior engineering squads quickly." },
+    ],
+    pricingExamples: [
+      { label: "Phase 1 Portal / Mobile MVP", range: "[NEED: e.g. From AED 45k / $12k USD]" },
+      { label: "Custom Multi-Branch ERP", range: "[NEED: e.g. From AED 110k+ / $30k USD]" },
+      { label: "Dedicated Engineer Pod", range: "[NEED: Monthly pod pricing AED/USD]" },
+    ],
+    localProofSlot: "[NEED: Verified UAE / Dubai / GCC client builds]",
+    faqs: [
+      {
+        question: "Do you build bilingual Arabic (RTL) and English web/mobile applications?",
+        answer: "Yes — Next.js, React, and Flutter apps with native RTL layout switching, dual-language data models, and Arabic/English AI RAG support.",
+      },
+      {
+        question: "Can data stay hosted inside AWS UAE (me-central-1 / UAE North Azure)?",
+        answer: "Yes, we deploy databases and private AI workloads inside me-central-1 or UAE Central regions.",
+      },
+    ],
+  },
+  eu: {
+    code: "eu",
+    hreflang: "en",
+    countryName: "Europe (EU)",
+    currency: "EUR (€)",
+    metaTitle: "Custom Software & GDPR-Ready AI Engineering Europe | SantoGe",
+    metaDescription:
+      "EU GDPR-conscious bespoke software, ERP modernization & AI systems built by our 80+ India engineers under UK governance. EUR billing, CET overlap.",
+    h1: "GDPR-Ready Custom Software, AI & Dedicated Teams for European Companies",
+    answerFirst:
+      "European teams across Germany, Netherlands, Nordics, Ireland, and France collaborate seamlessly with our 80-person India delivery centre during CET business hours—contracting under UK governance with EUR (€) invoicing, EU data residency, and strict GDPR/AI Act awareness.",
+    timezoneWindow: "4–5+ hours daily CET / CEST overlap (08:30–13:30 Central European Time)",
+    complianceFocus: ["EU GDPR & EU AWS/Azure Data Residency", "Zero-Retention Enterprise AI Endpoints", "EUR (€) Invoicing & 100% IP Assignment"],
+    localBenefits: [
+      { title: "Strict EU Data Residency & Privacy", detail: "Deploy infrastructure strictly inside Frankfurt (eu-central-1), Dublin, or Amsterdam regions with DPA and PII redaction." },
+      { title: "Solve European Tech Talent Shortages", detail: "Bypass 6-month senior recruiting queues in Berlin, Amsterdam, or Stockholm via our 80+ in-house engineering staff." },
+      { title: "Clean UK Contracting & Transparent Sprints", detail: "Bi-weekly staging demos, Playwright test suites, and documented codebases owned 100% by your company." },
+    ],
+    pricingExamples: [
+      { label: "Fixed-Scope SaaS / Portal MVP", range: "[NEED: e.g. From €12,000 EUR]" },
+      { label: "Dedicated Engineer / Pod", range: "[NEED: e.g. From €X,XXX / mo EUR]" },
+      { label: "AI Integration & RAG Pilot", range: "[NEED: e.g. From €9,000 EUR]" },
+    ],
+    localProofSlot: "[NEED: Verified European client examples]",
+    faqs: [
+      {
+        question: "Can all AI data processing stay inside European Union cloud regions?",
+        answer: "Yes — we deploy Azure OpenAI Sweden/France/Germany or AWS Bedrock Frankfurt endpoints so zero customer prompts leave the EU.",
+      },
+      {
+        question: "Do you support multi-language European storefronts and SaaS UIs?",
+        answer: "Yes — clean typed i18n localization across EN, DE, FR, NL, ES, and Nordic locales.",
       },
     ],
   },

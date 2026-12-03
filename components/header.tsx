@@ -118,15 +118,15 @@ export default function Header() {
             </Link>
           </div>
 
-          <ul className="flex items-center space-x-6 lg:space-x-7">
+          <ul className="flex items-center space-x-5 lg:space-x-6">
             {[
               { label: "Services", href: "/services" },
-              { label: "Hire Developers", href: "/hire-developers" },
+              { label: "Solutions", href: "/solutions" },
+              { label: "Hire Devs", href: "/hire-developers" },
               { label: "Case Studies", href: "/case-studies" },
               { label: "Pricing", href: "/pricing" },
               { label: "Cost Estimator", href: "/cost-estimator" },
-              { label: "About", href: "/about" },
-              { label: "Contact", href: "/contact" },
+              { label: "Free Audit", href: "/free-architecture-audit" },
             ].map((item) => {
               const active = pathname === item.href || pathname.startsWith(`${item.href}/`)
               return (

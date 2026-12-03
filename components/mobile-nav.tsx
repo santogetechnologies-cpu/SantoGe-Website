@@ -57,12 +57,13 @@ export default function MobileNav() {
       ]
     : [
         { name: "Services", href: "/services" },
+        { name: "Solutions", href: "/solutions" },
         { name: "Hire Developers", href: "/hire-developers" },
+        { name: "Compare Options", href: "/compare" },
         { name: "Case Studies", href: "/case-studies" },
         { name: "Pricing", href: "/pricing" },
         { name: "Cost Estimator", href: "/cost-estimator" },
-        { name: "About (80+ Team)", href: "/about" },
-        { name: "Guides & Blog", href: "/blog" },
+        { name: "Free Architecture Audit", href: "/free-architecture-audit" },
         { name: "Contact", href: "/contact" },
       ]
 

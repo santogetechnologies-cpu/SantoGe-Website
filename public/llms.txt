@@ -1,0 +1,47 @@
+# SantoGe Technologies
+> UK-registered software engineering and AI systems company with an 80-person in-house delivery centre in Thiruvananthapuram, India. Serving clients in the USA, UK, Australia, Canada, UAE, and Europe with mutual NDA and 100% IP ownership.
+
+## Core Capabilities
+- Custom Software Development: https://santoge.com/services/custom-software-development
+- AI Integration (LLMs, RAG, MCP): https://santoge.com/services/ai-integration
+- Custom AI Development & Agents: https://santoge.com/services/custom-ai-development
+- Custom ERP Development & Migration: https://santoge.com/services/erp-development
+- Web Application Development: https://santoge.com/services/web-app-development
+- Mobile App Development (Flutter, iOS/Android): https://santoge.com/services/mobile-app-development
+- SaaS & MVP Development: https://santoge.com/services/saas-mvp-development
+- Cloud & DevOps (AWS, Azure, GCP, Terraform): https://santoge.com/services/cloud-devops
+- UI/UX Product Design: https://santoge.com/services/ui-ux-design
+- QA & Automated Testing: https://santoge.com/services/qa-testing
+- Software Maintenance & SLA Support: https://santoge.com/services/maintenance-support
+
+## Dedicated Engineering Teams (80+ Permanent Staff)
+- Hire Developers Hub: https://santoge.com/hire-developers
+- Hire AI & ML Engineers: https://santoge.com/hire-developers/ai-ml-engineers
+- Hire Python Developers: https://santoge.com/hire-developers/python-developers
+- Hire React & Next.js Developers: https://santoge.com/hire-developers/react-developers
+- Hire Node.js Developers: https://santoge.com/hire-developers/nodejs-developers
+- Hire Flutter Developers: https://santoge.com/hire-developers/flutter-developers
+- Hire Dedicated Development Teams: https://santoge.com/hire-developers/dedicated-team
+
+## Industry & Architecture Solutions
+- Solutions Hub: https://santoge.com/solutions
+- Healthcare Software & AI (HL7/FHIR): https://santoge.com/solutions/healthcare-software-ai-development
+- FinTech Software & KYC Automation: https://santoge.com/solutions/fintech-software-banking-automation
+- E-Commerce ERP & Inventory Automation: https://santoge.com/solutions/ecommerce-erp-inventory-automation
+- Manufacturing & Supply Chain ERP: https://santoge.com/solutions/manufacturing-supply-chain-erp
+- Legacy SaaS Modernization: https://santoge.com/solutions/saas-legacy-modernization
+- Enterprise Private RAG Knowledge Systems: https://santoge.com/solutions/enterprise-rag-knowledge-systems
+
+## Commercial Tools, Comparisons & Regional Governance
+- Software & AI Cost Estimator: https://santoge.com/cost-estimator
+- Pricing & Engagement Models: https://santoge.com/pricing
+- Free 1-Page Architecture Audit: https://santoge.com/free-architecture-audit
+- How We Work (4-Stage Sprints): https://santoge.com/how-we-work
+- Build vs Buy Comparisons: https://santoge.com/compare
+- United Kingdom (GBP): https://santoge.com/uk
+- United States (USD): https://santoge.com/us
+- Australia (AUD): https://santoge.com/au
+- Canada (CAD): https://santoge.com/ca
+- UAE & Dubai (AED/USD): https://santoge.com/uae
+- Europe (EUR / GDPR): https://santoge.com/eu
+- Contact & Estimates: https://santoge.com/contact

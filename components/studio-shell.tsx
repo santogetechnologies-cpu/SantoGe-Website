@@ -137,11 +137,11 @@ export function StudioFooter() {
               <ul className="space-y-2 text-xs sm:text-sm">
                 {[
                   { label: "Hire Developers Hub", href: "/hire-developers" },
-                  { label: "Hire AI/ML Engineers", href: "/hire-developers/ai-ml-engineers" },
-                  { label: "Dedicated Dev Teams", href: "/hire-developers/dedicated-team" },
-                  { label: "United Kingdom (GBP)", href: "/uk" },
-                  { label: "United States (USD)", href: "/us" },
-                  { label: "Australia & Canada", href: "/au" },
+                  { label: "Solutions Directory", href: "/solutions" },
+                  { label: "Build vs Buy Compare", href: "/compare" },
+                  { label: "UK (GBP) · US (USD)", href: "/uk" },
+                  { label: "Australia · Canada", href: "/au" },
+                  { label: "UAE (Dubai) · Europe", href: "/uae" },
                 ].map((item) => (
                   <li key={item.href}>
                     <Link href={item.href} className="text-[#4a4a4a] hover:text-[#e01e1e] transition-colors">
@@ -159,6 +159,7 @@ export function StudioFooter() {
                   { label: "Case Studies", href: "/case-studies" },
                   { label: "Pricing & Models", href: "/pricing" },
                   { label: "Cost Estimator", href: "/cost-estimator" },
+                  { label: "Free Architecture Audit", href: "/free-architecture-audit" },
                   { label: "How We Work", href: "/how-we-work" },
                   { label: "About (80+ Team)", href: "/about" },
                   { label: "Buyer Guides", href: "/blog" },

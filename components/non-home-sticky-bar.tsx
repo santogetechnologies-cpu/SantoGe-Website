@@ -1,15 +1,42 @@
 "use client"
 
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { Calculator, MessageCircle, Phone, Sparkles, X } from "lucide-react"
+import { ArrowRight, Calculator, FileCheck2, MessageCircle, Phone, Sparkles, X } from "lucide-react"
 import { trackConversionEvent } from "@/lib/analytics"
 import MultiStepEnquiryForm from "@/components/multi-step-enquiry-form"
 
 export default function NonHomeStickyBar() {
   const pathname = usePathname()
   const [drawerOpen, setDrawerOpen] = useState(false)
+  const [exitModalOpen, setExitModalOpen] = useState(false)
+
+  // Exit-intent non-intrusive lead magnet (strictly excluded on / and /thank-you)
+  useEffect(() => {
+    if (pathname === "/" || pathname === "/thank-you" || pathname === "/free-architecture-audit") return
+    let armed = false
+    const timer = window.setTimeout(() => {
+      armed = true
+    }, 12000)
+
+    const onMouseLeave = (e: MouseEvent) => {
+      if (!armed || e.clientY > 10 || drawerOpen) return
+      try {
+        if (sessionStorage.getItem("sg_exit_shown") === "1") return
+        sessionStorage.setItem("sg_exit_shown", "1")
+      } catch {
+        // ignore storage limits
+      }
+      setExitModalOpen(true)
+    }
+
+    document.addEventListener("mouseleave", onMouseLeave)
+    return () => {
+      window.clearTimeout(timer)
+      document.removeEventListener("mouseleave", onMouseLeave)
+    }
+  }, [pathname, drawerOpen])
 
   // RULE #1: Never appear on the homepage
   if (pathname === "/") return null
@@ -73,6 +100,58 @@ export default function NonHomeStickyBar() {
           </a>
         </div>
       </div>
+
+      {/* Exit-Intent Audit Modal (Non-home only) */}
+      {exitModalOpen && !drawerOpen && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/55 backdrop-blur-sm"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Free Architecture Audit Offer"
+        >
+          <div className="w-full max-w-lg rounded-3xl bg-[#FAFAF7] border border-black/15 shadow-2xl p-7 sm:p-9 space-y-5 text-[#111111]">
+            <div className="flex items-start justify-between gap-4">
+              <span className="inline-flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-wider text-[#e01e1e]">
+                <FileCheck2 className="w-4 h-4" /> Free CTO / Founder Resource
+              </span>
+              <button
+                type="button"
+                onClick={() => setExitModalOpen(false)}
+                aria-label="Close offer"
+                className="w-8 h-8 rounded-full bg-black/5 hover:bg-black/10 flex items-center justify-center cursor-pointer"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+            <h2 className="text-2xl font-semibold leading-tight">
+              Before you go — want a free 1-page cost &amp; architecture roadmap?
+            </h2>
+            <p className="text-sm text-[#4a4a4a] leading-relaxed">
+              Under mutual NDA, our Principal Architect will review your project idea or existing stack and send a
+              realistic budget range, build-vs-buy option, and sprint timeline.
+            </p>
+            <div className="flex flex-wrap gap-3 pt-1">
+              <button
+                type="button"
+                onClick={() => {
+                  setExitModalOpen(false)
+                  setDrawerOpen(true)
+                }}
+                className="sg-pill-btn text-sm"
+              >
+                Request Free Audit <ArrowRight className="w-4 h-4" />
+              </button>
+              <Link
+                href="/cost-estimator"
+                onClick={() => setExitModalOpen(false)}
+                className="sg-pill-btn-outline text-sm"
+              >
+                Try 60s Cost Estimator
+              </Link>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Quick Estimate Modal Drawer */}
       {drawerOpen && (
