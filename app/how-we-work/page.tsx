@@ -5,6 +5,7 @@ import { ArrowRight, CheckCircle2 } from "lucide-react"
 import { StudioEyebrow, StudioPage, StudioReveal } from "@/components/studio-shell"
 import TrustStrip from "@/components/trust-strip"
 import MultiStepEnquiryForm from "@/components/multi-step-enquiry-form"
+import { HeroOrbitalVisualSvg, SprintRoadmapSvg } from "@/components/animated-visuals"
 
 const stages = [
   {
@@ -38,29 +39,44 @@ export default function HowWeWorkPage() {
     <StudioPage watermark="PROCESS">
       <div className="max-w-7xl mx-auto px-6 lg:px-8 pb-14">
         <StudioReveal>
-          <div className="max-w-4xl space-y-6 mb-14">
-            <StudioEyebrow>01 — Delivery Governance</StudioEyebrow>
-            <h1 className="text-4xl sm:text-6xl font-semibold leading-[1.0] tracking-tight">
-              How our 80-person engineering centre ships on time across timezones.
-            </h1>
-            <p className="text-base sm:text-lg text-[#4a4a4a] leading-relaxed max-w-3xl">
-              <strong>Answer-first overview:</strong> SantoGe Technologies is UK-registered with an 80-person
-              in-house delivery centre in India (engineers, AI/ML specialists, QA, UI/UX, PMs, BAs, and DevOps). We
-              eliminate outsourcing uncertainty with NDA protection, staging visibility, and full IP transfer.
-            </p>
-            <div className="flex flex-wrap gap-3">
-              <a href="#estimate" className="sg-pill-btn">
-                Book Architecture Call
-                <ArrowRight className="w-4 h-4" />
-              </a>
-              <Link href="/pricing" className="sg-pill-btn-outline">
-                View Pricing Models
-              </Link>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center mb-14 sg-hero-spotlight">
+            <div className="lg:col-span-7 space-y-6">
+              <StudioEyebrow>01 — Delivery Governance</StudioEyebrow>
+              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-semibold leading-[1.02] tracking-tight">
+                How our 80-person engineering centre ships on time across timezones.
+              </h1>
+              <p className="text-base sm:text-lg text-[#4a4a4a] leading-relaxed">
+                <strong>Answer-first overview:</strong> SantoGe Technologies is UK-registered with an 80-person
+                in-house delivery centre in India (engineers, AI/ML specialists, QA, UI/UX, PMs, BAs, and DevOps). We
+                eliminate outsourcing uncertainty with NDA protection, staging visibility, and full IP transfer.
+              </p>
+              <div className="flex flex-wrap gap-3">
+                <a href="#estimate" className="sg-pill-btn">
+                  Book Architecture Call
+                  <ArrowRight className="w-4 h-4" />
+                </a>
+                <Link href="/pricing" className="sg-pill-btn-outline">
+                  View Pricing Models
+                </Link>
+              </div>
+            </div>
+            <div className="lg:col-span-5">
+              <HeroOrbitalVisualSvg
+                eyebrow="4-Stage Delivery Method"
+                title="Discovery, Prototyping, Agile Sprints & IP Handover"
+                nodes={["Week 1 NDA + ERD", "Figma & Schemas", "2-Wk Playwright QA", "100% Repo Transfer"]}
+                footerLeft="Zero Black-Box Code"
+                footerRight="Bi-Weekly Staging URLs"
+              />
             </div>
           </div>
         </StudioReveal>
 
         <TrustStrip />
+
+        <div className="mb-14">
+          <SprintRoadmapSvg countryShort="GLOBAL" timeline="6–14 Weeks Phase 1" />
+        </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-16">
           {stages.map((s) => (

@@ -1,6 +1,6 @@
 "use client"
 
-import React from "react"
+import React, { useId } from "react"
 
 export function ArchitecturePipelineSvg({
   countryShort = "GLOBAL",
@@ -13,8 +13,11 @@ export function ArchitecturePipelineSvg({
   compliance?: string
   stack?: string[]
 }) {
+  const uid = useId().replace(/:/g, "")
+  const gradId = `sgLineGrad_${uid}`
+
   return (
-    <div className="w-full rounded-2xl bg-gradient-to-br from-[#FAFAF7] via-white to-[#f6efef] border border-black/10 p-4 sm:p-6 overflow-hidden">
+    <div className="w-full rounded-2xl bg-gradient-to-br from-[#FAFAF7] via-white to-[#f6efef] border border-black/10 p-4 sm:p-6">
       <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
         <span className="inline-flex items-center gap-1.5 text-[10.5px] font-mono uppercase tracking-wider text-[#e01e1e]">
           <span className="w-2 h-2 rounded-full bg-[#e01e1e] sg-svg-pulse" />
@@ -25,68 +28,72 @@ export function ArchitecturePipelineSvg({
 
       <svg
         viewBox="0 0 860 190"
-        className="w-full h-auto select-none"
+        width={860}
+        height={190}
+        style={{ width: "100%", height: "auto", aspectRatio: "860 / 190" }}
+        className="block w-full h-auto select-none"
         role="img"
         aria-label={`Animated architecture pipeline for ${countryShort} deployment`}
       >
         <defs>
-          <linearGradient id="sgLineGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+          <linearGradient id={gradId} x1="0%" y1="0%" x2="100%" y2="0%">
             <stop offset="0%" stopColor="#111111" stopOpacity="0.25" />
             <stop offset="50%" stopColor="#E01E1E" stopOpacity="0.95" />
             <stop offset="100%" stopColor="#111111" stopOpacity="0.25" />
           </linearGradient>
-          <filter id="sgSoftShadow" x="-10%" y="-10%" width="120%" height="120%">
-            <feDropShadow dx="0" dy="6" stdDeviation="8" floodColor="#111111" floodOpacity="0.06" />
-          </filter>
         </defs>
 
         {/* Subtle Orbit Ring Accent */}
-        <circle cx="430" cy="95" r="78" fill="none" stroke="#E01E1E" strokeOpacity="0.09" strokeWidth="1" strokeDasharray="4 6" className="sg-svg-spin-slow" />
+        <circle cx="430" cy="95" r="78" fill="none" stroke="#E01E1E" strokeOpacity="0.12" strokeWidth="1.2" strokeDasharray="4 6" className="sg-svg-spin-slow" />
 
         {/* Flowing Pipeline Connectors */}
-        <path d="M 195 95 L 250 95" stroke="url(#sgLineGrad)" strokeWidth="2.5" strokeLinecap="round" className="sg-svg-dash" />
-        <path d="M 425 95 L 475 95" stroke="url(#sgLineGrad)" strokeWidth="2.5" strokeLinecap="round" className="sg-svg-dash" />
-        <path d="M 650 95 L 700 95" stroke="url(#sgLineGrad)" strokeWidth="2.5" strokeLinecap="round" className="sg-svg-dash" />
+        <path d="M 195 95 L 250 95" stroke={`url(#${gradId})`} strokeWidth="2.5" strokeLinecap="round" className="sg-svg-dash" />
+        <path d="M 425 95 L 475 95" stroke={`url(#${gradId})`} strokeWidth="2.5" strokeLinecap="round" className="sg-svg-dash" />
+        <path d="M 650 95 L 700 95" stroke={`url(#${gradId})`} strokeWidth="2.5" strokeLinecap="round" className="sg-svg-dash" />
 
         {/* Node 1: Client Git & NDA Ownership */}
-        <g filter="url(#sgSoftShadow)" className="sg-svg-float">
-          <rect x="16" y="42" width="178" height="106" rx="18" fill="#FFFFFF" stroke="#111111" strokeOpacity="0.1" />
+        <g className="sg-svg-float">
+          <rect x="19" y="46" width="178" height="106" rx="18" fill="#111111" fillOpacity="0.05" />
+          <rect x="16" y="42" width="178" height="106" rx="18" fill="#FFFFFF" stroke="#111111" strokeOpacity="0.12" />
           <circle cx="40" cy="68" r="8" fill="#111111" fillOpacity="0.06" />
           <circle cx="40" cy="68" r="3.5" fill="#E01E1E" className="sg-svg-pulse" />
-          <text x="56" y="72" fontSize="10" fontWeight="700" fill="#E01E1E" fontFamily="monospace">01 · YOUR REPO</text>
-          <text x="32" y="98" fontSize="14" fontWeight="600" fill="#111111">100% IP Ownership</text>
-          <text x="32" y="118" fontSize="10.5" fill="#6B6B6B">Direct GitHub Commits</text>
-          <text x="32" y="133" fontSize="10.5" fill="#6B6B6B">&amp; Signed Mutual NDA</text>
+          <text x="56" y="72" fontSize="10" fontWeight="700" fill="#E01E1E" fontFamily="ui-monospace, monospace">01 · YOUR REPO</text>
+          <text x="32" y="98" fontSize="14" fontWeight="600" fill="#111111" fontFamily="ui-sans-serif, system-ui, sans-serif">100% IP Ownership</text>
+          <text x="32" y="118" fontSize="10.5" fill="#6B6B6B" fontFamily="ui-sans-serif, system-ui, sans-serif">Direct GitHub Commits</text>
+          <text x="32" y="133" fontSize="10.5" fill="#6B6B6B" fontFamily="ui-sans-serif, system-ui, sans-serif">&amp; Signed Mutual NDA</text>
         </g>
 
         {/* Node 2: Application & Private AI Layer */}
-        <g filter="url(#sgSoftShadow)">
+        <g>
+          <rect x="253" y="38" width="174" height="122" rx="18" fill="#111111" fillOpacity="0.1" />
           <rect x="250" y="34" width="174" height="122" rx="18" fill="#111111" />
           <circle cx="272" cy="60" r="4" fill="#FF6B8B" className="sg-svg-pulse" />
-          <text x="284" y="64" fontSize="10" fontWeight="700" fill="#FF6B8B" fontFamily="monospace">02 · BUILD &amp; AI</text>
-          <text x="266" y="90" fontSize="14" fontWeight="600" fill="#FFFFFF">Full-Stack + RAG</text>
-          <text x="266" y="111" fontSize="10.5" fill="#D4D4D4">{stack[0] || "Next.js"} · {stack[1] || "Python"}</text>
-          <text x="266" y="128" fontSize="10.5" fill="#D4D4D4">{stack[2] || "PostgreSQL"} · MCP</text>
+          <text x="284" y="64" fontSize="10" fontWeight="700" fill="#FF6B8B" fontFamily="ui-monospace, monospace">02 · BUILD &amp; AI</text>
+          <text x="266" y="90" fontSize="14" fontWeight="600" fill="#FFFFFF" fontFamily="ui-sans-serif, system-ui, sans-serif">Full-Stack + RAG</text>
+          <text x="266" y="111" fontSize="10.5" fill="#D4D4D4" fontFamily="ui-sans-serif, system-ui, sans-serif">{stack[0] || "Next.js"} · {stack[1] || "Python"}</text>
+          <text x="266" y="128" fontSize="10.5" fill="#D4D4D4" fontFamily="ui-sans-serif, system-ui, sans-serif">{stack[2] || "PostgreSQL"} · MCP</text>
         </g>
 
         {/* Node 3: Automated QA & Compliance Gate */}
-        <g filter="url(#sgSoftShadow)" className="sg-svg-float">
-          <rect x="476" y="42" width="174" height="106" rx="18" fill="#FFFFFF" stroke="#E01E1E" strokeOpacity="0.28" strokeWidth="1.5" />
+        <g className="sg-svg-float">
+          <rect x="479" y="46" width="174" height="106" rx="18" fill="#E01E1E" fillOpacity="0.06" />
+          <rect x="476" y="42" width="174" height="106" rx="18" fill="#FFFFFF" stroke="#E01E1E" strokeOpacity="0.3" strokeWidth="1.5" />
           <circle cx="498" cy="68" r="4" fill="#16A34A" className="sg-svg-pulse" />
-          <text x="510" y="72" fontSize="10" fontWeight="700" fill="#16A34A" fontFamily="monospace">03 · QA &amp; AUDIT</text>
-          <text x="492" y="98" fontSize="14" fontWeight="600" fill="#111111">Playwright CI Gate</text>
-          <text x="492" y="118" fontSize="10.5" fill="#6B6B6B">{compliance.slice(0, 24)}</text>
-          <text x="492" y="133" fontSize="10.5" fill="#6B6B6B">Zero-Regression Checks</text>
+          <text x="510" y="72" fontSize="10" fontWeight="700" fill="#16A34A" fontFamily="ui-monospace, monospace">03 · QA &amp; AUDIT</text>
+          <text x="492" y="98" fontSize="14" fontWeight="600" fill="#111111" fontFamily="ui-sans-serif, system-ui, sans-serif">Playwright CI Gate</text>
+          <text x="492" y="118" fontSize="10.5" fill="#6B6B6B" fontFamily="ui-sans-serif, system-ui, sans-serif">{compliance.slice(0, 24)}</text>
+          <text x="492" y="133" fontSize="10.5" fill="#6B6B6B" fontFamily="ui-sans-serif, system-ui, sans-serif">Zero-Regression Checks</text>
         </g>
 
         {/* Node 4: Sovereign Cloud VPC */}
-        <g filter="url(#sgSoftShadow)">
-          <rect x="700" y="42" width="144" height="106" rx="18" fill="#FFFFFF" stroke="#111111" strokeOpacity="0.1" />
+        <g>
+          <rect x="703" y="46" width="144" height="106" rx="18" fill="#111111" fillOpacity="0.05" />
+          <rect x="700" y="42" width="144" height="106" rx="18" fill="#FFFFFF" stroke="#111111" strokeOpacity="0.12" />
           <circle cx="722" cy="68" r="4" fill="#E01E1E" className="sg-svg-pulse" />
-          <text x="734" y="72" fontSize="10" fontWeight="700" fill="#E01E1E" fontFamily="monospace">04 · CLOUD</text>
-          <text x="716" y="98" fontSize="13.5" fontWeight="600" fill="#111111">{countryShort} Region</text>
-          <text x="716" y="118" fontSize="10" fill="#6B6B6B">Zero-Downtime CI/CD</text>
-          <text x="716" y="133" fontSize="10" fill="#6B6B6B">&lt;1.5s Edge Delivery</text>
+          <text x="734" y="72" fontSize="10" fontWeight="700" fill="#E01E1E" fontFamily="ui-monospace, monospace">04 · CLOUD</text>
+          <text x="716" y="98" fontSize="13.5" fontWeight="600" fill="#111111" fontFamily="ui-sans-serif, system-ui, sans-serif">{countryShort} Region</text>
+          <text x="716" y="118" fontSize="10" fill="#6B6B6B" fontFamily="ui-sans-serif, system-ui, sans-serif">Zero-Downtime CI/CD</text>
+          <text x="716" y="133" fontSize="10" fill="#6B6B6B" fontFamily="ui-sans-serif, system-ui, sans-serif">&lt;1.5s Edge Delivery</text>
         </g>
       </svg>
     </div>
@@ -102,8 +109,15 @@ export function ConversionCostRadialSvg({
 }) {
   return (
     <div className="flex items-center gap-4 p-4 rounded-2xl bg-gradient-to-r from-[#111111] to-[#242424] text-white">
-      <svg viewBox="0 0 84 84" className="w-16 h-16 shrink-0" aria-hidden="true">
-        <circle cx="42" cy="42" r="34" fill="none" stroke="rgba(255,255,255,0.12)" strokeWidth="6" />
+      <svg
+        viewBox="0 0 84 84"
+        width={64}
+        height={64}
+        style={{ width: "64px", height: "64px" }}
+        className="shrink-0 block"
+        aria-hidden="true"
+      >
+        <circle cx="42" cy="42" r="34" fill="none" stroke="rgba(255,255,255,0.14)" strokeWidth="6" />
         <circle
           cx="42"
           cy="42"
@@ -116,7 +130,7 @@ export function ConversionCostRadialSvg({
           transform="rotate(-90 42 42)"
           className="sg-svg-pulse"
         />
-        <text x="42" y="46" textAnchor="middle" fontSize="13" fontWeight="700" fill="#FFFFFF" fontFamily="monospace">
+        <text x="42" y="46" textAnchor="middle" fontSize="13" fontWeight="700" fill="#FFFFFF" fontFamily="ui-monospace, monospace">
           65%
         </text>
       </svg>
@@ -146,24 +160,29 @@ export function LiveOverlapTimelineSvg({
         <span className="text-[#6b6b6b] hidden sm:inline">{overlapWindow}</span>
       </div>
 
-      <svg viewBox="0 0 760 46" className="w-full h-auto" role="img" aria-label="Daily timezone overlap and overnight build cycle">
+      <svg
+        viewBox="0 0 760 46"
+        width={760}
+        height={46}
+        style={{ width: "100%", height: "auto", aspectRatio: "760 / 46" }}
+        className="block w-full h-auto select-none"
+        role="img"
+        aria-label="Daily timezone overlap and overnight build cycle"
+      >
         <rect x="2" y="8" width="756" height="30" rx="15" fill="#F3F2EE" />
-        {/* India deep build block */}
-        <rect x="6" y="12" width="320" height="22" rx="11" fill="#111111" fillOpacity="0.09" />
-        <text x="20" y="27" fontSize="10" fontWeight="600" fill="#111111" fontFamily="monospace">
+        <rect x="6" y="12" width="300" height="22" rx="11" fill="#111111" fillOpacity="0.09" />
+        <text x="20" y="27" fontSize="10" fontWeight="600" fill="#111111" fontFamily="ui-monospace, monospace">
           01 · DEEP ENGINEERING &amp; QA SPRINTS
         </text>
 
-        {/* Live Overlap Highlight */}
-        <rect x="310" y="12" width="230" height="22" rx="11" fill="#E01E1E" />
+        <rect x="310" y="12" width="234" height="22" rx="11" fill="#E01E1E" />
         <circle cx="326" cy="23" r="3.5" fill="#FFFFFF" className="sg-svg-pulse" />
-        <text x="338" y="27" fontSize="10" fontWeight="700" fill="#FFFFFF" fontFamily="monospace">
+        <text x="338" y="27" fontSize="10" fontWeight="700" fill="#FFFFFF" fontFamily="ui-monospace, monospace">
           02 · LIVE {countryName.toUpperCase()} STANDUP OVERLAP
         </text>
 
-        {/* Overnight PR ready flow */}
-        <path d="M 552 23 L 732 23" stroke="#E01E1E" strokeWidth="2" strokeLinecap="round" className="sg-svg-dash" />
-        <text x="562" y="19" fontSize="9.5" fontWeight="600" fill="#4A4A4A" fontFamily="monospace">
+        <path d="M 554 23 L 732 23" stroke="#E01E1E" strokeWidth="2" strokeLinecap="round" className="sg-svg-dash" />
+        <text x="562" y="19" fontSize="9.5" fontWeight="600" fill="#4A4A4A" fontFamily="ui-monospace, monospace">
           03 · PRs READY IN YOUR MORNING
         </text>
       </svg>
@@ -186,7 +205,7 @@ export function SprintRoadmapSvg({
   ]
 
   return (
-    <div className="w-full rounded-2xl bg-gradient-to-br from-white via-[#FAFAF7] to-[#f8f0f0] border border-black/10 p-5 sm:p-7 space-y-4 overflow-hidden">
+    <div className="w-full rounded-2xl bg-gradient-to-br from-white via-[#FAFAF7] to-[#f8f0f0] border border-black/10 p-5 sm:p-7 space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <span className="inline-flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-wider text-[#e01e1e]">
           <span className="w-2 h-2 rounded-full bg-[#e01e1e] sg-svg-pulse" />
@@ -195,8 +214,15 @@ export function SprintRoadmapSvg({
         <span className="text-[11px] font-mono text-[#6b6b6b]">Target Rollout: {timeline}</span>
       </div>
 
-      <svg viewBox="0 0 860 150" className="w-full h-auto select-none" role="img" aria-label="4-stage software engineering roadmap">
-        {/* Progress rail */}
+      <svg
+        viewBox="0 0 860 150"
+        width={860}
+        height={150}
+        style={{ width: "100%", height: "auto", aspectRatio: "860 / 150" }}
+        className="block w-full h-auto select-none"
+        role="img"
+        aria-label="4-stage software engineering roadmap"
+      >
         <line x1="80" y1="36" x2="770" y2="36" stroke="#111111" strokeOpacity="0.1" strokeWidth="3" strokeLinecap="round" />
         <line x1="80" y1="36" x2="770" y2="36" stroke="#E01E1E" strokeWidth="3" strokeLinecap="round" className="sg-svg-dash" />
 
@@ -204,14 +230,15 @@ export function SprintRoadmapSvg({
           <g key={m.num}>
             <circle cx={m.x + 88} cy="36" r="14" fill="#FFFFFF" stroke="#E01E1E" strokeWidth="2.5" />
             <circle cx={m.x + 88} cy="36" r="5" fill="#E01E1E" className={idx % 2 === 0 ? "sg-svg-pulse" : ""} />
-            <rect x={m.x} y="62" width="176" height="76" rx="16" fill="#FFFFFF" stroke="#111111" strokeOpacity="0.09" />
-            <text x={m.x + 16} y="85" fontSize="9.5" fontWeight="700" fill="#E01E1E" fontFamily="monospace">
+            <rect x={m.x + 2} y="65" width="176" height="76" rx="16" fill="#111111" fillOpacity="0.04" />
+            <rect x={m.x} y="62" width="176" height="76" rx="16" fill="#FFFFFF" stroke="#111111" strokeOpacity="0.1" />
+            <text x={m.x + 16} y="85" fontSize="9.5" fontWeight="700" fill="#E01E1E" fontFamily="ui-monospace, monospace">
               {m.num}
             </text>
-            <text x={m.x + 16} y="106" fontSize="13.5" fontWeight="600" fill="#111111">
+            <text x={m.x + 16} y="106" fontSize="13.5" fontWeight="600" fill="#111111" fontFamily="ui-sans-serif, system-ui, sans-serif">
               {m.title}
             </text>
-            <text x={m.x + 16} y="124" fontSize="10.5" fill="#6B6B6B">
+            <text x={m.x + 16} y="124" fontSize="10.5" fill="#6B6B6B" fontFamily="ui-sans-serif, system-ui, sans-serif">
               {m.sub}
             </text>
           </g>
@@ -234,6 +261,9 @@ export function HeroOrbitalVisualSvg({
   footerLeft?: string
   footerRight?: string
 }) {
+  const uid = useId().replace(/:/g, "")
+  const haloId = `sgCenterHalo_${uid}`
+
   return (
     <div className="sg-glass sg-glass-hover p-6 sm:p-7 space-y-4">
       <div className="flex items-center justify-between gap-2">
@@ -244,35 +274,40 @@ export function HeroOrbitalVisualSvg({
         <span className="sg-tag text-[10px]">Production Mesh</span>
       </div>
 
-      <svg viewBox="0 0 420 260" className="w-full h-auto select-none" role="img" aria-label={title}>
+      <svg
+        viewBox="0 0 420 260"
+        width={420}
+        height={260}
+        style={{ width: "100%", height: "auto", aspectRatio: "420 / 260" }}
+        className="block w-full h-auto select-none"
+        role="img"
+        aria-label={title}
+      >
         <defs>
-          <radialGradient id="sgCenterHalo" cx="50%" cy="50%" r="50%">
+          <radialGradient id={haloId} cx="50%" cy="50%" r="50%">
             <stop offset="0%" stopColor="#E01E1E" stopOpacity="0.16" />
             <stop offset="100%" stopColor="#E01E1E" stopOpacity="0" />
           </radialGradient>
         </defs>
 
-        <circle cx="210" cy="130" r="108" fill="url(#sgCenterHalo)" />
-        <circle cx="210" cy="130" r="92" fill="none" stroke="#111111" strokeOpacity="0.09" strokeWidth="1.2" strokeDasharray="4 6" className="sg-svg-spin-slow" />
-        <circle cx="210" cy="130" r="58" fill="none" stroke="#E01E1E" strokeOpacity="0.22" strokeWidth="1.4" strokeDasharray="5 5" className="sg-svg-dash" />
+        <circle cx="210" cy="130" r="108" fill={`url(#${haloId})`} />
+        <circle cx="210" cy="130" r="92" fill="none" stroke="#111111" strokeOpacity="0.11" strokeWidth="1.2" strokeDasharray="4 6" className="sg-svg-spin-slow" />
+        <circle cx="210" cy="130" r="58" fill="none" stroke="#E01E1E" strokeOpacity="0.24" strokeWidth="1.4" strokeDasharray="5 5" className="sg-svg-dash" />
 
-        {/* Data flow spokes */}
         <line x1="210" y1="130" x2="72" y2="48" stroke="#E01E1E" strokeOpacity="0.4" strokeWidth="1.8" className="sg-svg-dash" />
         <line x1="210" y1="130" x2="348" y2="48" stroke="#E01E1E" strokeOpacity="0.4" strokeWidth="1.8" className="sg-svg-dash" />
         <line x1="210" y1="130" x2="72" y2="212" stroke="#111111" strokeOpacity="0.28" strokeWidth="1.8" className="sg-svg-dash" />
         <line x1="210" y1="130" x2="348" y2="212" stroke="#111111" strokeOpacity="0.28" strokeWidth="1.8" className="sg-svg-dash" />
 
-        {/* Central Engineering Core */}
         <circle cx="210" cy="130" r="32" fill="#111111" />
         <circle cx="210" cy="130" r="37" fill="none" stroke="#E01E1E" strokeOpacity="0.45" strokeWidth="1.5" className="sg-svg-pulse" />
-        <text x="210" y="127" textAnchor="middle" fontSize="11" fontWeight="700" fill="#FFFFFF" fontFamily="monospace">
+        <text x="210" y="127" textAnchor="middle" fontSize="11" fontWeight="700" fill="#FFFFFF" fontFamily="ui-monospace, monospace">
           SANTOGE
         </text>
-        <text x="210" y="141" textAnchor="middle" fontSize="8.5" fill="#FF6B8B" fontFamily="monospace">
+        <text x="210" y="141" textAnchor="middle" fontSize="8.5" fill="#FF6B8B" fontFamily="ui-monospace, monospace">
           80+ CORE
         </text>
 
-        {/* 4 Corner Capability Nodes */}
         {[
           { x: 10, y: 20, label: nodes[0] || "Custom Software", dot: "#E01E1E" },
           { x: 266, y: 20, label: nodes[1] || "Private AI / RAG", dot: "#E01E1E" },
@@ -280,9 +315,10 @@ export function HeroOrbitalVisualSvg({
           { x: 266, y: 196, label: nodes[3] || "Playwright QA", dot: "#16A34A" },
         ].map((n, idx) => (
           <g key={n.label} className={idx % 2 === 0 ? "sg-svg-float" : ""}>
-            <rect x={n.x} y={n.y} width="144" height="44" rx="13" fill="#FFFFFF" stroke="#111111" strokeOpacity="0.1" />
+            <rect x={n.x + 2} y={n.y + 3} width="144" height="44" rx="13" fill="#111111" fillOpacity="0.05" />
+            <rect x={n.x} y={n.y} width="144" height="44" rx="13" fill="#FFFFFF" stroke="#111111" strokeOpacity="0.12" />
             <circle cx={n.x + 18} cy={n.y + 22} r="4" fill={n.dot} className="sg-svg-pulse" />
-            <text x={n.x + 30} y={n.y + 26} fontSize="10.5" fontWeight="600" fill="#111111">
+            <text x={n.x + 30} y={n.y + 26} fontSize="10.5" fontWeight="600" fill="#111111" fontFamily="ui-sans-serif, system-ui, sans-serif">
               {n.label.slice(0, 18)}
             </text>
           </g>
@@ -300,10 +336,16 @@ export function HeroOrbitalVisualSvg({
 export function StudioSvgConstellationBanner() {
   return (
     <div className="max-w-7xl mx-auto px-6 lg:px-8 pt-6" aria-hidden="true">
-      <div className="rounded-2xl bg-white/80 border border-black/10 px-5 py-4 overflow-hidden">
-        <svg viewBox="0 0 1120 52" className="w-full h-auto select-none">
-          <line x1="80" y1="26" x2="1040" y2="26" stroke="#111111" strokeOpacity="0.08" strokeWidth="2" />
-          <line x1="80" y1="26" x2="1040" y2="26" stroke="#E01E1E" strokeOpacity="0.55" strokeWidth="2" className="sg-svg-dash" />
+      <div className="rounded-2xl bg-white/90 border border-black/10 px-5 py-4">
+        <svg
+          viewBox="0 0 1120 52"
+          width={1120}
+          height={52}
+          style={{ width: "100%", height: "auto", aspectRatio: "1120 / 52" }}
+          className="block w-full h-auto select-none"
+        >
+          <line x1="80" y1="26" x2="1040" y2="26" stroke="#111111" strokeOpacity="0.1" strokeWidth="2" />
+          <line x1="80" y1="26" x2="1040" y2="26" stroke="#E01E1E" strokeOpacity="0.6" strokeWidth="2" className="sg-svg-dash" />
           {[
             { x: 90, label: "US · EST / PST" },
             { x: 270, label: "UK · GMT / BST" },
@@ -313,9 +355,9 @@ export function StudioSvgConstellationBanner() {
             { x: 1015, label: "80+ INDIA HUB" },
           ].map((hub, idx) => (
             <g key={hub.label}>
-              <rect x={hub.x - 68} y="10" width="136" height="32" rx="16" fill={idx === 5 ? "#111111" : "#FAFAF7"} stroke="#111111" strokeOpacity="0.12" />
+              <rect x={hub.x - 68} y="10" width="136" height="32" rx="16" fill={idx === 5 ? "#111111" : "#FAFAF7"} stroke="#111111" strokeOpacity="0.14" />
               <circle cx={hub.x - 50} cy="26" r="3.5" fill="#E01E1E" className="sg-svg-pulse" />
-              <text x={hub.x + 8} y="30" textAnchor="middle" fontSize="10" fontWeight="600" fill={idx === 5 ? "#FFFFFF" : "#111111"} fontFamily="monospace">
+              <text x={hub.x + 8} y="30" textAnchor="middle" fontSize="10" fontWeight="600" fill={idx === 5 ? "#FFFFFF" : "#111111"} fontFamily="ui-monospace, monospace">
                 {hub.label}
               </text>
             </g>

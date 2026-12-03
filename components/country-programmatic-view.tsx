@@ -9,6 +9,7 @@ import FaqSection from "@/components/faq-section"
 import {
   ArchitecturePipelineSvg,
   ConversionCostRadialSvg,
+  HeroOrbitalVisualSvg,
   LiveOverlapTimelineSvg,
   SprintRoadmapSvg,
 } from "@/components/animated-visuals"
@@ -46,6 +47,17 @@ export default function CountryProgrammaticView({
 
   const calendlyUrl = process.env.NEXT_PUBLIC_CALENDLY_URL || "https://calendly.com/santoge"
 
+  const matrixIllustration =
+    page.matrix === "migration-rescue"
+      ? "/images/blog-transformation.svg"
+      : page.slug.includes("ai") || page.slug.includes("rag") || page.slug.includes("mcp")
+        ? "/images/blog-ai-automation.svg"
+        : page.slug.includes("erp") || page.slug.includes("ecommerce") || page.slug.includes("shopify") || page.slug.includes("magento")
+          ? "/images/case-ecommerce.svg"
+          : page.matrix === "cost-pricing"
+            ? "/images/blog-business-analytics.svg"
+            : "/images/blog-software-collaboration.svg"
+
   return (
     <StudioPage watermark={`${cfg.shortName} HUB`}>
       <div className="max-w-7xl mx-auto px-6 lg:px-8 pb-16 space-y-12">
@@ -58,16 +70,16 @@ export default function CountryProgrammaticView({
           <span className="text-[#111111]">{page.badge}</span>
         </nav>
 
-        {/* Split Hero + Instant 15-Point Audit Input */}
+        {/* Balanced Split Hero: Executive Copy Left + Instant Enquiry Form Right */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start sg-hero-spotlight">
           <div className="lg:col-span-7 space-y-5">
             <div className="flex flex-wrap items-center gap-2.5">
               <StudioEyebrow>{page.badge}</StudioEyebrow>
               <span className="sg-tag sg-tag-accent">UK-Registered · 80+ In-House Staff</span>
             </div>
-            <h1 className="text-3xl sm:text-5xl font-semibold leading-[1.03] tracking-tight">{page.h1}</h1>
+            <h1 className="text-3xl sm:text-5xl font-semibold leading-[1.04] tracking-tight">{page.h1}</h1>
 
-            <div className="p-5 sm:p-6 rounded-2xl bg-white/95 border border-black/10 text-sm sm:text-base text-[#3a3a3a] leading-relaxed shadow-sm">
+            <div className="p-5 sm:p-6 rounded-2xl bg-white border border-black/10 text-sm sm:text-base text-[#3a3a3a] leading-relaxed shadow-sm">
               <strong className="text-[#111111] block mb-1">
                 {cfg.shortName} Executive Summary ({cfg.currencyCode})
               </strong>
@@ -79,16 +91,14 @@ export default function CountryProgrammaticView({
                 { val: "80+", label: "Permanent Staff" },
                 { val: "100%", label: "Git IP Ownership" },
                 { val: "48h", label: "Free Tech Audit" },
-                { val: cfg.currencyCode, label: "Transparent Billing" },
+                { val: cfg.currencyCode, label: "Direct Billing" },
               ].map((stat) => (
-                <div key={stat.label} className="p-3 rounded-2xl bg-white/85 border border-black/10 text-center">
+                <div key={stat.label} className="p-3 rounded-2xl bg-white border border-black/10 text-center">
                   <strong className="block text-base sm:text-lg font-semibold text-[#e01e1e] sg-tabular">{stat.val}</strong>
                   <span className="text-[11px] font-mono text-[#6b6b6b]">{stat.label}</span>
                 </div>
               ))}
             </div>
-
-            <HeroAuditWidget countryName={cfg.name} topic={page.badge} />
 
             <div className="flex flex-wrap gap-3 pt-1">
               <a href="#build-price-calculator" className="sg-pill-btn">
@@ -112,7 +122,7 @@ export default function CountryProgrammaticView({
 
         {/* Fast Buyer Section Jump Bar */}
         <nav aria-label="Page sections" className="sg-quicknav">
-          <a href="#architecture-flow">Architecture &amp; Overlap</a>
+          <a href="#audit-visuals">48h Audit &amp; Architecture</a>
           <a href="#compliance-pricing">{cfg.currencyCode} Pricing &amp; Laws</a>
           <a href="#salary-benchmark">Cost Benchmarks</a>
           <a href="#build-price-calculator">Interactive Calculator</a>
@@ -125,7 +135,7 @@ export default function CountryProgrammaticView({
         <div className="sg-spec-grid grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-black/10">
           <div className="p-6 space-y-1">
             <span className="sg-mono text-[#e01e1e]">{cfg.currencyCode} Investment Range</span>
-            <p className="text-sm font-semibold">{page.priceRangeLocal}</p>
+            <p className="text-sm font-semibold sg-tabular">{page.priceRangeLocal}</p>
           </div>
           <div className="p-6 space-y-1">
             <span className="sg-mono text-[#e01e1e]">Delivery Timeline</span>
@@ -139,36 +149,70 @@ export default function CountryProgrammaticView({
 
         <TrustStrip />
 
-        {/* Subtle Animated Architecture Topology & Overlap Flow */}
-        <div id="architecture-flow" className="space-y-4 scroll-mt-28">
+        {/* Structured Visual Showcase: Free 48h Audit + Animated Engineering SVGs */}
+        <section id="audit-visuals" className="space-y-6 scroll-mt-28">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+            <div className="lg:col-span-7 flex flex-col justify-between gap-5">
+              <HeroAuditWidget countryName={cfg.name} topic={page.badge} />
+              <LiveOverlapTimelineSvg countryName={cfg.shortName} overlapWindow={cfg.overlapWindow} />
+            </div>
+            <div className="lg:col-span-5 sg-glass sg-glass-hover p-6 flex flex-col justify-between gap-4">
+              <div className="flex items-center justify-between">
+                <span className="sg-mono text-[#e01e1e]">Engineering Visual Blueprint</span>
+                <span className="sg-tag text-[10px]">{cfg.shortName} · {cfg.currencyCode}</span>
+              </div>
+              <div className="relative rounded-2xl bg-[#FAFAF7] border border-black/5 p-4 flex items-center justify-center min-h-[190px]">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={matrixIllustration}
+                  alt={`${page.badge} software architecture illustration`}
+                  className="w-full max-h-[180px] object-contain sg-svg-hero-img"
+                  loading="lazy"
+                />
+              </div>
+              <p className="text-xs text-[#4a4a4a] leading-relaxed">
+                Architected around <strong>{cfg.cloudRegion.split("/")[0].trim()}</strong> with automated Playwright QA and Day-1 Git IP ownership.
+              </p>
+            </div>
+          </div>
+
           <ArchitecturePipelineSvg
             countryShort={cfg.shortName}
             cloudRegion={cfg.cloudRegion}
             compliance={page.localComplianceLaws[0] || cfg.complianceBodies[0]}
             stack={page.caseBlueprint.stack}
           />
-          <LiveOverlapTimelineSvg countryName={cfg.shortName} overlapWindow={cfg.overlapWindow} />
-        </div>
+        </section>
 
-        {/* Country-Specific Compliance Laws & Cloud Sovereignty + Local Pricing Table */}
+        {/* Orbital Mesh + Country Compliance + Local Pricing Table */}
         <div id="compliance-pricing" className="grid grid-cols-1 lg:grid-cols-12 gap-8 scroll-mt-28">
-          <div className="lg:col-span-5 sg-glass sg-glass-hover p-7 sm:p-9 space-y-4">
-            <div className="flex items-center gap-2 sg-mono text-[#e01e1e]">
-              <ShieldCheck className="w-4 h-4" /> {cfg.name} Compliance &amp; Residency
+          <div className="lg:col-span-5 space-y-6">
+            <div className="sg-glass sg-glass-hover p-7 sm:p-8 space-y-4">
+              <div className="flex items-center gap-2 sg-mono text-[#e01e1e]">
+                <ShieldCheck className="w-4 h-4" /> {cfg.name} Compliance &amp; Residency
+              </div>
+              <h2 className="text-xl sm:text-2xl font-semibold">Built around {cfg.shortName} legal &amp; security laws</h2>
+              <p className="text-xs sm:text-sm text-[#4a4a4a] leading-relaxed">{cfg.legalFraming}</p>
+              <ul className="space-y-2.5 pt-1">
+                {page.localComplianceLaws.map((law) => (
+                  <li key={law} className="flex items-start gap-2.5 text-sm text-[#111111]">
+                    <CheckCircle2 className="w-4 h-4 text-[#e01e1e] shrink-0 mt-0.5" />
+                    <span>{law}</span>
+                  </li>
+                ))}
+              </ul>
+              <div className="p-3.5 rounded-xl bg-black/[0.04] border border-black/10 text-xs font-mono">
+                Target Cloud Region: {cfg.cloudRegion}
+              </div>
             </div>
-            <h2 className="text-2xl font-semibold">Built around {cfg.shortName} legal &amp; security laws</h2>
-            <p className="text-xs text-[#4a4a4a] leading-relaxed">{cfg.legalFraming}</p>
-            <ul className="space-y-2.5 pt-1">
-              {page.localComplianceLaws.map((law) => (
-                <li key={law} className="flex items-start gap-2.5 text-sm text-[#111111]">
-                  <CheckCircle2 className="w-4 h-4 text-[#e01e1e] shrink-0 mt-0.5" />
-                  <span>{law}</span>
-                </li>
-              ))}
-            </ul>
-            <div className="p-3.5 rounded-xl bg-black/[0.04] border border-black/10 text-xs font-mono">
-              Target Cloud Region: {cfg.cloudRegion}
-            </div>
+
+            <HeroOrbitalVisualSvg
+              eyebrow={`${cfg.shortName} Dedicated Bench`}
+              title={`${page.badge} Capabilities`}
+              nodes={page.caseBlueprint.stack.slice(0, 4)}
+              footerLeft={cfg.currencyCode}
+              footerRight={page.timeline}
+            />
           </div>
 
           <div className="lg:col-span-7 sg-glass p-7 sm:p-9 space-y-5">

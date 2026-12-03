@@ -27,10 +27,45 @@
   color: var(--ink);
 }
 
-.sg-page h2 {
-  font-size: clamp(28px, 3vw, 44px);
+.sg-page h2:where(:not([class*="text-"])) {
+  font-size: clamp(26px, 2.8vw, 40px);
   font-weight: 600;
-  line-height: 1.06;
+  line-height: 1.08;
+}
+
+.sg-page h2.text-lg {
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.sg-page h2.text-xl {
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.sg-page h2.text-2xl {
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.24;
+}
+
+.sg-page h2.text-3xl {
+  font-size: 1.875rem;
+  font-weight: 600;
+  line-height: 1.16;
+}
+
+@media (min-width: 640px) {
+  .sg-page h2.sm\:text-3xl {
+    font-size: 1.875rem;
+    line-height: 1.16;
+  }
+  .sg-page h2.sm\:text-4xl {
+    font-size: 2.25rem;
+    line-height: 1.12;
+  }
 }
 
 .sg-page h2.sg-card-title {
@@ -386,6 +421,16 @@
 .sg-page article:hover img[src$=".svg"],
 .sg-page .sg-glass:hover img[src$=".svg"] {
   transform: scale(1.03) translateY(-2px);
+}
+
+.sg-page section,
+.sg-page article {
+  position: relative;
+  z-index: 1;
+}
+
+.sg-page svg {
+  max-width: 100%;
 }
 
 .sg-page .sg-tabular {

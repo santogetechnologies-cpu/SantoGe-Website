@@ -148,26 +148,26 @@ export default function NonHomeStickyBar() {
   return (
     <>
       {/* Desktop Subtle Conversion Trigger (Excluded from /) */}
-      <div className="hidden md:flex fixed bottom-5 right-5 z-40 items-center gap-2">
+      <div className="hidden md:flex fixed bottom-4 right-4 z-40 items-center gap-2">
         <a
           href="https://wa.me/917708807942?text=Hi%20SantoGe%20engineering%20team%2C%20I%20would%20like%20an%20estimate%20for%20a%20project."
           target="_blank"
           rel="noopener noreferrer"
           onClick={() => trackConversionEvent("click_whatsapp", { placement: "desktop_floating" })}
           aria-label="WhatsApp Engineering Sales"
-          className="h-11 px-4 rounded-full bg-[#25D366] text-white shadow-lg flex items-center gap-2 text-xs font-semibold hover:scale-105 transition-transform"
+          className="h-9 px-3.5 rounded-full bg-[#25D366] text-white shadow-md flex items-center gap-1.5 text-[11px] font-semibold hover:scale-105 transition-transform"
         >
-          <MessageCircle className="w-4 h-4" />
+          <MessageCircle className="w-3.5 h-3.5" />
           <span>WhatsApp</span>
         </a>
 
         <button
           type="button"
           onClick={() => setDrawerOpen(true)}
-          className="h-11 px-5 rounded-full bg-[#111111] hover:bg-[#e01e1e] text-white shadow-xl border border-white/15 flex items-center gap-2 text-xs font-semibold uppercase tracking-wider transition-colors cursor-pointer"
+          className="h-9 px-4 rounded-full bg-[#111111]/95 backdrop-blur-sm hover:bg-[#e01e1e] text-white shadow-lg border border-white/15 flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider transition-colors cursor-pointer"
         >
-          <Sparkles className="w-3.5 h-3.5 text-[#e01e1e]" />
-          <span>Get a Free Estimate</span>
+          <Sparkles className="w-3 h-3 text-[#e01e1e]" />
+          <span>Free Estimate</span>
         </button>
       </div>
 

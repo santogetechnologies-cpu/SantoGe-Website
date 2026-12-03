@@ -453,7 +453,7 @@ Before MCP, wiring AI assistants to internal databases required bespoke fragile 
     authorRole: "US Enterprise Delivery Desk",
     date: "2026-12-03",
     category: "ERP Architecture",
-    image: "/images/blog-erp-systems.svg",
+    image: "/images/case-ecommerce.svg",
     summary:
       "Answer-first summary: Custom ERP development for US mid-market companies typically costs $28,000–$85,000 USD with a dedicated UK-governed offshore engineering pod—versus $120,000–$280,000+ at US onshore agencies or multi-year NetSuite/SAP licensing fees.",
     readTime: "7 min read",
@@ -517,7 +517,7 @@ Instead of billing US agency overhead ($160–$225/hr), SantoGe pairs UK corpora
     authorRole: "HIPAA & Clinical Workflow Engineering",
     date: "2026-12-03",
     category: "Healthcare & SaaS",
-    image: "/images/blog-analytics-tools.svg",
+    image: "/images/blog-data-analysis.svg",
     summary:
       "Answer-first summary: Off-the-shelf EHR add-ons work for solo practices under 10 staff. Once a US multi-site clinic, telehealth network, or behavioral health operator hits complex prior-auth, HL7/FHIR sync, or patient intake bottlenecks, custom HIPAA-ready software pays back within 12–18 months.",
     readTime: "6 min read",
@@ -551,7 +551,7 @@ Our engineers isolate PHI in encrypted PostgreSQL schemas with immutable audit l
     authorRole: "Microsoft .NET & Azure Infrastructure Practice",
     date: "2026-12-03",
     category: "Cloud & Modernization",
-    image: "/images/blog-cloud-native.svg",
+    image: "/images/blog-software-collaboration.svg",
     summary:
       "Answer-first summary: US enterprises running legacy .NET Framework 4.x IIS monoliths can migrate smoothly to .NET 8 / Azure App Service & Azure SQL without multi-day maintenance outages using strangler-fig API routing, automated Playwright regression tests, and blue-green traffic cuts.",
     readTime: "7 min read",

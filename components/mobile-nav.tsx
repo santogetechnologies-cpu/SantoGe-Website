@@ -45,28 +45,18 @@ export default function MobileNav() {
     setIsOpen(!isOpen)
   }
 
-  // RULE #1: Keep homepage mobile nav 100% identical to original
-  const menuItems = isHome
-    ? [
-        { name: "Home", href: "/" },
-        { name: "About", href: "/about" },
-        { name: "Services & Industries", href: "/services-industries" },
-        { name: "Blog", href: "/blog" },
-        { name: "Internships", href: "/internships" },
-        { name: "Careers", href: "/careers" },
-        { name: "Contact", href: "/contact" },
-      ]
-    : [
-        { name: "Services", href: "/services" },
-        { name: "Solutions", href: "/solutions" },
-        { name: "Hire Developers", href: "/hire-developers" },
-        { name: "Compare Options", href: "/compare" },
-        { name: "Case Studies", href: "/case-studies" },
-        { name: "Pricing", href: "/pricing" },
-        { name: "Cost Estimator", href: "/cost-estimator" },
-        { name: "Free Architecture Audit", href: "/free-architecture-audit" },
-        { name: "Contact", href: "/contact" },
-      ]
+  const menuItems = [
+    { name: "Home", href: "/" },
+    { name: "Services", href: "/services" },
+    { name: "Solutions", href: "/solutions" },
+    { name: "Hire Developers", href: "/hire-developers" },
+    { name: "Pricing", href: "/pricing" },
+    { name: "Case Studies", href: "/case-studies" },
+    { name: "Cost Estimator", href: "/cost-estimator" },
+    { name: "Free Architecture Audit", href: "/free-architecture-audit" },
+    { name: "About", href: "/about" },
+    { name: "Contact", href: "/contact" },
+  ]
 
   const menuVariants = {
     closed: {
@@ -91,13 +81,13 @@ export default function MobileNav() {
   }
 
   return (
-    <div className={isHome ? "md:hidden" : "lg:hidden"}>
+    <div className="lg:hidden">
       <div
-        className={`fixed top-0 left-0 right-0 z-50 px-4 flex items-center justify-between transition-all duration-300 pointer-events-none ${
-          !isHome ? "h-16 bg-white/95 backdrop-blur-md border-b border-black/10 shadow-sm" : "py-3 bg-transparent"
+        className={`fixed top-0 left-0 right-0 z-50 h-16 px-4 flex items-center justify-between transition-all duration-300 pointer-events-none ${
+          !isHome ? "bg-white/95 backdrop-blur-md border-b border-black/10 shadow-sm" : "py-3 bg-transparent"
         }`}
       >
-        <Link href={isHome ? "/" : "/services"} className="z-50 pointer-events-auto">
+        <Link href="/" className="z-50 pointer-events-auto" aria-label="SantoGe Technologies Home">
           <Image
             src="/images/santoge-logo.png"
             alt="SantoGe"
