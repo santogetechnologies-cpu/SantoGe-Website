@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750">
+  <defs>
+    <radialGradient id="floorShadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#111111" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#111111" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="softDrop" x="-15%" y="-15%" width="130%" height="140%">
+      <feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="#111111" flood-opacity="0.1"/>
+    </filter>
+  </defs>
+  <rect width="1200" height="750" fill="#FFFFFF"/>
+  <ellipse cx="600" cy="602" rx="310" ry="32" fill="url(#floorShadow)"/>
+  <g filter="url(#softDrop)">
+    <circle cx="600" cy="365" r="200" fill="#FFFFFF" stroke="#E2E0D8" stroke-width="2"/>
+    <circle cx="600" cy="365" r="148" fill="#F5F4F0" stroke="#D8D6CE" stroke-width="2"/>
+    <circle cx="600" cy="365" r="96" fill="#2B2C30"/>
+    <circle cx="600" cy="365" r="46" fill="#E01E1E"/>
+    <circle cx="600" cy="365" r="16" fill="#FFFFFF"/>
+    <!-- Satellite Signal Nodes -->
+    <line x1="600" y1="365" x2="860" y2="215" stroke="#2B2C30" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="860" cy="215" r="18" fill="#FFFFFF" stroke="#E01E1E" stroke-width="4"/>
+    <circle cx="340" cy="515" r="16" fill="#FFFFFF" stroke="#2B2C30" stroke-width="3"/>
+  </g>
+</svg>

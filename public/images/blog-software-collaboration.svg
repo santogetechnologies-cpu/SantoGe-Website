@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750">
+  <defs>
+    <radialGradient id="floorShadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#111111" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#111111" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="chromeRail" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#B8BBC2"/>
+      <stop offset="40%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#9A9DA4"/>
+    </linearGradient>
+    <linearGradient id="podLight" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#ECEAE3"/>
+    </linearGradient>
+    <linearGradient id="podDark" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3A3C42"/>
+      <stop offset="100%" stop-color="#222327"/>
+    </linearGradient>
+    <filter id="softDrop" x="-15%" y="-15%" width="130%" height="140%">
+      <feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="#111111" flood-opacity="0.1"/>
+    </filter>
+  </defs>
+  <rect width="1200" height="750" fill="#FFFFFF"/>
+  <ellipse cx="600" cy="595" rx="370" ry="34" fill="url(#floorShadow)"/>
+  <!-- Twin Deployment Rails -->
+  <rect x="200" y="458" width="800" height="14" rx="7" fill="url(#chromeRail)"/>
+  <rect x="200" y="492" width="800" height="14" rx="7" fill="url(#chromeRail)"/>
+  <!-- Crimson Signal Link -->
+  <path d="M 330 270 L 600 205 L 870 270 L 600 375 Z" fill="none" stroke="#E01E1E" stroke-width="3" stroke-dasharray="7 6"/>
+  <!-- 4 Microservice Pods -->
+  <g filter="url(#softDrop)">
+    <g transform="translate(240, 220)">
+      <rect width="180" height="125" rx="22" fill="url(#podLight)" stroke="#E2E0D8" stroke-width="2"/>
+      <rect x="28" y="34" width="82" height="10" rx="5" fill="#D5D3CB"/>
+      <rect x="28" y="54" width="60" height="10" rx="5" fill="#D5D3CB"/>
+      <rect x="124" y="34" width="28" height="10" rx="5" fill="#E01E1E"/>
+    </g>
+    <g transform="translate(780, 220)">
+      <rect width="180" height="125" rx="22" fill="url(#podLight)" stroke="#E2E0D8" stroke-width="2"/>
+      <rect x="28" y="34" width="82" height="10" rx="5" fill="#D5D3CB"/>
+      <rect x="28" y="54" width="60" height="10" rx="5" fill="#D5D3CB"/>
+      <rect x="124" y="34" width="28" height="10" rx="5" fill="#E01E1E"/>
+    </g>
+    <g transform="translate(495, 145)">
+      <rect width="210" height="140" rx="24" fill="url(#podDark)" stroke="#484B52" stroke-width="1.5"/>
+      <rect x="30" y="38" width="96" height="10" rx="5" fill="#52555E"/>
+      <rect x="30" y="58" width="76" height="10" rx="5" fill="#52555E"/>
+      <rect x="30" y="78" width="96" height="10" rx="5" fill="#52555E"/>
+      <circle cx="164" cy="48" r="11" fill="#E01E1E"/>
+    </g>
+    <g transform="translate(495, 340)">
+      <rect width="210" height="130" rx="24" fill="url(#podLight)" stroke="#E01E1E" stroke-width="2"/>
+      <circle cx="105" cy="65" r="22" fill="#E01E1E"/>
+      <circle cx="105" cy="65" r="9" fill="#FFFFFF"/>
+    </g>
+  </g>
+</svg>

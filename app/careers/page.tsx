@@ -126,21 +126,24 @@ export default function CareersPage() {
         {/* Hero */}
         <StudioReveal>
           <div className="max-w-4xl space-y-6 mb-20">
-            <StudioEyebrow>01 — Careers</StudioEyebrow>
+            <StudioEyebrow>01 — India Delivery Centre Careers (80+ Staff)</StudioEyebrow>
             <h1 className="text-4xl sm:text-6xl font-semibold leading-[1.0] tracking-tight">
-              Build systems that think, with people who care.
+              Join our 80-person software, AI &amp; DevOps hub in Thiruvananthapuram.
             </h1>
             <p className="text-lg text-[#4a4a4a] leading-relaxed max-w-2xl">
-              Be part of an engineering and product team shaping modern software, AI infrastructure, and digital
-              automation for clients worldwide.
+              Build production software, AI systems, and ERPs for clients across the USA, UK, Australia, Canada, UAE,
+              and Europe. Looking to{" "}
+              <Link href="/hire-developers" className="text-[#e01e1e] font-semibold underline">
+                hire dedicated SantoGe engineers for your company?
+              </Link>
             </p>
             <div className="flex flex-wrap gap-4 pt-2">
               <a href="#openings" className="sg-pill-btn">
-                View Open Positions
+                Apply to Talent Pool
                 <ArrowRight className="w-4 h-4" />
               </a>
-              <Link href="/contact" className="sg-pill-btn-outline">
-                Contact Us
+              <Link href="/hire-developers" className="sg-pill-btn-outline">
+                Looking to Hire Engineers?
               </Link>
             </div>
           </div>

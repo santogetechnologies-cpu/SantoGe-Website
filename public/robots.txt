@@ -1,25 +1,21 @@
 User-agent: *
 Allow: /
+Allow: /_next/static/
 
-# Sitemap
-Sitemap: https://santoge.com/sitemap.xml
+User-agent: Googlebot
+Allow: /
 
-# Disallow admin and private areas
+User-agent: Bingbot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
 Disallow: /admin/
 Disallow: /api/
-Disallow: /_next/
 Disallow: /private/
 
-# Allow important pages
-Allow: /
-Allow: /about
-Allow: /services
-Allow: /industries
-Allow: /case-studies
-Allow: /blog
-Allow: /careers
-Allow: /contact
-Allow: /request-demo
-
-# Crawl-delay
-Crawl-delay: 1
+Sitemap: https://santoge.com/sitemap.xml

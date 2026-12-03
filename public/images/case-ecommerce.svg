@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750">
+  <defs>
+    <radialGradient id="floorShadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#111111" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#111111" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="softDrop" x="-15%" y="-15%" width="130%" height="140%">
+      <feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="#111111" flood-opacity="0.1"/>
+    </filter>
+  </defs>
+  <rect width="1200" height="750" fill="#FFFFFF"/>
+  <ellipse cx="600" cy="600" rx="340" ry="34" fill="url(#floorShadow)"/>
+  <g filter="url(#softDrop)">
+    <rect x="260" y="180" width="680" height="390" rx="28" fill="#FFFFFF" stroke="#E2E0D8" stroke-width="2"/>
+    <rect x="292" y="212" width="616" height="44" rx="14" fill="#EEECE6"/>
+    <circle cx="322" cy="234" r="7" fill="#18181A"/>
+    <circle cx="344" cy="234" r="7" fill="#D2CFC7"/>
+    <circle cx="366" cy="234" r="7" fill="#E01E1E"/>
+    <rect x="292" y="278" width="230" height="260" rx="20" fill="#F5F4F0"/>
+    <rect x="342" y="340" width="130" height="145" rx="20" fill="#FFFFFF" stroke="#DFDDD5" stroke-width="2"/>
+    <path d="M377 340 v-18 a30 30 0 0 1 60 0 v18" fill="none" stroke="#2B2C30" stroke-width="8" stroke-linecap="round"/>
+    <rect x="546" y="278" width="362" height="260" rx="20" fill="#F9F8F5" stroke="#ECEAE2"/>
+    <path d="M 590 480 L 665 445 L 725 460 L 800 365 L 868 320" fill="none" stroke="#E01E1E" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="868" cy="320" r="14" fill="#E01E1E"/>
+    <circle cx="868" cy="320" r="6" fill="#FFFFFF"/>
+  </g>
+</svg>

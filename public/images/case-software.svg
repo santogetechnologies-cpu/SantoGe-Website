@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750">
+  <defs>
+    <radialGradient id="floorShadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#111111" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#111111" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="softDrop" x="-15%" y="-15%" width="130%" height="140%">
+      <feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="#111111" flood-opacity="0.1"/>
+    </filter>
+  </defs>
+  <rect width="1200" height="750" fill="#FFFFFF"/>
+  <ellipse cx="600" cy="605" rx="310" ry="34" fill="url(#floorShadow)"/>
+  <!-- Exploded Vertical Architecture Stack -->
+  <g filter="url(#softDrop)">
+    <polygon points="600,415 860,498 600,582 340,498" fill="#FFFFFF" stroke="#DFDDD5" stroke-width="2"/>
+    <polygon points="600,295 860,378 600,462 340,378" fill="#2B2C30" stroke="#484B52" stroke-width="1.5"/>
+    <polygon points="600,175 860,258 600,342 340,258" fill="#FFFFFF" stroke="#DFDDD5" stroke-width="2"/>
+    <!-- Central Chrome Shaft -->
+    <line x1="600" y1="150" x2="600" y2="545" stroke="#C9CCD1" stroke-width="8" stroke-linecap="round"/>
+    <circle cx="600" cy="378" r="24" fill="#E01E1E"/>
+    <circle cx="600" cy="378" r="9" fill="#FFFFFF"/>
+  </g>
+</svg>

@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750">
+  <defs>
+    <radialGradient id="floorShadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#111111" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#111111" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="planeTop" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#F0EFEA"/>
+    </linearGradient>
+    <linearGradient id="planeDark" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#34363B"/>
+      <stop offset="100%" stop-color="#1E1F23"/>
+    </linearGradient>
+    <radialGradient id="crimsonNode" cx="35%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#FF6B78"/>
+      <stop offset="50%" stop-color="#E01E1E"/>
+      <stop offset="100%" stop-color="#9A1111"/>
+    </radialGradient>
+    <radialGradient id="crimsonGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#E01E1E" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#E01E1E" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="softDrop" x="-15%" y="-15%" width="130%" height="140%">
+      <feDropShadow dx="0" dy="16" stdDeviation="14" flood-color="#111111" flood-opacity="0.1"/>
+    </filter>
+  </defs>
+  <rect width="1200" height="750" fill="#FFFFFF"/>
+  <ellipse cx="600" cy="610" rx="340" ry="38" fill="url(#floorShadow)"/>
+  <!-- Bottom Isometric Slab -->
+  <g filter="url(#softDrop)">
+    <polygon points="600,380 910,490 600,600 290,490" fill="url(#planeTop)" stroke="#E0DED6" stroke-width="2"/>
+    <polygon points="290,490 600,600 600,624 290,514" fill="#E6E4DC"/>
+    <polygon points="910,490 600,600 600,624 910,514" fill="#DAD7CE"/>
+  </g>
+  <!-- Middle Graphite Neural Slab -->
+  <g filter="url(#softDrop)">
+    <polygon points="600,265 860,358 600,451 340,358" fill="url(#planeDark)" stroke="#484B52" stroke-width="1.5"/>
+    <polygon points="340,358 600,451 600,470 340,377" fill="#232429"/>
+    <polygon points="860,358 600,451 600,470 860,377" fill="#18191D"/>
+  </g>
+  <!-- Top Porcelain Prediction Slab -->
+  <g filter="url(#softDrop)">
+    <polygon points="600,145 840,232 600,319 360,232" fill="url(#planeTop)" stroke="#E3E1DA" stroke-width="2" fill-opacity="0.94"/>
+    <polygon points="360,232 600,319 600,334 360,247" fill="#EAE8E1"/>
+    <polygon points="840,232 600,319 600,334 840,247" fill="#DEDCD4"/>
+  </g>
+  <!-- Vertical Chrome Neural Connectors -->
+  <g stroke="#B8BBC2" stroke-width="2.5" stroke-dasharray="4 4" opacity="0.8">
+    <line x1="460" y1="235" x2="460" y2="510"/>
+    <line x1="600" y1="190" x2="600" y2="545"/>
+    <line x1="740" y1="235" x2="740" y2="510"/>
+  </g>
+  <!-- Predictive Trajectory Arc -->
+  <circle cx="745" cy="222" r="64" fill="url(#crimsonGlow)"/>
+  <path d="M 380 480 C 480 465, 535 345, 610 315 C 675 288, 705 250, 745 222" fill="none" stroke="#E01E1E" stroke-width="5" stroke-linecap="round"/>
+  <!-- Nodes -->
+  <circle cx="380" cy="480" r="11" fill="#FFFFFF" stroke="#2B2C30" stroke-width="3"/>
+  <circle cx="485" cy="410" r="10" fill="#FFFFFF" stroke="#2B2C30" stroke-width="3"/>
+  <circle cx="610" cy="315" r="13" fill="#FFFFFF" stroke="#E01E1E" stroke-width="3.5"/>
+  <circle cx="745" cy="222" r="20" fill="url(#crimsonNode)"/>
+  <circle cx="739" cy="216" r="5" fill="#FFFFFF" opacity="0.6"/>
+</svg>

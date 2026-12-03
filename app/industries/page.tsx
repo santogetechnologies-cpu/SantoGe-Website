@@ -3,156 +3,141 @@
 import Link from "next/link"
 import { ArrowRight, Banknote, Building2, Car, Factory, GraduationCap, Heart, Plane, ShoppingCart } from "lucide-react"
 import { StudioEyebrow, StudioPage, StudioReveal } from "@/components/studio-shell"
+import TrustStrip from "@/components/trust-strip"
+import MultiStepEnquiryForm from "@/components/multi-step-enquiry-form"
 
 const industries = [
   {
     id: 1,
     title: "Healthcare & Medical",
-    description: "AI-driven solutions for patient care, diagnostics, and medical research optimization.",
+    description: "Patient portals, clinical triage assistants, HL7/FHIR API integrations, and healthcare operations software aligned with privacy standards.",
     icon: Heart,
-    solutions: ["Patient Management", "Diagnostic AI", "Treatment Planning", "Medical Analytics"],
-    stats: "95% accuracy improvement",
+    solutions: ["Patient & Scheduling Portals", "Document & Clinical RAG", "EHR / Billing Integrations"],
+    href: "/services/custom-software-development",
   },
   {
     id: 2,
     title: "E-commerce & Retail",
-    description: "Intelligent systems for inventory management, customer experience, and sales optimization.",
+    description: "Multi-warehouse inventory ERP connectors, AI semantic product search, pricing workflows, and omnichannel customer portals.",
     icon: ShoppingCart,
-    solutions: ["Inventory Automation", "Customer Analytics", "Price Optimization", "Recommendations"],
-    stats: "340% sales increase",
+    solutions: ["Inventory & Order Sync", "AI Catalog Search", "Custom Checkout Portals"],
+    href: "/services/erp-development",
   },
   {
     id: 3,
-    title: "Financial Services",
-    description: "Secure AI solutions for fraud detection, risk assessment, and automated trading.",
+    title: "Financial Services & FinTech",
+    description: "Audit-logged B2B SaaS platforms, KYC/AML workflow automation, anomaly alerting, and secure banking/payment integrations.",
     icon: Banknote,
-    solutions: ["Fraud Detection", "Risk Analysis", "Automated Trading", "Compliance"],
-    stats: "85% fraud reduction",
+    solutions: ["Transaction Anomaly ML", "KYC Document Automation", "SOC 2 Ready Architecture"],
+    href: "/services/custom-ai-development",
   },
   {
     id: 4,
-    title: "Manufacturing",
-    description: "Smart factory solutions with predictive maintenance and quality control systems.",
+    title: "Manufacturing & Logistics",
+    description: "Custom procurement ERPs, vendor portals, IoT telemetry ingestion, and predictive maintenance dashboards.",
     icon: Factory,
-    solutions: ["Predictive Maintenance", "Quality Control", "Supply Chain", "Production"],
-    stats: "60% efficiency gain",
+    solutions: ["Custom Supply-Chain ERP", "Maintenance Forecasting", "Warehouse Mobile Apps"],
+    href: "/services/erp-development",
   },
   {
     id: 5,
-    title: "Education & Training",
-    description: "Personalized learning platforms and intelligent educational management systems.",
+    title: "Education & EdTech",
+    description: "Multi-tenant LMS web platforms, student administration ERPs, and adaptive learning assistants.",
     icon: GraduationCap,
-    solutions: ["Personalized Learning", "Student Analytics", "Course Optimization", "Tracking"],
-    stats: "75% learning improvement",
+    solutions: ["Multi-Tenant LMS Platforms", "Administration ERPs", "AI Study Copilots"],
+    href: "/services/saas-mvp-development",
   },
   {
     id: 6,
-    title: "Real Estate",
-    description: "Property valuation, market analysis, and automated property management solutions.",
+    title: "Real Estate & PropTech",
+    description: "Property management portals, lease automation, investor reporting dashboards, and field inspection mobile apps.",
     icon: Building2,
-    solutions: ["Property Valuation", "Market Analysis", "Tenant Management", "Analytics"],
-    stats: "50% faster transactions",
+    solutions: ["Property Management Portals", "Tenant & Lease Automation", "Market BI Dashboards"],
+    href: "/services/web-app-development",
   },
   {
     id: 7,
-    title: "Automotive",
-    description: "Connected vehicle systems, autonomous driving support, and fleet management.",
+    title: "Automotive & Fleet",
+    description: "Fleet dispatch software, driver Flutter apps with offline mode, and telematics data pipelines.",
     icon: Car,
-    solutions: ["Fleet Management", "Predictive Maintenance", "Route Optimization", "Safety"],
-    stats: "40% cost reduction",
+    solutions: ["Fleet Dispatch Portals", "Offline Driver Mobile Apps", "Route & Service Alerts"],
+    href: "/services/mobile-app-development",
   },
   {
     id: 8,
     title: "Travel & Hospitality",
-    description: "Intelligent booking systems, customer service automation, and experience optimization.",
+    description: "Custom booking engines, GDS/OTA API integrations, dynamic packaging portals, and multilingual AI support.",
     icon: Plane,
-    solutions: ["Booking Optimization", "Customer Service", "Revenue Management", "Analytics"],
-    stats: "200% booking increase",
+    solutions: ["Booking & GDS Integrations", "24/7 Multilingual AI Agents", "Revenue & Ops Portals"],
+    href: "/services/ai-integration",
   },
 ]
 
 export default function IndustriesPage() {
   return (
-    <StudioPage watermark="SECTORS">
-      <div className="max-w-7xl mx-auto px-6 lg:px-8 pb-12">
+    <StudioPage watermark="INDUSTRIES">
+      <div className="max-w-7xl mx-auto px-6 lg:px-8 pb-14">
         <StudioReveal>
-          <div className="max-w-4xl space-y-6 mb-20">
-            <StudioEyebrow>01 — Industries</StudioEyebrow>
+          <div className="max-w-4xl space-y-6 mb-14">
+            <StudioEyebrow>01 — Regulated &amp; Commercial Sectors</StudioEyebrow>
             <h1 className="text-4xl sm:text-6xl font-semibold leading-[1.0] tracking-tight">
-              Industries we engineer for.
+              Industry-calibrated software &amp; AI systems built for global compliance.
             </h1>
-            <p className="text-lg text-[#4a4a4a] leading-relaxed max-w-2xl">
-              Delivering specialized AI solutions across diverse industries to drive measurable innovation and operational
-              excellence.
+            <p className="text-base sm:text-lg text-[#4a4a4a] leading-relaxed max-w-3xl">
+              <strong>Answer-first overview:</strong> Our UK-registered, 80-person India engineering centre delivers
+              bespoke software, AI integration, and ERP modernization tailored to operational workflows across
+              healthcare, fintech, retail, manufacturing, logistics, and SaaS.
             </p>
-          </div>
-        </StudioReveal>
-
-        <StudioReveal delay={80}>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-20">
-            {industries.map((industry, idx) => {
-              const Icon = industry.icon
-              return (
-                <div
-                  key={industry.id}
-                  className="group sg-glass sg-glass-hover p-7 flex flex-col justify-between space-y-6"
-                >
-                  <div className="space-y-4">
-                    <div className="flex items-center justify-between">
-                      <span className="sg-mono">0{idx + 1}</span>
-                      <div className="w-10 h-10 rounded-xl bg-[#e01e1e]/10 flex items-center justify-center group-hover:bg-[#e01e1e] transition-colors">
-                        <Icon className="w-5 h-5 text-[#e01e1e] group-hover:text-white transition-colors" />
-                      </div>
-                    </div>
-                    <h2 className="sg-card-title text-lg font-semibold group-hover:text-[#e01e1e] transition-colors">
-                      {industry.title}
-                    </h2>
-                    <p className="text-sm text-[#4a4a4a] leading-relaxed">{industry.description}</p>
-                    <span className="sg-tag sg-tag-accent">{industry.stats}</span>
-                  </div>
-
-                  <div className="space-y-4 pt-2 border-t border-black/5">
-                    <ul className="space-y-1.5">
-                      {industry.solutions.slice(0, 3).map((solution) => (
-                        <li key={solution} className="flex items-center text-xs text-[#4a4a4a]">
-                          <span className="w-1.5 h-1.5 rounded-full bg-[#e01e1e] mr-2" />
-                          {solution}
-                        </li>
-                      ))}
-                    </ul>
-                    <Link
-                      href="/contact"
-                      className="inline-flex items-center text-xs font-semibold text-[#e01e1e] sg-mono"
-                    >
-                      Learn More <ArrowRight className="ml-1.5 w-3.5 h-3.5" />
-                    </Link>
-                  </div>
-                </div>
-              )
-            })}
-          </div>
-        </StudioReveal>
-
-        <StudioReveal delay={120}>
-          <div className="sg-glass p-10 sm:p-14 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
-            <div className="space-y-4 max-w-2xl">
-              <StudioEyebrow>02 — Custom Scope</StudioEyebrow>
-              <h2>Don&apos;t see your industry?</h2>
-              <p className="text-[#4a4a4a] leading-relaxed">
-                We architect custom software and AI systems for any vertical. Tell us how your operation works.
-              </p>
-            </div>
-            <div className="flex flex-wrap gap-4 shrink-0">
-              <Link href="/contact" className="sg-pill-btn">
-                Discuss Your Needs
-                <ArrowRight className="w-4 h-4" />
-              </Link>
+            <div className="flex flex-wrap gap-3">
+              <a href="#estimate" className="sg-pill-btn">
+                Get Industry Estimate <ArrowRight className="w-4 h-4" />
+              </a>
               <Link href="/case-studies" className="sg-pill-btn-outline">
-                View Case Studies
+                Explore Case Studies
               </Link>
             </div>
           </div>
         </StudioReveal>
+
+        <TrustStrip />
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-20">
+          {industries.map((industry, idx) => {
+            const Icon = industry.icon
+            return (
+              <div key={industry.id} className="group sg-glass sg-glass-hover p-7 flex flex-col justify-between space-y-6">
+                <div className="space-y-4">
+                  <div className="flex items-center justify-between">
+                    <span className="sg-mono">0{idx + 1}</span>
+                    <div className="w-10 h-10 rounded-xl bg-[#e01e1e]/10 flex items-center justify-center group-hover:bg-[#e01e1e] transition-colors">
+                      <Icon className="w-5 h-5 text-[#e01e1e] group-hover:text-white transition-colors" />
+                    </div>
+                  </div>
+                  <h2 className="sg-card-title text-lg font-semibold group-hover:text-[#e01e1e] transition-colors">
+                    {industry.title}
+                  </h2>
+                  <p className="text-sm text-[#4a4a4a] leading-relaxed">{industry.description}</p>
+                </div>
+
+                <div className="space-y-4 pt-3 border-t border-black/5">
+                  <ul className="space-y-1.5">
+                    {industry.solutions.map((solution) => (
+                      <li key={solution} className="flex items-center text-xs text-[#4a4a4a]">
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#e01e1e] mr-2 shrink-0" />
+                        {solution}
+                      </li>
+                    ))}
+                  </ul>
+                  <Link href={industry.href} className="inline-flex items-center text-xs font-semibold text-[#e01e1e] sg-mono">
+                    Explore Solution <ArrowRight className="ml-1.5 w-3.5 h-3.5" />
+                  </Link>
+                </div>
+              </div>
+            )
+          })}
+        </div>
+
+        <MultiStepEnquiryForm sourceLabel="industries_page" />
       </div>
     </StudioPage>
   )

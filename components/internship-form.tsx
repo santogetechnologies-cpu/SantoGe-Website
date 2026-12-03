@@ -43,6 +43,7 @@ export default function InternshipForm() {
 
   const [loading, setLoading] = useState(false)
   const [submitted, setSubmitted] = useState(false)
+  const [submitError, setSubmitError] = useState<string | null>(null)
   const [errors, setErrors] = useState<Partial<FormData>>({})
 
   const validateForm = () => {
@@ -69,25 +70,48 @@ export default function InternshipForm() {
     if (!validateForm()) return
 
     setLoading(true)
+    setSubmitError(null)
     try {
-      await new Promise((resolve) => setTimeout(resolve, 1500))
+      const response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          access_key: "f8a5aa5a-9060-46de-bef6-cea11428b474",
+          subject: `Internship Application: ${formData.firstName} ${formData.lastName} — ${formData.course}`,
+          name: `${formData.firstName} ${formData.lastName}`,
+          email: formData.email,
+          phone: formData.phone,
+          course: formData.course,
+          experience: formData.experience,
+          start_date: formData.startDate,
+          company: formData.company || "N/A",
+          message: formData.message || "None provided",
+          form_type: "internship_application",
+        }),
+      })
+      const result = await response.json()
+      if (!result.success) {
+        throw new Error(result.message || "Submission failed")
+      }
+
       setSubmitted(true)
-      setTimeout(() => {
-        setFormData({
-          firstName: "",
-          lastName: "",
-          email: "",
-          phone: "",
-          course: "",
-          experience: "",
-          startDate: "",
-          company: "",
-          message: "",
-        })
-        setSubmitted(false)
-      }, 3000)
+      setFormData({
+        firstName: "",
+        lastName: "",
+        email: "",
+        phone: "",
+        course: "",
+        experience: "",
+        startDate: "",
+        company: "",
+        message: "",
+      })
     } catch (error) {
       console.error("Form submission error:", error)
+      setSubmitError("Could not send application right now. Please try WhatsApp (+91 7708807942) or email hello@santoge.com.")
     } finally {
       setLoading(false)
     }
@@ -125,6 +149,11 @@ export default function InternshipForm() {
 
   return (
     <form onSubmit={handleSubmit} className="space-y-5">
+      {submitError && (
+        <div className="p-3.5 rounded-xl bg-[#e01e1e]/10 border border-[#e01e1e]/30 text-sm text-[#b91c1c]">
+          {submitError}
+        </div>
+      )}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div className="space-y-1.5">
           <label htmlFor="firstName" className="sg-mono block">

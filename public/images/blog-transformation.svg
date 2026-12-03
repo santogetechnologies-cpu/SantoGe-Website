@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750">
+  <defs>
+    <radialGradient id="floorShadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#111111" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#111111" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="porcelain" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#E9E7DF"/>
+    </linearGradient>
+    <linearGradient id="graphite" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3B3D43"/>
+      <stop offset="100%" stop-color="#202125"/>
+    </linearGradient>
+    <linearGradient id="crimsonTile" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F23535"/>
+      <stop offset="100%" stop-color="#B81414"/>
+    </linearGradient>
+    <filter id="softDrop" x="-15%" y="-15%" width="130%" height="140%">
+      <feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="#111111" flood-opacity="0.1"/>
+    </filter>
+  </defs>
+  <rect width="1200" height="750" fill="#FFFFFF"/>
+  <ellipse cx="620" cy="595" rx="360" ry="34" fill="url(#floorShadow)"/>
+  <!-- Scattered Legacy Blocks (Left) -->
+  <g filter="url(#softDrop)" fill="url(#porcelain)" stroke="#DFDDD4" stroke-width="1.5">
+    <rect x="200" y="410" width="76" height="76" rx="14" transform="rotate(-14 238 448)"/>
+    <rect x="255" y="290" width="68" height="68" rx="13" transform="rotate(11 289 324)"/>
+    <rect x="330" y="455" width="72" height="72" rx="14" transform="rotate(8 366 491)"/>
+  </g>
+  <!-- Transformation Arrow / Chrome Guide -->
+  <line x1="390" y1="375" x2="500" y2="375" stroke="#D2CFC7" stroke-width="3" stroke-dasharray="6 6"/>
+  <circle cx="445" cy="375" r="5" fill="#E01E1E"/>
+  <!-- Aligned Precision Grid (Right) -->
+  <g filter="url(#softDrop)">
+    <rect x="520" y="185" width="440" height="380" rx="28" fill="#F8F7F3" stroke="#E5E3DC" stroke-width="2"/>
+    <g stroke="#DFDDD5" stroke-width="1.5">
+      <rect x="556" y="220" width="110" height="96" rx="16" fill="url(#porcelain)"/>
+      <rect x="684" y="220" width="110" height="96" rx="16" fill="url(#graphite)" stroke="#484B52"/>
+      <rect x="812" y="220" width="110" height="96" rx="16" fill="url(#porcelain)"/>
+      <rect x="556" y="332" width="110" height="96" rx="16" fill="url(#graphite)" stroke="#484B52"/>
+      <rect x="812" y="332" width="110" height="96" rx="16" fill="url(#porcelain)"/>
+      <rect x="556" y="444" width="110" height="96" rx="16" fill="url(#porcelain)"/>
+      <rect x="684" y="444" width="110" height="96" rx="16" fill="url(#porcelain)"/>
+      <rect x="812" y="444" width="110" height="96" rx="16" fill="url(#graphite)" stroke="#484B52"/>
+    </g>
+    <!-- Crimson Key Block Snapping In -->
+    <rect x="676" y="320" width="126" height="112" rx="18" fill="url(#crimsonTile)" stroke="#FF7585" stroke-width="1.5"/>
+    <circle cx="739" cy="376" r="14" fill="#FFFFFF" fill-opacity="0.9"/>
+  </g>
+</svg>

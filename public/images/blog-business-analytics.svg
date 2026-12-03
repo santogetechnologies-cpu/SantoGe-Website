@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750">
+  <defs>
+    <radialGradient id="floorShadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#111111" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#111111" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="chromeBar" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#B8BBC2"/>
+      <stop offset="45%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#9B9EA5"/>
+    </linearGradient>
+    <radialGradient id="crimsonPrism" cx="38%" cy="32%" r="68%">
+      <stop offset="0%" stop-color="#FF6372"/>
+      <stop offset="50%" stop-color="#E01E1E"/>
+      <stop offset="100%" stop-color="#8F0E0E"/>
+    </radialGradient>
+    <filter id="softDrop" x="-15%" y="-15%" width="130%" height="140%">
+      <feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="#111111" flood-opacity="0.1"/>
+    </filter>
+  </defs>
+  <rect width="1200" height="750" fill="#FFFFFF"/>
+  <ellipse cx="600" cy="592" rx="370" ry="34" fill="url(#floorShadow)"/>
+  <!-- Guide Rails -->
+  <rect x="170" y="340" width="540" height="12" rx="6" fill="url(#chromeBar)"/>
+  <rect x="170" y="398" width="540" height="12" rx="6" fill="url(#chromeBar)"/>
+  <!-- Data Cubes Entering Stream -->
+  <g filter="url(#softDrop)">
+    <rect x="200" y="255" width="64" height="64" rx="14" fill="#FFFFFF" stroke="#E0DED6" stroke-width="2"/>
+    <rect x="200" y="432" width="64" height="64" rx="14" fill="#2B2C30"/>
+    <rect x="305" y="343" width="64" height="64" rx="14" fill="#FFFFFF" stroke="#E0DED6" stroke-width="2"/>
+    <rect x="415" y="285" width="64" height="64" rx="14" fill="#2B2C30"/>
+    <rect x="415" y="405" width="64" height="64" rx="14" fill="#FFFFFF" stroke="#E0DED6" stroke-width="2"/>
+    <rect x="525" y="343" width="64" height="64" rx="14" fill="#E01E1E"/>
+    <!-- Insight Prism Hub -->
+    <polygon points="790,195 965,375 790,555 615,375" fill="#F8F7F3" stroke="#E2E0D8" stroke-width="2"/>
+    <polygon points="790,255 905,375 790,495 675,375" fill="url(#crimsonPrism)"/>
+    <circle cx="790" cy="375" r="24" fill="#FFFFFF" fill-opacity="0.9"/>
+  </g>
+</svg>

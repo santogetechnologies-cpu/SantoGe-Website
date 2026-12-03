@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750">
+  <defs>
+    <radialGradient id="floorShadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#111111" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#111111" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="softDrop" x="-15%" y="-15%" width="130%" height="140%">
+      <feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="#111111" flood-opacity="0.1"/>
+    </filter>
+  </defs>
+  <rect width="1200" height="750" fill="#FFFFFF"/>
+  <ellipse cx="600" cy="600" rx="340" ry="34" fill="url(#floorShadow)"/>
+  <g filter="url(#softDrop)">
+    <rect x="260" y="180" width="680" height="390" rx="28" fill="#FFFFFF" stroke="#E2E0D8" stroke-width="2"/>
+    <!-- Radial Gauge -->
+    <rect x="296" y="216" width="250" height="318" rx="20" fill="#F6F5F1"/>
+    <circle cx="421" cy="340" r="78" fill="#FFFFFF" stroke="#DFDDD5" stroke-width="2"/>
+    <circle cx="421" cy="340" r="56" fill="none" stroke="#E01E1E" stroke-width="14" stroke-dasharray="220 140"/>
+    <rect x="346" y="454" width="150" height="14" rx="7" fill="#2B2C30"/>
+    <rect x="346" y="482" width="100" height="12" rx="6" fill="#C9CCD1"/>
+    <!-- Trend Line Panel -->
+    <rect x="570" y="216" width="334" height="318" rx="20" fill="#2B2C30"/>
+    <path d="M 610 465 C 670 465, 690 365, 745 365 C 795 365, 815 275, 868 275" fill="none" stroke="#E01E1E" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="868" cy="275" r="12" fill="#FFFFFF" stroke="#E01E1E" stroke-width="4"/>
+    <line x1="610" y1="495" x2="868" y2="495" stroke="#484B52" stroke-width="2"/>
+  </g>
+</svg>

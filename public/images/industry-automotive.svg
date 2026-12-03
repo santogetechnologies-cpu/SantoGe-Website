@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750">
+  <defs>
+    <radialGradient id="floorShadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#111111" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#111111" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="carBody" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#EBE9E2"/>
+    </linearGradient>
+    <filter id="softDrop" x="-15%" y="-15%" width="130%" height="140%">
+      <feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="#111111" flood-opacity="0.1"/>
+    </filter>
+  </defs>
+  <rect width="1200" height="750" fill="#FFFFFF"/>
+  <ellipse cx="600" cy="575" rx="350" ry="32" fill="url(#floorShadow)"/>
+  <!-- Crimson LiDAR Sensor Arcs -->
+  <path d="M 865 315 A 75 75 0 0 1 865 445" fill="none" stroke="#E01E1E" stroke-width="4" stroke-linecap="round"/>
+  <path d="M 905 280 A 120 120 0 0 1 905 480" fill="none" stroke="#E01E1E" stroke-opacity="0.45" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- Minimalist Sculpted Speedform -->
+  <g filter="url(#softDrop)">
+    <path d="M 270 435 C 270 390, 315 365, 375 352 L 455 292 C 495 262, 650 262, 710 295 L 820 350 C 865 362, 880 395, 875 435 Z" fill="url(#carBody)" stroke="#DFDDD5" stroke-width="2"/>
+    <path d="M 465 304 L 685 304 L 745 352 L 415 352 Z" fill="#2B2C30"/>
+    <!-- Crimson Light Bar -->
+    <rect x="818" y="380" width="44" height="10" rx="5" fill="#E01E1E"/>
+    <!-- Precision Wheel Hubs -->
+    <circle cx="415" cy="445" r="56" fill="#2B2C30"/>
+    <circle cx="415" cy="445" r="28" fill="#EDEEF0"/>
+    <circle cx="415" cy="445" r="10" fill="#E01E1E"/>
+    <circle cx="745" cy="445" r="56" fill="#2B2C30"/>
+    <circle cx="745" cy="445" r="28" fill="#EDEEF0"/>
+    <circle cx="745" cy="445" r="10" fill="#E01E1E"/>
+  </g>
+</svg>

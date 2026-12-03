@@ -5,6 +5,8 @@ import Image from "next/image"
 import { ArrowRight, Award, BookOpen, Briefcase, CheckCircle2, TrendingUp, Users, Zap } from "lucide-react"
 import InternshipForm from "@/components/internship-form"
 import { StudioEyebrow, StudioPage, StudioReveal } from "@/components/studio-shell"
+import FaqSection from "@/components/faq-section"
+import { internshipFaqs } from "@/lib/faq-data"
 
 interface Course {
   id: string
@@ -341,13 +343,23 @@ export default function InternshipsPage() {
             </div>
           </section>
         </StudioReveal>
+
+        <div className="mt-20">
+          <StudioReveal delay={180}>
+            <FaqSection
+              eyebrow="04 — Program FAQs"
+              heading="Certification & Placement Questions"
+              items={internshipFaqs}
+            />
+          </StudioReveal>
+        </div>
       </div>
 
       {showFloatingButton && (
         <button
           type="button"
           onClick={scrollToForm}
-          className="fixed bottom-8 right-8 z-40 sg-pill-btn py-3.5 px-5 text-sm shadow-xl"
+          className="fixed bottom-20 right-5 z-40 sg-pill-btn py-3 px-4 text-xs shadow-xl"
         >
           Apply Now ↓
         </button>

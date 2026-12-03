@@ -1,157 +1,126 @@
 "use client"
 
-import type React from "react"
 import Link from "next/link"
-import { ArrowRight, Bot, Brain, Gauge, Share2, Sparkles, Workflow } from "lucide-react"
+import { ArrowRight, CheckCircle2 } from "lucide-react"
 import { StudioEyebrow, StudioPage, StudioReveal } from "@/components/studio-shell"
-
-type Service = {
-  code: string
-  title: string
-  description: string
-  icon: React.ComponentType<{ className?: string }>
-  tags: string[]
-}
-
-const services: Service[] = [
-  {
-    code: "01",
-    title: "AI-Powered Web Systems",
-    description: "Responsive websites and apps with integrated AI chat, automation, and real-time user engagement.",
-    icon: Bot,
-    tags: ["React", "Next.js", "AI Chat"],
-  },
-  {
-    code: "02",
-    title: "AI Custom Software Development",
-    description: "Smart software, dashboards, and internal tools built with adaptive AI tailored to business logic.",
-    icon: Brain,
-    tags: ["Custom Logic", "Dashboards", "APIs"],
-  },
-  {
-    code: "03",
-    title: "Advanced Data Analysis & Intelligence",
-    description:
-      "Transform raw data into strategic insights with AI-driven analytics, predictive modeling, and real-time reporting dashboards.",
-    icon: Share2,
-    tags: ["Predictive ML", "BI", "Live Metrics"],
-  },
-  {
-    code: "04",
-    title: "Automated Marketing Engine",
-    description:
-      "AI-powered campaigns with auto-optimized funnels, lead generation, and performance across platforms like Google.",
-    icon: Gauge,
-    tags: ["Funnels", "Lead Gen", "Optimization"],
-  },
-  {
-    code: "05",
-    title: "Business Process Automation Suite",
-    description:
-      "Streamline operations with AI-based task scheduling, onboarding, reminders, and system-wide workflow automation.",
-    icon: Workflow,
-    tags: ["Orchestration", "Scheduling", "Workflows"],
-  },
-]
-
-const industries = [
-  "Healthcare & Medical",
-  "E-commerce & Retail",
-  "Financial Services",
-  "Manufacturing",
-  "Education & Training",
-  "Real Estate",
-  "Automotive",
-  "Travel & Hospitality",
-]
+import TrustStrip from "@/components/trust-strip"
+import MultiStepEnquiryForm from "@/components/multi-step-enquiry-form"
+import FaqSection from "@/components/faq-section"
+import { serviceDetails } from "@/lib/services-data"
+import { servicesFaqs } from "@/lib/faq-data"
 
 export default function ServicesPage() {
   return (
     <StudioPage watermark="SERVICES">
-      <div className="max-w-7xl mx-auto px-6 lg:px-8 pb-12">
+      <div className="max-w-7xl mx-auto px-6 lg:px-8 pb-14">
+        {/* Hero + Answer-First Intro */}
         <StudioReveal>
-          <div className="max-w-4xl space-y-6 mb-20">
-            <div className="inline-flex items-center gap-2 sg-tag sg-tag-accent">
-              <Sparkles className="w-3.5 h-3.5" />
-              Future-Ready AI Stack
-            </div>
+          <div className="max-w-4xl space-y-6 mb-14">
+            <StudioEyebrow>01 — B2B Engineering Capabilities</StudioEyebrow>
             <h1 className="text-4xl sm:text-6xl font-semibold leading-[1.0] tracking-tight">
-              Solutions that scale with intelligence.
+              Custom Software, AI &amp; Dedicated Teams — Built by 80+ In-House Specialists.
             </h1>
-            <p className="text-lg text-[#4a4a4a] leading-relaxed max-w-2xl">
-              Precision software, AI workflows, and connected infrastructure designed around measurable operational
-              outcomes.
+            <p className="text-base sm:text-lg text-[#4a4a4a] leading-relaxed max-w-3xl">
+              <strong>Answer-first overview:</strong> SantoGe Technologies is a UK-registered software engineering
+              company with an 80-person delivery centre in India serving clients in the USA, UK, Australia, Canada, UAE,
+              and Europe. Fixed-price builds start from [NEED: Minimum Budget], with discovery kickoff in [NEED: X days]
+              under mutual NDA and 100% IP transfer.
             </p>
-          </div>
-        </StudioReveal>
-
-        <StudioReveal delay={80}>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-24">
-            {services.map((service) => {
-              const Icon = service.icon
-              return (
-                <div
-                  key={service.title}
-                  className="group sg-glass sg-glass-hover p-8 flex flex-col justify-between space-y-6"
-                >
-                  <div className="space-y-5">
-                    <div className="flex items-center justify-between">
-                      <span className="sg-mono">{service.code} — Service</span>
-                      <div className="w-11 h-11 rounded-2xl bg-[#e01e1e]/10 flex items-center justify-center group-hover:bg-[#e01e1e] transition-colors duration-300">
-                        <Icon className="w-5 h-5 text-[#e01e1e] group-hover:text-white transition-colors duration-300" />
-                      </div>
-                    </div>
-                    <h2 className="sg-card-title text-xl font-semibold group-hover:text-[#e01e1e] transition-colors">
-                      {service.title}
-                    </h2>
-                    <p className="text-sm text-[#4a4a4a] leading-relaxed">{service.description}</p>
-                  </div>
-
-                  <div className="space-y-5">
-                    <div className="flex flex-wrap gap-2">
-                      {service.tags.map((t) => (
-                        <span key={t} className="sg-tag">
-                          {t}
-                        </span>
-                      ))}
-                    </div>
-                    <Link
-                      href="/contact"
-                      className="inline-flex items-center text-sm font-semibold text-[#e01e1e] hover:gap-2 transition-all"
-                    >
-                      Start a Project
-                      <ArrowRight className="ml-1.5 w-4 h-4" />
-                    </Link>
-                  </div>
-                </div>
-              )
-            })}
-          </div>
-        </StudioReveal>
-
-        <StudioReveal delay={120}>
-          <div className="space-y-10">
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-              <div className="space-y-3">
-                <StudioEyebrow>02 — Industries We Serve</StudioEyebrow>
-                <h2>AI that adapts to your domain.</h2>
-              </div>
-              <Link href="/contact" className="sg-pill-btn">
-                Talk to an AI Specialist
+            <div className="flex flex-wrap gap-3 pt-1">
+              <a href="#estimate" className="sg-pill-btn">
+                Get a Free Estimate
                 <ArrowRight className="w-4 h-4" />
+              </a>
+              <Link href="/cost-estimator" className="sg-pill-btn-outline">
+                Calculate Cost in 60s
+              </Link>
+              <Link href="/hire-developers" className="sg-pill-btn-outline">
+                Hire Dedicated Engineers
+              </Link>
+            </div>
+          </div>
+        </StudioReveal>
+
+        <TrustStrip />
+
+        {/* All 11 Service Landing Pages Grid */}
+        <StudioReveal delay={60}>
+          <div className="mb-20 space-y-8">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+              <div className="space-y-2">
+                <StudioEyebrow>02 — Complete Service Directory</StudioEyebrow>
+                <h2 className="text-3xl font-semibold">11 Specialized Engineering Services</h2>
+              </div>
+              <Link href="/pricing" className="sg-mono text-[#e01e1e] hover:underline">
+                View Engagement &amp; Pricing Models →
               </Link>
             </div>
 
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-              {industries.map((name, i) => (
-                <div key={name} className="sg-step-row p-5 pl-6 flex flex-col gap-2">
-                  <span className="sg-mono text-[#e01e1e]">0{i + 1}</span>
-                  <span className="text-sm font-semibold text-[#111111]">{name}</span>
-                </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {serviceDetails.map((svc, idx) => (
+                <article key={svc.slug} className="group sg-glass sg-glass-hover p-7 flex flex-col justify-between space-y-5">
+                  <div className="space-y-3">
+                    <div className="flex items-center justify-between">
+                      <span className="sg-mono text-[#e01e1e]">
+                        {String(idx + 1).padStart(2, "0")} — {svc.timelineRange.split(" ")[0]} wks
+                      </span>
+                      <span className="sg-tag">100% IP</span>
+                    </div>
+                    <h3 className="text-xl font-semibold text-[#111111] group-hover:text-[#e01e1e] transition-colors">
+                      <Link href={`/services/${svc.slug}`}>{svc.eyebrow.split("— ")[1] || svc.h1}</Link>
+                    </h3>
+                    <p className="text-sm text-[#4a4a4a] leading-relaxed line-clamp-3">{svc.answerFirst}</p>
+                    <ul className="space-y-1.5 pt-2">
+                      {svc.deliverables.slice(0, 2).map((d) => (
+                        <li key={d} className="flex items-start gap-2 text-xs text-[#3a3a3a]">
+                          <CheckCircle2 className="w-3.5 h-3.5 text-[#e01e1e] mt-0.5 shrink-0" />
+                          <span>{d}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <div className="pt-4 border-t border-black/10 flex items-center justify-between">
+                    <span className="text-xs font-medium text-[#6b6b6b] truncate max-w-[180px]">{svc.costRange}</span>
+                    <Link
+                      href={`/services/${svc.slug}`}
+                      className="inline-flex items-center gap-1 text-xs font-semibold text-[#e01e1e] shrink-0"
+                    >
+                      Details &amp; Stack <ArrowRight className="w-3.5 h-3.5" />
+                    </Link>
+                  </div>
+                </article>
               ))}
             </div>
           </div>
         </StudioReveal>
+
+        {/* Mid-Page Conversion Banner */}
+        <div className="sg-glass p-8 sm:p-10 mb-20 flex flex-col lg:flex-row lg:items-center justify-between gap-6 border-[#e01e1e]/20">
+          <div className="space-y-2 max-w-2xl">
+            <span className="sg-mono text-[#e01e1e]">Need Dedicated Talent Instead of Fixed Scope?</span>
+            <h2 className="text-2xl font-semibold">Embed AI/ML, Python, React, Node.js or Flutter engineers</h2>
+            <p className="text-sm text-[#4a4a4a]">
+              Access our 80+ person permanent staff overlapping UK, US, Australia, Canada, UAE &amp; Europe hours.
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-3 shrink-0">
+            <Link href="/hire-developers" className="sg-pill-btn text-sm">
+              Explore Hire Developers <ArrowRight className="w-4 h-4" />
+            </Link>
+            <Link href="/how-we-work" className="sg-pill-btn-outline text-sm">
+              Delivery Process
+            </Link>
+          </div>
+        </div>
+
+        <FaqSection
+          eyebrow="03 — Buyer FAQs"
+          heading="Common Software & AI Procurement Questions"
+          items={servicesFaqs}
+        />
+
+        <MultiStepEnquiryForm sourceLabel="services_hub" />
       </div>
     </StudioPage>
   )

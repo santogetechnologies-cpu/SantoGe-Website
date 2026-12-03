@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750">
+  <defs>
+    <radialGradient id="floorShadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#111111" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#111111" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="globeBody" cx="38%" cy="34%" r="68%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="65%" stop-color="#F2F1EC"/>
+      <stop offset="100%" stop-color="#DEDCD4"/>
+    </radialGradient>
+    <filter id="softDrop" x="-15%" y="-15%" width="130%" height="140%">
+      <feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="#111111" flood-opacity="0.1"/>
+    </filter>
+  </defs>
+  <rect width="1200" height="750" fill="#FFFFFF"/>
+  <ellipse cx="600" cy="602" rx="300" ry="32" fill="url(#floorShadow)"/>
+  <g filter="url(#softDrop)">
+    <!-- Porcelain Compass Sphere -->
+    <circle cx="600" cy="365" r="170" fill="url(#globeBody)" stroke="#DFDDD5" stroke-width="2"/>
+    <ellipse cx="600" cy="365" rx="170" ry="52" fill="none" stroke="#D2CFC7" stroke-width="2"/>
+    <ellipse cx="600" cy="365" rx="68" ry="170" fill="none" stroke="#D2CFC7" stroke-width="2"/>
+    <!-- Brushed Chrome Orbital Flight Path -->
+    <ellipse cx="600" cy="365" rx="235" ry="74" fill="none" stroke="#2B2C30" stroke-width="6" transform="rotate(-22 600 365)"/>
+    <ellipse cx="600" cy="365" rx="235" ry="74" fill="none" stroke="#E01E1E" stroke-width="4" stroke-dasharray="18 12" transform="rotate(20 600 365)"/>
+    <!-- Crimson Destination Beacon -->
+    <circle cx="715" cy="275" r="22" fill="#E01E1E"/>
+    <circle cx="715" cy="275" r="9" fill="#FFFFFF"/>
+  </g>
+</svg>

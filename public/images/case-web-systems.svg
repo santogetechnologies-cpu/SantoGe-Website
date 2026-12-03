@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750">
+  <defs>
+    <radialGradient id="floorShadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#111111" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#111111" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="softDrop" x="-15%" y="-15%" width="130%" height="140%">
+      <feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="#111111" flood-opacity="0.1"/>
+    </filter>
+  </defs>
+  <rect width="1200" height="750" fill="#FFFFFF"/>
+  <ellipse cx="600" cy="602" rx="360" ry="34" fill="url(#floorShadow)"/>
+  <g filter="url(#softDrop)">
+    <!-- Desktop Slab -->
+    <rect x="330" y="185" width="590" height="370" rx="26" fill="#FFFFFF" stroke="#E2E0D8" stroke-width="2"/>
+    <rect x="358" y="213" width="534" height="250" rx="16" fill="#F5F4F0"/>
+    <rect x="394" y="255" width="220" height="16" rx="8" fill="#18181A"/>
+    <rect x="394" y="285" width="150" height="12" rx="6" fill="#9A978F"/>
+    <rect x="394" y="330" width="108" height="32" rx="16" fill="#E01E1E"/>
+    <rect x="570" y="555" width="110" height="18" rx="9" fill="#C9CCD1"/>
+    <!-- Tablet Slab -->
+    <rect x="220" y="295" width="200" height="275" rx="24" fill="#2B2C30" stroke="#484B52" stroke-width="2"/>
+    <rect x="242" y="325" width="156" height="215" rx="14" fill="#FFFFFF"/>
+    <circle cx="320" cy="395" r="26" fill="#E01E1E"/>
+    <!-- Mobile Slab -->
+    <rect x="370" y="385" width="110" height="190" rx="20" fill="#FFFFFF" stroke="#E01E1E" stroke-width="2.5"/>
+    <rect x="392" y="425" width="66" height="12" rx="6" fill="#2B2C30"/>
+    <rect x="392" y="450" width="48" height="10" rx="5" fill="#C9CCD1"/>
+  </g>
+</svg>

@@ -1,241 +1,116 @@
 "use client"
 
 import Link from "next/link"
-import { ArrowRight, BarChart3, Brain, Cog, Shield, TrendingUp, Zap } from "lucide-react"
+import { ArrowRight, CheckCircle2 } from "lucide-react"
 import { StudioEyebrow, StudioPage, StudioReveal } from "@/components/studio-shell"
+import TrustStrip from "@/components/trust-strip"
+import MultiStepEnquiryForm from "@/components/multi-step-enquiry-form"
+import FaqSection from "@/components/faq-section"
+import { serviceDetails } from "@/lib/services-data"
+import { servicesFaqs } from "@/lib/faq-data"
 
-const services = [
-  {
-    code: "01",
-    icon: Brain,
-    title: "Custom AI and ML Solutions",
-    description:
-      "Intelligent websites and apps with integrated machine learning, adaptive automation, and intelligent user engagement.",
-    features: ["ML Models", "Real-time Intelligence", "Automated Workflows", "Smart Interfaces"],
-  },
-  {
-    code: "02",
-    icon: Cog,
-    title: "Custom Software Development",
-    description:
-      "Smart software, dashboards, and internal tools built with adaptive technology tailored to your business logic.",
-    features: ["Custom Dashboards", "Business Logic", "Process Automation", "Data Integration"],
-  },
-  {
-    code: "03",
-    icon: TrendingUp,
-    title: "Advanced Data Analysis & Intelligence",
-    description:
-      "Transform raw data into strategic insights with AI-driven analytics, predictive modeling, and real-time dashboards.",
-    features: ["Predictive Analytics", "Data Intelligence", "Live Dashboards", "Business Insights"],
-  },
-  {
-    code: "04",
-    icon: Zap,
-    title: "Automated Marketing Engine",
-    description:
-      "AI-powered campaigns with auto-optimized funnels, lead generation, and performance tracking across all platforms.",
-    features: ["Campaign Optimization", "Lead Generation", "Performance Analytics", "Multi-channel"],
-  },
-  {
-    code: "05",
-    icon: Shield,
-    title: "Business Process Automation Suite",
-    description:
-      "Streamline operations with intelligent automation for task scheduling, onboarding, workflow management, and process optimization.",
-    features: ["Task Automation", "Workflow Orchestration", "Smart Scheduling", "Operations"],
-  },
-  {
-    code: "06",
-    icon: BarChart3,
-    title: "AI Insights And Analytics",
-    description:
-      "Real-time dashboards and automated intelligence for informed decisions and comprehensive performance optimization.",
-    features: ["Real-time Reporting", "Predictive Models", "Performance Metrics", "Strategy"],
-  },
-]
-
-const industries = [
-  {
-    title: "Healthcare & Medical",
-    description: "AI-powered solutions for patient management, diagnostics, and healthcare automation.",
-    image: "/images/industry-healthcare.jpg",
-  },
-  {
-    title: "E-commerce & Retail",
-    description: "Smart inventory management, personalized shopping experiences, and sales optimization.",
-    image: "/images/blog-retail.avif",
-  },
-  {
-    title: "Financial Services",
-    description: "Automated trading systems, risk assessment, and intelligent financial planning tools.",
-    image: "/images/industry-finance.jpg",
-  },
-  {
-    title: "Manufacturing",
-    description: "IoT integration, predictive maintenance, and smart factory automation solutions.",
-    image: "/images/industry-manufacturing.jpg",
-  },
-  {
-    title: "Education & Training",
-    description: "Personalized learning platforms, student management, and AI-powered educational tools.",
-    image: "/images/industry-education.jpg",
-  },
-  {
-    title: "Real Estate",
-    description: "Property management systems, market analysis, and automated client relationship tools.",
-    image: "/images/industry-real-estate.jpg",
-  },
-  {
-    title: "Automotive",
-    description: "Connected vehicle systems, fleet management, and autonomous driving technologies.",
-    image: "/images/industry-automotive.png",
-  },
-  {
-    title: "Travel & Hospitality",
-    description: "Booking automation, customer service bots, and personalized travel recommendations.",
-    image: "/images/industry-travel.png",
-  },
+const hireShortcuts = [
+  { label: "Hire AI/ML Engineers", href: "/hire-developers/ai-ml-engineers" },
+  { label: "Hire Python Developers", href: "/hire-developers/python-developers" },
+  { label: "Hire React Developers", href: "/hire-developers/react-developers" },
+  { label: "Hire Node.js Developers", href: "/hire-developers/nodejs-developers" },
+  { label: "Hire Flutter Developers", href: "/hire-developers/flutter-developers" },
+  { label: "Hire Dedicated Dev Teams", href: "/hire-developers/dedicated-team" },
 ]
 
 export default function ServicesIndustriesPage() {
   return (
-    <StudioPage watermark="SYSTEMS">
-      <div className="max-w-7xl mx-auto px-6 lg:px-8 pb-12">
-        {/* Hero */}
+    <StudioPage watermark="CAPABILITIES">
+      <div className="max-w-7xl mx-auto px-6 lg:px-8 pb-14">
         <StudioReveal>
-          <div className="max-w-4xl space-y-6 mb-20">
-            <StudioEyebrow>01 — Capabilities</StudioEyebrow>
-            <h1 className="text-4xl sm:text-6xl lg:text-7xl font-semibold leading-[0.98] tracking-tight">
-              Future-ready systems, shaped to how you operate.
+          <div className="max-w-4xl space-y-6 mb-14">
+            <StudioEyebrow>01 — Engineering &amp; Industry Matrix</StudioEyebrow>
+            <h1 className="text-4xl sm:text-6xl font-semibold leading-[0.98] tracking-tight">
+              Custom software, AI &amp; ERP systems — engineered for global sectors.
             </h1>
-            <p className="text-lg sm:text-xl text-[#4a4a4a] leading-relaxed max-w-2xl">
-              Transforming businesses with precision-engineered software, AI infrastructure, and domain-specific
-              automation across every sector.
+            <p className="text-base sm:text-lg text-[#4a4a4a] leading-relaxed max-w-3xl">
+              <strong>Answer-first overview:</strong> Backed by our UK-registered entity and 80+ engineers in India,
+              SantoGe builds full-cycle digital products, custom ERPs, AI integrations, and dedicated pods across
+              healthcare, finance, retail, manufacturing, and SaaS.
             </p>
-            <div className="flex flex-wrap gap-4 pt-2">
-              <Link href="/request-demo" className="sg-pill-btn">
-                Explore Solutions
-                <ArrowRight className="w-4 h-4" />
+            <div className="flex flex-wrap gap-3">
+              <a href="#estimate" className="sg-pill-btn">
+                Get a Free Estimate <ArrowRight className="w-4 h-4" />
+              </a>
+              <Link href="/cost-estimator" className="sg-pill-btn-outline">
+                Open Cost Estimator
               </Link>
-              <Link href="/contact" className="sg-pill-btn-outline">
-                Get Started
+              <Link href="/industries" className="sg-pill-btn-outline">
+                View All Industries
               </Link>
             </div>
           </div>
         </StudioReveal>
 
-        {/* Services Grid */}
-        <StudioReveal delay={80}>
-          <div className="mb-24">
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
-              <div className="space-y-3">
-                <StudioEyebrow>02 — Services</StudioEyebrow>
-                <h2>Core Engineering Stack</h2>
-              </div>
-              <p className="text-sm sm:text-base text-[#4a4a4a] max-w-md">
-                Comprehensive AI-powered solutions designed to elevate operations and drive measurable growth.
-              </p>
-            </div>
+        <TrustStrip />
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {services.map((service) => {
-                const Icon = service.icon
-                return (
-                  <div
-                    key={service.code}
-                    className="group sg-glass sg-glass-hover p-8 flex flex-col justify-between space-y-6"
-                  >
-                    <div className="space-y-5">
-                      <div className="flex items-center justify-between">
-                        <span className="sg-mono">{service.code} — Module</span>
-                        <div className="w-11 h-11 rounded-2xl bg-[#e01e1e]/10 flex items-center justify-center group-hover:bg-[#e01e1e] transition-colors duration-300">
-                          <Icon className="w-5 h-5 text-[#e01e1e] group-hover:text-white transition-colors duration-300" />
-                        </div>
-                      </div>
-                      <h3 className="text-xl font-semibold group-hover:text-[#e01e1e] transition-colors">
-                        {service.title}
-                      </h3>
-                      <p className="text-sm text-[#4a4a4a] leading-relaxed">{service.description}</p>
-                    </div>
-
-                    <div className="flex flex-wrap gap-2 pt-2">
-                      {service.features.map((feature) => (
-                        <span key={feature} className="sg-tag">
-                          {feature}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                )
-              })}
+        {/* Services Deep Index */}
+        <div className="mb-16 space-y-8">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div className="space-y-2">
+              <StudioEyebrow>02 — Services</StudioEyebrow>
+              <h2 className="text-3xl font-semibold">Dedicated Engineering Practices</h2>
             </div>
+            <Link href="/services" className="sg-mono text-[#e01e1e] hover:underline">
+              Full Services Overview →
+            </Link>
           </div>
-        </StudioReveal>
 
-        {/* Industries Grid */}
-        <StudioReveal delay={120}>
-          <div className="mb-24">
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
-              <div className="space-y-3">
-                <StudioEyebrow>03 — Industries</StudioEyebrow>
-                <h2>Sectors We Transform</h2>
-              </div>
-              <p className="text-sm sm:text-base text-[#4a4a4a] max-w-md">
-                Specialized AI systems calibrated for compliance, velocity, and real-world domain demands.
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-              {industries.map((industry, index) => (
-                <div
-                  key={industry.title}
-                  className="group sg-glass sg-glass-hover overflow-hidden flex flex-col"
-                >
-                  <div className="relative h-44 overflow-hidden">
-                    <img
-                      src={industry.image}
-                      alt={industry.title}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                    />
-                    <div className="absolute top-3 left-3">
-                      <span className="sg-tag bg-white/90">0{index + 1}</span>
-                    </div>
-                  </div>
-                  <div className="p-6 space-y-2.5 flex-1">
-                    <h3 className="text-lg font-semibold group-hover:text-[#e01e1e] transition-colors">
-                      {industry.title}
-                    </h3>
-                    <p className="text-sm text-[#4a4a4a] leading-relaxed">{industry.description}</p>
-                  </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {serviceDetails.map((s, i) => (
+              <div key={s.slug} className="sg-glass p-7 flex flex-col justify-between space-y-4">
+                <div className="space-y-3">
+                  <span className="sg-mono text-[#e01e1e]">0{i + 1} · {s.timelineRange}</span>
+                  <h3 className="text-xl font-semibold text-[#111111]">
+                    <Link href={`/services/${s.slug}`} className="hover:text-[#e01e1e] transition-colors">
+                      {s.eyebrow.split("— ")[1]}
+                    </Link>
+                  </h3>
+                  <p className="text-sm text-[#4a4a4a] leading-relaxed line-clamp-3">{s.answerFirst}</p>
                 </div>
-              ))}
-            </div>
+                <div className="pt-3 border-t border-black/10 flex items-center justify-between">
+                  <span className="text-xs text-[#6b6b6b]">{s.startingTeam.split(",")[0]}</span>
+                  <Link href={`/services/${s.slug}`} className="text-xs font-semibold text-[#e01e1e] inline-flex items-center gap-1">
+                    Explore <ArrowRight className="w-3.5 h-3.5" />
+                  </Link>
+                </div>
+              </div>
+            ))}
           </div>
-        </StudioReveal>
+        </div>
 
-        {/* CTA */}
-        <StudioReveal delay={160}>
-          <div className="sg-glass p-10 sm:p-14 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
-            <div className="space-y-4 max-w-2xl">
-              <StudioEyebrow>04 — Next Step</StudioEyebrow>
-              <h2>Ready to transform your business?</h2>
-              <p className="text-[#4a4a4a] leading-relaxed">
-                Join forward-thinking teams running their operations on SantoGe AI-powered software. Let&apos;s architect
-                your next system.
-              </p>
+        {/* Hire Engineers Cross-Links */}
+        <div className="sg-glass p-8 sm:p-10 mb-16 space-y-5">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <StudioEyebrow>03 — Staff Augmentation</StudioEyebrow>
+              <h2 className="text-2xl font-semibold mt-1">Need specialized developers directly on your team?</h2>
             </div>
-            <div className="flex flex-wrap gap-4 shrink-0">
-              <Link href="/request-demo" className="sg-pill-btn">
-                Request Demo
-                <ArrowRight className="w-4 h-4" />
-              </Link>
-              <Link href="/contact" className="sg-pill-btn-outline">
-                Contact Us
-              </Link>
-            </div>
+            <Link href="/hire-developers" className="sg-pill-btn text-xs shrink-0">
+              Hire Developers Hub <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
           </div>
-        </StudioReveal>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+            {hireShortcuts.map((item) => (
+              <Link key={item.href} href={item.href} className="p-4 rounded-xl bg-white border border-black/10 hover:border-[#e01e1e] flex items-center justify-between text-sm font-semibold">
+                <span className="flex items-center gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-[#e01e1e]" />
+                  {item.label}
+                </span>
+                <ArrowRight className="w-4 h-4 text-[#e01e1e]" />
+              </Link>
+            ))}
+          </div>
+        </div>
+
+        <FaqSection eyebrow="04 — FAQs" heading="Engagement & Delivery Questions" items={servicesFaqs} />
+
+        <MultiStepEnquiryForm sourceLabel="services_industries_page" />
       </div>
     </StudioPage>
   )

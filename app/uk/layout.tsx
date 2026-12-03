@@ -1,0 +1,38 @@
+import type React from "react"
+import type { Metadata } from "next"
+import { countryProfiles } from "@/lib/countries-data"
+import { buildFaqSchema } from "@/lib/faq-data"
+
+const profile = countryProfiles.uk
+
+export const metadata: Metadata = {
+  title: profile.metaTitle,
+  description: profile.metaDescription,
+  alternates: {
+    canonical: "https://santoge.com/uk",
+    languages: {
+      "en-GB": "https://santoge.com/uk",
+      "en-US": "https://santoge.com/us",
+      "en-AU": "https://santoge.com/au",
+      "en-CA": "https://santoge.com/ca",
+    },
+  },
+  openGraph: { title: profile.metaTitle, description: profile.metaDescription, url: "https://santoge.com/uk", type: "website" },
+}
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    { "@type": "Service", name: profile.h1, areaServed: "GB", provider: { "@type": "Organization", name: "SantoGe Technologies" } },
+    buildFaqSchema(profile.faqs),
+  ],
+}
+
+export default function UkLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      {children}
+    </>
+  )
+}

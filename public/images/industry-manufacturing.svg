@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750">
+  <defs>
+    <radialGradient id="floorShadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#111111" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#111111" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gearSilver" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#EDEEF0"/>
+      <stop offset="100%" stop-color="#B8BBC2"/>
+    </linearGradient>
+    <filter id="softDrop" x="-15%" y="-15%" width="130%" height="140%">
+      <feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="#111111" flood-opacity="0.1"/>
+    </filter>
+  </defs>
+  <rect width="1200" height="750" fill="#FFFFFF"/>
+  <ellipse cx="600" cy="602" rx="340" ry="34" fill="url(#floorShadow)"/>
+  <g filter="url(#softDrop)">
+    <rect x="275" y="516" width="650" height="44" rx="22" fill="#F4F3EE" stroke="#E2E0D8" stroke-width="2"/>
+    <!-- Large Chrome Precision Gear -->
+    <g transform="translate(495, 360)">
+      <circle cx="0" cy="0" r="138" fill="none" stroke="url(#gearSilver)" stroke-width="34" stroke-dasharray="36 22"/>
+      <circle cx="0" cy="0" r="110" fill="#FFFFFF" stroke="#D2D4DA" stroke-width="4"/>
+      <circle cx="0" cy="0" r="46" fill="#2B2C30"/>
+      <circle cx="0" cy="0" r="18" fill="#E01E1E"/>
+    </g>
+    <!-- Interlocking Graphite Secondary Gear -->
+    <g transform="translate(730, 425)">
+      <circle cx="0" cy="0" r="88" fill="none" stroke="#2B2C30" stroke-width="24" stroke-dasharray="28 18"/>
+      <circle cx="0" cy="0" r="68" fill="#F5F4F0" stroke="#D8D6CE" stroke-width="3"/>
+      <circle cx="0" cy="0" r="24" fill="#C9CCD1"/>
+    </g>
+    <!-- Crimson Calibration Node -->
+    <line x1="730" y1="210" x2="730" y2="330" stroke="#E01E1E" stroke-width="3" stroke-dasharray="5 5"/>
+    <circle cx="730" cy="200" r="16" fill="#E01E1E"/>
+  </g>
+</svg>

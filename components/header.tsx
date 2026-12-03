@@ -3,9 +3,12 @@
 import { useState, useEffect } from "react"
 import Link from "next/link"
 import Image from "next/image"
+import { usePathname } from "next/navigation"
 import MobileNav from "./mobile-nav"
 
 export default function Header() {
+  const pathname = usePathname()
+  const isHome = pathname === "/"
   const [isScrolled, setIsScrolled] = useState(false)
 
   useEffect(() => {
@@ -21,81 +24,135 @@ export default function Header() {
     return () => window.removeEventListener("scroll", handleScroll)
   }, [])
 
+  // RULE #1: Keep the homepage header 100% identical to the original
+  if (isHome) {
+    return (
+      <>
+        <MobileNav />
+        <header className="w-full p-0 m-0 fixed top-0 left-0 right-0 z-40 bg-white backdrop-blur-none border-b border-gray-200 hidden md:block">
+          <nav className="hidden md:flex w-full px-4 items-center justify-between py-4 pointer-events-auto">
+            <div className="logo">
+              <Link href="/">
+                <Image src="/images/santoge-logo.png" alt="SantoGe" width={200} height={60} className="h-12 w-auto" />
+              </Link>
+            </div>
+
+            <ul className="flex items-center space-x-8">
+              <li>
+                <Link
+                  href="/"
+                  className="text-gray-700 hover:text-[#e01e1e] transition-all duration-300 text-sm uppercase tracking-wider heading-font"
+                >
+                  Home
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/about"
+                  className="text-gray-700 hover:text-[#e01e1e] transition-all duration-300 text-sm uppercase tracking-wider heading-font"
+                >
+                  About
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/services-industries"
+                  className="text-gray-700 hover:text-[#e01e1e] transition-all duration-300 text-sm uppercase tracking-wider heading-font"
+                >
+                  Services & Industries
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/blog"
+                  className="text-gray-700 hover:text-[#e01e1e] transition-all duration-300 text-sm uppercase tracking-wider heading-font"
+                >
+                  Blog
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/internships"
+                  className="text-gray-700 hover:text-[#e01e1e] transition-all duration-300 text-sm uppercase tracking-wider heading-font"
+                >
+                  Internships
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/careers"
+                  className="text-gray-700 hover:text-[#e01e1e] transition-all duration-300 text-sm uppercase tracking-wider heading-font"
+                >
+                  Careers
+                </Link>
+              </li>
+            </ul>
+
+            <div>
+              <Link
+                href="/request-demo"
+                className="btn gradient-button px-6 py-2 bg-gradient-to-r from-[#e01e1e] to-[#ff6b8b] text-white rounded-md hover:bg-red-700 transition-all duration-300 text-sm uppercase tracking-wider heading-font"
+              >
+                Request a demo
+              </Link>
+            </div>
+          </nav>
+        </header>
+      </>
+    )
+  }
+
+  // Non-home B2B international conversion header
   return (
     <>
-      {/* Mobile Navigation - Separate from header blur */}
       <MobileNav />
-      
-      <header className="w-full p-0 m-0 fixed top-0 left-0 right-0 z-40 bg-white backdrop-blur-none border-b border-gray-200 hidden md:block">
+      <header
+        className={`w-full fixed top-0 left-0 right-0 z-40 border-b transition-colors duration-200 hidden md:block ${
+          isScrolled ? "bg-white/95 backdrop-blur-md border-black/10 shadow-sm" : "bg-white border-gray-200"
+        }`}
+      >
+        <nav className="max-w-7xl mx-auto px-6 flex items-center justify-between py-3.5 pointer-events-auto">
+          <div className="logo shrink-0">
+            <Link href="/services" aria-label="SantoGe Technologies Services">
+              <Image src="/images/santoge-logo.png" alt="SantoGe Technologies" width={180} height={54} className="h-11 w-auto" />
+            </Link>
+          </div>
 
-      {/* Desktop Navigation */}
-      <nav className="hidden md:flex w-full px-4 items-center justify-between py-4 pointer-events-auto">
-        <div className="logo">
-          <Link href="/">
-            <Image src="/images/santoge-logo.png" alt="SantoGe" width={200} height={60} className="h-12 w-auto" />
-          </Link>
-        </div>
+          <ul className="flex items-center space-x-6 lg:space-x-7">
+            {[
+              { label: "Services", href: "/services" },
+              { label: "Hire Developers", href: "/hire-developers" },
+              { label: "Case Studies", href: "/case-studies" },
+              { label: "Pricing", href: "/pricing" },
+              { label: "Cost Estimator", href: "/cost-estimator" },
+              { label: "About", href: "/about" },
+              { label: "Contact", href: "/contact" },
+            ].map((item) => {
+              const active = pathname === item.href || pathname.startsWith(`${item.href}/`)
+              return (
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    className={`transition-colors duration-200 text-xs lg:text-sm uppercase tracking-wider font-medium ${
+                      active ? "text-[#e01e1e]" : "text-gray-700 hover:text-[#e01e1e]"
+                    }`}
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              )
+            })}
+          </ul>
 
-        <ul className="flex items-center space-x-8">
-          <li>
+          <div className="shrink-0">
             <Link
-              href="/"
-              className="text-gray-700 hover:text-[#e01e1e] transition-all duration-300 text-sm uppercase tracking-wider heading-font"
+              href="/contact#estimate"
+              className="btn gradient-button px-5 py-2.5 bg-gradient-to-r from-[#e01e1e] to-[#ff6b8b] text-white rounded-full hover:shadow-lg transition-all duration-300 text-xs lg:text-sm font-semibold uppercase tracking-wider"
             >
-              Home
+              Get a Free Estimate
             </Link>
-          </li>
-          <li>
-            <Link
-              href="/about"
-              className="text-gray-700 hover:text-[#e01e1e] transition-all duration-300 text-sm uppercase tracking-wider heading-font"
-            >
-              About
-            </Link>
-          </li>
-          <li>
-            <Link
-              href="/services-industries"
-              className="text-gray-700 hover:text-[#e01e1e] transition-all duration-300 text-sm uppercase tracking-wider heading-font"
-            >
-              Services & Industries
-            </Link>
-          </li>
-          <li>
-            <Link
-              href="/blog"
-              className="text-gray-700 hover:text-[#e01e1e] transition-all duration-300 text-sm uppercase tracking-wider heading-font"
-            >
-              Blog
-            </Link>
-          </li>
-          <li>
-            <Link
-              href="/internships"
-              className="text-gray-700 hover:text-[#e01e1e] transition-all duration-300 text-sm uppercase tracking-wider heading-font"
-            >
-              Internships
-            </Link>
-          </li>
-          <li>
-            <Link
-              href="/careers"
-              className="text-gray-700 hover:text-[#e01e1e] transition-all duration-300 text-sm uppercase tracking-wider heading-font"
-            >
-              Careers
-            </Link>
-          </li>
-        </ul>
-
-        <div>
-          <Link
-            href="/request-demo"
-            className="btn gradient-button px-6 py-2 bg-gradient-to-r from-[#e01e1e] to-[#ff6b8b] text-white rounded-md hover:bg-red-700 transition-all duration-300 text-sm uppercase tracking-wider heading-font"
-          >
-            Request a demo
-          </Link>
-        </div>
-      </nav>
+          </div>
+        </nav>
       </header>
     </>
   )

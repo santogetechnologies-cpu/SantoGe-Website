@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750">
+  <defs>
+    <radialGradient id="floorShadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#111111" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#111111" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="towerWhite" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#ECEAE3"/>
+    </linearGradient>
+    <filter id="softDrop" x="-15%" y="-15%" width="130%" height="140%">
+      <feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="#111111" flood-opacity="0.1"/>
+    </filter>
+  </defs>
+  <rect width="1200" height="750" fill="#FFFFFF"/>
+  <ellipse cx="600" cy="602" rx="330" ry="34" fill="url(#floorShadow)"/>
+  <g filter="url(#softDrop)">
+    <!-- Architectural Plinth -->
+    <rect x="290" y="520" width="620" height="38" rx="18" fill="#F5F4F0" stroke="#E0DED6" stroke-width="2"/>
+    <!-- Architectural Towers -->
+    <rect x="345" y="310" width="125" height="210" rx="18" fill="url(#towerWhite)" stroke="#DFDDD5" stroke-width="2"/>
+    <rect x="495" y="185" width="160" height="335" rx="20" fill="#2B2C30"/>
+    <rect x="680" y="255" width="160" height="265" rx="20" fill="url(#towerWhite)" stroke="#DFDDD5" stroke-width="2"/>
+    <!-- Crimson Core Module -->
+    <rect x="528" y="235" width="94" height="58" rx="12" fill="#E01E1E"/>
+    <rect x="712" y="305" width="96" height="16" rx="8" fill="#DFDDD5"/>
+    <rect x="712" y="335" width="96" height="16" rx="8" fill="#DFDDD5"/>
+    <rect x="374" y="350" width="66" height="14" rx="7" fill="#DFDDD5"/>
+    <rect x="374" y="378" width="66" height="14" rx="7" fill="#DFDDD5"/>
+  </g>
+</svg>

@@ -1,0 +1,116 @@
+"use client"
+
+import Link from "next/link"
+import Image from "next/image"
+import { ArrowRight, CheckCircle2 } from "lucide-react"
+import { StudioEyebrow, StudioPage } from "@/components/studio-shell"
+import TrustStrip from "@/components/trust-strip"
+import MultiStepEnquiryForm from "@/components/multi-step-enquiry-form"
+import { caseStudiesBySlug } from "@/lib/case-studies-data"
+
+export default function CaseStudyDetailPage({ params }: { params: { slug: string } }) {
+  const study = caseStudiesBySlug[params.slug]
+
+  if (!study) {
+    return (
+      <StudioPage watermark="404">
+        <div className="max-w-3xl mx-auto px-6 py-24 text-center space-y-5">
+          <h1 className="text-3xl font-semibold">Case study not found</h1>
+          <Link href="/case-studies" className="sg-pill-btn">
+            Back to Case Studies
+          </Link>
+        </div>
+      </StudioPage>
+    )
+  }
+
+  return (
+    <StudioPage watermark="DELIVERY">
+      <div className="max-w-5xl mx-auto px-6 lg:px-8 pb-14">
+        <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 sg-mono mb-8">
+          <Link href="/case-studies" className="hover:text-[#e01e1e]">
+            Case Studies
+          </Link>
+          <span aria-hidden="true">/</span>
+          <span className="text-[#111111] truncate">{study.title}</span>
+        </nav>
+
+        <div className="space-y-5 mb-10">
+          <StudioEyebrow>{study.industry}</StudioEyebrow>
+          <h1 className="text-3xl sm:text-5xl font-semibold leading-tight tracking-tight">{study.title}</h1>
+          <div className="flex flex-wrap gap-2">
+            <span className="sg-tag">Client: {study.clientDescriptor}</span>
+            <span className="sg-tag">Region: {study.clientCountry}</span>
+            <span className="sg-tag">Timeline: {study.timeline}</span>
+          </div>
+        </div>
+
+        <div className="relative h-64 sm:h-80 rounded-3xl overflow-hidden border border-black/10 sg-pure-white mb-12">
+          <Image src={study.image} alt={study.title} fill className="object-contain p-4" />
+        </div>
+
+        <TrustStrip />
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
+          <div className="sg-glass p-7 space-y-3">
+            <span className="sg-mono text-[#e01e1e] block">01 — Problem Statement</span>
+            <h2 className="text-xl font-semibold">Business challenge</h2>
+            <p className="text-sm text-[#4a4a4a] leading-relaxed">{study.problem}</p>
+          </div>
+          <div className="sg-glass p-7 space-y-3">
+            <span className="sg-mono text-[#e01e1e] block">02 — Engineered Solution</span>
+            <h2 className="text-xl font-semibold">Architecture &amp; execution</h2>
+            <p className="text-sm text-[#4a4a4a] leading-relaxed">{study.solution}</p>
+          </div>
+        </div>
+
+        <div className="sg-glass p-8 mb-10 space-y-5">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div>
+              <span className="sg-mono text-[#e01e1e] block mb-2">03 — Tech Stack</span>
+              <div className="flex flex-wrap gap-2">
+                {study.stack.map((t) => (
+                  <span key={t} className="sg-tag text-xs">
+                    {t}
+                  </span>
+                ))}
+              </div>
+            </div>
+            <div>
+              <span className="sg-mono text-[#e01e1e] block mb-2">04 — Delivery Pod</span>
+              <p className="text-sm font-medium text-[#111111]">{study.team}</p>
+            </div>
+          </div>
+
+          <div className="pt-4 border-t border-black/10 space-y-2.5">
+            <span className="sg-mono text-[#e01e1e] block">05 — Verified Outcomes</span>
+            <ul className="space-y-2">
+              {study.verifiedResults.map((res) => (
+                <li key={res} className="flex items-start gap-2 text-sm text-[#3a3a3a]">
+                  <CheckCircle2 className="w-4 h-4 text-[#e01e1e] mt-0.5 shrink-0" />
+                  <span>{res}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <blockquote className="p-5 rounded-2xl bg-black/[0.03] border border-black/10 space-y-1.5">
+            <p className="text-sm italic text-[#222]">&ldquo;{study.clientQuote}&rdquo;</p>
+            <footer className="text-xs font-semibold text-[#6b6b6b]">— {study.quoteAuthor}</footer>
+          </blockquote>
+
+          <div className="flex flex-wrap gap-3 pt-2">
+            <Link href={`/services/${study.relatedServiceSlug}`} className="sg-pill-btn-outline text-xs">
+              Explore This Service Track <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
+            <Link href="/pricing" className="sg-pill-btn-outline text-xs">
+              See Pricing Models
+            </Link>
+          </div>
+        </div>
+
+        <MultiStepEnquiryForm sourceLabel={`case_study_${study.slug}`} />
+      </div>
+    </StudioPage>
+  )
+}
