@@ -153,23 +153,23 @@ export default function ServiceDetailPage({ params }: { params: { slug: string }
         </section>
 
         {/* Mid-Page Conversion CTA */}
-        <div className="rounded-3xl p-8 sm:p-10 bg-gradient-to-br from-[#111111] to-[#2a1212] text-white mb-16 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        <div className="sg-glass p-8 sm:p-10 border-[#e01e1e]/25 bg-gradient-to-br from-white via-[#FFF7F8] to-[#FFF0F2] mb-16 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div className="space-y-2 max-w-2xl">
-            <span className="font-mono text-xs uppercase tracking-widest text-[#ff6b8b]">
+            <span className="font-mono text-xs uppercase tracking-widest text-[#e01e1e]">
               NDA First · 100% IP Ownership
             </span>
-            <h2 className="text-2xl sm:text-3xl font-semibold text-white">
+            <h2 className="text-2xl sm:text-3xl font-semibold text-[#111111]">
               Ready for a tailored {shortTitle} roadmap &amp; price breakdown?
             </h2>
-            <p className="text-sm text-white/80">
+            <p className="text-sm text-[#4a4a4a]">
               Share your requirements with our 80+ India engineers under our UK-registered contract.
             </p>
           </div>
           <div className="flex flex-wrap gap-3 shrink-0">
-            <a href="#estimate" className="px-6 py-3 rounded-full bg-[#e01e1e] text-white text-sm font-semibold hover:bg-white hover:text-[#111111] transition-colors">
+            <a href="#estimate" className="sg-pill-btn text-sm">
               Get Estimate Now
             </a>
-            <Link href="/case-studies" className="px-6 py-3 rounded-full border border-white/25 text-white text-sm font-semibold hover:bg-white/10 transition-colors">
+            <Link href="/case-studies" className="sg-pill-btn-outline text-sm">
               View Case Studies
             </Link>
           </div>

@@ -141,23 +141,19 @@ export default function ContactPage() {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-          <div className="lg:col-span-5">
-            <LiveOverlapTimelineSvg />
-          </div>
-          <div className="lg:col-span-7">
-            <AnnotatedBlueprintSvg
-              eyebrow="Direct Engineering Onboarding"
-              title="From NDA & Architecture Call to Sprint One"
-              layers={[
-                "24h Response & Mutual NDA",
-                "Principal Tech Lead Scoping",
-                "Fixed Quote or Dedicated Pod",
-                "Weekly Git & Staging Signoff",
-              ]}
-              imageSrc="/images/blog-software-collaboration.svg"
-            />
-          </div>
+        <div className="space-y-6 mt-12">
+          <LiveOverlapTimelineSvg />
+          <AnnotatedBlueprintSvg
+            eyebrow="Direct Engineering Onboarding"
+            title="From NDA & Architecture Call to Sprint One"
+            layers={[
+              "24h Response & Mutual NDA",
+              "Principal Tech Lead Scoping",
+              "Fixed Quote or Dedicated Pod",
+              "Weekly Git & Staging Signoff",
+            ]}
+            imageSrc="/images/blog-software-collaboration.svg"
+          />
         </div>
       </div>
     </StudioPage>

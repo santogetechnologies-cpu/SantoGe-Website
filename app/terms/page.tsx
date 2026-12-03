@@ -1,175 +1,129 @@
 "use client"
 
-import { useEffect, useRef } from "react"
-import { Calendar, Shield, AlertCircle } from "lucide-react"
+import Link from "next/link"
+import { ArrowRight, Calendar, Shield } from "lucide-react"
+import { StudioEyebrow, StudioPage, StudioReveal } from "@/components/studio-shell"
+import { AnnotatedBlueprintSvg } from "@/components/animated-visuals"
 
 export default function TermsPage() {
-  const pageRef = useRef<HTMLDivElement>(null)
-  const sectionRefs = useRef<(HTMLDivElement | null)[]>([])
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("animate-in")
-          }
-        })
-      },
-      { threshold: 0.1 },
-    )
-
-    if (pageRef.current) observer.observe(pageRef.current)
-
-    sectionRefs.current.forEach((section) => {
-      if (section) observer.observe(section)
-    })
-
-    return () => {
-      if (pageRef.current) observer.unobserve(pageRef.current)
-      sectionRefs.current.forEach((section) => {
-        if (section) observer.unobserve(section)
-      })
-    }
-  }, [])
-
   return (
-    <div ref={pageRef} className="min-h-screen pt-24 md:pt-32">
-      {/* Hero Section */}
-      <div className="container mx-auto px-4 py-12 md:py-20">
-        <div
-          ref={(el) => (sectionRefs.current[0] = el)}
-          className="max-w-4xl mx-auto text-center opacity-0 transform translate-y-10 transition-all duration-1000 ease-out"
-        >
-          <div className="flex items-center justify-center mb-6">
-            <Shield className="w-12 h-12 text-[#e01e1e] mr-4" />
-            <h1 className="text-4xl md:text-6xl font-bold heading-font">
-              Terms of <span className="gradient-text">Service</span>
-            </h1>
-          </div>
-          <p className="text-xl text-gray-600 mb-8 max-w-3xl mx-auto body-font">
-            Please read these terms and conditions carefully before using our services.
-          </p>
-          <div className="flex items-center justify-center text-sm text-gray-500">
-            <Calendar className="w-4 h-4 mr-2" />
-            Last updated: January 2025
-          </div>
-        </div>
-      </div>
-
-      {/* Terms Content */}
-      <div className="py-16 md:py-24">
-        <div className="container mx-auto px-4">
-          <div
-            ref={(el) => (sectionRefs.current[1] = el)}
-            className="max-w-4xl mx-auto opacity-0 transform translate-y-10 transition-all duration-1000 ease-out"
-          >
-            <div className="bg-white p-8 md:p-12 rounded-2xl shadow-xl border border-gray-100 space-y-8">
-              <section>
-                <h2 className="text-2xl font-bold mb-4 heading-font text-[#e01e1e]">1. Acceptance of Terms</h2>
-                <p className="text-gray-700 body-font leading-relaxed">
-                  By accessing and using SantoGe Sites & Media services, you accept and agree to be bound by the terms
-                  and provision of this agreement. If you do not agree to abide by the above, please do not use this
-                  service.
-                </p>
-              </section>
-
-              <section>
-                <h2 className="text-2xl font-bold mb-4 heading-font text-[#e01e1e]">2. Services Description</h2>
-                <p className="text-gray-700 body-font leading-relaxed mb-4">
-                  SantoGe provides AI-powered digital marketing solutions, web development, custom software development,
-                  and business automation services. Our services include but are not limited to:
-                </p>
-                <ul className="list-disc list-inside text-gray-700 body-font space-y-2 ml-4">
-                  <li>AI-Powered Web Systems</li>
-                  <li>Custom Software Development</li>
-                  <li>MCP-Based AI Systems</li>
-                  <li>Automated Marketing Engines</li>
-                  <li>Business Process Automation</li>
-                  <li>AI Insights and Analytics</li>
-                </ul>
-              </section>
-
-              <section>
-                <h2 className="text-2xl font-bold mb-4 heading-font text-[#e01e1e]">3. User Responsibilities</h2>
-                <p className="text-gray-700 body-font leading-relaxed mb-4">As a user of our services, you agree to:</p>
-                <ul className="list-disc list-inside text-gray-700 body-font space-y-2 ml-4">
-                  <li>Provide accurate and complete information when requested</li>
-                  <li>Maintain the confidentiality of your account credentials</li>
-                  <li>Use our services in compliance with all applicable laws and regulations</li>
-                  <li>Not engage in any activity that could harm or disrupt our services</li>
-                  <li>Respect intellectual property rights</li>
-                </ul>
-              </section>
-
-              <section>
-                <h2 className="text-2xl font-bold mb-4 heading-font text-[#e01e1e]">4. Payment Terms</h2>
-                <p className="text-gray-700 body-font leading-relaxed">
-                  Payment terms are specified in individual service agreements. Generally, payments are due within 30
-                  days of invoice date unless otherwise agreed. Late payments may incur additional charges. We reserve
-                  the right to suspend services for non-payment.
-                </p>
-              </section>
-
-              <section>
-                <h2 className="text-2xl font-bold mb-4 heading-font text-[#e01e1e]">5. Intellectual Property</h2>
-                <p className="text-gray-700 body-font leading-relaxed">
-                  All content, features, and functionality of our services are owned by SantoGe Sites & Media and are
-                  protected by international copyright, trademark, and other intellectual property laws. Custom work
-                  developed specifically for clients remains the property of the client upon full payment.
-                </p>
-              </section>
-
-              <section>
-                <h2 className="text-2xl font-bold mb-4 heading-font text-[#e01e1e]">6. Limitation of Liability</h2>
-                <p className="text-gray-700 body-font leading-relaxed">
-                  SantoGe Sites & Media shall not be liable for any indirect, incidental, special, consequential, or
-                  punitive damages, including without limitation, loss of profits, data, use, goodwill, or other
-                  intangible losses, resulting from your use of our services.
-                </p>
-              </section>
-
-              <section>
-                <h2 className="text-2xl font-bold mb-4 heading-font text-[#e01e1e]">7. Termination</h2>
-                <p className="text-gray-700 body-font leading-relaxed">
-                  Either party may terminate services with 30 days written notice. We reserve the right to terminate
-                  services immediately for breach of these terms. Upon termination, all rights and obligations cease
-                  except those that by their nature should survive.
-                </p>
-              </section>
-
-              <section>
-                <h2 className="text-2xl font-bold mb-4 heading-font text-[#e01e1e]">8. Changes to Terms</h2>
-                <p className="text-gray-700 body-font leading-relaxed">
-                  We reserve the right to modify these terms at any time. Changes will be effective immediately upon
-                  posting. Your continued use of our services after changes constitutes acceptance of the new terms.
-                </p>
-              </section>
-
-              <section>
-                <h2 className="text-2xl font-bold mb-4 heading-font text-[#e01e1e]">9. Contact Information</h2>
-                <p className="text-gray-700 body-font leading-relaxed">
-                  If you have any questions about these Terms of Service, please contact us at:
-                </p>
-                <div className="mt-4 p-4 bg-gray-50 rounded-lg">
-                  <p className="text-gray-700 body-font">Email: hello@santoge.com</p>
-                  <p className="text-gray-700 body-font">Phone: +91 7708807942</p>
-                </div>
-              </section>
-
-              <div className="bg-yellow-50 border-l-4 border-yellow-400 p-4 rounded-r-lg">
-                <div className="flex">
-                  <AlertCircle className="w-5 h-5 text-yellow-400 mr-3 mt-0.5" />
-                  <p className="text-sm text-yellow-800 body-font">
-                    These terms constitute the entire agreement between you and SantoGe Sites & Media regarding the use
-                    of our services.
-                  </p>
-                </div>
+    <StudioPage watermark="TERMS">
+      <div className="max-w-7xl mx-auto px-6 lg:px-8 pb-16">
+        <StudioReveal>
+          <div className="max-w-4xl space-y-5 mb-12 sg-hero-spotlight">
+            <StudioEyebrow>01 — Commercial &amp; Legal Terms</StudioEyebrow>
+            <div className="flex items-center gap-3.5">
+              <div className="w-11 h-11 rounded-2xl bg-[#FFF1F2] border border-[#FECDD3] flex items-center justify-center shrink-0">
+                <Shield className="w-5 h-5 text-[#e01e1e]" />
               </div>
+              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-semibold leading-[1.03] tracking-tight">
+                Terms of Service
+              </h1>
+            </div>
+            <p className="text-base sm:text-lg text-[#4a4a4a] leading-relaxed">
+              Commercial governance, IP ownership guarantees, and acceptable use terms governing custom software, AI
+              engineering, and dedicated team engagements with <strong>SantoGe Technologies</strong>.
+            </p>
+            <div className="flex flex-wrap items-center gap-3">
+              <span className="sg-tag text-xs">
+                <Calendar className="w-3.5 h-3.5 text-[#e01e1e]" />
+                Updated 2026
+              </span>
+              <Link href="/pricing" className="sg-tag sg-tag-accent text-xs hover:underline">
+                View Engagement &amp; Contract Models →
+              </Link>
             </div>
           </div>
+        </StudioReveal>
+
+        <div className="mb-12">
+          <AnnotatedBlueprintSvg
+            eyebrow="UK-Registered Contract Governance"
+            title="Transparent IP Transfer, Milestone Signoff & SLA Protection"
+            layers={[
+              "Signed MSA & Mutual NDA",
+              "Client-Owned GitHub / Azure",
+              "Milestone / Retainer Terms",
+              "100% Source IP Transfer",
+            ]}
+            imageSrc="/images/blog-transformation.svg"
+          />
+        </div>
+
+        <div className="sg-glass p-7 sm:p-12 space-y-8">
+          <section className="space-y-3">
+            <h2 className="text-xl sm:text-2xl font-semibold text-[#111111]">1. Acceptance of Terms</h2>
+            <p className="text-sm sm:text-base text-[#4a4a4a] leading-relaxed">
+              By accessing the SantoGe Technologies website, calculators, or technical advisory materials, you agree to
+              these Terms of Service. Specific project scopes, SLAs, payment schedules, and deliverables are further
+              governed by the executed Master Services Agreement (MSA) and Statement of Work (SOW).
+            </p>
+          </section>
+
+          <section className="space-y-3 pt-4 border-t border-black/10">
+            <h2 className="text-xl sm:text-2xl font-semibold text-[#111111]">2. Engineering &amp; Software Services</h2>
+            <p className="text-sm sm:text-base text-[#4a4a4a] leading-relaxed">
+              SantoGe Technologies delivers pure-technology engineering services globally through our UK-registered entity
+              and permanent India delivery centre, including:
+            </p>
+            <ul className="list-disc list-inside text-sm sm:text-base text-[#3a3a3a] space-y-1.5 ml-2">
+              <li>Custom Web, SaaS &amp; Enterprise Software Engineering</li>
+              <li>Private AI Agents, RAG Copilots, LLM Integration &amp; Data Pipelines</li>
+              <li>Custom ERP Systems &amp; Legacy Architecture Modernization</li>
+              <li>Cross-Platform Mobile Applications (Flutter, React Native, Native iOS/Android)</li>
+              <li>Dedicated Engineering Pods, Cloud DevOps &amp; Playwright QA Automation</li>
+            </ul>
+          </section>
+
+          <section className="space-y-3 pt-4 border-t border-black/10">
+            <h2 className="text-xl sm:text-2xl font-semibold text-[#111111]">3. Client Intellectual Property Ownership</h2>
+            <p className="text-sm sm:text-base text-[#4a4a4a] leading-relaxed">
+              Upon settlement of agreed milestone or monthly retainer invoices under the signed MSA/SOW, 100% of custom
+              source code, repositories, API schemas, architectural documentation, and software assets engineered
+              specifically for your engagement transfer exclusively to you.
+            </p>
+          </section>
+
+          <section className="space-y-3 pt-4 border-t border-black/10">
+            <h2 className="text-xl sm:text-2xl font-semibold text-[#111111]">4. Estimates &amp; Calculator Outputs</h2>
+            <p className="text-sm sm:text-base text-[#4a4a4a] leading-relaxed">
+              All outputs from our Cost Estimator, ROI Calculator, AWS vs. Azure Estimator, and RFP Generator provide
+              indicative 2026 commercial benchmarks in USD, GBP, AED, CAD, AUD, or EUR. Binding fixed-price or monthly
+              pod quotes are issued after technical specification review under Mutual NDA.
+            </p>
+          </section>
+
+          <section className="space-y-3 pt-4 border-t border-black/10">
+            <h2 className="text-xl sm:text-2xl font-semibold text-[#111111]">5. Limitation of Liability</h2>
+            <p className="text-sm sm:text-base text-[#4a4a4a] leading-relaxed">
+              To the maximum extent permitted by law, liability limitations for commercial engagements are set within the
+              applicable MSA, and SantoGe Technologies shall not be liable for indirect or consequential damages arising
+              from general informational website usage.
+            </p>
+          </section>
+
+          <section className="space-y-3 pt-4 border-t border-black/10">
+            <h2 className="text-xl sm:text-2xl font-semibold text-[#111111]">6. Legal &amp; Contract Inquiries</h2>
+            <div className="p-5 rounded-2xl bg-[#FAFAF7] border border-black/10 space-y-1 text-sm text-[#3a3a3a]">
+              <p>
+                <strong>General &amp; Contracting:</strong> hello@santoge.com
+              </p>
+              <p>
+                <strong>Phone:</strong> +91 7708807942
+              </p>
+            </div>
+          </section>
+
+          <div className="p-5 rounded-2xl bg-[#FFF5F6] border border-[#FECDD3] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <p className="text-xs sm:text-sm text-[#3a3a3a]">
+              Ready to lock your project specification under UK-registered NDA &amp; MSA?
+            </p>
+            <Link href="/contact#estimate" className="sg-pill-btn text-xs shrink-0">
+              Start NDA Conversation <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
+          </div>
         </div>
       </div>
-    </div>
+    </StudioPage>
   )
 }

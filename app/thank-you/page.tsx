@@ -4,6 +4,7 @@ import { useEffect, useState } from "react"
 import Link from "next/link"
 import { ArrowRight, Calendar, CheckCircle2, Clock, MessageCircle, ShieldCheck } from "lucide-react"
 import { StudioEyebrow, StudioPage } from "@/components/studio-shell"
+import { SprintRoadmapSvg } from "@/components/animated-visuals"
 import { trackConversionEvent } from "@/lib/analytics"
 
 export default function ThankYouPage() {
@@ -22,7 +23,7 @@ export default function ThankYouPage() {
 
   return (
     <StudioPage watermark="CONFIRMED">
-      <div className="max-w-4xl mx-auto px-6 lg:px-8 pb-16 space-y-12">
+      <div className="max-w-7xl mx-auto px-6 lg:px-8 pb-16 space-y-12">
         <div className="sg-glass p-8 sm:p-12 space-y-6">
           <div className="w-14 h-14 rounded-full bg-[#e01e1e]/10 flex items-center justify-center">
             <CheckCircle2 className="w-7 h-7 text-[#e01e1e]" />
@@ -128,6 +129,8 @@ export default function ThankYouPage() {
             </div>
           </div>
         </div>
+
+        <SprintRoadmapSvg timeline="24h NDA Response -> Sprint 1" />
       </div>
     </StudioPage>
   )

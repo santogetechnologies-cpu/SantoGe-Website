@@ -4,6 +4,9 @@ import { useMemo, useState } from "react"
 import Link from "next/link"
 import { Check, Code2, Copy } from "lucide-react"
 import { StudioEyebrow, StudioPage } from "@/components/studio-shell"
+import TrustStrip from "@/components/trust-strip"
+import MultiStepEnquiryForm from "@/components/multi-step-enquiry-form"
+import { AnnotatedBlueprintSvg } from "@/components/animated-visuals"
 
 export default function JsonLdSchemaGeneratorPage() {
   const [orgName, setOrgName] = useState("Acme Software Corp")
@@ -143,7 +146,7 @@ export default function JsonLdSchemaGeneratorPage() {
                 {copied ? <><Check className="w-3.5 h-3.5" /> Copied</> : <><Copy className="w-3.5 h-3.5" /> Copy Script</>}
               </button>
             </div>
-            <pre className="p-4 rounded-2xl bg-[#111111] text-[#FAFAF7] text-xs overflow-x-auto leading-relaxed">
+            <pre className="p-5 rounded-2xl bg-[#FAFAF7] border border-black/10 text-[#111111] font-mono text-xs overflow-x-auto leading-relaxed">
               <code>{output}</code>
             </pre>
             <div className="flex flex-wrap gap-3 pt-2 text-xs">
@@ -153,6 +156,22 @@ export default function JsonLdSchemaGeneratorPage() {
             </div>
           </div>
         </div>
+
+        <TrustStrip />
+
+        <AnnotatedBlueprintSvg
+          eyebrow="Technical SEO & Entity Architecture"
+          title="Structured Data Markup & Server-Rendered Core Web Vitals"
+          layers={[
+            "Canonical + Hreflang Map",
+            "Service & Offer Schema",
+            "FAQPage Rich Snippets",
+            "Next.js Edge Rendering",
+          ]}
+          imageSrc="/images/blog-data-analysis.svg"
+        />
+
+        <MultiStepEnquiryForm compact sourceLabel="tool_json_ld" />
       </div>
     </StudioPage>
   )

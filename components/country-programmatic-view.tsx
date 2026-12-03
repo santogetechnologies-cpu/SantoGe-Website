@@ -403,17 +403,17 @@ export default function CountryProgrammaticView({
           <FaqSection items={page.faqs} title={`FAQs: ${page.badge}`} />
         </div>
 
-        {/* High-Contrast Dark Executive Conversion Climax */}
-        <section className="rounded-3xl bg-gradient-to-br from-[#111111] via-[#191919] to-[#261113] text-white p-8 sm:p-12 shadow-2xl border border-white/10 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+        {/* Light Executive Conversion Climax */}
+        <section className="sg-glass p-8 sm:p-12 border-[#e01e1e]/25 bg-gradient-to-br from-white via-[#FFF7F8] to-[#FFF0F2] flex flex-col lg:flex-row lg:items-center justify-between gap-8">
           <div className="space-y-3 max-w-2xl">
-            <span className="inline-flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-wider text-[#ff6b8b]">
+            <span className="inline-flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-wider text-[#e01e1e]">
               <span className="w-2 h-2 rounded-full bg-[#e01e1e] sg-svg-pulse" />
               Ready to Execute · {cfg.name} Engineering Desk
             </span>
-            <h2 className="text-2xl sm:text-4xl font-semibold !text-white leading-tight">
+            <h2 className="text-2xl sm:text-4xl font-semibold text-[#111111] leading-tight">
               Launch your {page.badge} build under mutual NDA
             </h2>
-            <p className="text-sm sm:text-base text-white/75 leading-relaxed">
+            <p className="text-sm sm:text-base text-[#4a4a4a] leading-relaxed">
               Skip agency markups and lock predictable {cfg.currencyCode} milestones ({page.priceRangeLocal}) with 80+
               in-house developers, AI engineers &amp; Playwright QA.
             </p>

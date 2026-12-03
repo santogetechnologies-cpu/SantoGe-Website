@@ -30,7 +30,7 @@ const jsonLd = {
       "@id": "https://santoge.com/#organization",
       name: "SantoGe Technologies",
       url: "https://santoge.com",
-      email: "contact@santoge.com",
+      email: "hello@santoge.com",
       telephone: "+91-7708807942",
       areaServed: ["US", "GB", "CA", "AU", "AE", "EU"],
     },

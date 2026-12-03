@@ -14,16 +14,17 @@ export async function buildCountrySlugMetadataAsync(code: CountryCode, slug: str
   }
   const canonical = `https://santoge.com/${code}/${page.slug}`
   const languages = await getEquivalentCountryHreflangs(code, page.slug)
+  const cleanTitle = page.metaTitle.replace(/\s*\|\s*SantoGe(\s+Technologies)?$/i, "")
 
   return {
-    title: page.metaTitle,
+    title: cleanTitle,
     description: page.metaDescription,
     alternates: {
       canonical,
       languages,
     },
     openGraph: {
-      title: page.metaTitle,
+      title: `${cleanTitle} | SantoGe Technologies`,
       description: page.metaDescription,
       url: canonical,
       locale: cfg.ogLocale,
@@ -31,7 +32,7 @@ export async function buildCountrySlugMetadataAsync(code: CountryCode, slug: str
     },
     twitter: {
       card: "summary_large_image",
-      title: page.metaTitle,
+      title: `${cleanTitle} | SantoGe Technologies`,
       description: page.metaDescription,
     },
   }
@@ -47,8 +48,9 @@ export function buildCountrySlugMetadata(code: CountryCode, slug: string): Metad
     }
   }
   const canonical = `https://santoge.com/${code}/${page.slug}`
+  const cleanTitle = page.metaTitle.replace(/\s*\|\s*SantoGe(\s+Technologies)?$/i, "")
   return {
-    title: page.metaTitle,
+    title: cleanTitle,
     description: page.metaDescription,
     alternates: {
       canonical,
@@ -58,7 +60,7 @@ export function buildCountrySlugMetadata(code: CountryCode, slug: string): Metad
       },
     },
     openGraph: {
-      title: page.metaTitle,
+      title: `${cleanTitle} | SantoGe Technologies`,
       description: page.metaDescription,
       url: canonical,
       locale: cfg.ogLocale,
@@ -66,7 +68,7 @@ export function buildCountrySlugMetadata(code: CountryCode, slug: string): Metad
     },
     twitter: {
       card: "summary_large_image",
-      title: page.metaTitle,
+      title: `${cleanTitle} | SantoGe Technologies`,
       description: page.metaDescription,
     },
   }
@@ -85,7 +87,7 @@ export function buildCountrySlugJsonLd(code: CountryCode, page: CountryProgramma
         "@id": "https://santoge.com/#organization",
         name: "SantoGe Technologies",
         url: "https://santoge.com",
-        email: "contact@santoge.com",
+        email: "hello@santoge.com",
         telephone: "+91-7708807942",
         areaServed: ["US", "GB", "AE", "CA", "AU", "EU"],
       },

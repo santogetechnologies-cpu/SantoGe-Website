@@ -26,7 +26,7 @@ export const countryProfiles: Record<
     hreflang: "en-GB",
     countryName: "United Kingdom",
     currency: "GBP (£)",
-    metaTitle: "UK Bespoke Software & AI Development Company | SantoGe",
+    metaTitle: "UK Bespoke Software & AI Development Company",
     metaDescription:
       "UK-registered software & AI development company with an 80-person India delivery centre. GBP invoicing, UK GDPR ready. Get a free quote.",
     h1: "Bespoke Software & AI Engineering for UK Organisations — 80+ Engineers",
@@ -40,9 +40,9 @@ export const countryProfiles: Record<
       { title: "Significant Total Cost Advantage", detail: "Deliver bespoke ERPs, SaaS, and AI workflows at 40–60% lower cost than onshore UK agency day rates." },
     ],
     pricingExamples: [
-      { label: "Fixed-Scope MVP / Portal", range: "Custom Fixed Quote (GBP)" },
-      { label: "Dedicated Full-Time Engineer", range: "Monthly Pod Retainer (GBP)" },
-      { label: "AI Integration & RAG Workflow", range: "Scoped Pilot Proposal (GBP)" },
+      { label: "Fixed-Scope MVP / Portal", range: "£11,000 – £30,000 GBP" },
+      { label: "Dedicated Full-Time Engineer", range: "£2,550 – £3,650 / mo" },
+      { label: "AI Integration & RAG Workflow", range: "£9,500 – £24,000 GBP" },
     ],
     localProofSlot: "UK-Registered Billing · Healthcare, Wholesale & SaaS Blueprints",
     faqs: [
@@ -81,9 +81,9 @@ export const countryProfiles: Record<
       { title: "40–60% Lower Engineering Burn", detail: "Extend Series A/B runway or modernize internal ERPs without paying Silicon Valley / New York agency retainers." },
     ],
     pricingExamples: [
-      { label: "Phase 1 SaaS MVP", range: "Custom Fixed Quote (USD)" },
-      { label: "Dedicated Engineer", range: "Monthly Pod Retainer (USD)" },
-      { label: "AI Agent / RAG Pilot", range: "Scoped Pilot Proposal (USD)" },
+      { label: "Phase 1 SaaS MVP", range: "$14,000 – $38,000 USD" },
+      { label: "Dedicated Engineer", range: "$3,200 – $4,600 / mo" },
+      { label: "AI Agent / RAG Pilot", range: "$12,000 – $30,000 USD" },
     ],
     localProofSlot: "US Morning EST Overlap · Overnight Sprint Velocity",
     faqs: [
@@ -121,9 +121,9 @@ export const countryProfiles: Record<
       { title: "80+ Permanent Staff Scalability", detail: "Access Business Analysts, UI/UX, React/Flutter devs, AI engineers, and QA under one accountable roof." },
     ],
     pricingExamples: [
-      { label: "Custom Portal / App MVP", range: "Custom Fixed Quote (AUD)" },
-      { label: "Dedicated Engineer Pod", range: "Monthly Pod Retainer (AUD)" },
-      { label: "Custom ERP Phase 1", range: "Phased Proposal (AUD)" },
+      { label: "Custom Portal / App MVP", range: "A$21,500 – A$58,500 AUD" },
+      { label: "Dedicated Engineer Pod", range: "A$4,900 – A$7,100 / mo" },
+      { label: "Custom ERP Phase 1", range: "A$43,000 – A$135,500 AUD" },
     ],
     localProofSlot: "Sydney / Melbourne AWS Residency · 6+ Hr Same-Day Overlap",
     faqs: [
@@ -134,6 +134,10 @@ export const countryProfiles: Record<
       {
         question: "Why choose SantoGe over onshore Australian agencies?",
         answer: "Same-day Slack and video responsiveness thanks to APAC proximity, at 40–60% lower engineering cost from our 80-person centre.",
+      },
+      {
+        question: "Do we contract cleanly with AUD invoicing and full IP assignment?",
+        answer: "Yes — all Australian engagements support AUD (A$) billing, Mutual NDA upfront, and 100% client Git IP ownership.",
       },
     ],
   },
@@ -156,9 +160,9 @@ export const countryProfiles: Record<
       { title: "SR&ED-Friendly Documentation", detail: "Detailed Git history, Jira sprint logs, and technical architecture specs simplify Canadian audit tracking." },
     ],
     pricingExamples: [
-      { label: "SaaS / Portal Phase 1", range: "Custom Fixed Quote (CAD)" },
-      { label: "Dedicated Full-Time Dev", range: "Monthly Pod Retainer (CAD)" },
-      { label: "AI Integration Sprint", range: "Scoped Pilot Proposal (CAD)" },
+      { label: "SaaS / Portal Phase 1", range: "CA$19,500 – CA$52,500 CAD" },
+      { label: "Dedicated Full-Time Dev", range: "CA$4,400 – CA$6,350 / mo" },
+      { label: "AI Integration Sprint", range: "CA$16,500 – CA$40,000 CAD" },
     ],
     localProofSlot: "PIPEDA Compliant · Canada Central AWS · Bilingual EN/FR Ready",
     faqs: [
@@ -168,7 +172,11 @@ export const countryProfiles: Record<
       },
       {
         question: "Can hosting stay in AWS Canada (ca-central-1)?",
-        answer: "Yes, full Canadian data residency support.",
+        answer: "Yes, full Canadian data residency support across ca-central-1 and Azure Canada Central.",
+      },
+      {
+        question: "Are your sprint logs structured cleanly for Canadian SR&ED reviews?",
+        answer: "Yes — every Sprint produces clean Git commit histories, Jira tickets, and technical architecture specs.",
       },
     ],
   },
@@ -177,7 +185,7 @@ export const countryProfiles: Record<
     hreflang: "en-AE",
     countryName: "United Arab Emirates",
     currency: "AED / USD",
-    metaTitle: "Custom Software, ERP & AI Company UAE & Dubai | SantoGe",
+    metaTitle: "Custom Software, ERP & AI Company UAE & Dubai",
     metaDescription:
       "Bespoke ERP, AI automation & mobile/web engineering for Dubai & Abu Dhabi firms. UK-registered, 80+ India team, full GST overlap. Free estimate.",
     h1: "Custom Software, ERP & AI Systems for UAE Enterprises — Full GST Overlap",
@@ -191,9 +199,9 @@ export const countryProfiles: Record<
       { title: "UK Corporate Contract + 80+ India Bench", detail: "Sign predictable UK-registered agreements while deploying dedicated senior engineering squads quickly." },
     ],
     pricingExamples: [
-      { label: "Phase 1 Portal / Mobile MVP", range: "Custom Fixed Quote (AED / USD)" },
-      { label: "Custom Multi-Branch ERP", range: "Phased Proposal (AED / USD)" },
-      { label: "Dedicated Engineer Pod", range: "Monthly Pod Retainer (AED / USD)" },
+      { label: "Phase 1 Portal / Mobile MVP", range: "AED 51,000 – 140,000 AED" },
+      { label: "Custom Multi-Branch ERP", range: "AED 102,000 – 325,000 AED" },
+      { label: "Dedicated Engineer Pod", range: "AED 11,800 – 16,900 / mo" },
     ],
     localProofSlot: "Full Dubai GST Working Overlap · Arabic RTL + English",
     faqs: [
@@ -205,6 +213,10 @@ export const countryProfiles: Record<
         question: "Can data stay hosted inside AWS UAE (me-central-1 / UAE North Azure)?",
         answer: "Yes, we deploy databases and private AI workloads inside me-central-1 or UAE Central regions.",
       },
+      {
+        question: "How closely do UAE GST and India delivery hours align?",
+        answer: "With only a 1.5-hour offset, Dubai & Abu Dhabi stakeholders get virtually full-day live engineering communication.",
+      },
     ],
   },
   eu: {
@@ -212,7 +224,7 @@ export const countryProfiles: Record<
     hreflang: "en",
     countryName: "Europe (EU)",
     currency: "EUR (€)",
-    metaTitle: "Custom Software & GDPR-Ready AI Engineering Europe | SantoGe",
+    metaTitle: "Custom Software & GDPR-Ready AI Engineering Europe",
     metaDescription:
       "EU GDPR-conscious bespoke software, ERP modernization & AI systems built by our 80+ India engineers under UK governance. EUR billing, CET overlap.",
     h1: "GDPR-Ready Custom Software, AI & Dedicated Teams for European Companies",
@@ -226,9 +238,9 @@ export const countryProfiles: Record<
       { title: "Clean UK Contracting & Transparent Sprints", detail: "Bi-weekly staging demos, Playwright test suites, and documented codebases owned 100% by your company." },
     ],
     pricingExamples: [
-      { label: "Fixed-Scope SaaS / Portal MVP", range: "Custom Fixed Quote (EUR)" },
-      { label: "Dedicated Engineer / Pod", range: "Monthly Pod Retainer (EUR)" },
-      { label: "AI Integration & RAG Pilot", range: "Scoped Pilot Proposal (EUR)" },
+      { label: "Fixed-Scope SaaS / Portal MVP", range: "€13,000 – €35,000 EUR" },
+      { label: "Dedicated Engineer / Pod", range: "€3,000 – €4,300 / mo" },
+      { label: "AI Integration & RAG Pilot", range: "€11,000 – €28,000 EUR" },
     ],
     localProofSlot: "EU GDPR Cloud Residency · 4–5 Hr Daily CET Overlap",
     faqs: [
@@ -239,6 +251,10 @@ export const countryProfiles: Record<
       {
         question: "Do you support multi-language European storefronts and SaaS UIs?",
         answer: "Yes — clean typed i18n localization across EN, DE, FR, NL, ES, and Nordic locales.",
+      },
+      {
+        question: "Can we pay in EUR (€) under a clean European/UK B2B agreement?",
+        answer: "Yes — contracts execute under our UK-registered entity with standard EUR invoicing and full IP assignment.",
       },
     ],
   },
@@ -261,9 +277,9 @@ export const countryProfiles: Record<
       { title: "Strict Frankfurt VPC Data Isolation", detail: "Zero prompts or PII leave Germany/EU cloud boundaries." },
     ],
     pricingExamples: [
-      { label: "DSGVO Private AI / RAG Pilot", range: "Scoped Pilot Proposal (EUR / CHF)" },
-      { label: "Dedicated Engineer (CET aligned)", range: "Monthly Pod Retainer (EUR / CHF)" },
-      { label: "Custom Mittelstand ERP Phase 1", range: "Phased Proposal (EUR / CHF)" },
+      { label: "DSGVO Private AI / RAG Pilot", range: "€12,000 – €30,000 EUR" },
+      { label: "Dedicated Engineer (CET aligned)", range: "€3,200 – €4,500 / mo" },
+      { label: "Custom Mittelstand ERP Phase 1", range: "€26,000 – €82,000 EUR" },
     ],
     localProofSlot: "Frankfurt eu-central-1 DSGVO VPC · Mittelstand ERP Depth",
     faqs: [
@@ -274,6 +290,10 @@ export const countryProfiles: Record<
       {
         question: "Do your developers align meetings to CET (Central European Time)?",
         answer: "Yes — daily morning/lunch CET standups and sprint demos fit Berlin, Vienna, and Zurich working hours.",
+      },
+      {
+        question: "How do you handle EU AI Act citations and PII redaction?",
+        answer: "We implement deterministic source-chunk citations, RBAC vector filters, and automated PII stripping prior to LLM calls.",
       },
     ],
   },
@@ -296,15 +316,23 @@ export const countryProfiles: Record<
       { title: "Clean UK IP Ownership for Nordic Investors", detail: "Straightforward UK-registered contracts trusted by Scandinavian VC due-diligence teams." },
     ],
     pricingExamples: [
-      { label: "SaaS MVP / Re-Architecture", range: "Custom Fixed Quote (EUR / SEK / NOK)" },
-      { label: "Dedicated Full-Stack / AI Engineer", range: "Monthly Pod Retainer (EUR / SEK)" },
-      { label: "Automated QA & DevOps Pod", range: "Monthly Retainer Pod" },
+      { label: "SaaS MVP / Re-Architecture", range: "€14,000 – €36,000 EUR" },
+      { label: "Dedicated Full-Stack / AI Engineer", range: "€3,100 – €4,400 / mo" },
+      { label: "Automated QA & DevOps Pod", range: "€5,800 – €9,500 / mo" },
     ],
     localProofSlot: "Stockholm eu-north-1 AWS · English-First Scaleup Velocity",
     faqs: [
       {
         question: "Can you host inside AWS Stockholm (eu-north-1) for renewable/EU residency compliance?",
         answer: "Yes — full Stockholm region Terraform provisioning with automated CI/CD.",
+      },
+      {
+        question: "How quickly can a React, Python, or AI engineer join our Nordic Slack?",
+        answer: "Pre-vetted engineers from our 80+ permanent staff can start onboarding within days under Mutual NDA.",
+      },
+      {
+        question: "Are contracts investor-friendly for Stockholm/Oslo/Copenhagen venture diligence?",
+        answer: "Yes — UK-registered commercial contracts with clean Day-1 IP ownership satisfy Nordic institutional VCs.",
       },
     ],
   },
@@ -313,7 +341,7 @@ export const countryProfiles: Record<
     hreflang: "en",
     countryName: "Benelux (Netherlands, Belgium, Luxembourg)",
     currency: "EUR (€)",
-    metaTitle: "Benelux Software, Logistics ERP & AI Engineers | SantoGe",
+    metaTitle: "Benelux Software, Logistics ERP & AI Engineers",
     metaDescription:
       "Bespoke wholesale ERPs, EDI integrations, multilingual NL/FR/EN portals & GDPR AI for Amsterdam, Rotterdam & Brussels firms. Get EUR quote.",
     h1: "Software, Logistics ERP & Multilingual AI Systems for Benelux (CET Overlap)",
@@ -327,15 +355,23 @@ export const countryProfiles: Record<
       { title: "Fast Bi-Weekly Staging Visibility", detail: "Inspect working software live every two weeks during CET collaboration hours." },
     ],
     pricingExamples: [
-      { label: "B2B Portal / ERP Middleware", range: "Custom Fixed Quote (EUR)" },
-      { label: "Dedicated Engineering Pod", range: "Monthly Pod Retainer (EUR)" },
-      { label: "Private GDPR RAG Assistant", range: "Scoped Pilot Proposal (EUR)" },
+      { label: "B2B Portal / ERP Middleware", range: "€18,000 – €48,000 EUR" },
+      { label: "Dedicated Engineering Pod", range: "€3,000 – €4,300 / dev / mo" },
+      { label: "Private GDPR RAG Assistant", range: "€11,500 – €28,000 EUR" },
     ],
     localProofSlot: "Amsterdam / Rotterdam Logistics EDI · NL / FR / EN Portals",
     faqs: [
       {
         question: "Can you integrate Belgian/Dutch accounting or logistics EDI feeds?",
         answer: "Yes — clean webhook, REST, SFTP, and EDIFACT-to-JSON API middleware pipelines.",
+      },
+      {
+        question: "Do your interfaces support multi-locale NL, FR & EN switching?",
+        answer: "Yes — clean Next.js/React internationalization alongside localized tax/VAT formatting.",
+      },
+      {
+        question: "How do Dutch and Belgian logistics teams manage sprint visibility?",
+        answer: "Bi-weekly live CET staging demos, direct GitHub pull-request visibility, and automated Playwright test reports.",
       },
     ],
   },

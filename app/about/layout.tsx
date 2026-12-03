@@ -2,7 +2,7 @@ import type React from "react"
 import type { Metadata } from "next"
 
 export const metadata: Metadata = {
-  title: "Software Engineering Company — 80+ Team | SantoGe",
+  title: "Software Engineering Company — 80+ India Engineers",
   description:
     "UK-registered IT services company with 80+ engineers, AI/ML specialists, QA & DevOps in India. NDA first, 100% IP ownership. Request an estimate.",
   alternates: { canonical: "https://santoge.com/about" },
@@ -35,7 +35,6 @@ const aboutJsonLd = {
         postalCode: "695001",
         addressCountry: "IN",
       },
-      sameAs: ["[NEED: LinkedIn URL]", "[NEED: Clutch Profile URL]", "[NEED: GoodFirms URL]"],
     },
     {
       "@type": "BreadcrumbList",

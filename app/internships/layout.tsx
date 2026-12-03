@@ -2,9 +2,10 @@ import type React from "react"
 import type { Metadata } from "next"
 
 export const metadata: Metadata = {
-  title: "IT Internships & Training Programs | SantoGe Technologies",
+  title: "Enterprise Software & AI Engineering Services",
   description:
-    "Certification training and internship programs at SantoGe's India centre. Looking for enterprise IT services or custom software? Visit Services.",
+    "Explore custom software development, private AI engineering, ERP modernization, and dedicated engineering pods.",
+  alternates: { canonical: "https://santoge.com/services" },
   robots: { index: false, follow: true },
 }
 

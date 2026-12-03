@@ -2,7 +2,7 @@ import type React from "react"
 import type { Metadata } from "next"
 
 export const metadata: Metadata = {
-  title: "Book a Technical Architecture & AI Demo | SantoGe",
+  title: "Book a Technical Architecture & AI Demo",
   description:
     "Schedule a live technical walkthrough covering custom software, ERP architecture, AI agents, and dedicated developer pods from SantoGe's 80+ engineers.",
   alternates: { canonical: "https://santoge.com/request-demo" },

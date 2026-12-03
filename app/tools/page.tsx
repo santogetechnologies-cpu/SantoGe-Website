@@ -5,10 +5,17 @@ import { StudioEyebrow, StudioPage } from "@/components/studio-shell"
 import { HeroOrbitalVisualSvg } from "@/components/animated-visuals"
 
 export const metadata: Metadata = {
-  title: "Free Software Architecture & SEO Tools for CTOs | SantoGe",
+  title: "Free Software Architecture & FinOps Tools for CTOs",
   description:
     "Free interactive browser tools for technical founders: JSON-LD Schema Generator, AWS vs. Azure Cost Estimator, and GDPR/HIPAA/FCA Compliance Checklist.",
   alternates: { canonical: "https://santoge.com/tools" },
+  openGraph: {
+    title: "Free Engineering & Architecture Tools | SantoGe Technologies",
+    description:
+      "Browser-based CTO tools for JSON-LD schema generation, AWS vs Azure monthly budgets, and SOC 2/GDPR compliance scoring.",
+    url: "https://santoge.com/tools",
+    type: "website",
+  },
 }
 
 const TOOLS = [

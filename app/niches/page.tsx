@@ -44,7 +44,7 @@ export default function NichesHubPage() {
 
         <TrustStrip />
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-20">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-20">
           {nicheDetails.map((niche) => (
             <article key={niche.slug} className="group sg-glass sg-glass-hover p-6 flex flex-col justify-between space-y-4">
               <div className="space-y-3">

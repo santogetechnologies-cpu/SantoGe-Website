@@ -132,23 +132,19 @@ export default function ProjectReadinessQuizPage() {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 mt-14 items-stretch">
-          <div className="lg:col-span-5">
-            <SprintRoadmapSvg />
-          </div>
-          <div className="lg:col-span-7">
-            <AnnotatedBlueprintSvg
-              eyebrow="Readiness & Delivery Path"
-              title="From Technical Readiness Assessment to Production Release"
-              layers={[
-                "Discovery & Wireframe Signoff",
-                "Pod Assignment & Repo Setup",
-                "Bi-Weekly Staging Demos",
-                "Production Launch & Handover",
-              ]}
-              imageSrc="/images/blog-software-development.svg"
-            />
-          </div>
+        <div className="space-y-6 mt-14">
+          <SprintRoadmapSvg />
+          <AnnotatedBlueprintSvg
+            eyebrow="Readiness & Delivery Path"
+            title="From Technical Readiness Assessment to Production Release"
+            layers={[
+              "Discovery & Wireframe Signoff",
+              "Pod Assignment & Repo Setup",
+              "Bi-Weekly Staging Demos",
+              "Production Launch & Handover",
+            ]}
+            imageSrc="/images/blog-software-development.svg"
+          />
         </div>
       </div>
     </StudioPage>

@@ -7,8 +7,10 @@ import { Globe, MessageCircle, Phone } from "lucide-react"
 import type { CountryCode } from "@/lib/global-seo-data"
 import { trackConversionEvent } from "@/lib/analytics"
 
+type TopBarCountry = CountryCode | "eu"
+
 interface GeoMeta {
-  code: CountryCode
+  code: TopBarCountry
   flag: string
   label: string
   currency: string
@@ -18,7 +20,7 @@ interface GeoMeta {
   virtualPhone?: string
 }
 
-const GEO_META: Record<CountryCode, GeoMeta> = {
+const GEO_META: Record<TopBarCountry, GeoMeta> = {
   us: {
     code: "us",
     flag: "US",
@@ -48,6 +50,15 @@ const GEO_META: Record<CountryCode, GeoMeta> = {
     iana: "Asia/Dubai",
     overlap: "09:00 AM–04:30 PM GST overlap",
     virtualPhone: process.env.NEXT_PUBLIC_AE_PHONE,
+  },
+  eu: {
+    code: "eu",
+    flag: "EU",
+    label: "Europe (CET)",
+    currency: "EUR (€)",
+    tzName: "CET",
+    iana: "Europe/Berlin",
+    overlap: "09:00 AM–02:30 PM CET overlap",
   },
   ca: {
     code: "ca",
@@ -86,15 +97,19 @@ function detectTimezoneFallback(): CountryCode {
 
 export default function NonHomeGeoTopBar() {
   const pathname = usePathname()
-  const [country, setCountry] = useState<CountryCode>("us")
+  const [country, setCountry] = useState<keyof typeof GEO_META>("us")
   const [localTime, setLocalTime] = useState("")
 
   useEffect(() => {
     if (pathname === "/") return
-    // URL folder always wins first when visitor views /us, /uk, /ae, /ca, /au
+    // URL folder always wins first when visitor views /us, /uk, /ae, /ca, /au, /eu*
     const seg = pathname.split("/").filter(Boolean)[0]
     if (seg === "us" || seg === "uk" || seg === "ca" || seg === "au") {
       setCountry(seg)
+      return
+    }
+    if (seg === "eu" || seg === "eu-dach" || seg === "eu-nordics" || seg === "eu-benelux") {
+      setCountry("eu")
       return
     }
     if (seg === "ae" || seg === "uae") {

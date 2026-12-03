@@ -3,10 +3,17 @@ import type { Metadata } from "next"
 import { buildFaqSchema, securityFaqs } from "@/lib/faq-data"
 
 export const metadata: Metadata = {
-  title: "Security, GDPR, SOC 2 & IP Ownership Governance | SantoGe",
+  title: "Security, GDPR, SOC 2 & IP Ownership Governance",
   description:
     "How our UK-registered 80-person India engineering team protects IP, GDPR/HIPAA/SOC 2 readiness, private VPC AI & encrypted DevOps pipelines.",
   alternates: { canonical: "https://santoge.com/security-compliance" },
+  openGraph: {
+    title: "Security, GDPR, SOC 2 & IP Ownership Governance | SantoGe Technologies",
+    description:
+      "Mutual NDA Day 1, zero public LLM training, encrypted AWS/Azure VPC isolation, and 100% client Git IP ownership.",
+    url: "https://santoge.com/security-compliance",
+    type: "website",
+  },
 }
 
 const secJsonLd = {

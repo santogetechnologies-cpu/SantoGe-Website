@@ -50,23 +50,19 @@ export default function ServicesIndustriesPage() {
 
         <TrustStrip />
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-16 items-stretch">
-          <div className="lg:col-span-7">
-            <AnnotatedBlueprintSvg
-              eyebrow="Unified Capability Architecture"
-              title="Full-Lifecycle Engineering Across Web, Mobile, AI & ERP"
-              layers={[
-                "Product UI & Design Systems",
-                "AI Agents & API Orchestration",
-                "Cloud, ERP & Data Lakes",
-                "UK Governance & 24/7 SRE",
-              ]}
-              imageSrc="/images/blog-software-collaboration.svg"
-            />
-          </div>
-          <div className="lg:col-span-5">
-            <ArchitecturePipelineSvg />
-          </div>
+        <div className="space-y-6 mb-16">
+          <AnnotatedBlueprintSvg
+            eyebrow="Unified Capability Architecture"
+            title="Full-Lifecycle Engineering Across Web, Mobile, AI & ERP"
+            layers={[
+              "Product UI & Design Systems",
+              "AI Agents & API Orchestration",
+              "Cloud, ERP & Data Lakes",
+              "UK Governance & 24/7 SRE",
+            ]}
+            imageSrc="/images/blog-software-collaboration.svg"
+          />
+          <ArchitecturePipelineSvg />
         </div>
 
         {/* Services Deep Index */}

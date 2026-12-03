@@ -3,10 +3,17 @@ import type { Metadata } from "next"
 import { buildFaqSchema, whyFaqs } from "@/lib/faq-data"
 
 export const metadata: Metadata = {
-  title: "Why SantoGe | 80+ India Engineers + UK Governance vs Agencies",
+  title: "Why SantoGe — 80+ India Engineers + UK Governance vs Agencies",
   description:
     "Compare SantoGe (UK-registered, 80+ in-house India team) vs global mega-consultancies, costly onshore agencies & risky freelance platforms.",
   alternates: { canonical: "https://santoge.com/why-santoge" },
+  openGraph: {
+    title: "Why SantoGe | UK-Registered 80+ Engineering Hub",
+    description:
+      "Head-to-head comparison against onshore domestic agencies, freelance marketplaces, and enterprise consultancies.",
+    url: "https://santoge.com/why-santoge",
+    type: "website",
+  },
 }
 
 const whyJsonLd = {

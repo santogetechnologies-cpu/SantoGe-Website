@@ -2,7 +2,7 @@ import type React from "react"
 import type { Metadata } from "next"
 
 export const metadata: Metadata = {
-  title: "Free Software & AI RFP / Scope Generator | SantoGe",
+  title: "Free Software & AI RFP / Scope Generator",
   description:
     "Generate a clean software, ERP, or AI specification brief with integrations, compliance & sprint roadmap in 60 seconds, then request a proposal.",
   alternates: { canonical: "https://santoge.com/rfp-scope-generator" },

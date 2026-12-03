@@ -63,7 +63,7 @@ export const caseStudies: CaseStudy[] = [
     clientDescriptor: "Confidential NDA Reference · Industrial Manufacturer",
     clientCountry: "Australia & APAC Distribution",
     industry: "Manufacturing & Supply Chain",
-    image: "/images/case-automation.svg",
+    image: "/images/blog-transformation.svg",
     problem:
       "Paper checklists, delayed purchase-order approvals, and fragmented visibility across multi-shift production lines.",
     solution:
@@ -84,7 +84,7 @@ export const caseStudies: CaseStudy[] = [
     clientDescriptor: "Confidential NDA Reference · Multi-Channel Retail Group",
     clientCountry: "UAE & GCC Retail Market",
     industry: "Retail & Analytics",
-    image: "/images/case-analytics.svg",
+    image: "/images/blog-business-analytics.svg",
     problem:
       "Delayed weekly CSV exports prevented merchandising teams from spotting slow-moving SKUs and margin leaks early.",
     solution:
@@ -105,7 +105,7 @@ export const caseStudies: CaseStudy[] = [
     clientDescriptor: "Confidential NDA Reference · B2B Technology Scaleup",
     clientCountry: "Canada & North America",
     industry: "B2B SaaS / Technology",
-    image: "/images/case-software.svg",
+    image: "/images/blog-software-collaboration.svg",
     problem:
       "Monolithic legacy code slowed feature releases and caused manual deployment fragility during customer onboarding.",
     solution:
@@ -126,7 +126,7 @@ export const caseStudies: CaseStudy[] = [
     clientDescriptor: "Confidential NDA Reference · Multi-Clinic Healthcare Provider",
     clientCountry: "United Kingdom Private Healthcare",
     industry: "Healthcare & Clinics",
-    image: "/images/case-web-systems.svg",
+    image: "/images/blog-software-development.svg",
     problem:
       "Phone-heavy manual intake and fragmented appointment spreadsheets created high administrative overhead.",
     solution:

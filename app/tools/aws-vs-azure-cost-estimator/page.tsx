@@ -4,6 +4,9 @@ import { useMemo, useState } from "react"
 import Link from "next/link"
 import { Cloud } from "lucide-react"
 import { StudioEyebrow, StudioPage } from "@/components/studio-shell"
+import TrustStrip from "@/components/trust-strip"
+import MultiStepEnquiryForm from "@/components/multi-step-enquiry-form"
+import { AnnotatedBlueprintSvg, ConversionCostRadialSvg } from "@/components/animated-visuals"
 
 export default function AwsVsAzureEstimatorPage() {
   const [containers, setContainers] = useState(4)
@@ -83,7 +86,7 @@ export default function AwsVsAzureEstimatorPage() {
           </div>
 
           <div className="lg:col-span-7 sg-glass p-6 space-y-6">
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="p-5 rounded-2xl bg-white border border-black/10">
                 <span className="sg-mono text-[#e01e1e]">Estimated AWS Total</span>
                 <strong className="block text-3xl font-semibold mt-1">${calc.awsTotal.toLocaleString("en-US")}/mo</strong>
@@ -121,6 +124,24 @@ export default function AwsVsAzureEstimatorPage() {
             </div>
           </div>
         </div>
+
+        <ConversionCostRadialSvg currencyCode="FINOPS" savingsLabel="25–45% Cloud & Inference Trim" />
+
+        <TrustStrip />
+
+        <AnnotatedBlueprintSvg
+          eyebrow="FinOps & Private VPC Architecture"
+          title="Autoscaling Compute, Managed Postgres & Private LLM Routing"
+          layers={[
+            "Autoscaled Container Mesh",
+            "Private Bedrock / Azure OpenAI",
+            "Multi-AZ Managed Postgres",
+            "Cost Telemetry & Reserved Plan",
+          ]}
+          imageSrc="/images/blog-software-collaboration.svg"
+        />
+
+        <MultiStepEnquiryForm compact sourceLabel="tool_aws_azure" />
       </div>
     </StudioPage>
   )

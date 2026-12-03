@@ -1,196 +1,144 @@
 "use client"
 
-import { useEffect, useRef } from "react"
-import { Calendar, Shield, Lock, Eye, Database } from "lucide-react"
+import Link from "next/link"
+import { ArrowRight, Calendar, Database, Eye, Lock, Shield } from "lucide-react"
+import { StudioEyebrow, StudioPage, StudioReveal } from "@/components/studio-shell"
+import { AnnotatedBlueprintSvg } from "@/components/animated-visuals"
 
 export default function PrivacyPage() {
-  const pageRef = useRef<HTMLDivElement>(null)
-  const sectionRefs = useRef<(HTMLDivElement | null)[]>([])
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("animate-in")
-          }
-        })
-      },
-      { threshold: 0.1 },
-    )
-
-    if (pageRef.current) observer.observe(pageRef.current)
-
-    sectionRefs.current.forEach((section) => {
-      if (section) observer.observe(section)
-    })
-
-    return () => {
-      if (pageRef.current) observer.unobserve(pageRef.current)
-      sectionRefs.current.forEach((section) => {
-        if (section) observer.unobserve(section)
-      })
-    }
-  }, [])
-
   return (
-    <div ref={pageRef} className="min-h-screen pt-24 md:pt-32">
-      {/* Hero Section */}
-      <div className="container mx-auto px-4 py-12 md:py-20">
-        <div
-          ref={(el) => (sectionRefs.current[0] = el)}
-          className="max-w-4xl mx-auto text-center opacity-0 transform translate-y-10 transition-all duration-1000 ease-out"
-        >
-          <div className="flex items-center justify-center mb-6">
-            <Lock className="w-12 h-12 text-[#e01e1e] mr-4" />
-            <h1 className="text-4xl md:text-6xl font-bold heading-font">
-              Privacy <span className="gradient-text">Policy</span>
-            </h1>
-          </div>
-          <p className="text-xl text-gray-600 mb-8 max-w-3xl mx-auto body-font">
-            Your privacy is important to us. This policy explains how we collect, use, and protect your information.
-          </p>
-          <div className="flex items-center justify-center text-sm text-gray-500">
-            <Calendar className="w-4 h-4 mr-2" />
-            Last updated: January 2025
-          </div>
-        </div>
-      </div>
-
-      {/* Privacy Content */}
-      <div className="py-16 md:py-24">
-        <div className="container mx-auto px-4">
-          <div
-            ref={(el) => (sectionRefs.current[1] = el)}
-            className="max-w-4xl mx-auto opacity-0 transform translate-y-10 transition-all duration-1000 ease-out"
-          >
-            <div className="bg-white p-8 md:p-12 rounded-2xl shadow-xl border border-gray-100 space-y-8">
-              <section>
-                <div className="flex items-center mb-4">
-                  <Eye className="w-6 h-6 text-[#e01e1e] mr-3" />
-                  <h2 className="text-2xl font-bold heading-font text-[#e01e1e]">1. Information We Collect</h2>
-                </div>
-                <p className="text-gray-700 body-font leading-relaxed mb-4">
-                  We collect information you provide directly to us, such as when you:
-                </p>
-                <ul className="list-disc list-inside text-gray-700 body-font space-y-2 ml-4">
-                  <li>Fill out contact forms or request demos</li>
-                  <li>Subscribe to our newsletter or blog</li>
-                  <li>Engage with our services</li>
-                  <li>Communicate with us via email or phone</li>
-                  <li>Use our AI-powered tools and platforms</li>
-                </ul>
-              </section>
-
-              <section>
-                <div className="flex items-center mb-4">
-                  <Database className="w-6 h-6 text-[#e01e1e] mr-3" />
-                  <h2 className="text-2xl font-bold heading-font text-[#e01e1e]">2. How We Use Your Information</h2>
-                </div>
-                <p className="text-gray-700 body-font leading-relaxed mb-4">We use the information we collect to:</p>
-                <ul className="list-disc list-inside text-gray-700 body-font space-y-2 ml-4">
-                  <li>Provide, maintain, and improve our services</li>
-                  <li>Process transactions and send related information</li>
-                  <li>Send technical notices and support messages</li>
-                  <li>Respond to your comments and questions</li>
-                  <li>Develop new products and services</li>
-                  <li>Analyze usage patterns to enhance user experience</li>
-                </ul>
-              </section>
-
-              <section>
-                <h2 className="text-2xl font-bold mb-4 heading-font text-[#e01e1e]">3. Information Sharing</h2>
-                <p className="text-gray-700 body-font leading-relaxed mb-4">
-                  We do not sell, trade, or otherwise transfer your personal information to third parties except in the
-                  following circumstances:
-                </p>
-                <ul className="list-disc list-inside text-gray-700 body-font space-y-2 ml-4">
-                  <li>With your explicit consent</li>
-                  <li>To comply with legal obligations</li>
-                  <li>To protect our rights and safety</li>
-                  <li>With trusted service providers who assist in our operations</li>
-                  <li>In connection with a business transfer or acquisition</li>
-                </ul>
-              </section>
-
-              <section>
-                <h2 className="text-2xl font-bold mb-4 heading-font text-[#e01e1e]">4. Data Security</h2>
-                <p className="text-gray-700 body-font leading-relaxed">
-                  We implement appropriate technical and organizational security measures to protect your personal
-                  information against unauthorized access, alteration, disclosure, or destruction. This includes
-                  encryption, secure servers, and regular security assessments.
-                </p>
-              </section>
-
-              <section>
-                <h2 className="text-2xl font-bold mb-4 heading-font text-[#e01e1e]">5. AI and Data Processing</h2>
-                <p className="text-gray-700 body-font leading-relaxed mb-4">
-                  Our AI-powered services may process your data to:
-                </p>
-                <ul className="list-disc list-inside text-gray-700 body-font space-y-2 ml-4">
-                  <li>Provide personalized recommendations</li>
-                  <li>Improve service functionality</li>
-                  <li>Generate insights and analytics</li>
-                  <li>Automate business processes</li>
-                </ul>
-                <p className="text-gray-700 body-font leading-relaxed mt-4">
-                  All AI processing is conducted with appropriate safeguards to protect your privacy and data integrity.
-                </p>
-              </section>
-
-              <section>
-                <h2 className="text-2xl font-bold mb-4 heading-font text-[#e01e1e]">6. Your Rights</h2>
-                <p className="text-gray-700 body-font leading-relaxed mb-4">You have the right to:</p>
-                <ul className="list-disc list-inside text-gray-700 body-font space-y-2 ml-4">
-                  <li>Access your personal information</li>
-                  <li>Correct inaccurate data</li>
-                  <li>Request deletion of your data</li>
-                  <li>Object to processing of your data</li>
-                  <li>Data portability</li>
-                  <li>Withdraw consent at any time</li>
-                </ul>
-              </section>
-
-              <section>
-                <h2 className="text-2xl font-bold mb-4 heading-font text-[#e01e1e]">7. Cookies and Tracking</h2>
-                <p className="text-gray-700 body-font leading-relaxed">
-                  We use cookies and similar tracking technologies to enhance your experience, analyze site usage, and
-                  assist in our marketing efforts. You can control cookie settings through your browser preferences.
-                </p>
-              </section>
-
-              <section>
-                <h2 className="text-2xl font-bold mb-4 heading-font text-[#e01e1e]">8. Data Retention</h2>
-                <p className="text-gray-700 body-font leading-relaxed">
-                  We retain your personal information only as long as necessary to fulfill the purposes outlined in this
-                  policy, comply with legal obligations, resolve disputes, and enforce our agreements.
-                </p>
-              </section>
-
-              <section>
-                <h2 className="text-2xl font-bold mb-4 heading-font text-[#e01e1e]">9. Contact Us</h2>
-                <p className="text-gray-700 body-font leading-relaxed">
-                  If you have any questions about this Privacy Policy or our data practices, please contact us:
-                </p>
-                <div className="mt-4 p-4 bg-gray-50 rounded-lg">
-                  <p className="text-gray-700 body-font">Email: privacy@santoge.com</p>
-                  <p className="text-gray-700 body-font">Phone: +91 7708807942</p>
-                </div>
-              </section>
-
-              <div className="bg-blue-50 border-l-4 border-blue-400 p-4 rounded-r-lg">
-                <div className="flex">
-                  <Shield className="w-5 h-5 text-blue-400 mr-3 mt-0.5" />
-                  <p className="text-sm text-blue-800 body-font">
-                    We are committed to protecting your privacy and will continue to update our practices to ensure the
-                    highest level of data protection.
-                  </p>
-                </div>
+    <StudioPage watermark="PRIVACY">
+      <div className="max-w-7xl mx-auto px-6 lg:px-8 pb-16">
+        <StudioReveal>
+          <div className="max-w-4xl space-y-5 mb-12 sg-hero-spotlight">
+            <StudioEyebrow>01 — Legal &amp; Data Protection</StudioEyebrow>
+            <div className="flex items-center gap-3.5">
+              <div className="w-11 h-11 rounded-2xl bg-[#FFF1F2] border border-[#FECDD3] flex items-center justify-center shrink-0">
+                <Lock className="w-5 h-5 text-[#e01e1e]" />
               </div>
+              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-semibold leading-[1.03] tracking-tight">
+                Privacy Policy
+              </h1>
+            </div>
+            <p className="text-base sm:text-lg text-[#4a4a4a] leading-relaxed">
+              How <strong>SantoGe Technologies</strong> (UK-registered software engineering company with our 80+ person
+              India delivery centre) collects, processes, and safeguards personal and enterprise project data under
+              UK GDPR, EU GDPR, and international compliance controls.
+            </p>
+            <div className="flex flex-wrap items-center gap-3">
+              <span className="sg-tag text-xs">
+                <Calendar className="w-3.5 h-3.5 text-[#e01e1e]" />
+                Updated 2026
+              </span>
+              <Link href="/security-compliance" className="sg-tag sg-tag-accent text-xs hover:underline">
+                View Security, SOC 2 &amp; GDPR Governance →
+              </Link>
             </div>
           </div>
+        </StudioReveal>
+
+        <div className="mb-12">
+          <AnnotatedBlueprintSvg
+            eyebrow="Zero-Retention & Encrypted Data Handling"
+            title="GDPR, Private VPC & Client Repository Data Protection Controls"
+            layers={[
+              "Mutual NDA Before Code Access",
+              "Zero Public LLM Training",
+              "TLS 1.3 + AES-256 Storage",
+              "Client-Owned Cloud & Git",
+            ]}
+            imageSrc="/images/case-ecommerce.svg"
+          />
+        </div>
+
+        <div className="sg-glass p-7 sm:p-12 space-y-8">
+          <section className="space-y-3">
+            <div className="flex items-center gap-2.5">
+              <Eye className="w-5 h-5 text-[#e01e1e] shrink-0" />
+              <h2 className="text-xl sm:text-2xl font-semibold text-[#111111]">1. Information We Collect</h2>
+            </div>
+            <p className="text-sm sm:text-base text-[#4a4a4a] leading-relaxed">
+              We collect business contact and project scoping information that you voluntarily submit when you:
+            </p>
+            <ul className="list-disc list-inside text-sm sm:text-base text-[#3a3a3a] space-y-1.5 ml-2">
+              <li>Request an estimate, cost breakdown, or technical architecture audit</li>
+              <li>Use our interactive engineering tools (Cost Estimator, ROI Calculator, RFP Generator)</li>
+              <li>Sign a Mutual NDA and share technical documentation or repositories</li>
+              <li>Communicate with our UK, US, UAE, Canada, Australia, or Europe delivery desks</li>
+            </ul>
+          </section>
+
+          <section className="space-y-3 pt-4 border-t border-black/10">
+            <div className="flex items-center gap-2.5">
+              <Database className="w-5 h-5 text-[#e01e1e] shrink-0" />
+              <h2 className="text-xl sm:text-2xl font-semibold text-[#111111]">2. How We Use Information</h2>
+            </div>
+            <p className="text-sm sm:text-base text-[#4a4a4a] leading-relaxed">We strictly use submitted data to:</p>
+            <ul className="list-disc list-inside text-sm sm:text-base text-[#3a3a3a] space-y-1.5 ml-2">
+              <li>Prepare engineering roadmaps, architectural recommendations, and fixed/pod proposals</li>
+              <li>Execute software development, AI integration, cloud, and QA engagements under contract</li>
+              <li>Provide technical support, security notices, and invoicing under UK-registered contracts</li>
+              <li>Verify regional timezone compatibility and maintain compliance audit logs</li>
+            </ul>
+          </section>
+
+          <section className="space-y-3 pt-4 border-t border-black/10">
+            <h2 className="text-xl sm:text-2xl font-semibold text-[#111111]">
+              3. Private AI &amp; Repository Confidentiality
+            </h2>
+            <p className="text-sm sm:text-base text-[#4a4a4a] leading-relaxed">
+              Source code, database schemas, proprietary prompts, and RAG knowledge bases accessed during engagements are
+              never shared with external parties or used to train public AI foundation models. Production AI deployments run
+              inside dedicated client-owned AWS, Azure, or GCP VPC boundaries.
+            </p>
+          </section>
+
+          <section className="space-y-3 pt-4 border-t border-black/10">
+            <h2 className="text-xl sm:text-2xl font-semibold text-[#111111]">4. Third-Party Sharing &amp; Storage</h2>
+            <p className="text-sm sm:text-base text-[#4a4a4a] leading-relaxed">
+              We do not sell or rent client contact data. Limited operational data is processed strictly through encrypted
+              infrastructure providers (such as cloud hosting and transactional email dispatch) under Data Processing
+              Agreements (DPAs).
+            </p>
+          </section>
+
+          <section className="space-y-3 pt-4 border-t border-black/10">
+            <h2 className="text-xl sm:text-2xl font-semibold text-[#111111]">
+              5. Your GDPR &amp; International Data Rights
+            </h2>
+            <ul className="list-disc list-inside text-sm sm:text-base text-[#3a3a3a] space-y-1.5 ml-2">
+              <li>Request access to, correction of, or permanent deletion of stored contact records</li>
+              <li>Restrict or object to specific forms of operational data processing</li>
+              <li>Request portable copies of engagement specifications and deliverables</li>
+              <li>Withdraw consent or close inquiry records at any time</li>
+            </ul>
+          </section>
+
+          <section className="space-y-3 pt-4 border-t border-black/10">
+            <h2 className="text-xl sm:text-2xl font-semibold text-[#111111]">6. Privacy Inquiries</h2>
+            <div className="p-5 rounded-2xl bg-[#FAFAF7] border border-black/10 space-y-1 text-sm text-[#3a3a3a]">
+              <p>
+                <strong>Data Protection Contact:</strong> privacy@santoge.com / hello@santoge.com
+              </p>
+              <p>
+                <strong>Engineering Delivery Centre:</strong> Capital Towers, Statue, Palayam, Thiruvananthapuram, India
+              </p>
+            </div>
+          </section>
+
+          <div className="p-5 rounded-2xl bg-[#FFF5F6] border border-[#FECDD3] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="flex items-start gap-3">
+              <Shield className="w-5 h-5 text-[#e01e1e] shrink-0 mt-0.5" />
+              <p className="text-xs sm:text-sm text-[#3a3a3a]">
+                Need our standard Mutual NDA &amp; Security Controls whitepaper prior to architecture review?
+              </p>
+            </div>
+            <Link href="/contact#estimate" className="sg-pill-btn text-xs shrink-0">
+              Request Mutual NDA <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
+          </div>
         </div>
       </div>
-    </div>
+    </StudioPage>
   )
 }

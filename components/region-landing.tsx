@@ -7,7 +7,7 @@ import { StudioEyebrow, StudioPage, StudioReveal } from "@/components/studio-she
 import TrustStrip from "@/components/trust-strip"
 import MultiStepEnquiryForm from "@/components/multi-step-enquiry-form"
 import FaqSection from "@/components/faq-section"
-import { ArchitecturePipelineSvg } from "@/components/animated-visuals"
+import { AnnotatedBlueprintSvg, ArchitecturePipelineSvg, LiveOverlapTimelineSvg } from "@/components/animated-visuals"
 import type { CountryProfile } from "@/lib/countries-data"
 
 export default function RegionLanding({
@@ -66,8 +66,20 @@ export default function RegionLanding({
 
         <TrustStrip />
 
-        <div className="mb-14">
+        <div className="space-y-6 mb-14">
+          <LiveOverlapTimelineSvg countryName={region.countryName} overlapWindow={region.timezoneWindow} />
           <ArchitecturePipelineSvg countryShort={region.code.toUpperCase()} cloudRegion={`${region.countryName} Cloud VPC`} compliance={region.complianceFocus[0] || "Mutual NDA"} />
+          <AnnotatedBlueprintSvg
+            eyebrow={`${region.countryName} Sovereign Cloud Blueprint`}
+            title={`End-to-End Architecture Engineered for ${region.countryName}`}
+            layers={[
+              `${region.currency} Transparent Scope`,
+              "Private AI / RAG & APIs",
+              region.complianceFocus[0] || "Regional Compliance",
+              "Playwright QA & 100% IP",
+            ]}
+            imageSrc="/images/blog-transformation.svg"
+          />
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-16">

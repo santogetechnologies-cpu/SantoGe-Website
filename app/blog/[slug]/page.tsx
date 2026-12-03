@@ -33,7 +33,7 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
 
   return (
     <StudioPage watermark="GUIDE">
-      <div className="max-w-5xl mx-auto px-6 lg:px-8 pb-14">
+      <div className="max-w-7xl mx-auto px-6 lg:px-8 pb-14">
         {/* Breadcrumb (Zero links to /) */}
         <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 sg-mono mb-8">
           <Link href="/services" className="hover:text-[#e01e1e] transition-colors">

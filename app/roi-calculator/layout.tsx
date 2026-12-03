@@ -2,12 +2,12 @@ import type React from "react"
 import type { Metadata } from "next"
 
 export const metadata: Metadata = {
-  title: "Software & AI Automation ROI Calculator | SantoGe",
+  title: "Software & AI Automation ROI Calculator",
   description:
     "Calculate how much UK-registered India engineering delivery & AI workflow automation can save vs onshore agency fees or manual ops hours.",
   alternates: { canonical: "https://santoge.com/roi-calculator" },
   openGraph: {
-    title: "Software & AI Automation ROI Calculator | SantoGe",
+    title: "Software & AI Automation ROI Calculator",
     description: "Model engineering cost savings & automation payback period interactively.",
     url: "https://santoge.com/roi-calculator",
     type: "website",

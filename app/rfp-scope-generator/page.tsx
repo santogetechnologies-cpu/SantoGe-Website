@@ -156,23 +156,19 @@ export default function RfpGeneratorPage() {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 mt-14 items-stretch">
-          <div className="lg:col-span-7">
-            <AnnotatedBlueprintSvg
-              eyebrow="RFP Architecture Companion"
-              title="Target Topology Mapped to Your Compliance & Integration Selections"
-              layers={[
-                domain,
-                selectedIntegrations[0] || "SSO & REST Webhooks",
-                compliance,
-                "CI/CD & Staging Telemetry",
-              ]}
-              imageSrc="/images/blog-software-collaboration.svg"
-            />
-          </div>
-          <div className="lg:col-span-5">
-            <SprintRoadmapSvg />
-          </div>
+        <div className="space-y-6 mt-14">
+          <AnnotatedBlueprintSvg
+            eyebrow="RFP Architecture Companion"
+            title="Target Topology Mapped to Your Compliance & Integration Selections"
+            layers={[
+              domain,
+              selectedIntegrations[0] || "SSO & REST Webhooks",
+              compliance,
+              "CI/CD & Staging Telemetry",
+            ]}
+            imageSrc="/images/blog-software-collaboration.svg"
+          />
+          <SprintRoadmapSvg />
         </div>
       </div>
     </StudioPage>

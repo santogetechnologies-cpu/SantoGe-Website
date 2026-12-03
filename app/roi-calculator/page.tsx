@@ -174,14 +174,14 @@ export default function RoiCalculatorPage() {
                 </div>
               </div>
 
-              <div className="p-5 rounded-2xl bg-[#111111] text-white">
-                <span className="text-xs uppercase font-mono tracking-wider text-white/70 block">
+              <div className="p-5 rounded-2xl bg-[#FFF5F6] border border-[#e01e1e]/25">
+                <span className="text-xs uppercase font-mono tracking-wider text-[#4a4a4a] block">
                   Combined Annual Operational Impact
                 </span>
-                <div className="text-3xl sm:text-4xl font-semibold text-[#ff6b8b] mt-1">
+                <div className="text-3xl sm:text-4xl font-semibold text-[#e01e1e] mt-1">
                   {fmt(calc.combinedAnnualImpact)} / yr
                 </div>
-                <p className="text-xs text-white/75 mt-1">
+                <p className="text-xs text-[#4a4a4a] mt-1">
                   Indicative scenario based on your inputs vs {fmt(calc.onshoreAnnual)}/yr onshore baseline. Request a tailored proposal below for exact team pricing.
                 </p>
               </div>
@@ -195,23 +195,19 @@ export default function RoiCalculatorPage() {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 mt-14 items-stretch">
-          <div className="lg:col-span-5">
-            <ConversionCostRadialSvg />
-          </div>
-          <div className="lg:col-span-7">
-            <AnnotatedBlueprintSvg
-              eyebrow="UK + India Delivery Economics"
-              title="Predictable Offshore Rate Structure With Onshore Legal Protection"
-              layers={[
-                "Direct Full-Time Senior Pods",
-                "Zero Agency Account Bloat",
-                "Daily Overlap & Git Visibility",
-                "UK Contract & Full IP Transfer",
-              ]}
-              imageSrc="/images/blog-ml-analytics.svg"
-            />
-          </div>
+        <div className="space-y-6 mt-14">
+          <ConversionCostRadialSvg />
+          <AnnotatedBlueprintSvg
+            eyebrow="UK + India Delivery Economics"
+            title="Predictable Offshore Rate Structure With Onshore Legal Protection"
+            layers={[
+              "Direct Full-Time Senior Pods",
+              "Zero Agency Account Bloat",
+              "Daily Overlap & Git Visibility",
+              "UK Contract & Full IP Transfer",
+            ]}
+            imageSrc="/images/blog-ml-analytics.svg"
+          />
         </div>
       </div>
     </StudioPage>

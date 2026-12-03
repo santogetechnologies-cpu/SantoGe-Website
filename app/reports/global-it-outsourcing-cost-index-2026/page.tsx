@@ -1,8 +1,10 @@
 import Link from "next/link"
 import { ArrowRight, BarChart3, CheckCircle2 } from "lucide-react"
 import { StudioEyebrow, StudioPage } from "@/components/studio-shell"
+import TrustStrip from "@/components/trust-strip"
 import GlobalCostCalculatorWidget from "@/components/global-cost-calculator-widget"
 import MultiStepEnquiryForm from "@/components/multi-step-enquiry-form"
+import { AnnotatedBlueprintSvg, ConversionCostRadialSvg } from "@/components/animated-visuals"
 
 const INDEX_ROWS = [
   {
@@ -117,7 +119,7 @@ export default function GlobalCostIndexReportPage() {
                   </span>
                 </div>
                 <div className="w-full h-3 rounded-full bg-black/5 overflow-hidden flex">
-                  <div className="h-full bg-[#111111]/75 rounded-full" style={{ width: `${r.barPct}%` }} />
+                  <div className="h-full bg-black/25 rounded-full" style={{ width: `${r.barPct}%` }} />
                 </div>
                 <div className="w-full h-2.5 rounded-full bg-black/5 overflow-hidden flex">
                   <div className="h-full bg-[#e01e1e] rounded-full" style={{ width: `${Math.round(r.barPct * 0.34)}%` }} />
@@ -180,6 +182,22 @@ export default function GlobalCostIndexReportPage() {
             ))}
           </div>
         </section>
+
+        <ConversionCostRadialSvg currencyCode="2026 INDEX" savingsLabel="50–72% Capital Efficiency Across Pods" />
+
+        <AnnotatedBlueprintSvg
+          eyebrow="Global Governance & Delivery Architecture"
+          title="How UK Entity Governance Pairs With 80+ Permanent India Specialists"
+          layers={[
+            "UK MSA & Direct IP Ownership",
+            "Daily US / UK / EU / AU / UAE Overlap",
+            "Zero Broker or Freelancer Fees",
+            "Automated Playwright & CI/CD",
+          ]}
+          imageSrc="/images/blog-business-analytics.svg"
+        />
+
+        <TrustStrip />
 
         <GlobalCostCalculatorWidget contextLabel="2026 Global Software Project" />
 

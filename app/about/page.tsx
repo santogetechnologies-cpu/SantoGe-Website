@@ -166,23 +166,19 @@ export default function AboutPage() {
           </div>
         </StudioReveal>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-16 items-stretch">
-          <div className="lg:col-span-5">
-            <LiveOverlapTimelineSvg />
-          </div>
-          <div className="lg:col-span-7">
-            <AnnotatedBlueprintSvg
-              eyebrow="UK Legal Entity + 80+ India Hub"
-              title="One Unified Engineering Spine Across Global Timezones"
-              layers={[
-                "UK Contract & IP Ownership",
-                "80+ In-House Senior Devs",
-                "Zero Freelance Outsourcing",
-                "SOC 2 & GDPR CI Controls",
-              ]}
-              imageSrc="/images/blog-transformation.svg"
-            />
-          </div>
+        <div className="space-y-6 mb-16">
+          <LiveOverlapTimelineSvg />
+          <AnnotatedBlueprintSvg
+            eyebrow="UK Legal Entity + 80+ India Hub"
+            title="One Unified Engineering Spine Across Global Timezones"
+            layers={[
+              "UK Contract & IP Ownership",
+              "80+ In-House Senior Devs",
+              "Zero Freelance Outsourcing",
+              "SOC 2 & GDPR CI Controls",
+            ]}
+            imageSrc="/images/blog-transformation.svg"
+          />
         </div>
 
         {/* Internal Links Hub + MultiStep Form */}

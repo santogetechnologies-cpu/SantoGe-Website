@@ -4,6 +4,9 @@ import { useState } from "react"
 import Link from "next/link"
 import { CheckSquare, ShieldCheck, Square } from "lucide-react"
 import { StudioEyebrow, StudioPage } from "@/components/studio-shell"
+import TrustStrip from "@/components/trust-strip"
+import MultiStepEnquiryForm from "@/components/multi-step-enquiry-form"
+import { AnnotatedBlueprintSvg } from "@/components/animated-visuals"
 
 const CONTROLS = [
   "Customer data stored solely inside sovereign regional VPC (AWS us-east-1, London eu-west-2, Dubai me-central-1, etc.)",
@@ -83,6 +86,22 @@ export default function ComplianceChecklistPage() {
             </Link>
           </div>
         </div>
+
+        <TrustStrip />
+
+        <AnnotatedBlueprintSvg
+          eyebrow="Regulated Security Blueprint"
+          title="SOC 2, UK/EU GDPR, HIPAA & UAE PDPL Multi-Tenant Isolation"
+          layers={[
+            "SAML SSO & Strict MFA",
+            "Zero-Retention Private AI",
+            "PostgreSQL Tenant RLS",
+            "Immutable Audit & CI Checks",
+          ]}
+          imageSrc="/images/case-ecommerce.svg"
+        />
+
+        <MultiStepEnquiryForm compact sourceLabel="tool_compliance" />
       </div>
     </StudioPage>
   )

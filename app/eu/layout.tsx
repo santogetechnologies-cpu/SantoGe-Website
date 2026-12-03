@@ -9,7 +9,7 @@ const sharedLanguages = {
   "en-US": "https://santoge.com/us",
   "en-AU": "https://santoge.com/au",
   "en-CA": "https://santoge.com/ca",
-  "en-AE": "https://santoge.com/uae",
+  "en-AE": "https://santoge.com/ae",
   "x-default": "https://santoge.com/eu",
 }
 
@@ -25,6 +25,13 @@ const jsonLd = {
   "@graph": [
     { "@type": "Service", name: profile.h1, areaServed: "EU", provider: { "@type": "Organization", name: "SantoGe Technologies" } },
     buildFaqSchema(profile.faqs),
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Services", item: "https://santoge.com/services" },
+        { "@type": "ListItem", position: 2, name: "Europe CET Engineering", item: "https://santoge.com/eu" },
+      ],
+    },
   ],
 }
 

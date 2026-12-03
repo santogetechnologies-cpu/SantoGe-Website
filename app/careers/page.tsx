@@ -3,8 +3,10 @@
 import type React from "react"
 import { useRef, useState } from "react"
 import Link from "next/link"
-import { ArrowRight, Clock, Coffee, Heart, Star, Users, X, Zap } from "lucide-react"
+import { ArrowRight, CheckCircle2, Clock, Coffee, Heart, Star, Users, X, Zap } from "lucide-react"
 import { StudioEyebrow, StudioPage, StudioReveal } from "@/components/studio-shell"
+import TrustStrip from "@/components/trust-strip"
+import { AnnotatedBlueprintSvg } from "@/components/animated-visuals"
 
 const benefits = [
   {
@@ -76,10 +78,12 @@ export default function CareersPage() {
   const formRef = useRef<HTMLFormElement>(null)
   const [showForm, setShowForm] = useState(false)
   const [isSubmitting, setIsSubmitting] = useState(false)
+  const [submitStatus, setSubmitStatus] = useState<{ ok: boolean; text: string } | null>(null)
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
     setIsSubmitting(true)
+    setSubmitStatus(null)
 
     const formData = new FormData(e.currentTarget)
     const skills = Array.from(formData.getAll("skills")).join(", ")
@@ -88,7 +92,8 @@ export default function CareersPage() {
 
     const json = JSON.stringify({
       access_key: "f8a5aa5a-9060-46de-bef6-cea11428b474",
-      to_email: "santogetechnologies@gmail.com",
+      subject: `[SantoGe Engineering Careers] ${object.interested_position || "Candidate"} — ${object.name || ""}`,
+      to_email: "hello@santoge.com",
       ...object,
     })
 
@@ -105,16 +110,14 @@ export default function CareersPage() {
       const result = await response.json()
 
       if (result.success) {
-        alert("Application submitted successfully!")
+        setSubmitStatus({ ok: true, text: "Application received! Our Engineering Hiring Team in Thiruvananthapuram will review your profile." })
         formRef.current?.reset()
         setShowForm(false)
       } else {
-        console.error("Web3Forms error:", result)
-        alert("There was an error submitting your application. Please try again.")
+        setSubmitStatus({ ok: false, text: "Unable to submit right now. Please email your CV directly to hello@santoge.com." })
       }
-    } catch (error) {
-      console.error("Network error:", error)
-      alert("Network error. Please check your connection and try again.")
+    } catch {
+      setSubmitStatus({ ok: false, text: "Network issue detected. Please email your CV directly to hello@santoge.com." })
     } finally {
       setIsSubmitting(false)
     }
@@ -148,6 +151,22 @@ export default function CareersPage() {
             </div>
           </div>
         </StudioReveal>
+
+        <TrustStrip />
+
+        <div className="mb-16">
+          <AnnotatedBlueprintSvg
+            eyebrow="80+ India Engineering Delivery Hub"
+            title="Production Software, Private AI & Cloud Infrastructure Teams"
+            layers={[
+              "Next.js / React Frontend Pods",
+              "Python / FastAPI & AI RAG",
+              "Enterprise ERP & PostgreSQL",
+              "Cloud DevOps & Playwright QA",
+            ]}
+            imageSrc="/images/blog-software-collaboration.svg"
+          />
+        </div>
 
         {/* Benefits */}
         <StudioReveal delay={80}>
@@ -185,19 +204,32 @@ export default function CareersPage() {
 
         {/* Current Openings */}
         <StudioReveal delay={120}>
-          <section id="openings" className="mb-24 scroll-mt-28">
+          <section id="openings" className="mb-24 scroll-mt-28 space-y-6">
+            {submitStatus && (
+              <div
+                className={`p-5 rounded-2xl border flex items-center gap-3 text-sm font-medium ${
+                  submitStatus.ok
+                    ? "bg-[#FFF5F6] border-[#e01e1e]/30 text-[#111111]"
+                    : "bg-white border-black/15 text-[#e01e1e]"
+                }`}
+              >
+                <CheckCircle2 className="w-5 h-5 text-[#e01e1e] shrink-0" />
+                <span>{submitStatus.text}</span>
+              </div>
+            )}
+
             <div className="sg-glass p-8 sm:p-12 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
               <div className="space-y-3 max-w-2xl">
-                <StudioEyebrow>03 — Openings</StudioEyebrow>
-                <h2>Current Openings</h2>
+                <StudioEyebrow>03 — Ongoing Engineering Hiring</StudioEyebrow>
+                <h2>Join Our Thiruvananthapuram Delivery Centre</h2>
                 <p className="text-sm sm:text-base text-[#4a4a4a] leading-relaxed">
-                  Currently, we don&apos;t have specific open positions. However, we&apos;re always looking for talented
-                  professionals! Submit your general application and we&apos;ll keep your profile on file for upcoming
-                  roles.
+                  Our 80+ permanent engineering hub continuously interviews senior Full-Stack Engineers (React, Next.js,
+                  Node.js), Python AI/ML &amp; RAG developers, ERP specialists, Cloud DevOps engineers, and Playwright QA
+                  leads serving US, UK, UAE, Australian &amp; European teams.
                 </p>
               </div>
               <button type="button" onClick={() => setShowForm(true)} className="sg-pill-btn shrink-0">
-                Apply Now
+                Apply to Engineering Team
                 <ArrowRight className="w-4 h-4" />
               </button>
             </div>
@@ -275,7 +307,7 @@ export default function CareersPage() {
                 <input
                   type="text"
                   name="interested_position"
-                  placeholder="e.g., Developer, Designer, Marketing"
+                  placeholder="e.g., Senior Full-Stack Engineer, AI/ML Specialist, Cloud DevOps"
                   required
                   className="sg-input"
                 />
@@ -312,7 +344,7 @@ export default function CareersPage() {
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div className="space-y-1.5">
                   <label className="sg-mono block">Primary Track *</label>
-                  <select name="education_level" required className="sg-input">
+                  <select name="engineering_track" required className="sg-input">
                     <option value="">Select Engineering Track</option>
                     <option value="Full-Stack Software Engineering">Full-Stack Software Engineering</option>
                     <option value="AI / ML & RAG Engineering">AI / ML &amp; RAG Engineering</option>
@@ -324,7 +356,7 @@ export default function CareersPage() {
                 </div>
                 <div className="space-y-1.5">
                   <label className="sg-mono block">Degree / Credentials *</label>
-                  <select name="graduation_year" required className="sg-input">
+                  <select name="academic_credentials" required className="sg-input">
                     <option value="">Select Highest Degree</option>
                     <option value="B.Tech / B.E. Computer Science">B.Tech / B.E. Computer Science</option>
                     <option value="M.Tech / MCA / Master's CS">M.Tech / MCA / Master&apos;s CS</option>
