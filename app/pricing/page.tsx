@@ -6,6 +6,7 @@ import { StudioEyebrow, StudioPage, StudioReveal } from "@/components/studio-she
 import TrustStrip from "@/components/trust-strip"
 import MultiStepEnquiryForm from "@/components/multi-step-enquiry-form"
 import FaqSection from "@/components/faq-section"
+import { ConversionCostRadialSvg, HeroOrbitalVisualSvg } from "@/components/animated-visuals"
 import { pricingFaqs } from "@/lib/faq-data"
 
 const models = [
@@ -49,24 +50,36 @@ export default function PricingPage() {
     <StudioPage watermark="PRICING">
       <div className="max-w-7xl mx-auto px-6 lg:px-8 pb-14">
         <StudioReveal>
-          <div className="max-w-4xl space-y-6 mb-14">
-            <StudioEyebrow>01 — Transparent Pricing</StudioEyebrow>
-            <h1 className="text-4xl sm:text-6xl font-semibold leading-[1.0] tracking-tight">
-              Predictable engineering pricing built for international buyers.
-            </h1>
-            <p className="text-base sm:text-lg text-[#4a4a4a] leading-relaxed max-w-3xl">
-              <strong>Answer-first overview:</strong> Contract directly with our UK-registered entity while saving
-              40–60% vs onshore hiring through our 80-person engineering delivery centre in India. Start with an exact
-              scope estimate or use our instant calculator.
-            </p>
-            <div className="flex flex-wrap gap-3">
-              <Link href="/cost-estimator" className="sg-pill-btn">
-                Try Cost Estimator
-                <ArrowRight className="w-4 h-4" />
-              </Link>
-              <a href="#estimate" className="sg-pill-btn-outline">
-                Request Custom Quote
-              </a>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center mb-14 sg-hero-spotlight">
+            <div className="lg:col-span-7 space-y-6">
+              <StudioEyebrow>01 — Transparent Pricing</StudioEyebrow>
+              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-semibold leading-[1.02] tracking-tight">
+                Predictable engineering pricing built for international buyers.
+              </h1>
+              <p className="text-base sm:text-lg text-[#4a4a4a] leading-relaxed">
+                <strong>Answer-first overview:</strong> Contract directly with our UK-registered entity while saving
+                40–60% vs onshore hiring through our 80-person engineering delivery centre in India. Start with an exact
+                scope estimate or use our instant calculator.
+              </p>
+              <div className="flex flex-wrap gap-3">
+                <Link href="/cost-estimator" className="sg-pill-btn">
+                  Try Cost Estimator
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
+                <a href="#estimate" className="sg-pill-btn-outline">
+                  Request Custom Quote
+                </a>
+              </div>
+              <ConversionCostRadialSvg currencyCode="USD / GBP / AED" savingsLabel="40–65% Lower vs Domestic Agencies" />
+            </div>
+            <div className="lg:col-span-5">
+              <HeroOrbitalVisualSvg
+                eyebrow="Multi-Currency Billing"
+                title="Fixed Milestones or Monthly Pods in USD, GBP, AED, CAD & AUD"
+                nodes={["Fixed-Price MVP", "Dedicated Squad", "Direct Dev Hiring", "SLA Support"]}
+                footerLeft="Zero Hidden Markups"
+                footerRight="100% Client IP Ownership"
+              />
             </div>
           </div>
         </StudioReveal>

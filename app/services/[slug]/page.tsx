@@ -6,6 +6,7 @@ import { StudioEyebrow, StudioPage, StudioReveal } from "@/components/studio-she
 import TrustStrip from "@/components/trust-strip"
 import MultiStepEnquiryForm from "@/components/multi-step-enquiry-form"
 import FaqSection from "@/components/faq-section"
+import { ArchitecturePipelineSvg, SprintRoadmapSvg } from "@/components/animated-visuals"
 import { serviceDetailsBySlug } from "@/lib/services-data"
 
 export default function ServiceDetailPage({ params }: { params: { slug: string } }) {
@@ -83,6 +84,16 @@ export default function ServiceDetailPage({ params }: { params: { slug: string }
         </div>
 
         <TrustStrip />
+
+        <div className="space-y-4 mb-14">
+          <ArchitecturePipelineSvg
+            countryShort="GLOBAL"
+            cloudRegion="Client AWS / Azure VPC"
+            compliance="Mutual NDA & 100% IP"
+            stack={service.techStack?.[0]?.items.slice(0, 3) || ["Next.js", "Python", "PostgreSQL"]}
+          />
+          <SprintRoadmapSvg countryShort="CLOUD" timeline={service.timelineRange} />
+        </div>
 
         {/* Who It Is For & Deliverables */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-16">

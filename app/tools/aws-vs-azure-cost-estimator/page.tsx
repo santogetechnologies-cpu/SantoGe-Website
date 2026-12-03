@@ -34,7 +34,7 @@ export default function AwsVsAzureEstimatorPage() {
 
   return (
     <StudioPage watermark="CLOUD FINOPS">
-      <div className="max-w-6xl mx-auto px-6 lg:px-8 pb-16 space-y-10">
+      <div className="max-w-7xl mx-auto px-6 lg:px-8 pb-16 space-y-10">
         <div className="space-y-3">
           <StudioEyebrow>Free Cloud Architecture Estimator</StudioEyebrow>
           <h1 className="text-3xl sm:text-5xl font-semibold tracking-tight">

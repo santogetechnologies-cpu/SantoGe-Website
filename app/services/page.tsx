@@ -6,6 +6,7 @@ import { StudioEyebrow, StudioPage, StudioReveal } from "@/components/studio-she
 import TrustStrip from "@/components/trust-strip"
 import MultiStepEnquiryForm from "@/components/multi-step-enquiry-form"
 import FaqSection from "@/components/faq-section"
+import { ArchitecturePipelineSvg, HeroOrbitalVisualSvg } from "@/components/animated-visuals"
 import { serviceDetails } from "@/lib/services-data"
 import { servicesFaqs } from "@/lib/faq-data"
 
@@ -13,35 +14,50 @@ export default function ServicesPage() {
   return (
     <StudioPage watermark="SERVICES">
       <div className="max-w-7xl mx-auto px-6 lg:px-8 pb-14">
-        {/* Hero + Answer-First Intro */}
+        {/* Hero + Animated Architecture Orbital Mesh */}
         <StudioReveal>
-          <div className="max-w-4xl space-y-6 mb-14">
-            <StudioEyebrow>01 — B2B Engineering Capabilities</StudioEyebrow>
-            <h1 className="text-4xl sm:text-6xl font-semibold leading-[1.0] tracking-tight">
-              Custom Software, AI &amp; Dedicated Teams — Built by 80+ In-House Specialists.
-            </h1>
-            <p className="text-base sm:text-lg text-[#4a4a4a] leading-relaxed max-w-3xl">
-              <strong>Answer-first overview:</strong> SantoGe Technologies is a UK-registered software engineering
-              company with an 80-person delivery centre in India serving clients in the USA, UK, Australia, Canada, UAE,
-              and Europe. Launch via fixed-price Phase 1 milestones or dedicated monthly squads with rapid onboarding
-              under mutual NDA and 100% IP transfer.
-            </p>
-            <div className="flex flex-wrap gap-3 pt-1">
-              <a href="#estimate" className="sg-pill-btn">
-                Get a Free Estimate
-                <ArrowRight className="w-4 h-4" />
-              </a>
-              <Link href="/cost-estimator" className="sg-pill-btn-outline">
-                Calculate Cost in 60s
-              </Link>
-              <Link href="/hire-developers" className="sg-pill-btn-outline">
-                Hire Dedicated Engineers
-              </Link>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center mb-14 sg-hero-spotlight">
+            <div className="lg:col-span-7 space-y-6">
+              <StudioEyebrow>01 — B2B Engineering Capabilities</StudioEyebrow>
+              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-semibold leading-[1.02] tracking-tight">
+                Custom Software, AI &amp; Dedicated Teams — Built by 80+ In-House Specialists.
+              </h1>
+              <p className="text-base sm:text-lg text-[#4a4a4a] leading-relaxed">
+                <strong>Answer-first overview:</strong> SantoGe Technologies is a UK-registered software engineering
+                company with an 80-person delivery centre in India serving clients in the USA, UK, Australia, Canada, UAE,
+                and Europe. Launch via fixed-price Phase 1 milestones or dedicated monthly squads with rapid onboarding
+                under mutual NDA and 100% IP transfer.
+              </p>
+              <div className="flex flex-wrap gap-3 pt-1">
+                <a href="#estimate" className="sg-pill-btn">
+                  Get a Free Estimate
+                  <ArrowRight className="w-4 h-4" />
+                </a>
+                <Link href="/cost-estimator" className="sg-pill-btn-outline">
+                  Calculate Cost in 60s
+                </Link>
+                <Link href="/hire-developers" className="sg-pill-btn-outline">
+                  Hire Dedicated Engineers
+                </Link>
+              </div>
+            </div>
+            <div className="lg:col-span-5">
+              <HeroOrbitalVisualSvg
+                eyebrow="11 Engineering Disciplines"
+                title="Full-Stack Software, Private AI & ERP Mesh"
+                nodes={["Custom Software", "Private AI / RAG", "Cloud & DevOps", "Playwright QA"]}
+                footerLeft="UK-Registered"
+                footerRight="80+ India Hub · Zero Outsourcing"
+              />
             </div>
           </div>
         </StudioReveal>
 
         <TrustStrip />
+
+        <div className="mb-14">
+          <ArchitecturePipelineSvg countryShort="GLOBAL" cloudRegion="AWS / Azure VPC" compliance="Mutual NDA & SOC 2 Ready" />
+        </div>
 
         {/* All 11 Service Landing Pages Grid */}
         <StudioReveal delay={60}>

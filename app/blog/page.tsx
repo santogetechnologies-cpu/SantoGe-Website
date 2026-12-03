@@ -8,6 +8,7 @@ import { ArrowRight, Calendar, Search, User } from "lucide-react"
 import { StudioEyebrow, StudioPage, StudioReveal } from "@/components/studio-shell"
 import TrustStrip from "@/components/trust-strip"
 import MultiStepEnquiryForm from "@/components/multi-step-enquiry-form"
+import { HeroOrbitalVisualSvg } from "@/components/animated-visuals"
 import { blogCategories, buyerGuides } from "@/lib/blog-data"
 
 export default function BlogPage() {
@@ -26,22 +27,33 @@ export default function BlogPage() {
     <StudioPage watermark="GUIDES">
       <div className="max-w-7xl mx-auto px-6 lg:px-8 pb-14">
         <StudioReveal>
-          <div className="max-w-4xl space-y-6 mb-12">
-            <StudioEyebrow>01 — B2B Buyer &amp; Cost Guides</StudioEyebrow>
-            <h1 className="text-4xl sm:text-6xl font-semibold leading-[1.0] tracking-tight">
-              Software cost breakdowns, ERP trade-offs &amp; AI integration guides.
-            </h1>
-            <p className="text-base sm:text-lg text-[#4a4a4a] leading-relaxed max-w-3xl">
-              Practical commercial engineering guides for founders, CTOs, and operations leaders comparing fixed-price
-              builds, dedicated engineering pods, custom ERPs, and AI implementation costs.
-            </p>
-            <div className="flex flex-wrap gap-3">
-              <a href="#estimate" className="sg-pill-btn">
-                Get a Custom Estimate <ArrowRight className="w-4 h-4" />
-              </a>
-              <Link href="/cost-estimator" className="sg-pill-btn-outline">
-                Try 60s Cost Calculator
-              </Link>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center mb-14 sg-hero-spotlight">
+            <div className="lg:col-span-7 space-y-6">
+              <StudioEyebrow>01 — B2B Buyer &amp; Cost Guides</StudioEyebrow>
+              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-semibold leading-[1.02] tracking-tight">
+                Software cost breakdowns, ERP trade-offs &amp; AI integration guides.
+              </h1>
+              <p className="text-base sm:text-lg text-[#4a4a4a] leading-relaxed">
+                Practical commercial engineering guides for founders, CTOs, and operations leaders comparing fixed-price
+                builds, dedicated engineering pods, custom ERPs, and AI implementation costs.
+              </p>
+              <div className="flex flex-wrap gap-3">
+                <a href="#estimate" className="sg-pill-btn">
+                  Get a Custom Estimate <ArrowRight className="w-4 h-4" />
+                </a>
+                <Link href="/cost-estimator" className="sg-pill-btn-outline">
+                  Try 60s Cost Calculator
+                </Link>
+              </div>
+            </div>
+            <div className="lg:col-span-5">
+              <HeroOrbitalVisualSvg
+                eyebrow="Bottom-of-Funnel Guides"
+                title="2026 ERP Costs, Toptal Comparisons & Azure Migrations"
+                nodes={["2026 ERP Costs", "Toptal vs Agency", "Healthcare SaaS", "Azure Migration"]}
+                footerLeft="Updated for 2026"
+                footerRight="USD · GBP · AED Benchmarks"
+              />
             </div>
           </div>
         </StudioReveal>

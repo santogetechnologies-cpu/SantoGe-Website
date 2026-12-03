@@ -5,21 +5,41 @@ import { ArrowRight } from "lucide-react"
 import { StudioEyebrow, StudioPage } from "@/components/studio-shell"
 import TrustStrip from "@/components/trust-strip"
 import MultiStepEnquiryForm from "@/components/multi-step-enquiry-form"
+import { HeroOrbitalVisualSvg } from "@/components/animated-visuals"
 import { compareData } from "@/lib/compare-data"
 
 export default function CompareHubPage() {
   return (
     <StudioPage watermark="COMPARE">
       <div className="max-w-7xl mx-auto px-6 lg:px-8 pb-14">
-        <div className="max-w-4xl space-y-6 mb-12">
-          <StudioEyebrow>Executive Decision Matrices</StudioEyebrow>
-          <h1 className="text-4xl sm:text-6xl font-semibold leading-[1.0] tracking-tight">
-            Build vs Buy, Architecture &amp; Outsourcing Comparisons.
-          </h1>
-          <p className="text-base sm:text-lg text-[#4a4a4a] leading-relaxed max-w-3xl">
-            Honest engineering trade-off guides designed for founders, CTOs, and finance leads making technical buying
-            decisions across the USA, UK, Australia, Canada, UAE, and Europe.
-          </p>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center mb-14 sg-hero-spotlight">
+          <div className="lg:col-span-7 space-y-6">
+            <StudioEyebrow>Executive Decision Matrices</StudioEyebrow>
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-semibold leading-[1.02] tracking-tight">
+              Build vs Buy, Architecture &amp; Outsourcing Comparisons.
+            </h1>
+            <p className="text-base sm:text-lg text-[#4a4a4a] leading-relaxed">
+              Honest engineering trade-off guides designed for founders, CTOs, and finance leads making technical buying
+              decisions across the USA, UK, Australia, Canada, UAE, and Europe.
+            </p>
+            <div className="flex flex-wrap gap-3">
+              <Link href="/reports/global-it-outsourcing-cost-index-2026" className="sg-pill-btn">
+                2026 Cost Index Report <ArrowRight className="w-4 h-4" />
+              </Link>
+              <Link href="/cost-estimator" className="sg-pill-btn-outline">
+                Interactive Cost Estimator
+              </Link>
+            </div>
+          </div>
+          <div className="lg:col-span-5">
+            <HeroOrbitalVisualSvg
+              eyebrow="Transparent CTO Benchmarks"
+              title="Compare Build vs Buy, Toptal, Agencies & Pods"
+              nodes={["3-Year TCO Math", "IP Ownership", "QA Inclusion", "50–70% Savings"]}
+              footerLeft="Honest Trade-Offs"
+              footerRight="Zero Unverified Claims"
+            />
+          </div>
         </div>
 
         <TrustStrip />

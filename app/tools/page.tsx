@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import Link from "next/link"
 import { ArrowRight, Calculator, Code2, ShieldCheck } from "lucide-react"
 import { StudioEyebrow, StudioPage } from "@/components/studio-shell"
+import { HeroOrbitalVisualSvg } from "@/components/animated-visuals"
 
 export const metadata: Metadata = {
   title: "Free Software Architecture & SEO Tools for CTOs | SantoGe",
@@ -38,14 +39,25 @@ export default function ToolsHubPage() {
   return (
     <StudioPage watermark="TOOLS">
       <div className="max-w-7xl mx-auto px-6 lg:px-8 pb-16 space-y-12">
-        <div className="max-w-3xl space-y-4">
-          <StudioEyebrow>Free Browser Micro-Tools</StudioEyebrow>
-          <h1 className="text-3xl sm:text-5xl font-semibold tracking-tight">
-            Free Technical Calculators &amp; Architecture Checklists
-          </h1>
-          <p className="text-base text-[#4a4a4a] leading-relaxed">
-            Built by SantoGe&apos;s 80-person engineering team for international CTOs, founders, and product leads evaluating builds in USA, UK, UAE, Canada &amp; Australia.
-          </p>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center sg-hero-spotlight">
+          <div className="lg:col-span-7 space-y-4">
+            <StudioEyebrow>Free Browser Micro-Tools</StudioEyebrow>
+            <h1 className="text-3xl sm:text-5xl font-semibold tracking-tight">
+              Free Technical Calculators &amp; Architecture Checklists
+            </h1>
+            <p className="text-base text-[#4a4a4a] leading-relaxed">
+              Built by SantoGe&apos;s 80-person engineering team for international CTOs, founders, and product leads evaluating builds in USA, UK, UAE, Canada &amp; Australia.
+            </p>
+          </div>
+          <div className="lg:col-span-5">
+            <HeroOrbitalVisualSvg
+              eyebrow="Zero Signup Utilities"
+              title="JSON-LD, AWS vs Azure FinOps & Security Checklists"
+              nodes={["JSON-LD Generator", "AWS vs Azure", "Compliance Audit", "2026 Cost Index"]}
+              footerLeft="100% Free Client-Side"
+              footerRight="Built by SantoGe Architects"
+            />
+          </div>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">

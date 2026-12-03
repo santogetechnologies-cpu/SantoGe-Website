@@ -5,6 +5,7 @@ import { ArrowRight, CheckCircle2 } from "lucide-react"
 import { StudioEyebrow, StudioPage, StudioReveal } from "@/components/studio-shell"
 import TrustStrip from "@/components/trust-strip"
 import MultiStepEnquiryForm from "@/components/multi-step-enquiry-form"
+import { HeroOrbitalVisualSvg } from "@/components/animated-visuals"
 import { solutionsData } from "@/lib/solutions-data"
 
 export default function SolutionsHubPage() {
@@ -12,23 +13,34 @@ export default function SolutionsHubPage() {
     <StudioPage watermark="SOLUTIONS">
       <div className="max-w-7xl mx-auto px-6 lg:px-8 pb-14">
         <StudioReveal>
-          <div className="max-w-4xl space-y-6 mb-12">
-            <StudioEyebrow>01 — Vertical &amp; Problem Blueprints</StudioEyebrow>
-            <h1 className="text-4xl sm:text-6xl font-semibold leading-[1.0] tracking-tight">
-              Domain-calibrated software &amp; AI systems built for measurable operational ROI.
-            </h1>
-            <p className="text-base sm:text-lg text-[#4a4a4a] leading-relaxed max-w-3xl">
-              <strong>Answer-first overview:</strong> Explore production architecture patterns delivered by our
-              UK-registered entity and 80-person India engineering hub across Healthcare, FinTech, E-Commerce ERP,
-              Manufacturing, Legacy Modernization, and Private Enterprise RAG.
-            </p>
-            <div className="flex flex-wrap gap-3">
-              <a href="#estimate" className="sg-pill-btn">
-                Get Solution Estimate <ArrowRight className="w-4 h-4" />
-              </a>
-              <Link href="/free-architecture-audit" className="sg-pill-btn-outline">
-                Claim Free Architecture Audit
-              </Link>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center mb-14 sg-hero-spotlight">
+            <div className="lg:col-span-7 space-y-6">
+              <StudioEyebrow>01 — Vertical &amp; Problem Blueprints</StudioEyebrow>
+              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-semibold leading-[1.02] tracking-tight">
+                Domain-calibrated software &amp; AI systems built for measurable operational ROI.
+              </h1>
+              <p className="text-base sm:text-lg text-[#4a4a4a] leading-relaxed">
+                <strong>Answer-first overview:</strong> Explore production architecture patterns delivered by our
+                UK-registered entity and 80-person India engineering hub across Healthcare, FinTech, E-Commerce ERP,
+                Manufacturing, Legacy Modernization, and Private Enterprise RAG.
+              </p>
+              <div className="flex flex-wrap gap-3">
+                <a href="#estimate" className="sg-pill-btn">
+                  Get Solution Estimate <ArrowRight className="w-4 h-4" />
+                </a>
+                <Link href="/free-architecture-audit" className="sg-pill-btn-outline">
+                  Claim Free Architecture Audit
+                </Link>
+              </div>
+            </div>
+            <div className="lg:col-span-5">
+              <HeroOrbitalVisualSvg
+                eyebrow="Enterprise Architecture Blueprints"
+                title="Healthcare, FinTech, Supply Chain & RAG Systems"
+                nodes={["HIPAA / FHIR", "FCA / FINTECH", "Private RAG", "Supply Chain ERP"]}
+                footerLeft="Verified Blueprints"
+                footerRight="Sovereign VPC Deployments"
+              />
             </div>
           </div>
         </StudioReveal>

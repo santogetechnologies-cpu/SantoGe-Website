@@ -6,6 +6,7 @@ import { StudioEyebrow, StudioPage, StudioReveal } from "@/components/studio-she
 import TrustStrip from "@/components/trust-strip"
 import MultiStepEnquiryForm from "@/components/multi-step-enquiry-form"
 import FaqSection from "@/components/faq-section"
+import { ConversionCostRadialSvg, LiveOverlapTimelineSvg } from "@/components/animated-visuals"
 import { hireRolesBySlug } from "@/lib/hire-data"
 
 export default function HireRolePage({ params }: { params: { role: string } }) {
@@ -81,6 +82,15 @@ export default function HireRolePage({ params }: { params: { role: string } }) {
         </div>
 
         <TrustStrip />
+
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center mb-14">
+          <div className="lg:col-span-8">
+            <LiveOverlapTimelineSvg countryName="Client Timezone" overlapWindow="4–7h daily live overlap + overnight PRs" />
+          </div>
+          <div className="lg:col-span-4">
+            <ConversionCostRadialSvg currencyCode="USD/GBP" savingsLabel="45–65% Lower Cost vs Onshore" />
+          </div>
+        </div>
 
         {/* Rates by Seniority */}
         <section className="sg-glass p-8 sm:p-10 mb-14 space-y-5">

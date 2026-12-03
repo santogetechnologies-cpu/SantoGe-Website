@@ -5,6 +5,7 @@ import { ArrowRight, Banknote, Building2, Car, Factory, GraduationCap, Heart, Pl
 import { StudioEyebrow, StudioPage, StudioReveal } from "@/components/studio-shell"
 import TrustStrip from "@/components/trust-strip"
 import MultiStepEnquiryForm from "@/components/multi-step-enquiry-form"
+import { HeroOrbitalVisualSvg } from "@/components/animated-visuals"
 
 const industries = [
   {
@@ -78,23 +79,34 @@ export default function IndustriesPage() {
     <StudioPage watermark="INDUSTRIES">
       <div className="max-w-7xl mx-auto px-6 lg:px-8 pb-14">
         <StudioReveal>
-          <div className="max-w-4xl space-y-6 mb-14">
-            <StudioEyebrow>01 — Regulated &amp; Commercial Sectors</StudioEyebrow>
-            <h1 className="text-4xl sm:text-6xl font-semibold leading-[1.0] tracking-tight">
-              Industry-calibrated software &amp; AI systems built for global compliance.
-            </h1>
-            <p className="text-base sm:text-lg text-[#4a4a4a] leading-relaxed max-w-3xl">
-              <strong>Answer-first overview:</strong> Our UK-registered, 80-person India engineering centre delivers
-              bespoke software, AI integration, and ERP modernization tailored to operational workflows across
-              healthcare, fintech, retail, manufacturing, logistics, and SaaS.
-            </p>
-            <div className="flex flex-wrap gap-3">
-              <a href="#estimate" className="sg-pill-btn">
-                Get Industry Estimate <ArrowRight className="w-4 h-4" />
-              </a>
-              <Link href="/case-studies" className="sg-pill-btn-outline">
-                Explore Case Studies
-              </Link>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center mb-14 sg-hero-spotlight">
+            <div className="lg:col-span-7 space-y-6">
+              <StudioEyebrow>01 — Regulated &amp; Commercial Sectors</StudioEyebrow>
+              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-semibold leading-[1.02] tracking-tight">
+                Industry-calibrated software &amp; AI systems built for global compliance.
+              </h1>
+              <p className="text-base sm:text-lg text-[#4a4a4a] leading-relaxed">
+                <strong>Answer-first overview:</strong> Our UK-registered, 80-person India engineering centre delivers
+                bespoke software, AI integration, and ERP modernization tailored to operational workflows across
+                healthcare, fintech, retail, manufacturing, logistics, and SaaS.
+              </p>
+              <div className="flex flex-wrap gap-3">
+                <a href="#estimate" className="sg-pill-btn">
+                  Get Industry Estimate <ArrowRight className="w-4 h-4" />
+                </a>
+                <Link href="/case-studies" className="sg-pill-btn-outline">
+                  Explore Case Studies
+                </Link>
+              </div>
+            </div>
+            <div className="lg:col-span-5">
+              <HeroOrbitalVisualSvg
+                eyebrow="Multi-Industry Delivery"
+                title="Healthcare, FinTech, ERP & Fleet Systems"
+                nodes={["Healthcare EHR", "FinTech Ledgers", "Logistics ERP", "Multi-Tenant SaaS"]}
+                footerLeft="Strict Data Residency"
+                footerRight="US · UK · UAE · CA · AU · EU"
+              />
             </div>
           </div>
         </StudioReveal>

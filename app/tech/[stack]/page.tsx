@@ -6,6 +6,7 @@ import { StudioEyebrow, StudioPage } from "@/components/studio-shell"
 import TrustStrip from "@/components/trust-strip"
 import MultiStepEnquiryForm from "@/components/multi-step-enquiry-form"
 import FaqSection from "@/components/faq-section"
+import { ArchitecturePipelineSvg } from "@/components/animated-visuals"
 import { techPracticesBySlug } from "@/lib/tech-data"
 
 export default function TechDetailPage({ params }: { params: { stack: string } }) {
@@ -52,6 +53,10 @@ export default function TechDetailPage({ params }: { params: { stack: string } }
         </div>
 
         <TrustStrip />
+
+        <div className="mb-14">
+          <ArchitecturePipelineSvg countryShort={tech.name.split(",")[0]} cloudRegion="AWS / Azure VPC" compliance="Typed Code + Playwright CI" />
+        </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-14">
           <div className="sg-glass p-8 space-y-4">

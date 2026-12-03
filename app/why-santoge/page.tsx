@@ -6,6 +6,7 @@ import { StudioEyebrow, StudioPage } from "@/components/studio-shell"
 import TrustStrip from "@/components/trust-strip"
 import MultiStepEnquiryForm from "@/components/multi-step-enquiry-form"
 import FaqSection from "@/components/faq-section"
+import { LiveOverlapTimelineSvg } from "@/components/animated-visuals"
 import { whyFaqs } from "@/lib/faq-data"
 
 const tableRows = [
@@ -69,31 +70,35 @@ export default function WhySantoGePage() {
 
         <TrustStrip />
 
-        <div className="sg-glass p-8 sm:p-10 mb-16 space-y-5">
+        <div className="mb-14">
+          <LiveOverlapTimelineSvg countryName="International" overlapWindow="Live overlap across US, UK, UAE, CA & AU" />
+        </div>
+
+        <div className="sg-glass p-7 sm:p-10 mb-16 space-y-5">
           <StudioEyebrow>Side-by-Side Comparison</StudioEyebrow>
           <h2 className="text-2xl sm:text-3xl font-semibold">SantoGe vs Marketplaces vs Mega-Consultancies</h2>
-          <div className="overflow-x-auto">
-            <table className="w-full text-sm text-left border-collapse">
+          <div className="overflow-x-auto rounded-2xl border border-black/10 bg-white/85">
+            <table className="w-full text-sm text-left border-collapse min-w-[640px]">
               <thead>
-                <tr className="border-b border-black/15">
-                  <th className="py-3 pr-4">Criterion</th>
-                  <th className="py-3 pr-4 text-[#e01e1e]">SantoGe (UK + 80+ India)</th>
-                  <th className="py-3 pr-4">Freelance Marketplaces</th>
-                  <th className="py-3">Global Mega-SIs / Onshore Agencies</th>
+                <tr className="border-b border-black/10 bg-[#111111]/[0.03] text-[11px] font-mono uppercase tracking-wider text-[#6b6b6b]">
+                  <th className="py-3 px-4">Criterion</th>
+                  <th className="py-3 px-4 text-[#e01e1e]">SantoGe (UK + 80+ India)</th>
+                  <th className="py-3 px-4">Freelance Marketplaces</th>
+                  <th className="py-3 px-4">Global Mega-SIs / Onshore Agencies</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-black/10 text-[#3a3a3a]">
                 {tableRows.map((row) => (
-                  <tr key={row.factor}>
-                    <td className="py-3.5 pr-4 font-semibold text-[#111111]">{row.factor}</td>
-                    <td className="py-3.5 pr-4 font-medium text-[#111111]">
+                  <tr key={row.factor} className="hover:bg-black/[0.02] transition-colors">
+                    <td className="py-3.5 px-4 font-semibold text-[#111111]">{row.factor}</td>
+                    <td className="py-3.5 px-4 font-medium text-[#111111]">
                       <span className="inline-flex items-start gap-1.5">
                         <CheckCircle2 className="w-4 h-4 text-[#e01e1e] mt-0.5 shrink-0" />
                         <span>{row.santoge}</span>
                       </span>
                     </td>
-                    <td className="py-3.5 pr-4">{row.freelance}</td>
-                    <td className="py-3.5">{row.bigSi}</td>
+                    <td className="py-3.5 px-4">{row.freelance}</td>
+                    <td className="py-3.5 px-4">{row.bigSi}</td>
                   </tr>
                 ))}
               </tbody>

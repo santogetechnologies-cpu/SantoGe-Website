@@ -6,6 +6,7 @@ import { StudioEyebrow, StudioPage } from "@/components/studio-shell"
 import TrustStrip from "@/components/trust-strip"
 import MultiStepEnquiryForm from "@/components/multi-step-enquiry-form"
 import FaqSection from "@/components/faq-section"
+import { ArchitecturePipelineSvg } from "@/components/animated-visuals"
 import { securityFaqs } from "@/lib/faq-data"
 
 const controls = [
@@ -75,6 +76,10 @@ export default function SecurityCompliancePage() {
         </div>
 
         <TrustStrip />
+
+        <div className="mb-14">
+          <ArchitecturePipelineSvg countryShort="VPC" cloudRegion="EU / UK / US / UAE Sovereign VPC" compliance="GDPR · HIPAA · SOC 2 · NDA" />
+        </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-16">
           {controls.map((c) => (

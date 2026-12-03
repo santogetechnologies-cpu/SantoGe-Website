@@ -6,6 +6,7 @@ import { StudioEyebrow, StudioPage, StudioReveal } from "@/components/studio-she
 import TrustStrip from "@/components/trust-strip"
 import MultiStepEnquiryForm from "@/components/multi-step-enquiry-form"
 import FaqSection from "@/components/faq-section"
+import { HeroOrbitalVisualSvg, LiveOverlapTimelineSvg } from "@/components/animated-visuals"
 import { hireRoles } from "@/lib/hire-data"
 import { hireHubFaqs } from "@/lib/faq-data"
 
@@ -14,31 +15,46 @@ export default function HireDevelopersPage() {
     <StudioPage watermark="TALENT">
       <div className="max-w-7xl mx-auto px-6 lg:px-8 pb-14">
         <StudioReveal>
-          <div className="max-w-4xl space-y-6 mb-14">
-            <StudioEyebrow>01 — 80+ In-House Specialists</StudioEyebrow>
-            <h1 className="text-4xl sm:text-6xl font-semibold leading-[1.0] tracking-tight">
-              Hire Pre-Vetted Software &amp; AI Engineers — Direct From Our 80+ India Hub.
-            </h1>
-            <p className="text-base sm:text-lg text-[#4a4a4a] leading-relaxed max-w-3xl">
-              <strong>Answer-first overview:</strong> Skip unreliable freelance marketplaces and 6-month local recruiting
-              cycles. Embed permanent AI/ML, Python, React, Node.js, or Flutter engineers — or an entire cross-functional
-              squad — backed by UK-registered contracts, mutual NDA, and 100% IP transfer.
-            </p>
-            <div className="flex flex-wrap gap-3">
-              <a href="#estimate" className="sg-pill-btn">
-                Request Profiles &amp; Rates <ArrowRight className="w-4 h-4" />
-              </a>
-              <Link href="/pricing" className="sg-pill-btn-outline">
-                View Rate Models
-              </Link>
-              <Link href="/how-we-work" className="sg-pill-btn-outline">
-                See Vetting &amp; Onboarding
-              </Link>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center mb-14 sg-hero-spotlight">
+            <div className="lg:col-span-7 space-y-6">
+              <StudioEyebrow>01 — 80+ In-House Specialists</StudioEyebrow>
+              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-semibold leading-[1.02] tracking-tight">
+                Hire Pre-Vetted Software &amp; AI Engineers — Direct From Our 80+ India Hub.
+              </h1>
+              <p className="text-base sm:text-lg text-[#4a4a4a] leading-relaxed">
+                <strong>Answer-first overview:</strong> Skip unreliable freelance marketplaces and 6-month local recruiting
+                cycles. Embed permanent AI/ML, Python, React, Node.js, or Flutter engineers — or an entire cross-functional
+                squad — backed by UK-registered contracts, mutual NDA, and 100% IP transfer.
+              </p>
+              <div className="flex flex-wrap gap-3">
+                <a href="#estimate" className="sg-pill-btn">
+                  Request Profiles &amp; Rates <ArrowRight className="w-4 h-4" />
+                </a>
+                <Link href="/pricing" className="sg-pill-btn-outline">
+                  View Rate Models
+                </Link>
+                <Link href="/how-we-work" className="sg-pill-btn-outline">
+                  See Vetting &amp; Onboarding
+                </Link>
+              </div>
+            </div>
+            <div className="lg:col-span-5">
+              <HeroOrbitalVisualSvg
+                eyebrow="Dedicated Permanent Pods"
+                title="Hire Pre-Vetted React, Python & AI Engineers"
+                nodes={["AI / ML & RAG", "React / Next.js", "Python & Node.js", "Flutter & QA"]}
+                footerLeft="0% Broker Markup"
+                footerRight="EST · GMT · GST · AEST Overlap"
+              />
             </div>
           </div>
         </StudioReveal>
 
         <TrustStrip />
+
+        <div className="mb-14">
+          <LiveOverlapTimelineSvg countryName="Global Client" overlapWindow="4–7h daily live overlap + overnight builds" />
+        </div>
 
         {/* Role Directory Grid */}
         <div className="mb-16 space-y-6">

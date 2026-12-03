@@ -220,3 +220,108 @@ export function SprintRoadmapSvg({
     </div>
   )
 }
+
+export function HeroOrbitalVisualSvg({
+  eyebrow = "80+ Permanent Specialists",
+  title = "Full-Stack + Private AI Architecture",
+  nodes = ["Next.js / React", "Python / FastAPI", "AI RAG / MCP", "Playwright QA"],
+  footerLeft = "UK-Registered IP",
+  footerRight = "Mutual NDA · 100% Ownership",
+}: {
+  eyebrow?: string
+  title?: string
+  nodes?: [string, string, string, string] | string[]
+  footerLeft?: string
+  footerRight?: string
+}) {
+  return (
+    <div className="sg-glass sg-glass-hover p-6 sm:p-7 space-y-4">
+      <div className="flex items-center justify-between gap-2">
+        <span className="inline-flex items-center gap-1.5 text-[10.5px] font-mono uppercase tracking-wider text-[#e01e1e]">
+          <span className="w-2 h-2 rounded-full bg-[#e01e1e] sg-svg-pulse" />
+          {eyebrow}
+        </span>
+        <span className="sg-tag text-[10px]">Production Mesh</span>
+      </div>
+
+      <svg viewBox="0 0 420 260" className="w-full h-auto select-none" role="img" aria-label={title}>
+        <defs>
+          <radialGradient id="sgCenterHalo" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stopColor="#E01E1E" stopOpacity="0.16" />
+            <stop offset="100%" stopColor="#E01E1E" stopOpacity="0" />
+          </radialGradient>
+        </defs>
+
+        <circle cx="210" cy="130" r="108" fill="url(#sgCenterHalo)" />
+        <circle cx="210" cy="130" r="92" fill="none" stroke="#111111" strokeOpacity="0.09" strokeWidth="1.2" strokeDasharray="4 6" className="sg-svg-spin-slow" />
+        <circle cx="210" cy="130" r="58" fill="none" stroke="#E01E1E" strokeOpacity="0.22" strokeWidth="1.4" strokeDasharray="5 5" className="sg-svg-dash" />
+
+        {/* Data flow spokes */}
+        <line x1="210" y1="130" x2="72" y2="48" stroke="#E01E1E" strokeOpacity="0.4" strokeWidth="1.8" className="sg-svg-dash" />
+        <line x1="210" y1="130" x2="348" y2="48" stroke="#E01E1E" strokeOpacity="0.4" strokeWidth="1.8" className="sg-svg-dash" />
+        <line x1="210" y1="130" x2="72" y2="212" stroke="#111111" strokeOpacity="0.28" strokeWidth="1.8" className="sg-svg-dash" />
+        <line x1="210" y1="130" x2="348" y2="212" stroke="#111111" strokeOpacity="0.28" strokeWidth="1.8" className="sg-svg-dash" />
+
+        {/* Central Engineering Core */}
+        <circle cx="210" cy="130" r="32" fill="#111111" />
+        <circle cx="210" cy="130" r="37" fill="none" stroke="#E01E1E" strokeOpacity="0.45" strokeWidth="1.5" className="sg-svg-pulse" />
+        <text x="210" y="127" textAnchor="middle" fontSize="11" fontWeight="700" fill="#FFFFFF" fontFamily="monospace">
+          SANTOGE
+        </text>
+        <text x="210" y="141" textAnchor="middle" fontSize="8.5" fill="#FF6B8B" fontFamily="monospace">
+          80+ CORE
+        </text>
+
+        {/* 4 Corner Capability Nodes */}
+        {[
+          { x: 10, y: 20, label: nodes[0] || "Custom Software", dot: "#E01E1E" },
+          { x: 266, y: 20, label: nodes[1] || "Private AI / RAG", dot: "#E01E1E" },
+          { x: 10, y: 196, label: nodes[2] || "Cloud & DevOps", dot: "#16A34A" },
+          { x: 266, y: 196, label: nodes[3] || "Playwright QA", dot: "#16A34A" },
+        ].map((n, idx) => (
+          <g key={n.label} className={idx % 2 === 0 ? "sg-svg-float" : ""}>
+            <rect x={n.x} y={n.y} width="144" height="44" rx="13" fill="#FFFFFF" stroke="#111111" strokeOpacity="0.1" />
+            <circle cx={n.x + 18} cy={n.y + 22} r="4" fill={n.dot} className="sg-svg-pulse" />
+            <text x={n.x + 30} y={n.y + 26} fontSize="10.5" fontWeight="600" fill="#111111">
+              {n.label.slice(0, 18)}
+            </text>
+          </g>
+        ))}
+      </svg>
+
+      <div className="pt-3 border-t border-black/10 flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-[#4a4a4a]">
+        <strong className="text-[#111111]">{footerLeft}</strong>
+        <span>{footerRight}</span>
+      </div>
+    </div>
+  )
+}
+
+export function StudioSvgConstellationBanner() {
+  return (
+    <div className="max-w-7xl mx-auto px-6 lg:px-8 pt-6" aria-hidden="true">
+      <div className="rounded-2xl bg-white/80 border border-black/10 px-5 py-4 overflow-hidden">
+        <svg viewBox="0 0 1120 52" className="w-full h-auto select-none">
+          <line x1="80" y1="26" x2="1040" y2="26" stroke="#111111" strokeOpacity="0.08" strokeWidth="2" />
+          <line x1="80" y1="26" x2="1040" y2="26" stroke="#E01E1E" strokeOpacity="0.55" strokeWidth="2" className="sg-svg-dash" />
+          {[
+            { x: 90, label: "US · EST / PST" },
+            { x: 270, label: "UK · GMT / BST" },
+            { x: 455, label: "UAE · GST" },
+            { x: 640, label: "CA · EST / MST" },
+            { x: 825, label: "AU · AEST" },
+            { x: 1015, label: "80+ INDIA HUB" },
+          ].map((hub, idx) => (
+            <g key={hub.label}>
+              <rect x={hub.x - 68} y="10" width="136" height="32" rx="16" fill={idx === 5 ? "#111111" : "#FAFAF7"} stroke="#111111" strokeOpacity="0.12" />
+              <circle cx={hub.x - 50} cy="26" r="3.5" fill="#E01E1E" className="sg-svg-pulse" />
+              <text x={hub.x + 8} y="30" textAnchor="middle" fontSize="10" fontWeight="600" fill={idx === 5 ? "#FFFFFF" : "#111111"} fontFamily="monospace">
+                {hub.label}
+              </text>
+            </g>
+          ))}
+        </svg>
+      </div>
+    </div>
+  )
+}

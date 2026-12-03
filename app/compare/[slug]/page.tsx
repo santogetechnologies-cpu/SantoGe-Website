@@ -6,6 +6,7 @@ import { StudioEyebrow, StudioPage } from "@/components/studio-shell"
 import TrustStrip from "@/components/trust-strip"
 import MultiStepEnquiryForm from "@/components/multi-step-enquiry-form"
 import FaqSection from "@/components/faq-section"
+import { ConversionCostRadialSvg } from "@/components/animated-visuals"
 import { compareBySlug } from "@/lib/compare-data"
 
 export default function CompareDetailPage({ params }: { params: { slug: string } }) {
@@ -25,53 +26,58 @@ export default function CompareDetailPage({ params }: { params: { slug: string }
 
   return (
     <StudioPage watermark="COMPARE">
-      <div className="max-w-6xl mx-auto px-6 lg:px-8 pb-14">
+      <div className="max-w-7xl mx-auto px-6 lg:px-8 pb-14">
         <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 sg-mono mb-8">
           <Link href="/compare" className="hover:text-[#e01e1e]">
             Comparisons
           </Link>
           <span aria-hidden="true">/</span>
-          <span className="text-[#111111] truncate">{item.h1}</span>
+          <span className="text-[#111111] truncate max-w-full sm:max-w-lg">{item.h1}</span>
         </nav>
 
-        <div className="max-w-4xl space-y-6 mb-12">
-          <StudioEyebrow>Unbiased Buyer Comparison</StudioEyebrow>
-          <h1 className="text-3xl sm:text-5xl font-semibold leading-[1.04] tracking-tight">{item.h1}</h1>
-          <div className="p-6 rounded-2xl bg-white border border-black/10 text-sm sm:text-base text-[#3a3a3a] leading-relaxed">
-            <strong className="text-[#111111] block mb-1">Answer-First Verdict</strong>
-            {item.answerFirst}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center mb-12 sg-hero-spotlight">
+          <div className="lg:col-span-8 space-y-6">
+            <StudioEyebrow>Unbiased Buyer Comparison</StudioEyebrow>
+            <h1 className="text-3xl sm:text-5xl font-semibold leading-[1.04] tracking-tight">{item.h1}</h1>
+            <div className="p-6 rounded-2xl bg-white border border-black/10 text-sm sm:text-base text-[#3a3a3a] leading-relaxed">
+              <strong className="text-[#111111] block mb-1">Answer-First Verdict</strong>
+              {item.answerFirst}
+            </div>
+            <div className="flex flex-wrap gap-3">
+              <a href="#estimate" className="sg-pill-btn">
+                Get Tailored Recommendation <ArrowRight className="w-4 h-4" />
+              </a>
+              <Link href={item.recommendedHref} className="sg-pill-btn-outline">
+                {item.recommendedLabel}
+              </Link>
+            </div>
           </div>
-          <div className="flex flex-wrap gap-3">
-            <a href="#estimate" className="sg-pill-btn">
-              Get Tailored Recommendation <ArrowRight className="w-4 h-4" />
-            </a>
-            <Link href={item.recommendedHref} className="sg-pill-btn-outline">
-              {item.recommendedLabel}
-            </Link>
+          <div className="lg:col-span-4">
+            <ConversionCostRadialSvg currencyCode="GLOBAL" savingsLabel="Data-Driven Buyer Choice" />
           </div>
         </div>
 
         <TrustStrip />
 
         {/* Matrix */}
-        <section className="sg-glass p-8 sm:p-10 mb-14 space-y-5">
+        <section className="sg-glass p-7 sm:p-10 mb-14 space-y-5">
           <StudioEyebrow>02 — Side-by-Side Breakdown</StudioEyebrow>
           <h2 className="text-2xl font-semibold">{item.optionA} vs {item.optionB}</h2>
-          <div className="overflow-x-auto">
-            <table className="w-full text-sm text-left border-collapse">
+          <div className="overflow-x-auto rounded-2xl border border-black/10 bg-white/85">
+            <table className="w-full text-sm text-left border-collapse min-w-[540px]">
               <thead>
-                <tr className="border-b border-black/15">
-                  <th className="py-3 pr-4">Criterion</th>
-                  <th className="py-3 pr-4 text-[#e01e1e]">{item.optionA}</th>
-                  <th className="py-3">{item.optionB}</th>
+                <tr className="border-b border-black/10 bg-[#111111]/[0.03] text-[11px] font-mono uppercase tracking-wider text-[#6b6b6b]">
+                  <th className="py-3 px-4">Criterion</th>
+                  <th className="py-3 px-4 text-[#e01e1e]">{item.optionA}</th>
+                  <th className="py-3 px-4">{item.optionB}</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-black/10 text-[#3a3a3a]">
                 {item.rows.map((r) => (
-                  <tr key={r.metric}>
-                    <td className="py-3.5 pr-4 font-semibold text-[#111111]">{r.metric}</td>
-                    <td className="py-3.5 pr-4">{r.valA}</td>
-                    <td className="py-3.5">{r.valB}</td>
+                  <tr key={r.metric} className="hover:bg-black/[0.02] transition-colors">
+                    <td className="py-3.5 px-4 font-semibold text-[#111111]">{r.metric}</td>
+                    <td className="py-3.5 px-4">{r.valA}</td>
+                    <td className="py-3.5 px-4">{r.valB}</td>
                   </tr>
                 ))}
               </tbody>

@@ -70,7 +70,7 @@ export default function JsonLdSchemaGeneratorPage() {
 
   return (
     <StudioPage watermark="JSON-LD">
-      <div className="max-w-6xl mx-auto px-6 lg:px-8 pb-16 space-y-10">
+      <div className="max-w-7xl mx-auto px-6 lg:px-8 pb-16 space-y-10">
         <div className="space-y-3">
           <StudioEyebrow>Free Browser SEO Tool</StudioEyebrow>
           <h1 className="text-3xl sm:text-5xl font-semibold tracking-tight">
