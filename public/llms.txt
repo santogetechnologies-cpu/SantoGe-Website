@@ -32,16 +32,34 @@
 - Legacy SaaS Modernization: https://santoge.com/solutions/saas-legacy-modernization
 - Enterprise Private RAG Knowledge Systems: https://santoge.com/solutions/enterprise-rag-knowledge-systems
 
-## Commercial Tools, Comparisons & Regional Governance
+## Commercial Tools, Stacks, Comparisons & Regional Governance
 - Software & AI Cost Estimator: https://santoge.com/cost-estimator
+- Software & AI ROI Calculator: https://santoge.com/roi-calculator
+- Instant RFP / Scope Generator: https://santoge.com/rfp-scope-generator
 - Pricing & Engagement Models: https://santoge.com/pricing
 - Free 1-Page Architecture Audit: https://santoge.com/free-architecture-audit
 - How We Work (4-Stage Sprints): https://santoge.com/how-we-work
+- Core Technology Practices (Next.js, Python, Node.js, Flutter, AWS): https://santoge.com/tech
 - Build vs Buy Comparisons: https://santoge.com/compare
+## High-Demand Technical Niches
+- Specialist Niches Hub: https://santoge.com/niches
+- EU AI Act & GDPR Compliant VPC RAG: https://santoge.com/niches/eu-ai-act-gdpr-compliant-ai-engineering
+- Enterprise MCP Server Integration for ERP & CRM: https://santoge.com/niches/mcp-server-agent-integration-for-erp-crm
+- Excel & Legacy Access ERP to Cloud Migration: https://santoge.com/niches/legacy-erp-spreadsheet-to-cloud-migration
+- SOC 2 & ISO 27001 SaaS Hardening: https://santoge.com/niches/iso-27001-soc2-multi-tenant-saas-remediation
+- HL7 & FHIR Clinical Interoperability: https://santoge.com/niches/hl7-fhir-clinic-ehr-interoperability
+- B2B Wholesale Portals & Shopify ERP Middleware: https://santoge.com/niches/shopify-plus-b2b-wholesale-erp-middleware
+- Legacy PHP / Laravel / .NET Codebase Rescue: https://santoge.com/niches/legacy-php-laravel-dotnet-to-nextjs-python
+- Multilingual Voice & Chat Support Agents (EN/AR/DE/FR): https://santoge.com/niches/voice-ai-multilingual-support-agents
+
+## CET & International Regional Hubs
 - United Kingdom (GBP): https://santoge.com/uk
 - United States (USD): https://santoge.com/us
 - Australia (AUD): https://santoge.com/au
 - Canada (CAD): https://santoge.com/ca
 - UAE & Dubai (AED/USD): https://santoge.com/uae
-- Europe (EUR / GDPR): https://santoge.com/eu
+- Europe Overview (EUR): https://santoge.com/eu
+- DACH Germany / Austria / Switzerland (CET): https://santoge.com/eu-dach
+- Nordics Sweden / Norway / Denmark / Finland (CET): https://santoge.com/eu-nordics
+- Benelux Netherlands / Belgium / Luxembourg (CET): https://santoge.com/eu-benelux
 - Contact & Estimates: https://santoge.com/contact

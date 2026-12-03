@@ -14,6 +14,21 @@ export const metadata: Metadata = {
   },
 }
 
+const estimatorJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  name: "SantoGe Software & AI Cost Estimator",
+  url: "https://santoge.com/cost-estimator",
+  applicationCategory: "BusinessApplication",
+  operatingSystem: "Web",
+  offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+}
+
 export default function CostEstimatorLayout({ children }: { children: React.ReactNode }) {
-  return children
+  return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(estimatorJsonLd) }} />
+      {children}
+    </>
+  )
 }

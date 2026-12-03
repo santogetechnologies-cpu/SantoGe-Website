@@ -68,6 +68,8 @@ export default function MultiStepEnquiryForm({
   const [attachmentName, setAttachmentName] = useState("")
   const [ndaRequested, setNdaRequested] = useState(true)
   const [honeypot, setHoneypot] = useState("")
+  const [fastEmail, setFastEmail] = useState("")
+  const [fastSending, setFastSending] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [submitting, setSubmitting] = useState(false)
 
@@ -75,6 +77,51 @@ export default function MultiStepEnquiryForm({
     setCountry(detectCountryFromBrowser())
     getStoredUtmParams()
   }, [])
+
+  const handleFastCallback = async (e: React.FormEvent) => {
+    e.preventDefault()
+    if (!fastEmail.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(fastEmail.trim())) {
+      setError("Please enter a valid work email for a quick rate card & NDA.")
+      return
+    }
+    if (isDisposableEmail(fastEmail)) {
+      setError("Disposable email addresses are not accepted.")
+      return
+    }
+    setError(null)
+    setFastSending(true)
+    const utm = getStoredUtmParams()
+    try {
+      const response = await fetch("/api/lead", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          service: defaultService || "Quick Rate Card & NDA Request",
+          budget: "To be scoped",
+          timeline: "ASAP",
+          name: "Quick Callback Lead",
+          email: fastEmail.trim(),
+          country,
+          ndaRequested: true,
+          estimateRange,
+          landingPage: typeof window !== "undefined" ? window.location.pathname : "/",
+          utmSource: utm.utm_source || "direct",
+          utmMedium: utm.utm_medium || "",
+          utmCampaign: utm.utm_campaign || "",
+          website_hp: honeypot,
+          formType: `${sourceLabel}_fast_email`,
+        }),
+      })
+      const result = (await response.json()) as { success?: boolean; message?: string }
+      if (!response.ok || !result.success) throw new Error(result.message || "Failed")
+      trackConversionEvent("generate_lead", { service: defaultService || "fast_email", country, source_label: sourceLabel })
+      router.push(`/thank-you?service=${encodeURIComponent(defaultService || "Quick Estimate")}&nda=1`)
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Could not send request. Please email hello@santoge.com.")
+    } finally {
+      setFastSending(false)
+    }
+  }
 
   const validateStep3 = () => {
     if (!name.trim()) return "Please enter your full name."
@@ -220,18 +267,40 @@ export default function MultiStepEnquiryForm({
             })}
           </div>
 
-          <div className="pt-2 border-t border-black/10 flex flex-wrap items-center justify-between gap-3">
-            <Link
-              href="/careers"
-              className="inline-flex items-center gap-2 text-xs text-[#6b6b6b] hover:text-[#e01e1e] transition-colors"
-            >
-              <Briefcase className="w-3.5 h-3.5" />
-              I&apos;m looking for a job / internship → Go to Careers
-            </Link>
-            <button type="button" onClick={() => setStep(2)} className="sg-pill-btn text-xs py-2.5 px-5">
-              Continue
-              <ArrowRight className="w-3.5 h-3.5" />
-            </button>
+          <div className="pt-3 border-t border-black/10 space-y-3">
+            <form onSubmit={handleFastCallback} className="flex flex-col sm:flex-row gap-2 items-stretch sm:items-center bg-black/[0.03] p-3 rounded-2xl border border-black/10">
+              <span className="text-[11px] font-mono uppercase tracking-wider text-[#111111] shrink-0 px-1">
+                In a hurry? Send rate card + NDA:
+              </span>
+              <input
+                type="email"
+                value={fastEmail}
+                onChange={(e) => setFastEmail(e.target.value)}
+                placeholder="you@company.com"
+                className="flex-1 px-3 py-2 rounded-xl bg-white border border-black/15 text-xs focus:outline-none focus:border-[#e01e1e]"
+              />
+              <button
+                type="submit"
+                disabled={fastSending}
+                className="px-4 py-2 rounded-xl bg-[#111111] hover:bg-[#e01e1e] text-white text-xs font-semibold shrink-0 cursor-pointer transition-colors"
+              >
+                {fastSending ? "Sending..." : "Send Rates →"}
+              </button>
+            </form>
+
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <Link
+                href="/careers"
+                className="inline-flex items-center gap-2 text-xs text-[#6b6b6b] hover:text-[#e01e1e] transition-colors"
+              >
+                <Briefcase className="w-3.5 h-3.5" />
+                I&apos;m looking for a job / internship → Go to Careers
+              </Link>
+              <button type="button" onClick={() => setStep(2)} className="sg-pill-btn text-xs py-2.5 px-5">
+                Continue 3-Step Brief
+                <ArrowRight className="w-3.5 h-3.5" />
+              </button>
+            </div>
           </div>
         </div>
       )}

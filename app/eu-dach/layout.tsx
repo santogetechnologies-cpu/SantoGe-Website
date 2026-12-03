@@ -1,0 +1,30 @@
+import type React from "react"
+import type { Metadata } from "next"
+import { countryProfiles } from "@/lib/countries-data"
+import { buildFaqSchema } from "@/lib/faq-data"
+
+const profile = countryProfiles["eu-dach"]
+
+export const metadata: Metadata = {
+  title: profile.metaTitle,
+  description: profile.metaDescription,
+  alternates: { canonical: "https://santoge.com/eu-dach" },
+  openGraph: { title: profile.metaTitle, description: profile.metaDescription, url: "https://santoge.com/eu-dach", type: "website" },
+}
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    { "@type": "Service", name: profile.h1, areaServed: ["DE", "AT", "CH"], provider: { "@type": "Organization", name: "SantoGe Technologies" } },
+    buildFaqSchema(profile.faqs),
+  ],
+}
+
+export default function EuDachLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      {children}
+    </>
+  )
+}

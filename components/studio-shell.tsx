@@ -27,7 +27,27 @@ export function StudioPage({
       >
         {watermark}
       </div>
-      <div className="relative z-10 pt-28 md:pt-36">{children}</div>
+      <div className="relative z-10 pt-20 md:pt-20">
+        {/* Non-Home Conversion Availability Bar (Never renders on /) */}
+        <div className="w-full bg-[#111111] text-[#FAFAF7] border-b border-black/15 px-4 py-2 text-center text-[11px] sm:text-xs tracking-wide">
+          <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
+            <span className="inline-flex items-center gap-1.5 font-medium">
+              <span className="w-2 h-2 rounded-full bg-[#e01e1e] animate-pulse" aria-hidden="true" />
+              UK-Registered · 80+ In-House Engineers in India
+            </span>
+            <span className="text-white/50 hidden sm:inline">|</span>
+            <span className="text-white/85 hidden sm:inline">Serving USA, UK, AU, CA, UAE &amp; Europe under Mutual NDA</span>
+            <Link
+              href="/free-architecture-audit"
+              className="text-[#ff6b8b] hover:text-white font-semibold underline underline-offset-2"
+            >
+              Claim Free Architecture Audit →
+            </Link>
+          </div>
+        </div>
+
+        <div className="pt-8 md:pt-14">{children}</div>
+      </div>
       <StudioFooter />
       <NonHomeStickyBar />
     </div>
@@ -133,15 +153,15 @@ export function StudioFooter() {
             </div>
 
             <div>
-              <p className="sg-mono mb-4">Hire &amp; Regions</p>
+              <p className="sg-mono mb-4">Niches &amp; CET Regions</p>
               <ul className="space-y-2 text-xs sm:text-sm">
                 {[
+                  { label: "Specialist Niches Hub", href: "/niches" },
                   { label: "Hire Developers Hub", href: "/hire-developers" },
                   { label: "Solutions Directory", href: "/solutions" },
-                  { label: "Build vs Buy Compare", href: "/compare" },
-                  { label: "UK (GBP) · US (USD)", href: "/uk" },
-                  { label: "Australia · Canada", href: "/au" },
-                  { label: "UAE (Dubai) · Europe", href: "/uae" },
+                  { label: "DACH (DE / AT / CH · CET)", href: "/eu-dach" },
+                  { label: "Nordics & Benelux (CET)", href: "/eu-nordics" },
+                  { label: "UK · US · AU · CA · UAE", href: "/uk" },
                 ].map((item) => (
                   <li key={item.href}>
                     <Link href={item.href} className="text-[#4a4a4a] hover:text-[#e01e1e] transition-colors">
@@ -153,16 +173,16 @@ export function StudioFooter() {
             </div>
 
             <div>
-              <p className="sg-mono mb-4">Company &amp; Proof</p>
+              <p className="sg-mono mb-4">Tools &amp; Proof</p>
               <ul className="space-y-2 text-xs sm:text-sm">
                 {[
-                  { label: "Case Studies", href: "/case-studies" },
-                  { label: "Pricing & Models", href: "/pricing" },
                   { label: "Cost Estimator", href: "/cost-estimator" },
+                  { label: "ROI Calculator", href: "/roi-calculator" },
+                  { label: "RFP Scope Generator", href: "/rfp-scope-generator" },
                   { label: "Free Architecture Audit", href: "/free-architecture-audit" },
-                  { label: "How We Work", href: "/how-we-work" },
-                  { label: "About (80+ Team)", href: "/about" },
-                  { label: "Buyer Guides", href: "/blog" },
+                  { label: "Tech Stack Practices", href: "/tech" },
+                  { label: "Case Studies", href: "/case-studies" },
+                  { label: "Pricing & Buyer Guides", href: "/pricing" },
                 ].map((item) => (
                   <li key={item.href}>
                     <Link href={item.href} className="text-[#4a4a4a] hover:text-[#e01e1e] transition-colors">

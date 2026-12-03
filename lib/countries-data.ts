@@ -1,7 +1,7 @@
 import type { FaqItem } from "@/lib/faq-data"
 
 export interface CountryProfile {
-  code: "uk" | "us" | "au" | "ca" | "uae" | "eu"
+  code: "uk" | "us" | "au" | "ca" | "uae" | "eu" | "eu-dach" | "eu-nordics" | "eu-benelux"
   hreflang: "en-GB" | "en-US" | "en-AU" | "en-CA" | "en-AE" | "en"
   countryName: string
   currency: string
@@ -17,7 +17,10 @@ export interface CountryProfile {
   faqs: FaqItem[]
 }
 
-export const countryProfiles: Record<"uk" | "us" | "au" | "ca" | "uae" | "eu", CountryProfile> = {
+export const countryProfiles: Record<
+  "uk" | "us" | "au" | "ca" | "uae" | "eu" | "eu-dach" | "eu-nordics" | "eu-benelux",
+  CountryProfile
+> = {
   uk: {
     code: "uk",
     hreflang: "en-GB",
@@ -236,6 +239,103 @@ export const countryProfiles: Record<"uk" | "us" | "au" | "ca" | "uae" | "eu", C
       {
         question: "Do you support multi-language European storefronts and SaaS UIs?",
         answer: "Yes — clean typed i18n localization across EN, DE, FR, NL, ES, and Nordic locales.",
+      },
+    ],
+  },
+  "eu-dach": {
+    code: "eu-dach",
+    hreflang: "en",
+    countryName: "DACH (Germany, Austria, Switzerland)",
+    currency: "EUR (€) / CHF",
+    metaTitle: "DACH Custom Software, DSGVO AI & ERP Partner | CET Overlap",
+    metaDescription:
+      "Solve Germany, Austria & Switzerland developer shortages with 80+ engineers overlapping CET hours. DSGVO/EU AI Act VPC, UK contract. Free quote.",
+    h1: "DSGVO-Compliant Software, ERP & AI Delivery for DACH Companies (CET Overlap)",
+    answerFirst:
+      "Mittelstand manufacturers, SaaS firms, and enterprises across Germany, Austria, and Switzerland partner with SantoGe's 80-person engineering hub during daily CET overlap (08:30–13:30 CET) — pairing UK corporate contracting with Frankfurt (eu-central-1) DSGVO & EU AI Act architecture.",
+    timezoneWindow: "4–5+ hours daily CET / CEST overlap (08:30–13:30 Berlin / Zurich time)",
+    complianceFocus: ["Strict DSGVO & AWS Frankfurt (eu-central-1)", "EU AI Act Citation & Audit Logs", "EUR (€) / CHF Contracting"],
+    localBenefits: [
+      { title: "Overcome Severe DACH Developer Scarcity", detail: "Deploy senior Python, AI/ML, Next.js, and DevOps engineers in weeks rather than fighting 9-month Berlin/Munich/Zurich hiring backlogs." },
+      { title: "Legacy Mittelstand ERP & Excel Modernization", detail: "Transition outdated desktop/Access workflows cleanly onto secure browser ERPs with DE/EN UI support." },
+      { title: "Strict Frankfurt VPC Data Isolation", detail: "Zero prompts or PII leave Germany/EU cloud boundaries." },
+    ],
+    pricingExamples: [
+      { label: "DSGVO Private AI / RAG Pilot", range: "[NEED: e.g. From €10,000 EUR]" },
+      { label: "Dedicated Engineer (CET aligned)", range: "[NEED: e.g. From €X,XXX / mo EUR]" },
+      { label: "Custom Mittelstand ERP Phase 1", range: "[NEED: e.g. From €28,000 EUR]" },
+    ],
+    localProofSlot: "[NEED: Verified Germany / Austria / Switzerland client case examples]",
+    faqs: [
+      {
+        question: "Can data and databases be pinned strictly inside Frankfurt (eu-central-1)?",
+        answer: "Yes — Terraform configs lock all RDS PostgreSQL, vector storage, and Azure/AWS Bedrock AI inference inside Germany/EU.",
+      },
+      {
+        question: "Do your developers align meetings to CET (Central European Time)?",
+        answer: "Yes — daily morning/lunch CET standups and sprint demos fit Berlin, Vienna, and Zurich working hours.",
+      },
+    ],
+  },
+  "eu-nordics": {
+    code: "eu-nordics",
+    hreflang: "en",
+    countryName: "Nordics (Sweden, Norway, Denmark, Finland)",
+    currency: "EUR (€) / SEK / NOK / DKK",
+    metaTitle: "Nordic SaaS, AI & Engineering Teams | Stockholm CET Overlap",
+    metaDescription:
+      "Scale Nordic SaaS, fintech & AI products with 80+ English-fluent India engineers under UK governance. Stockholm eu-north-1 VPC, CET overlap.",
+    h1: "Software, AI & Dedicated Engineering Pods for Nordic Scaleups (CET Timezone)",
+    answerFirst:
+      "English-first tech scaleups in Stockholm, Oslo, Copenhagen, and Helsinki extend engineering velocity by 40–60% lower cost with SantoGe's 80-person India bench—overlapping CET standups daily with AWS Stockholm (eu-north-1) residency and UK contractual clarity.",
+    timezoneWindow: "4–5+ hours daily CET overlap (08:30–13:30 Stockholm / Oslo / Copenhagen time)",
+    complianceFocus: ["AWS Stockholm (eu-north-1) & EU GDPR", "BankID / Vipps / Open-Banking Ready APIs", "English-First Sprint Collaboration"],
+    localBenefits: [
+      { title: "Zero Language Friction in English-First Orgs", detail: "Nordic tech teams already run GitHub, Jira, and standups in English — onboarding SantoGe pods feels immediate." },
+      { title: "Extend Venture Runway Cleanly", detail: "Add 2–6 full-time React, Python, AI/ML, and Playwright QA specialists without local Nordic payroll bottlenecks." },
+      { title: "Clean UK IP Ownership for Nordic Investors", detail: "Straightforward UK-registered contracts trusted by Scandinavian VC due-diligence teams." },
+    ],
+    pricingExamples: [
+      { label: "SaaS MVP / Re-Architecture", range: "[NEED: e.g. From €12,000 EUR]" },
+      { label: "Dedicated Full-Stack / AI Engineer", range: "[NEED: e.g. From €X,XXX / mo EUR]" },
+      { label: "Automated QA & DevOps Pod", range: "[NEED: Monthly pod rate]" },
+    ],
+    localProofSlot: "[NEED: Verified Nordic / Scandinavian client builds]",
+    faqs: [
+      {
+        question: "Can you host inside AWS Stockholm (eu-north-1) for renewable/EU residency compliance?",
+        answer: "Yes — full Stockholm region Terraform provisioning with automated CI/CD.",
+      },
+    ],
+  },
+  "eu-benelux": {
+    code: "eu-benelux",
+    hreflang: "en",
+    countryName: "Benelux (Netherlands, Belgium, Luxembourg)",
+    currency: "EUR (€)",
+    metaTitle: "Benelux Software, Logistics ERP & AI Engineers | SantoGe",
+    metaDescription:
+      "Bespoke wholesale ERPs, EDI integrations, multilingual NL/FR/EN portals & GDPR AI for Amsterdam, Rotterdam & Brussels firms. Get EUR quote.",
+    h1: "Software, Logistics ERP & Multilingual AI Systems for Benelux (CET Overlap)",
+    answerFirst:
+      "Amsterdam scaleups, Rotterdam port/logistics operators, and Brussels B2B enterprises partner with SantoGe for custom wholesale ERPs, EDI middleware, multilingual NL/FR/EN web apps, and GDPR-compliant AI during daily CET hours.",
+    timezoneWindow: "4–5+ hours daily CET overlap (08:30–13:30 Amsterdam / Brussels time)",
+    complianceFocus: ["NL / FR / EN Multilingual UIs", "EU GDPR & Dutch/EU Cloud Hosting", "Logistics EDI & Xero/Exact Integrations"],
+    localBenefits: [
+      { title: "Port, Wholesale & Multi-Currency ERP Depth", detail: "Automate purchase orders, warehouse scanning, customs CSV/EDI feeds, and B2B client self-ordering." },
+      { title: "Solve Amsterdam / Brussels Tech Hiring Bottlenecks", detail: "Access 80+ permanent engineers, BAs, UI/UX, and QA without multi-month recruiting fees." },
+      { title: "Fast Bi-Weekly Staging Visibility", detail: "Inspect working software live every two weeks during CET collaboration hours." },
+    ],
+    pricingExamples: [
+      { label: "B2B Portal / ERP Middleware", range: "[NEED: e.g. From €14,000 EUR]" },
+      { label: "Dedicated Engineering Pod", range: "[NEED: e.g. From €X,XXX / mo EUR]" },
+      { label: "Private GDPR RAG Assistant", range: "[NEED: e.g. From €9,000 EUR]" },
+    ],
+    localProofSlot: "[NEED: Verified Netherlands / Belgium / Luxembourg builds]",
+    faqs: [
+      {
+        question: "Can you integrate Belgian/Dutch accounting or logistics EDI feeds?",
+        answer: "Yes — clean webhook, REST, SFTP, and EDIFACT-to-JSON API middleware pipelines.",
       },
     ],
   },
