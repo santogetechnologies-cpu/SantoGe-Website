@@ -7,17 +7,19 @@ import GlobalCostCalculatorWidget from "@/components/global-cost-calculator-widg
 import HeroAuditWidget from "@/components/hero-audit-widget"
 import FaqSection from "@/components/faq-section"
 import { ArchitecturePipelineSvg, ConversionCostRadialSvg, LiveOverlapTimelineSvg } from "@/components/animated-visuals"
-import { COUNTRY_CONFIGS, type CountryCode, getCountryPageBySlug, getCountryPages } from "@/lib/global-seo-data"
+import { COUNTRY_CONFIGS, type CountryCode, type CountryProgrammaticPage, getCountryPageBySlug, getCountryPages } from "@/lib/global-seo-data"
 
 export default function CountryProgrammaticView({
   code,
   slug,
+  initialPage,
 }: {
   code: CountryCode
   slug: string
+  initialPage?: CountryProgrammaticPage
 }) {
   const cfg = COUNTRY_CONFIGS[code]
-  const page = getCountryPageBySlug(code, slug)
+  const page = initialPage || getCountryPageBySlug(code, slug)
 
   if (!page) {
     return (

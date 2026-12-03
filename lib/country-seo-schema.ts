@@ -1,6 +1,41 @@
 import type { Metadata } from "next"
 import { COUNTRY_CONFIGS, type CountryCode, type CountryProgrammaticPage, getCountryPageBySlug } from "@/lib/global-seo-data"
+import { getEquivalentCountryHreflangs, getSeoPage } from "@/lib/seo-repository"
 import { buildFaqSchema } from "@/lib/faq-data"
+
+export async function buildCountrySlugMetadataAsync(code: CountryCode, slug: string): Promise<Metadata> {
+  const cfg = COUNTRY_CONFIGS[code]
+  const page = await getSeoPage(code, slug)
+  if (!page) {
+    return {
+      title: `${cfg.name} Software Engineering Page Not Found | SantoGe`,
+      robots: { index: false, follow: true },
+    }
+  }
+  const canonical = `https://santoge.com/${code}/${page.slug}`
+  const languages = await getEquivalentCountryHreflangs(code, page.slug)
+
+  return {
+    title: page.metaTitle,
+    description: page.metaDescription,
+    alternates: {
+      canonical,
+      languages,
+    },
+    openGraph: {
+      title: page.metaTitle,
+      description: page.metaDescription,
+      url: canonical,
+      locale: cfg.ogLocale,
+      type: "website",
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: page.metaTitle,
+      description: page.metaDescription,
+    },
+  }
+}
 
 export function buildCountrySlugMetadata(code: CountryCode, slug: string): Metadata {
   const cfg = COUNTRY_CONFIGS[code]
@@ -19,12 +54,7 @@ export function buildCountrySlugMetadata(code: CountryCode, slug: string): Metad
       canonical,
       languages: {
         [cfg.hreflang]: canonical,
-        "en-US": `https://santoge.com/us`,
-        "en-GB": `https://santoge.com/uk`,
-        "en-AE": `https://santoge.com/ae`,
-        "en-CA": `https://santoge.com/ca`,
-        "en-AU": `https://santoge.com/au`,
-        "x-default": `https://santoge.com/${code}`,
+        "x-default": canonical,
       },
     },
     openGraph: {

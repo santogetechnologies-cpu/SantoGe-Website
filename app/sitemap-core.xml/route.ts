@@ -53,7 +53,6 @@ export function GET() {
     "https://santoge.com/eu-dach",
     "https://santoge.com/eu-nordics",
     "https://santoge.com/eu-benelux",
-    "https://santoge.com/uae",
     "https://santoge.com/blog",
     ...blogPosts.filter((p) => p.isBuyerGuide).map((p) => `https://santoge.com/blog/${p.slug}`),
   ]
