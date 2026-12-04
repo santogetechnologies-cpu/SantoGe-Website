@@ -18,7 +18,7 @@ const teamBreakdown = [
 ]
 
 const leadershipSlots = [
-  { name: "UK Governance & Commercial Lead", title: "Contracting, Client Governance & NDA Oversight", roleTag: "United Kingdom Entity" },
+  { name: "Commercial Lead", title: "Contracting, Client Governance & NDA Oversight", roleTag: "United Kingdom Entity" },
   { name: "Principal Architecture & AI Lead", title: "System Architecture, Custom AI, RAG & MCP Engineering", roleTag: "Engineering Leadership" },
   { name: "Head of Delivery & QA/DevOps", title: "80-Person India Centre, Sprints & SLA Operations", roleTag: "Thiruvananthapuram Hub" },
 ]
@@ -33,7 +33,7 @@ export default function AboutPage() {
             <div className="lg:col-span-7 space-y-6">
               <StudioEyebrow>01 — Company &amp; Structure</StudioEyebrow>
               <h1 className="text-4xl sm:text-5xl lg:text-6xl font-semibold leading-[1.02] tracking-tight">
-                UK-Registered Software Engineering Company — 80+ People in India.
+                Software Engineering Studio — 80+ People in India.
               </h1>
               <p className="text-base sm:text-lg text-[#4a4a4a] leading-relaxed max-w-2xl">
                 <strong>Answer-first overview:</strong> SantoGe Technologies is legally registered in the United
@@ -55,7 +55,7 @@ export default function AboutPage() {
             <div className="lg:col-span-5">
               <div className="sg-glass p-6 sm:p-8 flex flex-col items-center justify-center">
                 <div className="w-full flex items-center justify-between mb-2">
-                  <span className="sg-mono">80+ Engineers · UK-Registered</span>
+                  <span className="sg-mono">80+ Engineers · UK & India</span>
                   <span className="sg-tag sg-tag-accent">India Delivery Hub</span>
                 </div>
                 <KineticBloom />
@@ -69,7 +69,7 @@ export default function AboutPage() {
         <CinematicBand
           kicker="About SantoGe"
           headline="A permanent team, engineering software that lasts."
-          sub="Eighty-plus in-house engineers, designers and architects, contracted through a UK-registered company and accountable for every release."
+          sub="Eighty-plus in-house engineers, designers and architects, contracted directly with SantoGe and accountable for every release."
           backdrop="TEAM"
           tone="light"
           stats={[{ value: "80+", label: "in-house engineers" }, { value: "6", label: "regions served" }, { value: "100%", label: "IP transferred" }]}
@@ -106,10 +106,10 @@ export default function AboutPage() {
                 <div className="p-4 rounded-2xl bg-black/[0.03] border border-black/10 space-y-1">
                   <div className="flex items-center gap-2 font-semibold text-[#111111]">
                     <ShieldCheck className="w-4 h-4 text-[#e01e1e]" />
-                    UK-Registered Entity
+                    UK & India
                   </div>
                   <p className="text-xs">
-                    UK-registered company governance and international billing in GBP, USD, AUD, CAD, EUR &amp; AED.
+                    owner-led governance and international billing in GBP, USD, AUD, CAD, EUR &amp; AED.
                   </p>
                 </div>
 
@@ -179,7 +179,7 @@ export default function AboutPage() {
         <div className="space-y-6 mb-16">
           <LiveOverlapTimelineSvg />
           <AnnotatedBlueprintSvg
-            eyebrow="UK Legal Entity + 80+ India Hub"
+            eyebrow="UK & India + 80+ India Hub"
             title="One Unified Engineering Spine Across Global Timezones"
             layers={[
               "UK Contract & IP Ownership",

@@ -17,7 +17,7 @@ const models = [
     bestFor: "Defined web apps, AI agents, or Phase 1 ERPs with locked deliverables.",
     bullets: [
       "Detailed specification & wireframe sign-off upfront",
-      "Milestone-based invoicing (UK-registered contract)",
+      "Milestone-based invoicing (written contract)",
       "Includes QA automation & cloud production rollout",
       "100% source code & IP ownership from Day 1",
     ],
@@ -58,7 +58,7 @@ export default function PricingPage() {
                 Predictable engineering pricing built for international buyers.
               </h1>
               <p className="text-base sm:text-lg text-[#4a4a4a] leading-relaxed">
-                <strong>Answer-first overview:</strong> Contract directly with our UK-registered entity while saving
+                <strong>Answer-first overview:</strong> Contract directly with SantoGe while saving
                 40–60% vs onshore hiring through our 80-person engineering delivery centre in India. Start with an exact
                 scope estimate or use our instant calculator.
               </p>

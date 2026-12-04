@@ -190,7 +190,7 @@ export default function GlobalCostCalculatorWidget({
       `ESTIMATED DELIVERY TIMELINE: ${estimate.timelineLabel}`,
       `OVERLAP WINDOW: ${cfg.overlapWindow}`,
       "",
-      "Legal & IP: UK-registered contract, mutual NDA, 100% source code ownership from Sprint 1.",
+      "Legal & IP: written contract, mutual NDA, 100% source code ownership from Sprint 1.",
       "Book Architecture Review: https://calendly.com/santoge | WhatsApp: +91 7708807942",
     ].join("\n")
 

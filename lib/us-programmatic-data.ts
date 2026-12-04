@@ -453,7 +453,7 @@ function buildAllUsPages(): UsProgrammaticPage[] {
         metaTitle: `${ind.name} ${svc.name} USA | 80+ Devs · SantoGe`.slice(0, 60),
         metaDescription: `${combinedTitle} for US ${ind.name.toLowerCase()} firms. ${ind.compliance.split("(")[0].trim()}. NDA first, USD pricing. Free 48h audit.`.slice(0, 155),
         h1: `${combinedTitle} Company for US Businesses — 80+ Engineers`,
-        answerFirst: `${svc.shortVerb} ${ind.name.toLowerCase()} software platforms built around ${ind.compliance}. Our 80-person India delivery hub contracts cleanly via our UK-registered entity with daily EST/PST overlap, transparent USD milestones (${svc.usdRange}), and 100% Day-1 Git IP ownership.`,
+        answerFirst: `${svc.shortVerb} ${ind.name.toLowerCase()} software platforms built around ${ind.compliance}. Our 80-person India delivery hub contracts directly with you, with daily EST/PST overlap, transparent USD milestones (${svc.usdRange}), and 100% Day-1 Git IP ownership.`,
         usdRange: svc.usdRange,
         timeline: svc.timeline,
         timezoneHighlight: "Daily 8:00 AM–12:30 PM EST live overlap + overnight PR velocity for US teams",
@@ -560,7 +560,7 @@ function buildAllUsPages(): UsProgrammaticPage[] {
       metaTitle: `Software & AI Development ${city.name} ${city.state} | SantoGe`.slice(0, 60),
       metaDescription: `Custom software, ERP & AI engineering for ${city.name} (${city.localSectors.split(",")[0]}). 40-60% USD savings vs local agencies. Free 48h audit.`.slice(0, 155),
       h1: `Custom Software & AI Development Partner for ${city.name}, ${city.state} Companies`,
-      answerFirst: `${city.localContext} ${city.name} businesses partner with our UK-registered entity and 80-person engineering studio to ship bespoke web apps, ERPs, and AI agents at 40–60% lower cost than local ${city.name} agencies.`,
+      answerFirst: `${city.localContext} ${city.name} businesses partner with our 80-person engineering studio in the UK and India to ship bespoke web apps, ERPs, and AI agents at 40–60% lower cost than local ${city.name} agencies.`,
       usdRange: "$12,000 – $95,000+ USD (Fixed MVP or Monthly Pod)",
       timeline: "6–16 weeks Phase 1 production release",
       timezoneHighlight: city.tz,
@@ -594,7 +594,7 @@ function buildAllUsPages(): UsProgrammaticPage[] {
         },
         {
           question: "How do contracts & payments work for US companies?",
-          answer: "Simple USD invoicing backed by clean UK-registered corporate IP assignment and mutual NDA agreements.",
+          answer: "Simple USD invoicing backed by clean contractual IP assignment and mutual NDA agreements.",
         },
       ],
     })

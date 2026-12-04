@@ -471,7 +471,7 @@ export default function MultiStepEnquiryForm({
           <div>
             <h3 className="text-lg sm:text-xl font-semibold text-[#111111]">What do you need built or staffed?</h3>
             <p className="text-xs sm:text-sm text-[#4a4a4a] mt-0.5">
-              UK-registered contract · 80+ engineers in India. Pick a track:
+              Written contract · 80+ engineers in India. Pick a track:
             </p>
           </div>
 
@@ -721,7 +721,7 @@ export default function MultiStepEnquiryForm({
               <CheckCircle2 className="w-3 h-3 text-[#e01e1e]" /> 100% Code Ownership
             </span>
             <span className="inline-flex items-center gap-1">
-              <CheckCircle2 className="w-3 h-3 text-[#e01e1e]" /> UK-Registered · 80+ India Team
+              <CheckCircle2 className="w-3 h-3 text-[#e01e1e]" /> UK & India · 80+ India Team
             </span>
           </div>
         </form>

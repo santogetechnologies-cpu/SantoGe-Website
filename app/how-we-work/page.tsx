@@ -47,7 +47,7 @@ export default function HowWeWorkPage() {
                 How our 80-person engineering centre ships on time across timezones.
               </h1>
               <p className="text-base sm:text-lg text-[#4a4a4a] leading-relaxed">
-                <strong>Answer-first overview:</strong> SantoGe Technologies is UK-registered with an 80-person
+                <strong>Answer-first overview:</strong> SantoGe Technologies operates in the UK and India, with an 80-person
                 in-house delivery centre in India (engineers, AI/ML specialists, QA, UI/UX, PMs, BAs, and DevOps). We
                 eliminate outsourcing uncertainty with NDA protection, staging visibility, and full IP transfer.
               </p>
@@ -122,7 +122,7 @@ export default function HowWeWorkPage() {
               <tbody className="divide-y divide-black/10 text-[#3a3a3a]">
                 <tr>
                   <td className="py-3.5 pr-4 font-semibold"><Link href="/uk" className="hover:text-[#e01e1e]">United Kingdom (UK)</Link></td>
-                  <td className="py-3.5 pr-4">GBP · UK-registered entity · UK GDPR</td>
+                  <td className="py-3.5 pr-4">GBP · UK & India studio · UK GDPR</td>
                   <td className="py-3.5">5–6+ hrs daily overlap (8:30 AM – 2:30 PM GMT)</td>
                 </tr>
                 <tr>

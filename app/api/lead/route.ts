@@ -118,7 +118,7 @@ export async function POST(request: Request) {
             from: `SantoGe Engineering <${fromAddr}>`,
             to: [leadRecord.email],
             subject: `Received: Your ${leadRecord.service} enquiry — SantoGe Technologies`,
-            text: `Hi ${leadRecord.name},\n\nThank you for contacting SantoGe Technologies (UK-registered company with an 80-person engineering delivery centre in India).\n\n${leadRecord.ndaRequested ? "We have prepared your request for a Mutual NDA first.\n\n" : ""}Book a discovery call directly: ${process.env.NEXT_PUBLIC_CALENDLY_URL || "https://calendly.com/santoge"}\n\nBest regards,\nSantoGe Technologies\nhttps://santoge.com/services`,
+            text: `Hi ${leadRecord.name},\n\nThank you for contacting SantoGe Technologies (UK & India studio with an 80-person engineering delivery centre in India).\n\n${leadRecord.ndaRequested ? "We have prepared your request for a Mutual NDA first.\n\n" : ""}Book a discovery call directly: ${process.env.NEXT_PUBLIC_CALENDLY_URL || "https://calendly.com/santoge"}\n\nBest regards,\nSantoGe Technologies\nhttps://santoge.com/services`,
           }),
         })
           .then((r) => r.ok)

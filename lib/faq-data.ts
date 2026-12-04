@@ -63,7 +63,7 @@ export const hireHubFaqs: FaqItem[] = [
   {
     question: "Do we keep full IP and source code ownership?",
     answer:
-      "Yes. Contracting with our UK-registered entity includes mutual NDA protection and 100% source code ownership on every pull request.",
+      "Yes. Contracting with SantoGe includes mutual NDA protection and 100% source code ownership on every pull request.",
   },
 ]
 
@@ -74,9 +74,9 @@ export const pricingFaqs: FaqItem[] = [
       "We offer Fixed-Scope Delivery (ideal for well-defined MVPs), Dedicated Engineering Teams (monthly retainer billed per sprint), Staff Augmentation (rapid onboarding), and Managed Support SLAs. Final quotes follow technical discovery.",
   },
   {
-    question: "How do UK-registered billing and India engineering delivery work together?",
+    question: "How do transparent billing and India engineering delivery work together?",
     answer:
-      "You contract with our UK-registered company with clear IP assignment and international invoicing in GBP, USD, AUD, CAD, EUR, or AED, while our 80+ full-time engineers execute from our delivery centre in India.",
+      "SantoGe Technologies operates in the UK and India. You sign a written contract with clear IP assignment, receive invoices in GBP, USD, AUD, CAD, EUR or AED, and pay by international bank transfer to our Indian business account, while our 80+ full-time engineers deliver from our centre in India.",
   },
   {
     question: "Are there hidden fees for PMs, QA, or DevOps?",
@@ -94,7 +94,7 @@ export const securityFaqs: FaqItem[] = [
   {
     question: "Does SantoGe sign a mutual NDA before viewing code repositories or product decks?",
     answer:
-      "Yes. Check 'Send mutual NDA first' in any estimate form and our UK-registered entity prepares NDA documentation before technical discovery begins.",
+      "Yes. Check 'Send mutual NDA first' in any estimate form and we prepare NDA documentation before technical discovery begins.",
   },
   {
     question: "Can all databases and AI inference stay inside EU, UK, US, Australia, Canada, or UAE regions?",
@@ -110,9 +110,9 @@ export const securityFaqs: FaqItem[] = [
 
 export const whyFaqs: FaqItem[] = [
   {
-    question: "What makes an 80-person UK-registered India delivery firm ideal for mid-market companies?",
+    question: "What makes an 80-person India delivery team ideal for mid-market companies?",
     answer:
-      "You are never pushed down to junior B-teams like at 100,000-person consultancies, never exposed to solo freelancer disappearance risk, and avoid 2–3x onshore agency markups while keeping clean UK corporate governance.",
+      "You are never pushed down to junior B-teams like at 100,000-person consultancies, never exposed to solo freelancer disappearance risk, and avoid 2–3x onshore agency markups while keeping clean owner-led governance.",
   },
   {
     question: "Can we speak directly with your engineers and Business Analysts?",

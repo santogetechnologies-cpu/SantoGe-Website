@@ -18,9 +18,12 @@ export function StudioPage({
   watermark,
   children,
   themeSeed,
+  clean = false,
 }: {
   watermark: string
   children: React.ReactNode
+  /** editorial layout: no backdrop, watermark, logo wall or pre-footer strip */
+  clean?: boolean
   /** override the theme seed (defaults to the current pathname) */
   themeSeed?: string
 }) {
@@ -28,12 +31,14 @@ export function StudioPage({
   const theme = themeFor(themeSeed || pathname)
   return (
     <div
-      className="sg-page pb-24 lg:pb-0"
+      className={`sg-page pb-24 lg:pb-0 ${clean ? "is-clean" : ""}`}
       data-palette={theme.palette.name}
       data-pattern={theme.pattern}
       style={themeStyle(theme)}
     >
       <NonHomeAnalytics />
+      {!clean && (
+        <>
       <div className="sg-backdrop" aria-hidden="true">
         <span className="sg-aurora a1" />
         <span className="sg-aurora a2" />
@@ -46,21 +51,26 @@ export function StudioPage({
       >
         {watermark}
       </div>
+        </>
+      )}
       <div className="relative z-10 pt-16 lg:pt-[69px]">
         {/* Non-Home Dynamic Geo Conversion Bar (Never renders on /) */}
         <NonHomeGeoTopBar />
 
-        <div className="pt-8 md:pt-12">{children}</div>
+        <div className={clean ? "" : "pt-8 md:pt-12"}>{children}</div>
 
-        <div className="max-w-7xl mx-auto px-6 lg:px-8 pt-16">
-          <TechLogoCloud />
-        </div>
+        {!clean && (
+          <div className="max-w-7xl mx-auto px-6 lg:px-8 pt-16">
+            <TechLogoCloud />
+          </div>
+        )}
 
         {/* Pre-Footer 3-Path Conversion Strip (Excluded from /) */}
+        {!clean && (
         <section className="max-w-7xl mx-auto px-6 lg:px-8 pt-10" aria-label="Next Step Options">
           <div className="sg-glass p-6 sm:p-8 border-[#e01e1e]/20 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
             <div className="space-y-1.5 max-w-xl">
-              <span className="sg-mono text-[#e01e1e] block">UK-Registered · 80+ In-House Engineers</span>
+              <span className="sg-mono text-[#e01e1e] block">UK & India · 80+ In-House Engineers</span>
               <h2 className="text-xl sm:text-2xl font-semibold text-[#111111]">
                 Need budget numbers, an audit, or engineers this quarter?
               </h2>
@@ -81,6 +91,7 @@ export function StudioPage({
             </div>
           </div>
         </section>
+        )}
       </div>
       <StudioFooter />
       <NonHomeStickyBar />
@@ -155,11 +166,12 @@ export function StudioFooter() {
               </span>
             </div>
             <p className="text-sm leading-relaxed text-[#4a4a4a] max-w-md">
-              UK-registered software engineering company with an 80+ person delivery centre in India. Serving clients
+              Software engineering studio, operating in the UK and India, with an 80+ person
+              delivery centre in India. Serving clients
               in the USA, UK, Australia, Canada, UAE, and Europe.
             </p>
             <div className="flex flex-wrap gap-2 pt-1">
-              <span className="sg-tag">UK-Registered</span>
+              <span className="sg-tag">UK & India</span>
               <span className="sg-tag">80+ Engineers (India)</span>
               <span className="sg-tag sg-tag-accent">100% IP Ownership</span>
             </div>
@@ -259,7 +271,7 @@ export function StudioFooter() {
 
         <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4">
           <p className="sg-mono">
-            © {new Date().getFullYear()} SantoGe Technologies · UK-Registered · Delivery Centre in India
+            © {new Date().getFullYear()} SantoGe Technologies · UK & India · Delivery Centre in India
           </p>
           <div className="flex items-center gap-5">
             <Link href="/careers" className="sg-mono hover:text-[#e01e1e]">

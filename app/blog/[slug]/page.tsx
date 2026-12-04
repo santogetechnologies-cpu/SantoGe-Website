@@ -173,7 +173,7 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
                   {idx === midSplitIndex && (
                     <aside className="my-8 p-6 rounded-2xl border border-[#e01e1e]/25 bg-[#FAFAF7] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                       <div className="space-y-1">
-                        <span className="sg-mono text-[#e01e1e]">UK-Registered · 80+ India Engineers</span>
+                        <span className="sg-mono text-[#e01e1e]">UK & India · 80+ India Engineers</span>
                         <h3 className="text-lg font-semibold text-[#111111]">Need real numbers for your roadmap?</h3>
                         <p className="text-xs sm:text-sm text-[#4a4a4a]">
                           Run our interactive cost estimator or get a mutual NDA quote below.

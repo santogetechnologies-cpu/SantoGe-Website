@@ -26,7 +26,7 @@ export const hireRoles: HireRoleDetail[] = [
     h1: "Hire AI & ML Engineers — Dedicated LLM, RAG & Predictive ML Specialists",
     roleName: "AI & ML Engineers",
     answerFirst:
-      "Scale your product roadmap with full-time AI/ML engineers experienced in Python, PyTorch, LLM evaluation harnesses, RAG vector architectures, and MCP tool integration. Backed by our UK-registered entity and 80-person India engineering hub.",
+      "Scale your product roadmap with full-time AI/ML engineers experienced in Python, PyTorch, LLM evaluation harnesses, RAG vector architectures, and MCP tool integration. Backed by our UK & India studio and 80-person India engineering hub.",
     onboardingTime: "Rapid shortlist & direct technical interviews",
     trialNote: "Flexible monthly allocation under UK NDA",
     benchAvailability: "Dedicated AI/ML Engineers + Senior AI Architects",
@@ -58,7 +58,7 @@ export const hireRoles: HireRoleDetail[] = [
       },
       {
         question: "How do they differ from Upwork/Fiverr AI freelancers?",
-        answer: "They are permanent employees in our 80-person India centre backed by senior peer code review, QA, and UK corporate accountability.",
+        answer: "They are permanent employees in our 80-person India centre backed by senior peer code review, QA, and owner-led accountability.",
       },
       {
         question: "Can we interview candidates before committing?",
@@ -70,11 +70,11 @@ export const hireRoles: HireRoleDetail[] = [
     slug: "python-developers",
     metaTitle: "Hire Python Developers | FastAPI, Django & Data Engineering",
     metaDescription:
-      "Hire dedicated Python developers for backends, ETL pipelines, ERP logic & AI APIs. UK-registered, 80+ India team. Get rates & profiles today.",
+      "Hire dedicated Python developers for backends, ETL pipelines, ERP logic & AI APIs. UK & India studio, 80+ India team. Get rates & profiles today.",
     h1: "Hire Python Developers — FastAPI, Django, Backend APIs & Data Pipelines",
     roleName: "Python Developers",
     answerFirst:
-      "Embed full-time Python engineers from our 80-person delivery hub for high-throughput FastAPI/Django APIs, SaaS multi-tenant logic, ETL data workflows, and AI service backends. Contract cleanly with our UK-registered entity.",
+      "Embed full-time Python engineers from our 80-person delivery hub for high-throughput FastAPI/Django APIs, SaaS multi-tenant logic, ETL data workflows, and AI service backends. Contract directly with SantoGe.",
     onboardingTime: "Rapid shortlist & direct technical interviews",
     trialNote: "Flexible monthly allocation under UK NDA",
     benchAvailability: "Mid, Senior & Lead Python Engineers",
@@ -114,7 +114,7 @@ export const hireRoles: HireRoleDetail[] = [
     slug: "react-developers",
     metaTitle: "Hire React & Next.js Developers | TypeScript UI Experts",
     metaDescription:
-      "Hire vetted React & Next.js developers from our 80+ India team with UK corporate governance. Fast Core Web Vitals & clean TypeScript. Get rates.",
+      "Hire vetted React & Next.js developers from our 80+ India team with owner-led governance. Fast Core Web Vitals & clean TypeScript. Get rates.",
     h1: "Hire React & Next.js Developers — Fast, Type-Safe Web Applications",
     roleName: "React & Next.js Developers",
     answerFirst:
@@ -158,11 +158,11 @@ export const hireRoles: HireRoleDetail[] = [
     slug: "nodejs-developers",
     metaTitle: "Hire Node.js Developers | TypeScript APIs & Microservices",
     metaDescription:
-      "Hire full-time Node.js & TypeScript backend engineers from our 80+ India delivery centre. UK-registered contract, 100% IP ownership. Request rates.",
+      "Hire full-time Node.js & TypeScript backend engineers from our 80+ India delivery centre. Written contract, 100% IP ownership. Request rates.",
     h1: "Hire Node.js Developers — Scalable TypeScript Backends & API Integrations",
     roleName: "Node.js Developers",
     answerFirst:
-      "Hire dedicated Node.js and TypeScript backend engineers to build high-concurrency REST/GraphQL APIs, real-time WebSocket engines, SaaS billing pipelines, and ERP connectors backed by our UK-registered governance.",
+      "Hire dedicated Node.js and TypeScript backend engineers to build high-concurrency REST/GraphQL APIs, real-time WebSocket engines, SaaS billing pipelines, and ERP connectors backed by our owner-led governance.",
     onboardingTime: "Rapid shortlist & direct technical interviews",
     trialNote: "Flexible monthly allocation under UK NDA",
     benchAvailability: "Mid, Senior & Lead Node.js Engineers",
@@ -198,7 +198,7 @@ export const hireRoles: HireRoleDetail[] = [
     slug: "flutter-developers",
     metaTitle: "Hire Flutter Developers | Cross-Platform iOS & Android",
     metaDescription:
-      "Hire vetted Flutter engineers to build iOS & Android apps from one codebase. UK-registered, 80+ India team, NDA protection. Request profiles.",
+      "Hire vetted Flutter engineers to build iOS & Android apps from one codebase. UK & India studio, 80+ India team, NDA protection. Request profiles.",
     h1: "Hire Flutter Developers — One Codebase for Fast iOS & Android Releases",
     roleName: "Flutter Developers",
     answerFirst:
@@ -241,7 +241,7 @@ export const hireRoles: HireRoleDetail[] = [
     h1: "Hire a Dedicated Development Team — Complete Cross-Functional Engineering Pods",
     roleName: "Dedicated Engineering Teams",
     answerFirst:
-      "Spin up a complete, self-managed product squad — Full Stack, AI/ML, QA, UI/UX, PM, BA, and DevOps — directly from our 80-person India delivery centre under UK-registered contractual protection, mutual NDA, and 100% IP ownership.",
+      "Spin up a complete, self-managed product squad — Full Stack, AI/ML, QA, UI/UX, PM, BA, and DevOps — directly from our 80-person India delivery centre under contractual protection, mutual NDA, and 100% IP ownership.",
     onboardingTime: "Structured pod kickoff inside 1–2 weeks",
     trialNote: "Elastic sprint capacity scaling",
     benchAvailability: "80-Person Full-Time Organization Across All Disciplines",

@@ -76,7 +76,7 @@ export const COUNTRY_CONFIGS: Record<CountryCode, CountryConfig> = {
     timezoneIana: "America/New_York",
     overlapWindow: "08:00 AM – 12:30 PM EST daily live sprint overlap + overnight delivery",
     cloudRegion: "AWS us-east-1 (N. Virginia) / us-west-2 (Oregon) / Azure East US",
-    legalFraming: "UK-registered master entity contracting cleanly in USD with 100% US corporate IP assignment & mutual NDA.",
+    legalFraming: "UK & India studio contracting cleanly in USD with 100% US corporate IP assignment & mutual NDA.",
     complianceBodies: ["HIPAA / HITECH (BAA VPC)", "FINRA / SEC Rule 17a-4", "SOC 2 Type II Controls", "CCPA / CPRA Privacy"],
     salaryBenchmark: [
       { role: "Senior Full-Stack Engineer (React / Node / Python)", localOnshoreAnnual: "$148,000 – $188,000/yr + benefits", localMonthlyApprox: "$14,500 – $18,000/mo", santogeMonthly: "$3,200 – $4,100/mo", savingsPercent: "65–75% lower" },
@@ -110,7 +110,7 @@ export const COUNTRY_CONFIGS: Record<CountryCode, CountryConfig> = {
     timezoneIana: "Europe/London",
     overlapWindow: "08:30 AM – 02:30 PM GMT/BST daily UK office overlap (5.5+ hrs)",
     cloudRegion: "AWS eu-west-2 (London) / Azure UK South (London)",
-    legalFraming: "Direct UK-registered corporate contracting in GBP (£) under English law, paired with 80+ permanent engineers in India.",
+    legalFraming: "Direct contracting in GBP (£), paired with 80+ permanent engineers in India.",
     complianceBodies: ["UK GDPR & ICO Data Protection", "FCA Operational Resilience & FinTech Rules", "NHS DTAC / DSPT Clinical Assurance", "UK Cyber Essentials Plus Aligned VPC"],
     salaryBenchmark: [
       { role: "Senior Full-Stack Engineer (TypeScript / Python)", localOnshoreAnnual: "£75,000 – £102,000/yr + Employer NI", localMonthlyApprox: "£7,600 – £10,200/mo", santogeMonthly: "£2,550 – £3,250/mo", savingsPercent: "58–68% lower" },
@@ -144,7 +144,7 @@ export const COUNTRY_CONFIGS: Record<CountryCode, CountryConfig> = {
     timezoneIana: "Asia/Dubai",
     overlapWindow: "09:00 AM – 04:30 PM GST full working-day overlap (+1.5h difference with India)",
     cloudRegion: "AWS me-central-1 (UAE) / Azure UAE North (Dubai)",
-    legalFraming: "UK-registered global contracting entity billing in AED or USD with mutual NDA & 100% UAE client IP assignment.",
+    legalFraming: "UK & India studio billing in AED or USD with mutual NDA & 100% UAE client IP assignment.",
     complianceBodies: ["DIFC Data Protection Law", "ADGM Data Protection Regulations", "UAE Federal PDPL (Data Sovereignty)", "VARA / CBUAE FinTech Security Standards"],
     salaryBenchmark: [
       { role: "Senior Full-Stack Engineer (Next.js / Python / Flutter)", localOnshoreAnnual: "AED 240,000 – 360,000/yr + visa/housing", localMonthlyApprox: "AED 24,000 – 34,000/mo", santogeMonthly: "AED 11,800 – 15,000/mo", savingsPercent: "50–60% lower" },
@@ -176,7 +176,7 @@ export const COUNTRY_CONFIGS: Record<CountryCode, CountryConfig> = {
     timezoneIana: "America/Toronto",
     overlapWindow: "08:00 AM – 12:30 PM Toronto EST daily live overlap + overnight builds",
     cloudRegion: "AWS ca-central-1 (Montreal) / ca-west-1 (Calgary) / Azure Canada Central",
-    legalFraming: "UK-registered commercial master entity billing transparently in CAD with 100% Canadian IP ownership & NDA.",
+    legalFraming: "UK & India studio billing transparently in CAD with 100% Canadian IP ownership & NDA.",
     complianceBodies: ["PIPEDA Federal Privacy Compliance", "Quebec Law 25 Bilingual Governance", "Ontario PHIPA Healthcare Controls", "OSFI B-13 Financial Technology Resilience"],
     salaryBenchmark: [
       { role: "Senior Full-Stack Engineer (React / Node / Python)", localOnshoreAnnual: "CA$140,000 – CA$180,000/yr + benefits", localMonthlyApprox: "CA$13,500 – CA$17,200/mo", santogeMonthly: "CA$4,400 – CA$5,650/mo", savingsPercent: "62–70% lower" },
@@ -210,7 +210,7 @@ export const COUNTRY_CONFIGS: Record<CountryCode, CountryConfig> = {
     timezoneIana: "Australia/Sydney",
     overlapWindow: "12:00 PM – 05:30 PM AEST / AWST full afternoon collaboration with India (4–5.5h overlap)",
     cloudRegion: "AWS ap-southeast-2 (Sydney) / ap-southeast-4 (Melbourne) / Azure Australia East",
-    legalFraming: "UK-registered commercial master entity billing transparently in AUD with 100% Australian IP ownership & NDA.",
+    legalFraming: "UK & India studio billing transparently in AUD with 100% Australian IP ownership & NDA.",
     complianceBodies: ["Australian Privacy Act 1988 (APPs)", "APRA CPS 234 Information Security", "My Health Record / Clinical Privacy", "Societies & Consumer Data Right (CDR)"],
     salaryBenchmark: [
       { role: "Senior Full-Stack Engineer (React / Node / Python)", localOnshoreAnnual: "A$145,000 – A$190,000/yr + 11.5% Super", localMonthlyApprox: "A$14,200 – A$18,500/mo", santogeMonthly: "A$4,900 – A$6,300/mo", savingsPercent: "60–68% lower" },
@@ -433,7 +433,7 @@ function buildFlagships(cfg: CountryConfig): CountryProgrammaticPage[] {
         badge: "UK Compliance · UK GDPR & NHS DTAC",
         h1: "UK GDPR & NHS DTAC Compliant HealthTech Software Development",
         metaTitle: "GDPR Compliant HealthTech Development UK (£) | SantoGe",
-        metaDesc: "UK-registered HealthTech engineering in London eu-west-2. UK GDPR, clinical audit trails & GBP invoicing. 80+ engineers.",
+        metaDesc: "HealthTech engineering in London eu-west-2. UK GDPR, clinical audit trails & GBP invoicing. 80+ engineers.",
         matrix: "compliance-industry",
         minUsd: 18000,
         maxUsd: 58000,
@@ -446,7 +446,7 @@ function buildFlagships(cfg: CountryConfig): CountryProgrammaticPage[] {
         badge: "UK Compliance · FCA Regulated FinTech",
         h1: "FCA-Aligned FinTech Software & Open Banking Engineering Agency (UK)",
         metaTitle: "FCA FinTech Software Agency UK (£ GBP) | SantoGe",
-        metaDesc: "Build Open Banking, KYB & payment ledger software for UK regulated firms under English law. GBP pricing & GMT overlap.",
+        metaDesc: "Build Open Banking, KYB & payment ledger software for UK regulated firms. GBP pricing & GMT overlap.",
         matrix: "compliance-industry",
         minUsd: 24000,
         maxUsd: 78000,
@@ -792,7 +792,7 @@ function buildCountryPages(code: CountryCode): CountryProgrammaticPage[] {
         faqs: [
           {
             question: `Why is SantoGe 50–65% more affordable than domestic ${cfg.name} agencies?`,
-            answer: `We operate an 80-person permanent engineering center in India paired with UK corporate contracting—eliminating coastal office & multi-layer middleman markups while maintaining strict QA.`,
+            answer: `We operate an 80-person permanent engineering center in India paired with direct contracting—eliminating coastal office & multi-layer middleman markups while maintaining strict QA.`,
           },
           {
             question: `Can I calculate my exact ${cfg.currencyCode} budget before speaking with sales?`,

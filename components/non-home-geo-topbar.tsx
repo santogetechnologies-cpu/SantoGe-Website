@@ -172,7 +172,7 @@ export default function NonHomeGeoTopBar() {
             {localTime ? `${localTime} · ` : ""}{meta.overlap}
           </span>
           <span className="text-black/20 hidden lg:inline">|</span>
-          <span className="text-[#6b6b6b] hidden lg:inline">UK-Registered · 80+ In-House Engineers</span>
+          <span className="text-[#6b6b6b] hidden lg:inline">UK & India · 80+ In-House Engineers</span>
         </div>
 
         <div className="flex flex-wrap items-center gap-3">

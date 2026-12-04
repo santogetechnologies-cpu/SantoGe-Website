@@ -90,16 +90,16 @@ export const compareData: ComparePageData[] = [
   },
   {
     slug: "uk-registered-india-delivery-vs-onshore-agency",
-    metaTitle: "UK-Registered India Hub vs Onshore US/UK Agencies",
+    metaTitle: "India Hub vs Onshore US/UK Agencies",
     metaDescription:
-      "Compare rates, UK legal entity IP protection, communication & engineering depth of SantoGe vs costly US/UK agencies. Get quote.",
-    h1: "UK-Registered India Delivery Centre vs Onshore US / UK Agencies",
-    optionA: "SantoGe (UK-Registered + 80 India Staff)",
+      "Compare rates, contractual IP protection, communication & engineering depth of SantoGe vs costly US/UK agencies. Get quote.",
+    h1: "India Delivery Centre vs Onshore US / UK Agencies",
+    optionA: "SantoGe (UK & India + 80 India Staff)",
     optionB: "Purely Onshore US / UK Agency",
     answerFirst:
-      "Pairing UK-registered contractual IP protection and western-aligned PM governance with an 80-person in-house engineering centre in India cuts engineering outlay by 40–60% vs London or New York agencies without sacrificing senior architecture or live timezone overlap.",
+      "Pairing contractual IP protection and western-aligned PM governance with an 80-person in-house engineering centre in India cuts engineering outlay by 40–60% vs London or New York agencies without sacrificing senior architecture or live timezone overlap.",
     rows: [
-      { metric: "Legal & IP Contracting", valA: "UK-registered entity + mutual NDA + 100% IP", valB: "Local contract (UK/US)" },
+      { metric: "Legal & IP Contracting", valA: "UK & India studio + mutual NDA + 100% IP", valB: "Local contract (UK/US)" },
       { metric: "Effective Senior Pod Cost", valA: "40–60% lower total outlay", valB: "$150–$240/hr blended agency fees" },
       { metric: "Cross-Disciplinary Depth", valA: "80+ permanent staff (Devs, AI/ML, QA, DevOps, PM)", valB: "Often small boutique teams outsourcing overflow" },
       { metric: "Daily Collaboration", valA: "4–6+ hrs daily overlap UK/EU/AU + EST morning", valB: "Full local hours" },
@@ -186,14 +186,14 @@ export const compareData: ComparePageData[] = [
     metaDescription:
       "Honest 2026 comparison of Toptal, BairesDev & SantoGe Technologies across monthly USD engineering cost, QA inclusion, IP rights & timezone overlap.",
     h1: "Toptal vs. BairesDev vs. SantoGe Technologies: 2026 Honest Buyer Comparison",
-    optionA: "SantoGe (UK Entity + 80+ India Hub)",
+    optionA: "SantoGe (UK & India + 80+ India Hub)",
     optionB: "Toptal / BairesDev Marketplaces & Nearshore",
     answerFirst:
-      "Toptal works best when you have internal tech leads and only need one solo contractor within 48 hours at $14k–$25k/mo. BairesDev serves large Fortune enterprises wanting Latin America timezone parity at $8k–$16k/mo per developer. SantoGe pairs UK corporate IP protection with 80+ permanent in-house devs, QA, and AI engineers at $3,200–$4,600/mo.",
+      "Toptal works best when you have internal tech leads and only need one solo contractor within 48 hours at $14k–$25k/mo. BairesDev serves large Fortune enterprises wanting Latin America timezone parity at $8k–$16k/mo per developer. SantoGe pairs contractual IP protection with 80+ permanent in-house devs, QA, and AI engineers at $3,200–$4,600/mo.",
     rows: [
       { metric: "Senior Developer Monthly Rate (USD)", valA: "$3,200 – $4,600 / mo USD", valB: "Toptal: ~$14k–$25k/mo | BairesDev: ~$8.5k–$15k/mo" },
       { metric: "Team Structure & Continuity", valA: "Permanent in-house devs + peer QA + PM included", valB: "Individual freelancers (Toptal) or multi-account contractors" },
-      { metric: "Legal Contracting & IP", valA: "UK-registered contract + mutual NDA + Day-1 Git IP", valB: "US platform terms + marketplace fees" },
+      { metric: "Legal Contracting & IP", valA: "written contract + mutual NDA + Day-1 Git IP", valB: "US platform terms + marketplace fees" },
       { metric: "Timezone Alignment", valA: "4+h EST / 5.5h UK / 7.5h UAE live overlap", valB: "Full US workday overlap (Latin America / US)" },
     ],
     chooseAWhen: [
@@ -251,7 +251,7 @@ export const compareData: ComparePageData[] = [
     optionA: "SantoGe Regulated Pods (London + UAE Cloud)",
     optionB: "Domestic Tier-1 London / Dubai Consultancies",
     answerFirst:
-      "Regulated UK (FCA/GDPR) and Dubai/Abu Dhabi (DIFC/ADGM) fintech teams often stall on £900+/day London or AED 650/hr Dubai agency retainers. SantoGe pairs UK corporate governance with dedicated AI, Open Banking, and ledger engineering deployed inside AWS London (eu-west-2) or UAE (me-central-1).",
+      "Regulated UK (FCA/GDPR) and Dubai/Abu Dhabi (DIFC/ADGM) fintech teams often stall on £900+/day London or AED 650/hr Dubai agency retainers. SantoGe pairs owner-led governance with dedicated AI, Open Banking, and ledger engineering deployed inside AWS London (eu-west-2) or UAE (me-central-1).",
     rows: [
       { metric: "GBP / AED Monthly Engineer Equivalent", valA: "£2,550–£3,650 / mo · AED 11,800–16,900 / mo", valB: "£8,500–£14,000 / mo · AED 28,000–45,000 / mo" },
       { metric: "Timezone Overlap", valA: "5.5+h UK GMT · 7.5+h UAE GST daily overlap", valB: "Standard domestic business hours" },
@@ -268,7 +268,7 @@ export const compareData: ComparePageData[] = [
     faqs: [
       {
         question: "Can contracts be billed cleanly in GBP (£) or AED?",
-        answer: "Yes — UK firms contract in GBP under English law, and UAE clients contract in AED or USD with full mutual NDA.",
+        answer: "Yes — UK firms contract in GBP, and UAE clients contract in AED or USD with full mutual NDA.",
       },
     ],
   },

@@ -49,8 +49,8 @@ export default function TermsPage() {
           <section className="space-y-3 pt-4 border-t border-black/10">
             <h2 className="text-xl sm:text-2xl font-semibold text-[#111111]">2. Engineering &amp; Software Services</h2>
             <p className="text-sm sm:text-base text-[#4a4a4a] leading-relaxed">
-              SantoGe Technologies delivers pure-technology engineering services globally through our UK-registered entity
-              and permanent India delivery centre, including:
+              SantoGe Technologies operates in the United Kingdom and India.
+              Services are delivered globally from our permanent delivery centre in India, including:
             </p>
             <ul className="list-disc list-inside text-sm sm:text-base text-[#3a3a3a] space-y-1.5 ml-2">
               <li>Custom Web, SaaS &amp; Enterprise Software Engineering</li>
@@ -59,6 +59,15 @@ export default function TermsPage() {
               <li>Cross-Platform Mobile Applications (Flutter, React Native, Native iOS/Android)</li>
               <li>Dedicated Engineering Pods, Cloud DevOps &amp; Playwright QA Automation</li>
             </ul>
+          </section>
+
+          <section className="space-y-3 pt-4 border-t border-black/10">
+            <h2 className="text-xl sm:text-2xl font-semibold text-[#111111]">Invoicing &amp; Payments</h2>
+            <p className="text-sm sm:text-base text-[#4a4a4a] leading-relaxed">
+              Invoices can be issued in GBP, USD, EUR, AUD, CAD, AED or INR as agreed in the SOW. Payments are made by
+              international bank transfer to SantoGe Technologies&apos; business account in India. Any bank or currency
+              conversion charges on the sending side are borne by the client unless the SOW states otherwise.
+            </p>
           </section>
 
           <section className="space-y-3 pt-4 border-t border-black/10">
@@ -102,7 +111,7 @@ export default function TermsPage() {
 
           <div className="p-5 rounded-2xl bg-[#FFF5F6] border border-[#FECDD3] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <p className="text-xs sm:text-sm text-[#3a3a3a]">
-              Ready to lock your project specification under UK-registered NDA &amp; MSA?
+              Ready to lock your project specification under mutual NDA &amp; MSA?
             </p>
             <Link href="/contact#estimate" className="sg-pill-btn text-xs shrink-0">
               Start NDA Conversation <ArrowRight className="w-3.5 h-3.5" />

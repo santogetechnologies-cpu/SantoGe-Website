@@ -21,7 +21,7 @@ export default function ContactPage() {
               Scope your software, AI, or dedicated engineering team.
             </h1>
             <p className="text-base sm:text-lg text-[#4a4a4a] leading-relaxed max-w-3xl">
-              <strong>Answer-first overview:</strong> UK-registered SantoGe delivers from our 80-person engineering
+              <strong>Answer-first overview:</strong> SantoGe (operating in the UK and India) delivers from our 80-person engineering
               centre in India. Tell us your budget tier and goals below to receive a tailored technical estimate, mutual
               NDA, and discovery call booking link.
             </p>
@@ -86,7 +86,7 @@ export default function ContactPage() {
               <MapPin className="w-4 h-4 text-[#e01e1e]" />
             </div>
             <p className="text-xs font-semibold text-[#111111] leading-relaxed">
-              UK-Registered Company · Delivery Centre: 4th Floor, Capital Towers, Statue, Palayam,
+              UK & India · Delivery Centre: 4th Floor, Capital Towers, Statue, Palayam,
               Thiruvananthapuram, Kerala 695001, India
             </p>
           </div>

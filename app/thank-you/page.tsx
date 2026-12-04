@@ -62,7 +62,7 @@ export default function ThankYouPage() {
             <StudioEyebrow>Fast-Track Option</StudioEyebrow>
             <h2 className="text-2xl font-semibold">Book a 30-minute Technical Discovery Call now</h2>
             <p className="text-sm text-[#4a4a4a] leading-relaxed">
-              Pick a time overlapping your business hours with our UK-registered management and senior solution
+              Pick a time overlapping your business hours with our owner-led management and senior solution
               architect.
             </p>
 

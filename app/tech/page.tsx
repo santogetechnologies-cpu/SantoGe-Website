@@ -19,7 +19,7 @@ export default function TechHubPage() {
               Proven technology stacks engineered for reliability &amp; clean IP transfer.
             </h1>
             <p className="text-base sm:text-lg text-[#4a4a4a] leading-relaxed">
-              Every system built by our 80-person India delivery centre under UK corporate governance relies on
+              Every system built by our 80-person India delivery centre under owner-led governance relies on
               battle-tested, strongly typed stacks that any senior team can maintain effortlessly.
             </p>
             <div className="flex flex-wrap gap-3">

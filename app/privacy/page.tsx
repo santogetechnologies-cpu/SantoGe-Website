@@ -20,7 +20,7 @@ export default function PrivacyPage() {
               </h1>
             </div>
             <p className="text-base sm:text-lg text-[#4a4a4a] leading-relaxed">
-              How <strong>SantoGe Technologies</strong> (UK-registered software engineering company with our 80+ person
+              How <strong>SantoGe Technologies</strong> (operating in the UK and India, with our 80+ person
               India delivery centre) collects, processes, and safeguards personal and enterprise project data under
               UK GDPR, EU GDPR, and international compliance controls.
             </p>
@@ -63,7 +63,7 @@ export default function PrivacyPage() {
             <ul className="list-disc list-inside text-sm sm:text-base text-[#3a3a3a] space-y-1.5 ml-2">
               <li>Prepare engineering roadmaps, architectural recommendations, and fixed/pod proposals</li>
               <li>Execute software development, AI integration, cloud, and QA engagements under contract</li>
-              <li>Provide technical support, security notices, and invoicing under UK-registered contracts</li>
+              <li>Provide technical support, security notices, and invoicing under written contracts</li>
               <li>Verify regional timezone compatibility and maintain compliance audit logs</li>
             </ul>
           </section>

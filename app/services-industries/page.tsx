@@ -30,7 +30,7 @@ export default function ServicesIndustriesPage() {
               Custom software, AI &amp; ERP systems — engineered for global sectors.
             </h1>
             <p className="text-base sm:text-lg text-[#4a4a4a] leading-relaxed max-w-3xl">
-              <strong>Answer-first overview:</strong> Backed by our UK-registered entity and 80+ engineers in India,
+              <strong>Answer-first overview:</strong> Backed by our UK & India studio and 80+ engineers in India,
               SantoGe builds full-cycle digital products, custom ERPs, AI integrations, and dedicated pods across
               healthcare, finance, retail, manufacturing, and SaaS.
             </p>
@@ -58,7 +58,7 @@ export default function ServicesIndustriesPage() {
               "Product UI & Design Systems",
               "AI Agents & API Orchestration",
               "Cloud, ERP & Data Lakes",
-              "UK Governance & 24/7 SRE",
+              "Owner-Led Governance & 24/7 SRE",
             ]}
             imageSrc="/images/blog-software-collaboration.svg"
           />

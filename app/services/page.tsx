@@ -24,8 +24,8 @@ export default function ServicesPage() {
                 Custom Software, AI &amp; Dedicated Teams — Built by 80+ In-House Specialists.
               </h1>
               <p className="text-base sm:text-lg text-[#4a4a4a] leading-relaxed">
-                <strong>Answer-first overview:</strong> SantoGe Technologies is a UK-registered software engineering
-                company with an 80-person delivery centre in India serving clients in the USA, UK, Australia, Canada, UAE,
+                <strong>Answer-first overview:</strong> SantoGe Technologies is a software engineering
+                business operating in the UK and India with an 80-person delivery centre in India serving clients in the USA, UK, Australia, Canada, UAE,
                 and Europe. Launch via fixed-price Phase 1 milestones or dedicated monthly squads with rapid onboarding
                 under mutual NDA and 100% IP transfer.
               </p>
@@ -47,7 +47,7 @@ export default function ServicesPage() {
                 eyebrow="11 Engineering Disciplines"
                 title="Full-Stack Software, Private AI & ERP Mesh"
                 nodes={["Custom Software", "Private AI / RAG", "Cloud & DevOps", "Playwright QA"]}
-                footerLeft="UK-Registered"
+                footerLeft="UK & India"
                 footerRight="80+ India Hub · Zero Outsourcing"
               />
             </div>

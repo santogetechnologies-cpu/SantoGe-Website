@@ -5,7 +5,7 @@ import { buildFaqSchema, servicesFaqs } from "@/lib/faq-data"
 export const metadata: Metadata = {
   title: "IT Services & Industries Directory",
   description:
-    "Explore SantoGe's 11 software/AI services, 6 dedicated engineering roles & 8 regulated industries. UK-registered, 80+ India team. Get a free quote.",
+    "Explore SantoGe's 11 software/AI services, 6 dedicated engineering roles & 8 regulated industries. UK & India studio, 80+ India team. Get a free quote.",
   alternates: { canonical: "https://santoge.com/services-industries" },
   openGraph: {
     title: "IT Services, Hire Teams & Industries | SantoGe Technologies",

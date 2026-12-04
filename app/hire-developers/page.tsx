@@ -25,7 +25,7 @@ export default function HireDevelopersPage() {
               <p className="text-base sm:text-lg text-[#4a4a4a] leading-relaxed">
                 <strong>Answer-first overview:</strong> Skip unreliable freelance marketplaces and 6-month local recruiting
                 cycles. Embed permanent AI/ML, Python, React, Node.js, or Flutter engineers — or an entire cross-functional
-                squad — backed by UK-registered contracts, mutual NDA, and 100% IP transfer.
+                squad — backed by written contracts, mutual NDA, and 100% IP transfer.
               </p>
               <div className="flex flex-wrap gap-3">
                 <a href="#estimate" className="sg-pill-btn">
@@ -139,7 +139,7 @@ export default function HireDevelopersPage() {
                   <td className="py-3.5 pr-4 font-semibold">Legal &amp; IP Entity</td>
                   <td className="py-3.5 pr-4">Local employment</td>
                   <td className="py-3.5 pr-4">Cross-border contractor ambiguity</td>
-                  <td className="py-3.5 font-medium">UK-registered contract + mutual NDA</td>
+                  <td className="py-3.5 font-medium">written contract + mutual NDA</td>
                 </tr>
               </tbody>
             </table>

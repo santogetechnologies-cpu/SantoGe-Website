@@ -86,7 +86,7 @@ export default function CostEstimatorPage() {
               Estimate your software or AI build cost in 60 seconds.
             </h1>
             <p className="text-base sm:text-lg text-[#4a4a4a] leading-relaxed max-w-3xl">
-              <strong>Answer-first summary:</strong> UK-registered SantoGe delivers from our 80+ engineer India
+              <strong>Answer-first summary:</strong> SantoGe (operating in the UK and India) delivers from our 80+ engineer India
               delivery centre. Configure your scope below for an indicative budget range, then request an itemized
               architecture breakdown under NDA.
             </p>

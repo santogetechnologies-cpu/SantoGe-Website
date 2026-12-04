@@ -24,7 +24,7 @@ export const solutionsData: SolutionPageData[] = [
     sector: "Healthcare & Clinics",
     metaTitle: "Healthcare Software & AI Development | FHIR & Patient Portals",
     metaDescription:
-      "Build GDPR/HIPAA-conscious patient portals, HL7/FHIR integrations & clinical AI workflows with 80+ engineers. UK-registered, India delivery.",
+      "Build GDPR/HIPAA-conscious patient portals, HL7/FHIR integrations & clinical AI workflows with 80+ engineers. UK & India studio, India delivery.",
     h1: "Healthcare Software & AI Systems — Patient Portals, FHIR Integrations & Triage",
     answerFirst:
       "Our 80-person engineering studio builds digital front-door patient portals, EHR/EMR API connectors (HL7/FHIR), and private clinical intake assistants for clinics and health-tech firms in the UK, US, Australia, UAE, and Europe under mutual NDA.",
@@ -60,10 +60,10 @@ export const solutionsData: SolutionPageData[] = [
     sector: "FinTech & Financial Services",
     metaTitle: "FinTech Software & KYC Automation Company | SantoGe",
     metaDescription:
-      "Engineer audit-logged B2B fintech platforms, KYC document workflows & double-entry billing ledgers. UK-registered, 80+ India team. Get quote.",
+      "Engineer audit-logged B2B fintech platforms, KYC document workflows & double-entry billing ledgers. UK & India studio, 80+ India team. Get quote.",
     h1: "FinTech Software & Automation — Secure Ledgers, KYC Workflows & Risk Dashboards",
     answerFirst:
-      "We build multi-currency financial SaaS platforms, automated KYC/KYB document onboarding engines, and immutable double-entry reconciliation portals backed by OWASP security, SOC 2-conscious logging, and UK corporate governance.",
+      "We build multi-currency financial SaaS platforms, automated KYC/KYB document onboarding engines, and immutable double-entry reconciliation portals backed by OWASP security, SOC 2-conscious logging, and owner-led governance.",
     complianceNote: "Immutable audit trails, encryption at rest/transit, least-privilege IAM & strict schema validation",
     painPoints: [
       "Manual PDF/ID verification slowing client onboarding for days",
@@ -132,7 +132,7 @@ export const solutionsData: SolutionPageData[] = [
     sector: "Manufacturing & Distribution",
     metaTitle: "Manufacturing & Supply Chain Custom ERP Software | SantoGe",
     metaDescription:
-      "Custom BOM, shop-floor QA, procurement approvals & supplier portals tailored to manufacturers. UK-registered, 80+ India team. Get a free estimate.",
+      "Custom BOM, shop-floor QA, procurement approvals & supplier portals tailored to manufacturers. UK & India studio, 80+ India team. Get a free estimate.",
     h1: "Manufacturing & Supply Chain ERP — Custom BOM, Floor Tracking & Procurement",
     answerFirst:
       "We build tailored manufacturing and distribution ERPs—covering Bills of Materials (BOM), vendor quoting, tablet floor QA checks, batch traceability, and automated procurement—without endless per-user license escalations.",
@@ -168,7 +168,7 @@ export const solutionsData: SolutionPageData[] = [
     sector: "B2B SaaS & Enterprise Modernization",
     metaTitle: "Legacy Software & SaaS Modernization Services | SantoGe",
     metaDescription:
-      "Refactor slow PHP/.NET/monolith apps to Next.js, TypeScript, Python & cloud CI/CD without downtime. 80+ India team, UK entity. Get free audit.",
+      "Refactor slow PHP/.NET/monolith apps to Next.js, TypeScript, Python & cloud CI/CD without downtime. 80+ India team, UK & India studio. Get free audit.",
     h1: "Legacy Software Modernization — Migrate Off Brittle Code Without Downtime",
     answerFirst:
       "We rescue aging, slow, or poorly documented SaaS and internal business apps—executing phased strangler-fig migrations onto clean TypeScript, Next.js, Python, and automated AWS/Azure Terraform infrastructure while keeping live customers running smoothly.",

@@ -88,7 +88,7 @@ export default function IndustriesPage() {
                 Industry-calibrated software &amp; AI systems built for global compliance.
               </h1>
               <p className="text-base sm:text-lg text-[#4a4a4a] leading-relaxed">
-                <strong>Answer-first overview:</strong> Our UK-registered, 80-person India engineering centre delivers
+                <strong>Answer-first overview:</strong> Our 80-person India engineering centre delivers
                 bespoke software, AI integration, and ERP modernization tailored to operational workflows across
                 healthcare, fintech, retail, manufacturing, logistics, and SaaS.
               </p>

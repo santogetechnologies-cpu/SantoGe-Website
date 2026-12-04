@@ -14,7 +14,7 @@ import { whyFaqs } from "@/lib/faq-data"
 const tableRows = [
   {
     factor: "Legal Governance & IP",
-    santoge: "UK-registered entity + Mutual NDA + 100% Day-1 Git IP",
+    santoge: "UK & India studio + Mutual NDA + 100% Day-1 Git IP",
     freelance: "Cross-border contractor risk",
     bigSi: "Complex rigid MSAs & change fees",
   },
@@ -51,7 +51,7 @@ export default function WhySantoGePage() {
             </h1>
             <div className="p-5 sm:p-6 rounded-2xl bg-white border border-black/10 text-sm sm:text-base text-[#3a3a3a] leading-relaxed">
               <strong className="text-[#111111] block mb-1">The Mid-Market Engineering Advantage</strong>
-              At 80 permanent specialists in India governed by a UK-registered legal entity, SantoGe is large enough to
+              At 80 permanent specialists in India working across the UK and India, SantoGe is large enough to
               field complete AI/ML, QA, UI/UX, DevOps, and Full-Stack squads — and agile enough that principal
               architects stay directly involved in your code.
             </div>

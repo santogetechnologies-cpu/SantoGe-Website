@@ -276,7 +276,7 @@ export default function UsTrustSignals({ cityOrTopic = "US Businesses" }: { city
             <ShieldCheck className="w-4 h-4" /> US Desk, Legal &amp; Direct Line
           </div>
           <p className="text-xs text-[#4a4a4a] leading-relaxed">
-            UK-registered legal entity (100% US client IP assignment + mutual NDA) backed by 80+ in-house engineers in
+            UK & India studio (100% US client IP assignment + mutual NDA) backed by 80+ in-house engineers in
             India. Verified US case quotes &amp; dedicated +1 virtual VoIP routing can be added on owner go-live.
           </p>
           <div className="flex flex-wrap gap-2">

@@ -170,7 +170,7 @@ export default function GlobalCostIndexReportPage() {
           <StudioEyebrow>Key Procurement Takeaways</StudioEyebrow>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm text-[#3a3a3a]">
             {[
-              "Contracting via a UK corporate entity gives US, UK, UAE, Canadian, and Australian firms enforceable NDA and clean IP assignment.",
+              "A written contract with mutual NDA and IP assignment gives US, UK, UAE, Canadian, and Australian firms enforceable NDA and clean IP assignment.",
               "Permanent 80+ engineer benches eliminate solo freelancer abandonment risk and keep automated QA + DevOps inside one team.",
               "Deploying inside AWS us-east-1, eu-west-2 (London), me-central-1 (UAE), ca-central-1, or ap-southeast-2 satisfies strict local privacy laws.",
               "Starting with a 48-hour Technical Audit prevents spending budget on the wrong architecture.",
@@ -187,7 +187,7 @@ export default function GlobalCostIndexReportPage() {
 
         <AnnotatedBlueprintSvg
           eyebrow="Global Governance & Delivery Architecture"
-          title="How UK Entity Governance Pairs With 80+ Permanent India Specialists"
+          title="How Owner-Led Governance Pairs With 80+ Permanent India Specialists"
           layers={[
             "UK MSA & Direct IP Ownership",
             "Daily US / UK / EU / AU / UAE Overlap",

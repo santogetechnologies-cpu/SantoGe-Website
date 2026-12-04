@@ -4,7 +4,7 @@ import type { Metadata } from "next"
 export const metadata: Metadata = {
   title: "Software, AI & ERP Case Studies",
   description:
-    "Explore SantoGe engineering architectures across ERP, RAG AI assistants, SaaS modernization & cloud DevOps. UK-registered, 80+ India engineers.",
+    "Explore SantoGe engineering architectures across ERP, RAG AI assistants, SaaS modernization & cloud DevOps. UK & India studio, 80+ India engineers.",
   alternates: { canonical: "https://santoge.com/case-studies" },
   openGraph: {
     title: "Case Studies & Engineering Delivery | SantoGe Technologies",

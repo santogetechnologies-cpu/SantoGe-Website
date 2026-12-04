@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "https://santoge.com/hire-developers" },
   openGraph: {
     title: "Hire Dedicated Developers | SantoGe Technologies",
-    description: "Embed full-time vetted developers backed by our 80-person India engineering studio & UK governance.",
+    description: "Embed full-time vetted developers backed by our 80-person India engineering studio & owner-led governance.",
     url: "https://santoge.com/hire-developers",
     type: "website",
   },

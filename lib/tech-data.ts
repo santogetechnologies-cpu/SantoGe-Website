@@ -20,7 +20,7 @@ export const techPractices: TechPractice[] = [
     name: "Next.js, React & TypeScript",
     metaTitle: "Next.js & React Enterprise Development Agency | SantoGe",
     metaDescription:
-      "Production Next.js App Router, React 18+ & strict TypeScript web portals built by 80+ India engineers under UK governance. Fast CWV. Free quote.",
+      "Production Next.js App Router, React 18+ & strict TypeScript web portals built by 80+ India engineers under owner-led governance. Fast CWV. Free quote.",
     h1: "Next.js, React & TypeScript Development — Fast SEO-Ready B2B Platforms",
     answerFirst:
       "We architect SEO-optimized Next.js App Router applications, multi-tenant SaaS portals, and interactive dashboards in strict TypeScript — targeting LCP ≤ 2.5s, WCAG accessibility, and automated Playwright testing under 100% IP ownership.",
@@ -52,7 +52,7 @@ export const techPractices: TechPractice[] = [
     name: "Python, FastAPI & Django",
     metaTitle: "Python, FastAPI & Django Development Company | SantoGe",
     metaDescription:
-      "Scalable Python backends, Django ERPs, async FastAPI AI services & ETL data pipelines from 80+ India engineers & UK entity. Free estimate.",
+      "Scalable Python backends, Django ERPs, async FastAPI AI services & ETL data pipelines from 80+ India engineers , UK & India studio. Free estimate.",
     h1: "Python, FastAPI & Django Engineering — Data Backends, ERPs & AI Systems",
     answerFirst:
       "Our Python and AI/ML engineers build high-concurrency FastAPI microservices, Django administrative ERPs, ETL pipelines, and private RAG/MCP AI endpoints tested with Pytest and strict mypy typing.",
@@ -80,7 +80,7 @@ export const techPractices: TechPractice[] = [
     name: "Node.js, NestJS & APIs",
     metaTitle: "Node.js & TypeScript API Development Company | SantoGe",
     metaDescription:
-      "Enterprise Node.js, NestJS & GraphQL backend APIs, SaaS billing webhooks & real-time WebSockets built by 80+ India team & UK entity.",
+      "Enterprise Node.js, NestJS & GraphQL backend APIs, SaaS billing webhooks & real-time WebSockets built by 80+ India team , UK & India studio.",
     h1: "Node.js & TypeScript Backend Engineering — Resilient SaaS APIs & Integrations",
     answerFirst:
       "We engineer unified TypeScript monorepos pairing Node.js / NestJS backends with PostgreSQL, Redis, Stripe billing webhooks, and real-time WebSocket streams — eliminating frontend-backend schema drift.",
@@ -108,7 +108,7 @@ export const techPractices: TechPractice[] = [
     name: "Flutter iOS & Android",
     metaTitle: "Flutter App Development Company | iOS & Android Systems",
     metaDescription:
-      "High-performance Flutter iOS & Android apps with offline SQLite sync, hardware Bluetooth/QR integration & cloud backends. UK entity, 80+ India team.",
+      "High-performance Flutter iOS & Android apps with offline SQLite sync, hardware Bluetooth/QR integration & cloud backends. UK & India studio, 80+ India team.",
     h1: "Flutter Mobile Development — Single Codebase, Native-Grade Speed",
     answerFirst:
       "Ship iOS and Android applications simultaneously from a single maintainable Flutter codebase — engineered with offline SQLite synchronization, biometric security, and automated Fastlane releases.",
@@ -136,7 +136,7 @@ export const techPractices: TechPractice[] = [
     name: "AWS, Azure & Terraform",
     metaTitle: "AWS, Azure & Terraform DevOps Engineering | SantoGe",
     metaDescription:
-      "Automate cloud deployments with Terraform IaC, Docker, Kubernetes & CI/CD while optimizing AWS/Azure bills. 80+ India team, UK entity.",
+      "Automate cloud deployments with Terraform IaC, Docker, Kubernetes & CI/CD while optimizing AWS/Azure bills. 80+ India team, UK & India studio.",
     h1: "AWS, Azure & Terraform Engineering — Predictable Cloud, CI/CD & Cost Control",
     answerFirst:
       "Replace fragile manual server setups with auditable Terraform Infrastructure-as-Code, container auto-scaling, automated security posture checks, and 24/7 observability inside your own AWS, Azure, or GCP accounts.",

@@ -22,7 +22,7 @@ export default function SolutionsHubPage() {
               </h1>
               <p className="text-base sm:text-lg text-[#4a4a4a] leading-relaxed">
                 <strong>Answer-first overview:</strong> Explore production architecture patterns delivered by our
-                UK-registered entity and 80-person India engineering hub across Healthcare, FinTech, E-Commerce ERP,
+                UK & India studio and 80-person India engineering hub across Healthcare, FinTech, E-Commerce ERP,
                 Manufacturing, Legacy Modernization, and Private Enterprise RAG.
               </p>
               <div className="flex flex-wrap gap-3">

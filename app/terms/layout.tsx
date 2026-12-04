@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "https://santoge.com/terms" },
   openGraph: {
     title: "Terms of Service | SantoGe Technologies",
-    description: "UK-registered commercial software terms, 100% IP transfer, and MSA governance.",
+    description: "Commercial software terms, 100% IP transfer, and MSA governance.",
     url: "https://santoge.com/terms",
     type: "website",
   },

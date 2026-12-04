@@ -28,14 +28,14 @@ export const countryProfiles: Record<
     currency: "GBP (£)",
     metaTitle: "UK Bespoke Software & AI Development Company",
     metaDescription:
-      "UK-registered software & AI development company with an 80-person India delivery centre. GBP invoicing, UK GDPR ready. Get a free quote.",
+      "software & AI development business (UK & India) with an 80-person India delivery centre. GBP invoicing, UK GDPR ready. Get a free quote.",
     h1: "Bespoke Software & AI Engineering for UK Organisations — 80+ Engineers",
     answerFirst:
-      "SantoGe Technologies is UK-registered with an 80-person engineering delivery centre in India. UK organisations contract under clear English-law commercial terms in GBP (£), enjoying 5–6 hours of daily GMT/BST overlap for custom software, AI integration, and dedicated developer pods.",
+      "SantoGe Technologies operates in the UK and India, with an 80-person engineering delivery centre in India. UK organisations contract under clear English-law commercial terms in GBP (£), enjoying 5–6 hours of daily GMT/BST overlap for custom software, AI integration, and dedicated developer pods.",
     timezoneWindow: "5–6+ hours daily GMT / BST overlap (08:30–14:30 UK time)",
-    complianceFocus: ["UK-Registered Company Governance", "UK GDPR & Data Minimisation", "GBP (£) Invoicing & UK NDA"],
+    complianceFocus: ["UK & India", "UK GDPR & Data Minimisation", "GBP (£) Invoicing & UK NDA"],
     localBenefits: [
-      { title: "UK Entity Accountability", detail: "Contract seamlessly with our UK-registered entity without complex cross-border vendor onboarding." },
+      { title: "Owner Accountability", detail: "Contract seamlessly with our UK & India studio without complex cross-border vendor onboarding." },
       { title: "Morning & Early Afternoon Syncs", detail: "Standups, architecture reviews, and sprint demos fit comfortably inside London, Manchester, and Edinburgh working hours." },
       { title: "Significant Total Cost Advantage", detail: "Deliver bespoke ERPs, SaaS, and AI workflows at 40–60% lower cost than onshore UK agency day rates." },
     ],
@@ -44,12 +44,12 @@ export const countryProfiles: Record<
       { label: "Dedicated Full-Time Engineer", range: "£2,550 – £3,650 / mo" },
       { label: "AI Integration & RAG Workflow", range: "£9,500 – £24,000 GBP" },
     ],
-    localProofSlot: "UK-Registered Billing · Healthcare, Wholesale & SaaS Blueprints",
+    localProofSlot: "GBP Billing · Healthcare, Wholesale & SaaS Blueprints",
     faqs: [
       {
-        question: "Do you have a staffed office in London or a UK-registered corporate structure?",
+        question: "Do you have a staffed office in London, and how is SantoGe set up legally?",
         answer:
-          "To be completely transparent: SantoGe is UK-registered for seamless UK contracting and GBP billing, while our 80-person engineering, AI/ML, QA, UI/UX, and PM delivery centre operates in Thiruvananthapuram, India.",
+          "To be completely transparent: SantoGe operates in the UK and India. We invoice in GBP and receive payment by international bank transfer to our Indian business account, while our 80-person engineering, AI/ML, QA, UI/UX, and PM delivery centre operates in Thiruvananthapuram, India.",
       },
       {
         question: "Does your UK work follow UK GDPR and zero-retention AI hosting?",
@@ -58,7 +58,7 @@ export const countryProfiles: Record<
       },
       {
         question: "Can we pay invoices in GBP (£)?",
-        answer: "Yes, standard GBP invoicing via UK-registered billing terms.",
+        answer: "Yes, standard GBP invoicing, paid by international bank transfer to our Indian business account.",
       },
     ],
   },
@@ -69,10 +69,10 @@ export const countryProfiles: Record<
     currency: "USD ($)",
     metaTitle: "US Custom Software & AI Development Partner | 80+ Team",
     metaDescription:
-      "Scale US product engineering & AI integration with 80+ in-house India engineers under UK entity protection. EST/PST overlap, NDA first. Get USD quote.",
+      "Scale US product engineering & AI integration with 80+ in-house India engineers under contractual IP protection. EST/PST overlap, NDA first. Get USD quote.",
     h1: "Custom Software, AI & Dedicated Teams for US Businesses — 80+ Engineers",
     answerFirst:
-      "Accelerate your US software roadmap with 80+ in-house full-stack developers, AI/ML engineers, QA, and DevOps specialists. Enjoy daily EST morning standups, USD invoicing, mutual NDA, and 100% IP assignment under UK corporate governance.",
+      "Accelerate your US software roadmap with 80+ in-house full-stack developers, AI/ML engineers, QA, and DevOps specialists. Enjoy daily EST morning standups, USD invoicing, mutual NDA, and 100% IP assignment under owner-led governance.",
     timezoneWindow: "Daily US East Coast morning overlap (08:00–12:30 EST) + async PST handoffs",
     complianceFocus: ["SOC 2 / HIPAA-Conscious Engineering", "USD ($) Invoicing & Clean IP Chain", "Zero-Retention US VPC AI Hosting"],
     localBenefits: [
@@ -109,10 +109,10 @@ export const countryProfiles: Record<
     currency: "AUD (A$)",
     metaTitle: "Custom Software & AI Company Australia | 6+ Hr Overlap",
     metaDescription:
-      "Same-day Australia collaboration with 80+ India engineers & UK entity governance. Bespoke ERP, web/mobile apps & AI in AUD. Free quote.",
+      "Same-day Australia collaboration with 80+ India engineers & owner-led governance. Bespoke ERP, web/mobile apps & AI in AUD. Free quote.",
     h1: "Custom Software & AI Development for Australian Teams — Same-Day Collaboration",
     answerFirst:
-      "Enjoy 6+ hours of live same-day working overlap between Sydney/Melbourne/Brisbane and our 80-person India engineering hub. Australian businesses receive bespoke software, ERPs, AI copilots, and mobile apps billed cleanly in AUD (A$) under UK-registered governance.",
+      "Enjoy 6+ hours of live same-day working overlap between Sydney/Melbourne/Brisbane and our 80-person India engineering hub. Australian businesses receive bespoke software, ERPs, AI copilots, and mobile apps billed cleanly in AUD (A$) under owner-led governance.",
     timezoneWindow: "6+ hours live overlap (10:30 AM – 6:00 PM AEST / AEDT)",
     complianceFocus: ["Australian Privacy Act Aligned", "Sydney AWS / Azure Hosting", "AUD (A$) Commercial Billing"],
     localBenefits: [
@@ -148,10 +148,10 @@ export const countryProfiles: Record<
     currency: "CAD (CA$)",
     metaTitle: "Custom Software & AI Development Canada | 80+ Engineers",
     metaDescription:
-      "Build bespoke web/mobile apps, ERPs & AI workflows for Canadian companies. UK-registered, 80+ India team, CAD billing, PIPEDA aligned.",
+      "Build bespoke web/mobile apps, ERPs & AI workflows for Canadian companies. UK & India studio, 80+ India team, CAD billing, PIPEDA aligned.",
     h1: "Custom Software, AI & Dedicated Engineering for Canadian Companies",
     answerFirst:
-      "Canadian teams in Toronto, Vancouver, Montreal, and Calgary partner with our UK-registered entity and 80-person engineering delivery centre in India for custom software, AI automation, and dedicated pods billed cleanly in CAD (CA$) with daily EST/PST overlap.",
+      "Canadian teams in Toronto, Vancouver, Montreal, and Calgary partner with our UK & India studio and 80-person engineering delivery centre in India for custom software, AI automation, and dedicated pods billed cleanly in CAD (CA$) with daily EST/PST overlap.",
     timezoneWindow: "Daily Canadian EST morning standup overlap + async Vancouver/West Coast handoffs",
     complianceFocus: ["PIPEDA & Canadian Cloud Regions", "CAD (CA$) Invoicing & NDA", "Clean Git IP Assignment"],
     localBenefits: [
@@ -187,16 +187,16 @@ export const countryProfiles: Record<
     currency: "AED / USD",
     metaTitle: "Custom Software, ERP & AI Company UAE & Dubai",
     metaDescription:
-      "Bespoke ERP, AI automation & mobile/web engineering for Dubai & Abu Dhabi firms. UK-registered, 80+ India team, full GST overlap. Free estimate.",
+      "Bespoke ERP, AI automation & mobile/web engineering for Dubai & Abu Dhabi firms. UK & India studio, 80+ India team, full GST overlap. Free estimate.",
     h1: "Custom Software, ERP & AI Systems for UAE Enterprises — Full GST Overlap",
     answerFirst:
-      "Dubai, Abu Dhabi, and Gulf enterprises partner with SantoGe's UK-registered entity and 80-person India engineering hub for custom ERPs, AI customer/internal agents, multilingual EN/AR portals, and mobile apps—with virtually 100% live working-hour overlap and AED/USD invoicing.",
+      "Dubai, Abu Dhabi, and Gulf enterprises partner with SantoGe's UK & India studio and 80-person India engineering hub for custom ERPs, AI customer/internal agents, multilingual EN/AR portals, and mobile apps—with virtually 100% live working-hour overlap and AED/USD invoicing.",
     timezoneWindow: "Full business-day overlap (09:00–17:30 GST / Dubai time)",
     complianceFocus: ["UAE PDPL & DIFC / ADGM Hosting Options", "RTL Arabic + English UI Architecture", "AED / USD Invoicing & UK NDA"],
     localBenefits: [
       { title: "Real-Time Dubai & Abu Dhabi Working Overlap", detail: "IST and GST sit just 1.5 hours apart, enabling instant daily Slack/Teams collaboration and rapid production releases." },
       { title: "Bilingual EN / AR & Multi-Branch ERP Depth", detail: "Right-to-left Arabic/English interfaces, multi-entity VAT-compliant ERPs, real estate, logistics, and healthcare platforms." },
-      { title: "UK Corporate Contract + 80+ India Bench", detail: "Sign predictable UK-registered agreements while deploying dedicated senior engineering squads quickly." },
+      { title: "Direct Contract + 80+ India Bench", detail: "Sign predictable written agreements while deploying dedicated senior engineering squads quickly." },
     ],
     pricingExamples: [
       { label: "Phase 1 Portal / Mobile MVP", range: "AED 51,000 – 140,000 AED" },
@@ -226,10 +226,10 @@ export const countryProfiles: Record<
     currency: "EUR (€)",
     metaTitle: "Custom Software & GDPR-Ready AI Engineering Europe",
     metaDescription:
-      "EU GDPR-conscious bespoke software, ERP modernization & AI systems built by our 80+ India engineers under UK governance. EUR billing, CET overlap.",
+      "EU GDPR-conscious bespoke software, ERP modernization & AI systems built by our 80+ India engineers under owner-led governance. EUR billing, CET overlap.",
     h1: "GDPR-Ready Custom Software, AI & Dedicated Teams for European Companies",
     answerFirst:
-      "European teams across Germany, Netherlands, Nordics, Ireland, and France collaborate seamlessly with our 80-person India delivery centre during CET business hours—contracting under UK governance with EUR (€) invoicing, EU data residency, and strict GDPR/AI Act awareness.",
+      "European teams across Germany, Netherlands, Nordics, Ireland, and France collaborate seamlessly with our 80-person India delivery centre during CET business hours—contracting under owner-led governance with EUR (€) invoicing, EU data residency, and strict GDPR/AI Act awareness.",
     timezoneWindow: "4–5+ hours daily CET / CEST overlap (08:30–13:30 Central European Time)",
     complianceFocus: ["EU GDPR & EU AWS/Azure Data Residency", "Zero-Retention Enterprise AI Endpoints", "EUR (€) Invoicing & 100% IP Assignment"],
     localBenefits: [
@@ -254,7 +254,7 @@ export const countryProfiles: Record<
       },
       {
         question: "Can we pay in EUR (€) under a clean European/UK B2B agreement?",
-        answer: "Yes — contracts execute under our UK-registered entity with standard EUR invoicing and full IP assignment.",
+        answer: "Yes — contracts are signed directly with SantoGe with standard EUR invoicing and full IP assignment.",
       },
     ],
   },
@@ -268,7 +268,7 @@ export const countryProfiles: Record<
       "Solve Germany, Austria & Switzerland developer shortages with 80+ engineers overlapping CET hours. DSGVO/EU AI Act VPC, UK contract. Free quote.",
     h1: "DSGVO-Compliant Software, ERP & AI Delivery for DACH Companies (CET Overlap)",
     answerFirst:
-      "Mittelstand manufacturers, SaaS firms, and enterprises across Germany, Austria, and Switzerland partner with SantoGe's 80-person engineering hub during daily CET overlap (08:30–13:30 CET) — pairing UK corporate contracting with Frankfurt (eu-central-1) DSGVO & EU AI Act architecture.",
+      "Mittelstand manufacturers, SaaS firms, and enterprises across Germany, Austria, and Switzerland partner with SantoGe's 80-person engineering hub during daily CET overlap (08:30–13:30 CET) — pairing direct contracting with Frankfurt (eu-central-1) DSGVO & EU AI Act architecture.",
     timezoneWindow: "4–5+ hours daily CET / CEST overlap (08:30–13:30 Berlin / Zurich time)",
     complianceFocus: ["Strict DSGVO & AWS Frankfurt (eu-central-1)", "EU AI Act Citation & Audit Logs", "EUR (€) / CHF Contracting"],
     localBenefits: [
@@ -304,7 +304,7 @@ export const countryProfiles: Record<
     currency: "EUR (€) / SEK / NOK / DKK",
     metaTitle: "Nordic SaaS, AI & Engineering Teams | Stockholm CET Overlap",
     metaDescription:
-      "Scale Nordic SaaS, fintech & AI products with 80+ English-fluent India engineers under UK governance. Stockholm eu-north-1 VPC, CET overlap.",
+      "Scale Nordic SaaS, fintech & AI products with 80+ English-fluent India engineers under owner-led governance. Stockholm eu-north-1 VPC, CET overlap.",
     h1: "Software, AI & Dedicated Engineering Pods for Nordic Scaleups (CET Timezone)",
     answerFirst:
       "English-first tech scaleups in Stockholm, Oslo, Copenhagen, and Helsinki extend engineering velocity by 40–60% lower cost with SantoGe's 80-person India bench—overlapping CET standups daily with AWS Stockholm (eu-north-1) residency and UK contractual clarity.",
@@ -313,7 +313,7 @@ export const countryProfiles: Record<
     localBenefits: [
       { title: "Zero Language Friction in English-First Orgs", detail: "Nordic tech teams already run GitHub, Jira, and standups in English — onboarding SantoGe pods feels immediate." },
       { title: "Extend Venture Runway Cleanly", detail: "Add 2–6 full-time React, Python, AI/ML, and Playwright QA specialists without local Nordic payroll bottlenecks." },
-      { title: "Clean UK IP Ownership for Nordic Investors", detail: "Straightforward UK-registered contracts trusted by Scandinavian VC due-diligence teams." },
+      { title: "Clean IP Ownership for Nordic Investors", detail: "Straightforward written contracts trusted by Scandinavian VC due-diligence teams." },
     ],
     pricingExamples: [
       { label: "SaaS MVP / Re-Architecture", range: "€14,000 – €36,000 EUR" },
@@ -332,7 +332,7 @@ export const countryProfiles: Record<
       },
       {
         question: "Are contracts investor-friendly for Stockholm/Oslo/Copenhagen venture diligence?",
-        answer: "Yes — UK-registered commercial contracts with clean Day-1 IP ownership satisfy Nordic institutional VCs.",
+        answer: "Yes — written contracts with clean Day-1 IP ownership satisfy Nordic institutional VCs.",
       },
     ],
   },

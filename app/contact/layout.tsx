@@ -4,7 +4,7 @@ import type { Metadata } from "next"
 export const metadata: Metadata = {
   title: "Get a Free Software & AI Project Estimate",
   description:
-    "Request a free fixed-price or dedicated team estimate from SantoGe's 80+ engineers. UK-registered, India delivery. NDA first, reply within 24 business hours.",
+    "Request a free fixed-price or dedicated team estimate from SantoGe's 80+ engineers. UK & India studio, India delivery. NDA first, reply within 24 business hours.",
   alternates: { canonical: "https://santoge.com/contact" },
   openGraph: {
     title: "Contact & Free Project Estimate | SantoGe Technologies",

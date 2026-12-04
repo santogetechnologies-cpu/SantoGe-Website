@@ -192,7 +192,7 @@ export default function UsCostCalculatorWidget({
       "",
       "INCLUDED IN ALL SANTOGE US ENGAGEMENTS:",
       "- Mutual NDA signed prior to technical discovery",
-      "- 100% client source-code & IP ownership (UK-registered legal contract)",
+      "- 100% client source-code & IP ownership (written contract)",
       "- 80+ permanent in-house developers, AI/ML engineers, QA & DevOps (India delivery center)",
       "- 4+ hours daily US EST/PST morning standup overlap",
       "- Bi-weekly staging demos + automated Playwright & API QA",

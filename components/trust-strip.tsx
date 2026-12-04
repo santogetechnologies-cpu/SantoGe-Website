@@ -2,7 +2,7 @@ import { CheckCircle2 } from "lucide-react"
 
 const ITEMS: Array<{ title: string; text: string }> = [
   { title: "80+ permanent staff", text: "In-house developers, AI/ML engineers, QA, UI/UX, PMs, BAs & DevOps." },
-  { title: "UK-registered entity", text: "Contract under UK governance with our India delivery hub." },
+  { title: "Direct contract", text: "One written contract, no middlemen. Invoices in your currency, paid to our Indian business account." },
   { title: "100% IP ownership", text: "Mutual NDA upfront; you own every repository & asset." },
   { title: "Timezone overlap", text: "Daily live syncs across UK, Europe, US, Canada, UAE & Australia." },
   { title: "Bi-weekly releases", text: "Automated QA, CI/CD deployments & zero freelance outsourcing." },

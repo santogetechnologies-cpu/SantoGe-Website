@@ -5,12 +5,12 @@ import { buildFaqSchema, servicesFaqs } from "@/lib/faq-data"
 export const metadata: Metadata = {
   title: "IT Services Company | Custom Software, AI & ERP (80+ Devs)",
   description:
-    "Full-cycle custom software, AI integration, ERP, web/mobile apps, Cloud/DevOps & dedicated developers. UK-registered, India delivery. Get estimate.",
+    "Full-cycle custom software, AI integration, ERP, web/mobile apps, Cloud/DevOps & dedicated developers. UK & India studio, India delivery. Get estimate.",
   alternates: { canonical: "https://santoge.com/services" },
   openGraph: {
     title: "Custom Software, AI & Dedicated Engineering Services | SantoGe",
     description:
-      "11 specialized engineering services from a UK-registered company with 80+ in-house staff in India.",
+      "11 specialized engineering services from a UK & India studio with 80+ in-house staff in India.",
     url: "https://santoge.com/services",
     type: "website",
   },

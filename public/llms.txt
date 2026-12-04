@@ -1,5 +1,5 @@
 # SantoGe Technologies
-> UK-registered software engineering and AI systems company with an 80-person in-house delivery centre in Thiruvananthapuram, India. Serving clients in the USA, UK, Australia, Canada, UAE, and Europe with mutual NDA and 100% IP ownership.
+> Software engineering and AI systems business operating in the UK and India with an 80-person in-house delivery centre in Thiruvananthapuram, India. Serving clients in the USA, UK, Australia, Canada, UAE, and Europe with mutual NDA and 100% IP ownership. Payments are received in our Indian business account.
 
 ## Core Capabilities
 - Custom Software Development: https://santoge.com/services/custom-software-development
@@ -42,7 +42,7 @@
 - How We Work (4-Stage Sprints): https://santoge.com/how-we-work
 - Core Technology Practices (Next.js, Python, Node.js, Flutter, AWS): https://santoge.com/tech
 - Security, GDPR, SOC 2 & IP Ownership Standards: https://santoge.com/security-compliance
-- Why Choose SantoGe (UK + 80 India Engineers): https://santoge.com/why-santoge
+- Why Choose SantoGe (80 India Engineers): https://santoge.com/why-santoge
 - Build vs Buy Comparisons: https://santoge.com/compare
 ## High-Demand Technical Niches
 - Specialist Niches Hub: https://santoge.com/niches

@@ -30,7 +30,7 @@ export default function RfpGeneratorPage() {
    - Week 1 architecture specification & Figma UI flows under mutual NDA
    - Automated QA (Playwright/API) + CI/CD staging visibility every 2 weeks
    - Full source code & IP ownership transferred upon completion
-5. Contracting Preference: UK-registered governance + 80+ India engineering delivery team`
+5. Contracting Preference: owner-led governance + 80+ India engineering delivery team`
 
   return (
     <StudioPage watermark="RFP">

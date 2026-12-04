@@ -89,7 +89,7 @@ export const nicheDetails: NicheDetail[] = [
     nicheTag: "Zero-Downtime Operations Rescue",
     metaTitle: "Replace Excel & Legacy Access/ERP Systems With Cloud Apps",
     metaDescription:
-      "Convert mission-critical Excel macros, Microsoft Access DBs & aging on-premise ERPs into fast multi-user web platforms. 80+ India team, UK entity.",
+      "Convert mission-critical Excel macros, Microsoft Access DBs & aging on-premise ERPs into fast multi-user web platforms. 80+ India team, UK & India studio.",
     h1: "Excel, Access & Legacy Desktop ERP to Cloud Web App Migration",
     demandSignal: "High mid-market UK / CET / US urgent operational replacement demand",
     answerFirst:
@@ -151,7 +151,7 @@ export const nicheDetails: NicheDetail[] = [
     nicheTag: "Low-Supply HealthTech Engineering",
     metaTitle: "HL7 & FHIR EHR Integration & Clinic Software | SantoGe",
     metaDescription:
-      "Engineer HL7 v2, FHIR R4 API connectors, automated patient intake & private telehealth portals. 80+ India team, UK entity. Get free quote.",
+      "Engineer HL7 v2, FHIR R4 API connectors, automated patient intake & private telehealth portals. 80+ India team, UK & India studio. Get free quote.",
     h1: "HL7 & FHIR EHR Integration + Digital Clinic Automation",
     demandSignal: "High US / UK / AU / UAE clinic modernization demand · Scarce FHIR talent",
     answerFirst:
@@ -275,7 +275,7 @@ export const nicheDetails: NicheDetail[] = [
     nicheTag: "Post-Seed / Series A Scaleup Pod",
     metaTitle: "Dedicated Engineering Pods for Funded Startups | SantoGe",
     metaDescription:
-      "Ship Series A product roadmaps fast without 6-month local hiring. UK-registered, 80+ India team, clean due-diligence codebases. Free quote.",
+      "Ship Series A product roadmaps fast without 6-month local hiring. UK & India studio, 80+ India team, clean due-diligence codebases. Free quote.",
     h1: "Dedicated Product Engineering Pods for Funded Startups (Seed to Series B)",
     demandSignal: "High VC-backed US / UK / Nordic startup runway extension demand",
     answerFirst:

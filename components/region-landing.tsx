@@ -1,15 +1,31 @@
-"use client"
-
 import type React from "react"
-import Link from "next/link"
-import { ArrowRight, CheckCircle2 } from "lucide-react"
-import { StudioEyebrow, StudioPage, StudioReveal } from "@/components/studio-shell"
-import TrustStrip from "@/components/trust-strip"
-import ProductPreview from "@/components/product-preview"
+import { StudioPage } from "@/components/studio-shell"
+import LiveInterface from "@/components/live-interface"
 import MultiStepEnquiryForm from "@/components/multi-step-enquiry-form"
-import FaqSection from "@/components/faq-section"
-import { AnnotatedBlueprintSvg, ArchitecturePipelineSvg, LiveOverlapTimelineSvg } from "@/components/animated-visuals"
+import {
+  CleanChips,
+  CleanCta,
+  CleanFaq,
+  CleanHero,
+  CleanLinks,
+  CleanList,
+  CleanSection,
+  CleanShowcase,
+  CleanTable,
+} from "@/components/clean"
 import type { CountryProfile } from "@/lib/countries-data"
+
+const REGIONS = [
+  { code: "uk", label: "United Kingdom", meta: "GBP", href: "/uk" },
+  { code: "us", label: "United States", meta: "USD", href: "/us" },
+  { code: "eu", label: "Europe", meta: "EUR", href: "/eu" },
+  { code: "eu-dach", label: "Germany, Austria, Switzerland", meta: "CET", href: "/eu-dach" },
+  { code: "eu-nordics", label: "Nordics", meta: "CET", href: "/eu-nordics" },
+  { code: "eu-benelux", label: "Benelux", meta: "CET", href: "/eu-benelux" },
+  { code: "uae", label: "United Arab Emirates", meta: "AED", href: "/ae" },
+  { code: "au", label: "Australia", meta: "AUD", href: "/au" },
+  { code: "ca", label: "Canada", meta: "CAD", href: "/ca" },
+]
 
 export default function RegionLanding({
   region,
@@ -19,143 +35,70 @@ export default function RegionLanding({
   extraContent?: React.ReactNode
 }) {
   return (
-    <StudioPage watermark={region.code.toUpperCase()}>
-      <div className="max-w-7xl mx-auto px-6 lg:px-8 pb-14">
-        <StudioReveal>
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start mb-12">
-            <div className="lg:col-span-7 space-y-6">
-              <StudioEyebrow>
-                {region.countryName} Delivery · Billing in {region.currency}
-              </StudioEyebrow>
-              <h1 className="text-3xl sm:text-5xl font-semibold leading-[1.03] tracking-tight">
-                {region.h1}
-              </h1>
-              <div className="p-5 sm:p-6 rounded-2xl bg-white border border-black/10 text-sm sm:text-base text-[#3a3a3a] leading-relaxed">
-                <strong className="text-[#111111] block mb-1">Answer-First Regional Summary</strong>
-                {region.answerFirst}
-              </div>
-              <div className="flex flex-wrap gap-3">
-                <Link href="/cost-estimator" className="sg-pill-btn">
-                  Open Cost Estimator <ArrowRight className="w-4 h-4" />
-                </Link>
-                <Link href="/hire-developers" className="sg-pill-btn-outline">
-                  Hire Dedicated Engineers
-                </Link>
-              </div>
-            </div>
+    <StudioPage watermark={region.code.toUpperCase()} clean>
+      <CleanHero
+        label={`${region.countryName} · billed in ${region.currency}`}
+        title={region.h1}
+        lead={region.answerFirst}
+        primary={{ href: "#get-quote", label: `Get a ${region.currency} quote` }}
+        secondary={{ href: "/hire-developers", label: "Hire dedicated engineers" }}
+        facts={[
+          { label: "Live overlap", value: region.timezoneWindow },
+          { label: "Contract", value: `Written contract · invoiced in ${region.currency}` },
+          { label: "Clients", value: region.localProofSlot },
+        ]}
+      />
 
-            <div className="lg:col-span-5">
-              <MultiStepEnquiryForm compact sourceLabel={`hero_region_${region.code}`} />
-            </div>
-          </div>
-        </StudioReveal>
+      <CleanShowcase label="Day to day" title="Your delivery board, in your timezone">
+        <LiveInterface kind="sprint" region={region.countryName} />
+      </CleanShowcase>
 
-        <div className="sg-spec-grid grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-black/10 mb-14">
-          <div className="p-6 space-y-1">
-            <span className="sg-mono text-[#e01e1e]">Timezone Overlap</span>
-            <p className="text-sm font-semibold">{region.timezoneWindow}</p>
-          </div>
-          <div className="p-6 space-y-1">
-            <span className="sg-mono text-[#e01e1e]">Billing Currency &amp; Entity</span>
-            <p className="text-sm font-semibold">UK-Registered · {region.currency}</p>
-          </div>
-          <div className="p-6 space-y-1">
-            <span className="sg-mono text-[#e01e1e]">Local Clients &amp; Proof</span>
-            <p className="text-sm font-semibold">{region.localProofSlot}</p>
-          </div>
-        </div>
+      <CleanSection label="Why SantoGe" title={`Why ${region.countryName} teams work with us`} tone="white">
+        <CleanList items={region.localBenefits.map((b) => ({ title: b.title, text: b.detail }))} />
+      </CleanSection>
 
-        <TrustStrip />
+      <CleanSection
+        label={`Pricing · ${region.currency}`}
+        title="Indicative budgets"
+        intro="Fixed-price milestones or a monthly dedicated team. Your quote follows a free scoping call."
+        wide
+      >
+        <CleanTable head={["Engagement", "Typical range"]} rows={region.pricingExamples.map((p) => [p.label, p.range])} numericCols={[1]} />
+      </CleanSection>
 
-        <ProductPreview
-          kind={"sprint"}
-          title={"Your delivery board, in your timezone"}
-          intro={"A permanent pod working inside your tools, with a daily live overlap for stand-ups and reviews."}
-          points={["Shared sprint board with daily progress", "Pull requests merged into your repositories", "Fixed milestones or a monthly dedicated pod", "UK contract, mutual NDA and full IP transfer"]}
-        />
+      <CleanSection label="Compliance" title="Built around local rules" tone="white">
+        <CleanChips items={region.complianceFocus} />
+      </CleanSection>
 
-        <div className="space-y-6 mb-14">
-          <LiveOverlapTimelineSvg countryName={region.countryName} overlapWindow={region.timezoneWindow} />
-          <ArchitecturePipelineSvg countryShort={region.code.toUpperCase()} cloudRegion={`${region.countryName} Cloud VPC`} compliance={region.complianceFocus[0] || "Mutual NDA"} />
-          <AnnotatedBlueprintSvg
-            eyebrow={`${region.countryName} Sovereign Cloud Blueprint`}
-            title={`End-to-End Architecture Engineered for ${region.countryName}`}
-            layers={[
-              `${region.currency} Transparent Scope`,
-              "Private AI / RAG & APIs",
-              region.complianceFocus[0] || "Regional Compliance",
-              "Playwright QA & 100% IP",
-            ]}
-            imageSrc="/images/blog-transformation.svg"
-          />
-        </div>
+      {extraContent && (
+        <section className="cl-sec">
+          <div className="cl-wrap space-y-16">{extraContent}</div>
+        </section>
+      )}
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-16">
-          <div className="lg:col-span-7 sg-glass sg-glass-hover p-8 space-y-5">
-            <StudioEyebrow>02 — Built For {region.countryName} Buyers</StudioEyebrow>
-            <h2 className="text-2xl font-semibold">Why {region.countryName} teams work with SantoGe</h2>
-            <div className="space-y-4">
-              {region.localBenefits.map((b) => (
-                <div key={b.title} className="p-4 rounded-2xl bg-black/[0.03] border border-black/10 space-y-1">
-                  <strong className="text-sm text-[#111111] block">{b.title}</strong>
-                  <p className="text-xs sm:text-sm text-[#4a4a4a]">{b.detail}</p>
-                </div>
-              ))}
-            </div>
-          </div>
+      <CleanSection label="FAQ" title={`Working with us from ${region.countryName}`} tone="white">
+        <CleanFaq items={region.faqs} />
+      </CleanSection>
 
-          <div className="lg:col-span-5 sg-glass sg-glass-hover p-8 space-y-5">
-            <StudioEyebrow>03 — Regional Budgets &amp; Compliance</StudioEyebrow>
-            <h2 className="text-2xl font-semibold">Indicative {region.currency} ranges</h2>
-            <div className="space-y-3">
-              {region.pricingExamples.map((p) => (
-                <div key={p.label} className="p-4 rounded-xl bg-white border border-black/10 flex justify-between items-center text-sm">
-                  <span className="font-medium text-[#222]">{p.label}</span>
-                  <span className="font-semibold text-[#e01e1e]">{p.range}</span>
-                </div>
-              ))}
-            </div>
-            <ul className="space-y-2 pt-2">
-              {region.complianceFocus.map((c) => (
-                <li key={c} className="flex items-center gap-2 text-xs font-medium text-[#3a3a3a]">
-                  <CheckCircle2 className="w-4 h-4 text-[#e01e1e] shrink-0" />
-                  <span>{c}</span>
-                </li>
-              ))}
-            </ul>
+      <CleanSection label="Other regions" title="Where else we work">
+        <CleanLinks items={REGIONS.filter((r) => r.code !== region.code).map(({ href, label, meta }) => ({ href, label, meta }))} />
+      </CleanSection>
+
+      <CleanCta
+        label="Next step"
+        title="Get a fixed quote within 48 hours."
+        text={`Tell us what you need. We reply with scope, timeline and a ${region.currency} price, under mutual NDA.`}
+        primary={{ href: "#get-quote", label: "Start your brief" }}
+        secondary={{ href: "/cost-estimator", label: "Estimate in 60 seconds" }}
+      />
+
+      <section id="get-quote" className="cl-form scroll-mt-24">
+        <div className="cl-wrap">
+          <div className="cl-form-inner">
+            <MultiStepEnquiryForm sourceLabel={`region_${region.code}`} />
           </div>
         </div>
-
-        {extraContent && <div className="mb-16 space-y-12">{extraContent}</div>}
-
-        <FaqSection eyebrow="04 — Local FAQs" heading={`${region.countryName} Engagement Questions`} items={region.faqs} />
-
-        {/* Cross-Region & CET Corridor Switcher */}
-        <div className="sg-glass p-6 mb-14 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <span className="sg-mono text-[#e01e1e]">Regional &amp; CET Corridors</span>
-          <div className="flex flex-wrap gap-2">
-            {[
-              { code: "uk", label: "UK (GBP)", href: "/uk" },
-              { code: "us", label: "USA (USD)", href: "/us" },
-              { code: "eu-dach", label: "DACH (CET)", href: "/eu-dach" },
-              { code: "eu-nordics", label: "Nordics (CET)", href: "/eu-nordics" },
-              { code: "eu-benelux", label: "Benelux (CET)", href: "/eu-benelux" },
-              { code: "uae", label: "UAE (AED)", href: "/ae" },
-              { code: "au", label: "Australia (AUD)", href: "/au" },
-              { code: "ca", label: "Canada (CAD)", href: "/ca" },
-              { code: "eu", label: "Europe (EUR)", href: "/eu" },
-            ]
-              .filter((r) => r.code !== region.code)
-              .map((r) => (
-                <Link key={r.code} href={r.href} className="sg-tag text-xs hover:text-[#e01e1e]">
-                  {r.label}
-                </Link>
-              ))}
-          </div>
-        </div>
-
-        <MultiStepEnquiryForm sourceLabel={`region_${region.code}`} />
-      </div>
+      </section>
     </StudioPage>
   )
 }

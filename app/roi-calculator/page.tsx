@@ -49,7 +49,7 @@ export default function RoiCalculatorPage() {
             Engineering &amp; AI Automation ROI Calculator.
           </h1>
           <p className="text-base sm:text-lg text-[#4a4a4a] leading-relaxed max-w-3xl">
-            Model the transparent 12-month financial impact of pairing UK-registered contracts with our 80-person India
+            Model the transparent 12-month financial impact of pairing written contracts with our 80-person India
             engineering hub and automating repetitive operational hours.
           </p>
           <div className="flex flex-wrap gap-3">

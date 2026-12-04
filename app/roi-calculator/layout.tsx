@@ -4,7 +4,7 @@ import type { Metadata } from "next"
 export const metadata: Metadata = {
   title: "Software & AI Automation ROI Calculator",
   description:
-    "Calculate how much UK-registered India engineering delivery & AI workflow automation can save vs onshore agency fees or manual ops hours.",
+    "Calculate how much India engineering delivery & AI workflow automation can save vs onshore agency fees or manual ops hours.",
   alternates: { canonical: "https://santoge.com/roi-calculator" },
   openGraph: {
     title: "Software & AI Automation ROI Calculator",

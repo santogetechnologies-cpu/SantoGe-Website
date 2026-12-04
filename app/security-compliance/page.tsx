@@ -12,9 +12,9 @@ import { securityFaqs } from "@/lib/faq-data"
 
 const controls = [
   {
-    title: "UK-Registered IP & Mutual NDA Governance",
+    title: "Contractual IP & Mutual NDA Governance",
     points: [
-      "Enforceable UK contractual IP ownership assigning every repository commit to your organization",
+      "Enforceable contractual IP ownership assigning every repository commit to your organization",
       "Standard mutual NDA executed prior to sharing sensitive briefs or repositories",
       "Direct ownership inside your GitHub/GitLab, AWS, Azure, and GCP accounts from Day 1",
     ],
@@ -58,7 +58,7 @@ export default function SecurityCompliancePage() {
             <div className="p-5 sm:p-6 rounded-2xl bg-white border border-black/10 text-sm sm:text-base text-[#3a3a3a] leading-relaxed">
               <strong className="text-[#111111] block mb-1">Answer-First Governance Overview</strong>
               Enterprise legal, DPO, and CTO teams partner with SantoGe because all IP commits stay inside your repos,
-              regional EU/UK/US cloud deployments keep data strictly pinned to local borders, and UK-registered corporate
+              regional EU/UK/US cloud deployments keep data strictly pinned to local borders, and direct
               terms enforce clean NDA and IP assignment.
             </div>
             <div className="flex flex-wrap gap-3">

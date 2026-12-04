@@ -26,7 +26,7 @@ export const serviceDetails: ServiceDetail[] = [
     slug: "custom-software-development",
     metaTitle: "Custom Software Development Company | 80+ Engineers",
     metaDescription:
-      "Bespoke software engineering from a UK-registered 80-person India team. NDA first, 100% code ownership. Request a free architecture estimate.",
+      "Bespoke software engineering from our 80-person India team (UK & India studio). NDA first, 100% code ownership. Request a free architecture estimate.",
     h1: "Custom Software Development Company — 80+ Engineers, Fixed-Price or Dedicated Team",
     eyebrow: "Service 01 — Custom Software",
     answerFirst:
@@ -63,7 +63,7 @@ export const serviceDetails: ServiceDetail[] = [
     ],
     deepOverview: [
       "Off-the-shelf SaaS rarely fits differentiated commercial workflows once an organization crosses 20–200+ staff. Licensing per-seat tools creates fragmented silos, manual CSV exports, and brittle Zapier glue code that fails under audit or load.",
-      "SantoGe's 80-person permanent engineering bench solves that with modular custom software engineered around your exact rules, compliance posture, and unit economics. Contracting through our UK-registered company gives international buyers enforceable IP protection while accessing senior engineering depth in India.",
+      "SantoGe's 80-person permanent engineering bench solves that with modular custom software engineered around your exact rules, compliance posture, and unit economics. A written contract with full IP assignment gives international buyers enforceable IP protection while accessing senior engineering depth in India.",
       "Every module passes automated API contract validation and end-to-end browser QA before staging sign-off, ensuring legacy system replacements run reliably alongside live operations during cutover.",
     ],
     relatedServices: ["erp-development", "ai-integration", "saas-mvp-development", "cloud-devops"],
@@ -71,7 +71,7 @@ export const serviceDetails: ServiceDetail[] = [
     faqs: [
       {
         question: "Do we own 100% of the custom software source code?",
-        answer: "Yes. Every line of code, repository commit, cloud script, and design asset belongs 100% to your company upon milestone completion under our UK-registered contract.",
+        answer: "Yes. Every line of code, repository commit, cloud script, and design asset belongs 100% to your company upon milestone completion under our written contract.",
       },
       {
         question: "Can you integrate custom software with Salesforce, SAP, NetSuite, or Xero?",
@@ -163,7 +163,7 @@ export const serviceDetails: ServiceDetail[] = [
     slug: "custom-ai-development",
     metaTitle: "Custom AI Development Company | Agents, RAG & Predictive ML",
     metaDescription:
-      "Build bespoke AI agents, enterprise RAG assistants, computer vision & predictive ML models with our 80+ India team & UK governance. Get estimate.",
+      "Build bespoke AI agents, enterprise RAG assistants, computer vision & predictive ML models with our 80+ India team & owner-led governance. Get estimate.",
     h1: "Custom AI Development — Production AI Agents, RAG Systems & Predictive ML",
     eyebrow: "Service 03 — Custom AI Systems",
     answerFirst:
@@ -231,7 +231,7 @@ export const serviceDetails: ServiceDetail[] = [
     slug: "erp-development",
     metaTitle: "Custom ERP Development Company | Modules, Integration & Migration",
     metaDescription:
-      "Build modular custom ERP software or migrate off legacy ERPs with zero downtime. 80+ engineers, UK-registered. Get a free ERP architecture estimate.",
+      "Build modular custom ERP software or migrate off legacy ERPs with zero downtime. 80+ engineers, UK & India studio. Get a free ERP architecture estimate.",
     h1: "Custom ERP Development — Tailored Modules, Integrations & Legacy Migration",
     eyebrow: "Service 04 — Custom ERP",
     answerFirst:
@@ -299,7 +299,7 @@ export const serviceDetails: ServiceDetail[] = [
     slug: "web-app-development",
     metaTitle: "Web App Development Company | React, Next.js & TypeScript",
     metaDescription:
-      "Fast, scalable B2B web applications, client portals & SaaS frontends built by our 80+ India team & UK governance. Get a free quote today.",
+      "Fast, scalable B2B web applications, client portals & SaaS frontends built by our 80+ India team & owner-led governance. Get a free quote today.",
     h1: "Web Application Development — High-Speed Portals, Dashboards & B2B Platforms",
     eyebrow: "Service 05 — Web Applications",
     answerFirst:
@@ -367,7 +367,7 @@ export const serviceDetails: ServiceDetail[] = [
     slug: "mobile-app-development",
     metaTitle: "Mobile App Development Company | iOS, Android & Flutter",
     metaDescription:
-      "Cross-platform Flutter & native iOS/Android mobile apps with offline sync & cloud backends. UK-registered, 80+ India team. Free project estimate.",
+      "Cross-platform Flutter & native iOS/Android mobile apps with offline sync & cloud backends. UK & India studio, 80+ India team. Free project estimate.",
     h1: "Mobile App Development — iOS, Android & Cross-Platform Flutter Systems",
     eyebrow: "Service 06 — Mobile Apps",
     answerFirst:
@@ -435,7 +435,7 @@ export const serviceDetails: ServiceDetail[] = [
     slug: "saas-mvp-development",
     metaTitle: "SaaS & MVP Development Company | Launch in 6–10 Weeks",
     metaDescription:
-      "Turn your SaaS idea into a multi-tenant, billing-ready product with 80+ India engineers & UK entity. Full IP ownership. Get an MVP estimate.",
+      "Turn your SaaS idea into a multi-tenant, billing-ready product with 80+ India engineers , UK & India studio. Full IP ownership. Get an MVP estimate.",
     h1: "SaaS & MVP Development — Go From Concept to Paying Customers Quickly",
     eyebrow: "Service 07 — SaaS & MVP",
     answerFirst:
@@ -571,7 +571,7 @@ export const serviceDetails: ServiceDetail[] = [
     slug: "ui-ux-design",
     metaTitle: "UI/UX Design Services | B2B SaaS, ERP & Mobile Product Design",
     metaDescription:
-      "Research-backed UX workflows, Figma design systems & interactive prototypes built to boost B2B conversion. UK-registered, 80+ India team. Get estimate.",
+      "Research-backed UX workflows, Figma design systems & interactive prototypes built to boost B2B conversion. UK & India studio, 80+ India team. Get estimate.",
     h1: "UI/UX Design Services — B2B Product Interfaces That Convert & Scale",
     eyebrow: "Service 09 — UI/UX Design",
     answerFirst:
@@ -638,7 +638,7 @@ export const serviceDetails: ServiceDetail[] = [
     slug: "qa-testing",
     metaTitle: "QA & Software Testing Services | Automated & Manual QA Pods",
     metaDescription:
-      "Dedicated QA engineers, Playwright/Cypress E2E automation, API load & security regression testing. UK-registered, 80+ India team. Free estimate.",
+      "Dedicated QA engineers, Playwright/Cypress E2E automation, API load & security regression testing. UK & India studio, 80+ India team. Free estimate.",
     h1: "QA & Software Testing — Ship Faster Without Production Regressions",
     eyebrow: "Service 10 — QA & Testing",
     answerFirst:
@@ -700,7 +700,7 @@ export const serviceDetails: ServiceDetail[] = [
     slug: "maintenance-support",
     metaTitle: "Software Maintenance & 24/7 Support SLA | SantoGe",
     metaDescription:
-      "Keep production web, mobile, ERP & AI systems secure and fast with SLA-backed maintenance, upgrades & bug fixes. 80+ India team, UK entity.",
+      "Keep production web, mobile, ERP & AI systems secure and fast with SLA-backed maintenance, upgrades & bug fixes. 80+ India team, UK & India studio.",
     h1: "Maintenance & Support — Reliable SLA Engineering for Live Applications",
     eyebrow: "Service 11 — Maintenance & SLA Support",
     answerFirst:

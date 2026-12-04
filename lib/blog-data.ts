@@ -32,7 +32,7 @@ export const buyerGuides: BlogPost[] = [
     slug: "custom-software-development-cost-2027",
     title: "Custom Software Development Cost in 2027: Realistic Budget Tiers & Pricing Breakdown",
     author: "SantoGe Architecture Desk",
-    authorRole: "Principal Systems & Delivery Team · UK-Registered, 80+ India Hub",
+    authorRole: "Principal Systems & Delivery Team · UK & India, 80+ India Hub",
     date: "2026-12-01",
     category: "Pricing & ROI",
     image: "/images/blog-software-development.svg",
@@ -58,7 +58,7 @@ Executives evaluating bespoke web applications, portals, or operational tools ra
 
 Typical Investment Bands by Complexity
 
-| Project Tier | Typical Scope | Estimated Timeline | Indicative Offshore India + UK Governance |
+| Project Tier | Typical Scope | Estimated Timeline | Indicative Offshore India + Owner-Led Governance |
 |--------------|---------------|--------------------|-------------------------------------------|
 | Phase 1 MVP | Single core workflow, auth, billing, admin portal | 6–10 weeks | Request Fixed MVP Quote |
 | Growth B2B SaaS / Portal | Multi-tenant roles, 2–4 external APIs, BI dashboards | 10–18 weeks | Custom Milestone or Pod |
@@ -73,7 +73,7 @@ Low headline quotes often exclude Playwright automated regression, staging envir
 Integrating clean Stripe or Slack webhooks takes days; syncing flaky legacy on-premise ERPs or HL7 healthcare endpoints adds multi-week error-handling and reconciliation effort.
 
 3. Geographic Arbitrage Without Quality Drop
-Hiring purely onshore in New York, London, or Sydney puts senior engineering pods at $150–$220/hr. Partnering with a UK-registered engineering firm whose 80-person permanent staff operates in India delivers equivalent senior architecture at 40–60% lower total outlay—with enforceable UK IP ownership.
+Hiring purely onshore in New York, London, or Sydney puts senior engineering pods at $150–$220/hr. Partnering with an engineering business whose 80-person permanent staff operates in India delivers equivalent senior architecture at 40–60% lower total outlay—with enforceable UK IP ownership.
 
 How to Reduce Custom Software Cost Safely
 
@@ -224,17 +224,17 @@ Draft purchase orders, support replies, or CRM updates stay one click away from 
     slug: "india-vs-eastern-europe-vs-latin-america-outsourcing",
     title: "India vs Eastern Europe vs Latin America for Software Outsourcing (2027 Buyer Guide)",
     author: "SantoGe International Delivery Desk",
-    authorRole: "UK-Registered Governance & 80+ India Engineering Hub",
+    authorRole: "Owner-Led Governance & 80+ India Engineering Hub",
     date: "2026-12-01",
     category: "Buyer Guides",
     image: "/images/blog-software-collaboration.svg",
     summary:
-      "Answer-first summary: UK/European/Australian buyers increasingly pair UK/local legal entity contracts with senior permanent India engineering teams (like SantoGe's 80-person hub) to combine deep AI/full-stack bench strength, 40–60% lower cost, and reliable timezone overlap.",
+      "Answer-first summary: UK/European/Australian buyers increasingly pair clear written contracts with senior permanent India engineering teams (like SantoGe's 80-person hub) to combine deep AI/full-stack bench strength, 40–60% lower cost, and reliable timezone overlap.",
     readTime: "7 min read",
     keywords: [
       "India vs Eastern Europe software outsourcing",
       "hire India engineers safely",
-      "UK registered India software team",
+      "India software team for UK clients",
       "offshore outsourcing comparison",
     ],
     isBuyerGuide: true,
@@ -308,7 +308,7 @@ Many UK, US, and Australian companies start with a 1–2 week Fixed-Scope Discov
     slug: "how-to-hire-dedicated-software-developers-india-safely",
     title: "How to Hire Dedicated Software Developers in India Without Agency Horror Stories",
     author: "SantoGe International Delivery Desk",
-    authorRole: "UK-Registered Governance · 80+ India Hub",
+    authorRole: "Owner-Led Governance · 80+ India Hub",
     date: "2026-12-02",
     category: "Hiring Models",
     image: "/images/blog-software-collaboration.svg",
@@ -329,7 +329,7 @@ Most horror stories stem from three avoidable mistakes: signing vague fixed cont
 
 5 Non-Negotiable Safeguards Before Signing
 
-1. UK or Western Legal Entity Governance: Contract directly with a UK-registered corporate entity guaranteeing clear IP ownership.
+1. Clear Contracting: Sign a written contract guaranteeing clear IP ownership.
 2. Permanent In-House Staff: Work with an integrated 80-person studio where devs, AI engineers, QA, UI/UX, and PMs share standards.
 3. Day-1 Code Ownership: Every commit pushes directly to your organization's GitHub or GitLab.
 4. Automated Playwright & API QA Gates: Never let developers self-verify production checkouts.
@@ -477,7 +477,7 @@ US operations leaders evaluating NetSuite, Odoo, or legacy spreadsheet replaceme
 - Enterprise Multi-Entity ERP + AI Forecasting (custom RBAC, audit logs, legacy DB migration): $72,000 – $120,000+ USD.
 
 Why US Companies Pay Less Without Sacrificing Code Quality
-Instead of billing US agency overhead ($160–$225/hr), SantoGe pairs UK corporate IP protection with 80+ permanent developers in India working 4+ hours of live EST/PST overlap—delivering clean TypeScript, .NET, or Python ERP modules at predictable USD milestones.`,
+Instead of billing US agency overhead ($160–$225/hr), SantoGe pairs contractual IP protection with 80+ permanent developers in India working 4+ hours of live EST/PST overlap—delivering clean TypeScript, .NET, or Python ERP modules at predictable USD milestones.`,
   },
   {
     id: 113,
