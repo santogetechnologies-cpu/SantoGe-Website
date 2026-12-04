@@ -3,39 +3,32 @@
 import type React from "react"
 import { useRef, useState } from "react"
 import Link from "next/link"
-import { ArrowRight, CheckCircle2, Clock, Coffee, Heart, Star, Users, X, Zap } from "lucide-react"
-import { StudioEyebrow, StudioPage, StudioReveal } from "@/components/studio-shell"
-import TrustStrip from "@/components/trust-strip"
-import { AnnotatedBlueprintSvg } from "@/components/animated-visuals"
+import { ArrowRight, X } from "lucide-react"
+import { StudioPage } from "@/components/studio-shell"
+import "@/app/clean.css"
 
 const benefits = [
   {
-    icon: Users,
     title: "Collaborative Environment",
     description: "Work with talented professionals in a supportive team atmosphere.",
   },
   {
-    icon: Heart,
     title: "Health & Wellness",
     description: "Comprehensive health benefits and wellness programs for you and your family.",
   },
   {
-    icon: Zap,
     title: "Growth Opportunities",
     description: "Continuous learning with professional development budgets and mentorship.",
   },
   {
-    icon: Coffee,
     title: "Work-Life Balance",
     description: "Flexible working hours and remote work options to suit your lifestyle.",
   },
   {
-    icon: Star,
     title: "Competitive Compensation",
-    description: "Above-market salaries with performance bonuses and equity options.",
+    description: "Above-market salaries with performance bonuses.",
   },
   {
-    icon: Clock,
     title: "Flexible Time Off",
     description: "Generous paid time off policy that encourages work-life balance.",
   },
@@ -124,163 +117,133 @@ export default function CareersPage() {
   }
 
   return (
-    <StudioPage watermark="CAREERS">
-      <div className="max-w-7xl mx-auto px-6 lg:px-8 pb-12">
-        {/* Hero */}
-        <StudioReveal>
-          <div className="max-w-4xl space-y-6 mb-20">
-            <StudioEyebrow>01 — India Delivery Centre Careers (80+ Staff)</StudioEyebrow>
-            <h1 className="text-4xl sm:text-6xl font-semibold leading-[1.0] tracking-tight">
-              Join our 80-person software, AI &amp; DevOps hub in Thiruvananthapuram.
-            </h1>
-            <p className="text-lg text-[#4a4a4a] leading-relaxed max-w-2xl">
-              Build production software, AI systems, and ERPs for clients across the USA, UK, Australia, Canada, UAE,
-              and Europe. Looking to{" "}
-              <Link href="/hire-developers" className="text-[#e01e1e] font-semibold underline">
-                hire dedicated SantoGe engineers for your company?
-              </Link>
-            </p>
-            <div className="flex flex-wrap gap-4 pt-2">
-              <a href="#openings" className="sg-pill-btn">
-                Apply to Talent Pool
-                <ArrowRight className="w-4 h-4" />
-              </a>
-              <Link href="/hire-developers" className="sg-pill-btn-outline">
-                Looking to Hire Engineers?
-              </Link>
-            </div>
-          </div>
-        </StudioReveal>
-
-        <TrustStrip />
-
-        <div className="mb-16">
-          <AnnotatedBlueprintSvg
-            eyebrow="80+ India Engineering Delivery Hub"
-            title="Production Software, Private AI & Cloud Infrastructure Teams"
-            layers={[
-              "Next.js / React Frontend Pods",
-              "Python / FastAPI & AI RAG",
-              "Enterprise ERP & PostgreSQL",
-              "Cloud DevOps & Playwright QA",
-            ]}
-            imageSrc="/images/blog-software-collaboration.svg"
-          />
-        </div>
-
-        {/* Benefits */}
-        <StudioReveal delay={80}>
-          <div className="mb-24">
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
-              <div className="space-y-3">
-                <StudioEyebrow>02 — Culture</StudioEyebrow>
-                <h2>Why Work With Us</h2>
-              </div>
-              <p className="text-sm sm:text-base text-[#4a4a4a] max-w-md">
-                At SantoGe, we design an environment where thoughtful engineers, designers, and builders do their best
-                work.
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {benefits.map((benefit, idx) => {
-                const Icon = benefit.icon
-                return (
-                  <div key={idx} className="group sg-glass sg-glass-hover p-7 space-y-4">
-                    <div className="flex items-center justify-between">
-                      <span className="sg-mono">0{idx + 1}</span>
-                      <div className="w-10 h-10 rounded-xl bg-[#e01e1e]/10 flex items-center justify-center group-hover:bg-[#e01e1e] transition-colors">
-                        <Icon className="w-5 h-5 text-[#e01e1e] group-hover:text-white transition-colors" />
-                      </div>
-                    </div>
-                    <h3 className="text-lg font-semibold">{benefit.title}</h3>
-                    <p className="text-sm text-[#4a4a4a] leading-relaxed">{benefit.description}</p>
-                  </div>
-                )
-              })}
-            </div>
-          </div>
-        </StudioReveal>
-
-        {/* Current Openings */}
-        <StudioReveal delay={120}>
-          <section id="openings" className="mb-24 scroll-mt-28 space-y-6">
-            {submitStatus && (
-              <div
-                className={`p-5 rounded-2xl border flex items-center gap-3 text-sm font-medium ${
-                  submitStatus.ok
-                    ? "bg-[#FFF5F6] border-[#e01e1e]/30 text-[#111111]"
-                    : "bg-white border-black/15 text-[#e01e1e]"
-                }`}
-              >
-                <CheckCircle2 className="w-5 h-5 text-[#e01e1e] shrink-0" />
-                <span>{submitStatus.text}</span>
-              </div>
-            )}
-
-            <div className="sg-glass p-8 sm:p-12 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
-              <div className="space-y-3 max-w-2xl">
-                <StudioEyebrow>03 — Ongoing Engineering Hiring</StudioEyebrow>
-                <h2>Join Our Thiruvananthapuram Delivery Centre</h2>
-                <p className="text-sm sm:text-base text-[#4a4a4a] leading-relaxed">
-                  Our 80+ permanent engineering hub continuously interviews senior Full-Stack Engineers (React, Next.js,
-                  Node.js), Python AI/ML &amp; RAG developers, ERP specialists, Cloud DevOps engineers, and Playwright QA
-                  leads serving US, UK, UAE, Australian &amp; European teams.
-                </p>
-              </div>
-              <button type="button" onClick={() => setShowForm(true)} className="sg-pill-btn shrink-0">
-                Apply to Engineering Team
-                <ArrowRight className="w-4 h-4" />
-              </button>
-            </div>
-          </section>
-        </StudioReveal>
-
-        {/* Application Process */}
-        <StudioReveal delay={160}>
-          <div className="mb-24">
-            <div className="space-y-3 mb-10">
-              <StudioEyebrow>04 — Method</StudioEyebrow>
-              <h2>Our Application Process</h2>
-            </div>
-
-            <div className="grid gap-3">
-              {processSteps.map((step) => (
-                <div
-                  key={step.number}
-                  className="sg-step-row p-6 pl-7 grid grid-cols-1 md:grid-cols-12 gap-4 items-center"
-                >
-                  <div className="md:col-span-4 flex items-center gap-4">
-                    <span className="sg-mono text-[#e01e1e]">{step.number}</span>
-                    <h3 className="text-lg font-semibold">{step.title}</h3>
-                  </div>
-                  <p className="md:col-span-6 text-sm text-[#4a4a4a] leading-relaxed">{step.description}</p>
-                  <div className="md:col-span-2 md:text-right">
-                    <span className="sg-tag sg-tag-accent">{step.tag}</span>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </StudioReveal>
-
-        {/* CTA */}
-        <StudioReveal delay={200}>
-          <div className="sg-glass p-10 sm:p-14 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
-            <div className="space-y-3 max-w-xl">
-              <StudioEyebrow>05 — Connect</StudioEyebrow>
-              <h2>Ready to join us?</h2>
-              <p className="text-sm sm:text-base text-[#4a4a4a]">
-                Even if a formal listing isn&apos;t live today, we&apos;re always glad to meet exceptional builders.
-              </p>
-            </div>
-            <Link href="/contact" className="sg-pill-btn shrink-0">
-              Get in Touch
-              <ArrowRight className="w-4 h-4" />
+    <StudioPage watermark="CAREERS" clean>
+      <section className="cl-hero">
+        <div className="cl-wrap">
+          <span className="cl-label">Careers</span>
+          <h1 className="cl-h1">
+            Build real software with a team of 80.<span className="cl-soft"> In Thiruvananthapuram.</span>
+          </h1>
+          <p className="cl-lead">
+            Ship production software, AI systems and ERPs for clients in the USA, UK, Australia, Canada, the UAE and Europe.
+          </p>
+          <div className="cl-actions">
+            <button type="button" onClick={() => setShowForm(true)} className="cl-btn">
+              Apply to the team <ArrowRight className="w-4 h-4" aria-hidden="true" />
+            </button>
+            <Link href="/hire-developers" className="cl-btn cl-btn--ghost">
+              Looking to hire engineers?
             </Link>
           </div>
-        </StudioReveal>
-      </div>
+        </div>
+      </section>
+
+      {submitStatus && (
+        <div className="cl-wrap" style={{ marginTop: 48 }}>
+          <p className="cl-statement" style={{ fontSize: 20, color: submitStatus.ok ? "#111" : "#e01e1e" }}>
+            {submitStatus.text}
+          </p>
+        </div>
+      )}
+
+      <section className="cl-sec" style={{ marginTop: 96 }}>
+        <div className="cl-wrap">
+          <div className="cl-grid">
+            <div className="cl-head">
+              <span className="cl-label">Culture</span>
+              <h2 className="cl-title">Why work with us</h2>
+              <p className="cl-intro">An environment where thoughtful engineers, designers and builders do their best work.</p>
+            </div>
+            <ol className="cl-list">
+              {benefits.map((b, i) => (
+                <li key={b.title}>
+                  <span className="cl-n">{String(i + 1).padStart(2, "0")}</span>
+                  <div>
+                    <h3>{b.title}</h3>
+                    <p>{b.description}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <section id="openings" className="cl-sec cl-sec--white scroll-mt-28">
+        <div className="cl-wrap">
+          <div className="cl-grid">
+            <div className="cl-head">
+              <span className="cl-label">Always hiring</span>
+              <h2 className="cl-title">Roles we interview for</h2>
+              <p className="cl-intro">Even when no listing is live, we are glad to meet exceptional builders.</p>
+            </div>
+            <div>
+              <ol className="cl-list">
+                {[
+                  "Senior full-stack engineers (React, Next.js, Node.js)",
+                  "Python, AI/ML and RAG developers",
+                  "ERP specialists",
+                  "Cloud and DevOps engineers",
+                  "QA automation leads (Playwright)",
+                ].map((r, i) => (
+                  <li key={r}>
+                    <span className="cl-n">{String(i + 1).padStart(2, "0")}</span>
+                    <div>
+                      <p className="cl-plain">{r}</p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+              <div className="cl-actions">
+                <button type="button" onClick={() => setShowForm(true)} className="cl-btn">
+                  Apply now <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="cl-sec">
+        <div className="cl-wrap">
+          <div className="cl-grid">
+            <div className="cl-head">
+              <span className="cl-label">Process</span>
+              <h2 className="cl-title">How we hire</h2>
+              <p className="cl-intro">From application to offer in about two weeks.</p>
+            </div>
+            <ol className="cl-list">
+              {processSteps.map((step) => (
+                <li key={step.number}>
+                  <span className="cl-n">{step.number}</span>
+                  <div>
+                    <h3>
+                      {step.title} <span style={{ color: "#a9a8a2", fontWeight: 400 }}>· {step.tag.toLowerCase().replace("day", "Day").replace("week", "Week")}</span>
+                    </h3>
+                    <p>{step.description}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <section className="cl-cta">
+        <div className="cl-wrap">
+          <span className="cl-label">Connect</span>
+          <h2>Ready to join us?</h2>
+          <p>Send a general application and we will be in touch when a role fits.</p>
+          <div className="cl-actions">
+            <button type="button" onClick={() => setShowForm(true)} className="cl-btn">
+              Send an application <ArrowRight className="w-4 h-4" aria-hidden="true" />
+            </button>
+            <Link href="/contact" className="cl-btn cl-btn--ghost">
+              Contact us
+            </Link>
+          </div>
+        </div>
+      </section>
 
       {/* General Application Modal */}
       {showForm && (

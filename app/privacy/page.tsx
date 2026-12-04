@@ -1,46 +1,23 @@
-"use client"
-
 import Link from "next/link"
-import { ArrowRight, Calendar, Database, Eye, Lock, Shield } from "lucide-react"
-import { StudioEyebrow, StudioPage, StudioReveal } from "@/components/studio-shell"
+import { StudioPage } from "@/components/studio-shell"
+import "@/app/clean.css"
 
 export default function PrivacyPage() {
   return (
-    <StudioPage watermark="PRIVACY">
-      <div className="max-w-7xl mx-auto px-6 lg:px-8 pb-16">
-        <StudioReveal>
-          <div className="max-w-4xl space-y-5 mb-12 sg-hero-spotlight">
-            <StudioEyebrow>01 — Legal &amp; Data Protection</StudioEyebrow>
-            <div className="flex items-center gap-3.5">
-              <div className="w-11 h-11 rounded-2xl bg-[#FFF1F2] border border-[#FECDD3] flex items-center justify-center shrink-0">
-                <Lock className="w-5 h-5 text-[#e01e1e]" />
-              </div>
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-semibold leading-[1.03] tracking-tight">
-                Privacy Policy
-              </h1>
-            </div>
-            <p className="text-base sm:text-lg text-[#4a4a4a] leading-relaxed">
-              How <strong>SantoGe Technologies</strong> (operating in the UK and India, with our 80+ person
-              India delivery centre) collects, processes, and safeguards personal and enterprise project data under
-              UK GDPR, EU GDPR, and international compliance controls.
-            </p>
-            <div className="flex flex-wrap items-center gap-3">
-              <span className="sg-tag text-xs">
-                <Calendar className="w-3.5 h-3.5 text-[#e01e1e]" />
-                Updated 2026
-              </span>
-              <Link href="/security-compliance" className="sg-tag sg-tag-accent text-xs hover:underline">
-                View Security, SOC 2 &amp; GDPR Governance →
-              </Link>
-            </div>
-          </div>
-        </StudioReveal>
-
-
-        <div className="sg-glass p-7 sm:p-12 space-y-8">
+    <StudioPage watermark="PRIVACY" clean>
+      <section className="cl-hero">
+        <div className="cl-wrap">
+          <span className="cl-label">Legal · updated 2026</span>
+          <h1 className="cl-h1">Privacy policy</h1>
+          <p className="cl-lead">How SantoGe Technologies, operating in the UK and India, collects, processes and protects personal and project data under UK GDPR, EU GDPR and international controls.</p>
+        </div>
+      </section>
+      <section className="cl-article">
+        <div className="cl-wrap">
+        <div className="cl-article-body cl-legal">
           <section className="space-y-3">
             <div className="flex items-center gap-2.5">
-              <Eye className="w-5 h-5 text-[#e01e1e] shrink-0" />
+              
               <h2 className="text-xl sm:text-2xl font-semibold text-[#111111]">1. Information We Collect</h2>
             </div>
             <p className="text-sm sm:text-base text-[#4a4a4a] leading-relaxed">
@@ -56,7 +33,7 @@ export default function PrivacyPage() {
 
           <section className="space-y-3 pt-4 border-t border-black/10">
             <div className="flex items-center gap-2.5">
-              <Database className="w-5 h-5 text-[#e01e1e] shrink-0" />
+              
               <h2 className="text-xl sm:text-2xl font-semibold text-[#111111]">2. How We Use Information</h2>
             </div>
             <p className="text-sm sm:text-base text-[#4a4a4a] leading-relaxed">We strictly use submitted data to:</p>
@@ -102,7 +79,7 @@ export default function PrivacyPage() {
 
           <section className="space-y-3 pt-4 border-t border-black/10">
             <h2 className="text-xl sm:text-2xl font-semibold text-[#111111]">6. Privacy Inquiries</h2>
-            <div className="p-5 rounded-2xl bg-[#FAFAF7] border border-black/10 space-y-1 text-sm text-[#3a3a3a]">
+            <div className="space-y-1">
               <p>
                 <strong>Data Protection Contact:</strong> privacy@santoge.com / hello@santoge.com
               </p>
@@ -112,19 +89,15 @@ export default function PrivacyPage() {
             </div>
           </section>
 
-          <div className="p-5 rounded-2xl bg-[#FFF5F6] border border-[#FECDD3] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div className="flex items-start gap-3">
-              <Shield className="w-5 h-5 text-[#e01e1e] shrink-0 mt-0.5" />
-              <p className="text-xs sm:text-sm text-[#3a3a3a]">
-                Need our standard Mutual NDA &amp; Security Controls whitepaper prior to architecture review?
-              </p>
-            </div>
-            <Link href="/contact#estimate" className="sg-pill-btn text-xs shrink-0">
-              Request Mutual NDA <ArrowRight className="w-3.5 h-3.5" />
-            </Link>
-          </div>
+          <aside className="cl-article-aside">
+            <span className="cl-label">Questions</span>
+            <p>
+              Need a mutual NDA or our security controls before an architecture review? <Link href="/contact">Contact us</Link>.
+            </p>
+          </aside>
         </div>
-      </div>
+        </div>
+      </section>
     </StudioPage>
   )
 }

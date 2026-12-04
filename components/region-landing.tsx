@@ -71,7 +71,7 @@ export default function RegionLanding({
       </CleanSection>
 
       {extraContent && (
-        <section className="cl-sec">
+        <section className="cl-sec cl-extra">
           <div className="cl-wrap space-y-16">{extraContent}</div>
         </section>
       )}

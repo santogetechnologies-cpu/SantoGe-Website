@@ -22,6 +22,18 @@ const nextConfig = {
         destination: "/ae/:path*",
         statusCode: 301,
       },
+      ...[
+        "seo-strategy-overhaul",
+        "content-strategy-development",
+        "e-commerce-transformation",
+        "brand-identity-redesign",
+        "analytics-implementation",
+        "digital-marketing-campaign",
+      ].map((slug) => ({
+        source: `/case-studies/${slug}`,
+        destination: "/case-studies",
+        statusCode: 301,
+      })),
       {
         source: "/internships",
         destination: "/services",

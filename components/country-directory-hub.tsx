@@ -79,7 +79,7 @@ export default function CountryDirectoryHub({
           <Link
             key={p.slug}
             href={`/${country}/${p.slug}`}
-            className="p-4 rounded-2xl bg-white/90 border border-black/10 hover:border-[#e01e1e] hover:-translate-y-0.5 hover:shadow-md transition-all space-y-1.5"
+            className="p-4 rounded-2xl bg-white/90 border border-black/10 hover:border-[#111111] transition-all space-y-1.5"
           >
             <span className="block text-[10px] font-mono uppercase tracking-wider text-[#e01e1e]">{p.badge}</span>
             <strong className="block text-sm text-[#111111] leading-snug">{p.h1}</strong>

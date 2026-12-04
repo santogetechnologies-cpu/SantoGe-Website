@@ -1,133 +1,57 @@
-"use client"
-
-import Link from "next/link"
-import { ArrowRight, CheckCircle2 } from "lucide-react"
-import { StudioEyebrow, StudioPage, StudioReveal } from "@/components/studio-shell"
-import TrustStrip from "@/components/trust-strip"
-import { AnnotatedBlueprintSvg, ArchitecturePipelineSvg } from "@/components/animated-visuals"
+import { StudioPage } from "@/components/studio-shell"
 import MultiStepEnquiryForm from "@/components/multi-step-enquiry-form"
-import FaqSection from "@/components/faq-section"
+import { CleanCta, CleanFaq, CleanHero, CleanIndex, CleanLinks, CleanSection } from "@/components/clean"
 import { serviceDetails } from "@/lib/services-data"
+import { hireRoles } from "@/lib/hire-data"
 import { servicesFaqs } from "@/lib/faq-data"
-
-const hireShortcuts = [
-  { label: "Hire AI/ML Engineers", href: "/hire-developers/ai-ml-engineers" },
-  { label: "Hire Python Developers", href: "/hire-developers/python-developers" },
-  { label: "Hire React Developers", href: "/hire-developers/react-developers" },
-  { label: "Hire Node.js Developers", href: "/hire-developers/nodejs-developers" },
-  { label: "Hire Flutter Developers", href: "/hire-developers/flutter-developers" },
-  { label: "Hire Dedicated Dev Teams", href: "/hire-developers/dedicated-team" },
-]
 
 export default function ServicesIndustriesPage() {
   return (
-    <StudioPage watermark="CAPABILITIES">
-      <div className="max-w-7xl mx-auto px-6 lg:px-8 pb-14">
-        <StudioReveal>
-          <div className="max-w-4xl space-y-6 mb-14">
-            <StudioEyebrow>01 — Engineering &amp; Industry Matrix</StudioEyebrow>
-            <h1 className="text-4xl sm:text-6xl font-semibold leading-[0.98] tracking-tight">
-              Custom software, AI &amp; ERP systems — engineered for global sectors.
-            </h1>
-            <p className="text-base sm:text-lg text-[#4a4a4a] leading-relaxed max-w-3xl">
-              <strong>Answer-first overview:</strong> Backed by our UK & India studio and 80+ engineers in India,
-              SantoGe builds full-cycle digital products, custom ERPs, AI integrations, and dedicated pods across
-              healthcare, finance, retail, manufacturing, and SaaS.
-            </p>
-            <div className="flex flex-wrap gap-3">
-              <a href="#estimate" className="sg-pill-btn">
-                Get a Free Estimate <ArrowRight className="w-4 h-4" />
-              </a>
-              <Link href="/cost-estimator" className="sg-pill-btn-outline">
-                Open Cost Estimator
-              </Link>
-              <Link href="/industries" className="sg-pill-btn-outline">
-                View All Industries
-              </Link>
-            </div>
-          </div>
-        </StudioReveal>
+    <StudioPage watermark="CAPABILITIES" clean>
+      <CleanHero
+        label="Capabilities"
+        title="Custom software, AI and ERP."
+        soft="Engineered for your sector."
+        lead="With 80+ engineers in India, SantoGe builds digital products, custom ERPs, AI integrations and dedicated teams for healthcare, finance, retail, manufacturing and SaaS."
+        primary={{ href: "#get-quote", label: "Get a free estimate" }}
+        secondary={{ href: "/industries", label: "All industries" }}
+      />
 
-        <TrustStrip />
+      <CleanSection label="Services" title="Engineering practices" wide>
+        <CleanIndex
+          cols={3}
+          items={serviceDetails.map((s) => ({
+            href: `/services/${s.slug}`,
+            title: s.eyebrow.split("— ")[1] || s.h1,
+            text: s.answerFirst,
+            meta: s.startingTeam.split(",")[0],
+          }))}
+        />
+      </CleanSection>
 
-        <div className="space-y-6 mb-16">
-          <AnnotatedBlueprintSvg
-            eyebrow="Unified Capability Architecture"
-            title="Full-Lifecycle Engineering Across Web, Mobile, AI & ERP"
-            layers={[
-              "Product UI & Design Systems",
-              "AI Agents & API Orchestration",
-              "Cloud, ERP & Data Lakes",
-              "Owner-Led Governance & 24/7 SRE",
-            ]}
-            imageSrc="/images/blog-software-collaboration.svg"
-          />
-          <ArchitecturePipelineSvg />
-        </div>
+      <CleanSection label="Hire developers" title="Engineers on your team" tone="white">
+        <CleanLinks items={hireRoles.map((r) => ({ href: `/hire-developers/${r.slug}`, label: `Hire ${r.roleName}`, meta: "Hire" }))} />
+      </CleanSection>
 
-        {/* Services Deep Index */}
-        <div className="mb-16 space-y-8">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-            <div className="space-y-2">
-              <StudioEyebrow>02 — Services</StudioEyebrow>
-              <h2 className="text-3xl font-semibold">Dedicated Engineering Practices</h2>
-            </div>
-            <Link href="/services" className="sg-mono text-[#e01e1e] hover:underline">
-              Full Services Overview →
-            </Link>
-          </div>
+      <CleanSection label="FAQ" title="Engagement and delivery questions">
+        <CleanFaq items={servicesFaqs} />
+      </CleanSection>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {serviceDetails.map((s, i) => (
-              <div key={s.slug} className="sg-glass p-7 flex flex-col justify-between space-y-4">
-                <div className="space-y-3">
-                  <span className="sg-mono text-[#e01e1e]">0{i + 1} · {s.timelineRange}</span>
-                  <h3 className="text-xl font-semibold text-[#111111]">
-                    <Link href={`/services/${s.slug}`} className="hover:text-[#e01e1e] transition-colors">
-                      {s.eyebrow.split("— ")[1]}
-                    </Link>
-                  </h3>
-                  <p className="text-sm text-[#4a4a4a] leading-relaxed line-clamp-3">{s.answerFirst}</p>
-                </div>
-                <div className="pt-3 border-t border-black/10 flex items-center justify-between">
-                  <span className="text-xs text-[#6b6b6b]">{s.startingTeam.split(",")[0]}</span>
-                  <Link href={`/services/${s.slug}`} className="text-xs font-semibold text-[#e01e1e] inline-flex items-center gap-1">
-                    Explore <ArrowRight className="w-3.5 h-3.5" />
-                  </Link>
-                </div>
-              </div>
-            ))}
+      <CleanCta
+        label="Next step"
+        title="Get a fixed quote within 48 hours."
+        text="Tell us what you need. We reply with scope, timeline and price, under mutual NDA."
+        primary={{ href: "#get-quote", label: "Start your brief" }}
+        secondary={{ href: "/cost-estimator", label: "Estimate in 60 seconds" }}
+      />
+
+      <section id="get-quote" className="cl-form scroll-mt-24">
+        <div className="cl-wrap">
+          <div className="cl-form-inner">
+            <MultiStepEnquiryForm sourceLabel="services_industries_page" />
           </div>
         </div>
-
-        {/* Hire Engineers Cross-Links */}
-        <div className="sg-glass p-8 sm:p-10 mb-16 space-y-5">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div>
-              <StudioEyebrow>03 — Staff Augmentation</StudioEyebrow>
-              <h2 className="text-2xl font-semibold mt-1">Need specialized developers directly on your team?</h2>
-            </div>
-            <Link href="/hire-developers" className="sg-pill-btn text-xs shrink-0">
-              Hire Developers Hub <ArrowRight className="w-3.5 h-3.5" />
-            </Link>
-          </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-            {hireShortcuts.map((item) => (
-              <Link key={item.href} href={item.href} className="p-4 rounded-xl bg-white border border-black/10 hover:border-[#e01e1e] flex items-center justify-between text-sm font-semibold">
-                <span className="flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-[#e01e1e]" />
-                  {item.label}
-                </span>
-                <ArrowRight className="w-4 h-4 text-[#e01e1e]" />
-              </Link>
-            ))}
-          </div>
-        </div>
-
-        <FaqSection eyebrow="04 — FAQs" heading="Engagement & Delivery Questions" items={servicesFaqs} />
-
-        <MultiStepEnquiryForm sourceLabel="services_industries_page" />
-      </div>
+      </section>
     </StudioPage>
   )
 }

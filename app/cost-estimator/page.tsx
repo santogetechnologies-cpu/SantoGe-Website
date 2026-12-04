@@ -2,10 +2,8 @@
 
 import { useMemo, useState } from "react"
 import Link from "next/link"
-import { Calculator, CheckCircle2 } from "lucide-react"
-import { StudioEyebrow, StudioPage, StudioReveal } from "@/components/studio-shell"
-import TrustStrip from "@/components/trust-strip"
-import { AnnotatedBlueprintSvg, ConversionCostRadialSvg } from "@/components/animated-visuals"
+import { StudioPage } from "@/components/studio-shell"
+import { CleanHero } from "@/components/clean"
 import MultiStepEnquiryForm from "@/components/multi-step-enquiry-form"
 import { trackConversionEvent } from "@/lib/analytics"
 
@@ -77,166 +75,108 @@ export default function CostEstimatorPage() {
   }, [selectedType, selectedPlatforms, selectedFeatures, complexity])
 
   return (
-    <StudioPage watermark="ESTIMATOR">
-      <div className="max-w-7xl mx-auto px-6 lg:px-8 pb-14">
-        <StudioReveal>
-          <div className="max-w-4xl space-y-5 mb-14">
-            <StudioEyebrow>01 — Interactive Budget Calculator</StudioEyebrow>
-            <h1 className="text-4xl sm:text-6xl font-semibold leading-[1.0] tracking-tight">
-              Estimate your software or AI build cost in 60 seconds.
-            </h1>
-            <p className="text-base sm:text-lg text-[#4a4a4a] leading-relaxed max-w-3xl">
-              <strong>Answer-first summary:</strong> SantoGe (operating in the UK and India) delivers from our 80+ engineer India
-              delivery centre. Configure your scope below for an indicative budget range, then request an itemized
-              architecture breakdown under NDA.
-            </p>
-          </div>
-        </StudioReveal>
+    <StudioPage watermark="ESTIMATOR" clean>
+      <CleanHero
+        label="Cost estimator"
+        title="Estimate your build in 60 seconds."
+        soft="Then get the real number."
+        lead="Pick your scope below for an indicative budget and timeline. For an itemised breakdown, send the estimate to us and we reply under NDA."
+      />
 
-        <TrustStrip />
-
-        {/* Calculator Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-20">
-          <div className="lg:col-span-7 sg-glass p-7 sm:p-10 space-y-8">
-            <div className="space-y-3">
-              <span className="sg-mono block text-[#e01e1e]">01 — Select Project Type</span>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                {projectTypes.map((item) => {
-                  const active = selectedType === item.id
-                  return (
-                    <button
-                      key={item.id}
-                      type="button"
-                      onClick={() => setSelectedType(item.id)}
-                      className={`p-4 rounded-2xl border text-left transition-all cursor-pointer ${
-                        active ? "bg-[#e01e1e] text-white border-[#e01e1e]" : "bg-white border-black/10 hover:border-[#e01e1e]"
-                      }`}
-                    >
-                      <strong className="block text-sm">{item.label}</strong>
+      <section className="cl-sec" style={{ marginTop: 72 }}>
+        <div className="cl-wrap">
+          <div className="cl-calc">
+            <div className="cl-calc-steps">
+              <fieldset>
+                <legend className="cl-label">01 · Project type</legend>
+                <div className="cl-opts cl-opts--2">
+                  {projectTypes.map((item) => (
+                    <button key={item.id} type="button" className="cl-opt" aria-pressed={selectedType === item.id} onClick={() => setSelectedType(item.id)}>
+                      {item.label}
                     </button>
-                  )
-                })}
-              </div>
-            </div>
+                  ))}
+                </div>
+              </fieldset>
 
-            <div className="space-y-3">
-              <span className="sg-mono block text-[#e01e1e]">02 — Target Platforms</span>
-              <div className="flex flex-wrap gap-2.5">
-                {platformOptions.map((item) => {
-                  const active = selectedPlatforms.includes(item.id)
-                  return (
+              <fieldset>
+                <legend className="cl-label">02 · Platforms</legend>
+                <div className="cl-opts cl-opts--2">
+                  {platformOptions.map((item) => (
                     <button
                       key={item.id}
                       type="button"
+                      className="cl-opt"
+                      aria-pressed={selectedPlatforms.includes(item.id)}
                       onClick={() => toggleItem(selectedPlatforms, setSelectedPlatforms, item.id)}
-                      className={`px-4 py-2 rounded-full text-xs font-semibold border cursor-pointer transition-colors ${
-                        active ? "bg-[#111111] text-white border-[#111111]" : "bg-white border-black/15"
-                      }`}
                     >
                       {item.id}
                     </button>
-                  )
-                })}
-              </div>
-            </div>
+                  ))}
+                </div>
+              </fieldset>
 
-            <div className="space-y-3">
-              <span className="sg-mono block text-[#e01e1e]">03 — Key Capabilities &amp; Security</span>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                {featureOptions.map((item) => {
-                  const active = selectedFeatures.includes(item.id)
-                  return (
+              <fieldset>
+                <legend className="cl-label">03 · Capabilities and security</legend>
+                <div className="cl-opts">
+                  {featureOptions.map((item) => (
                     <button
                       key={item.id}
                       type="button"
+                      className="cl-opt"
+                      aria-pressed={selectedFeatures.includes(item.id)}
                       onClick={() => toggleItem(selectedFeatures, setSelectedFeatures, item.id)}
-                      className={`p-3 rounded-xl border text-left text-xs font-medium flex items-center gap-2 cursor-pointer transition-colors ${
-                        active ? "bg-[#e01e1e]/10 border-[#e01e1e] text-[#111111]" : "bg-white border-black/10"
-                      }`}
                     >
-                      <CheckCircle2 className={`w-4 h-4 shrink-0 ${active ? "text-[#e01e1e]" : "text-black/20"}`} />
-                      <span>{item.id}</span>
+                      {item.id}
                     </button>
-                  )
-                })}
-              </div>
+                  ))}
+                </div>
+              </fieldset>
+
+              <fieldset>
+                <legend className="cl-label">04 · Scale and complexity</legend>
+                <div className="cl-opts cl-opts--3">
+                  {complexities.map((c) => (
+                    <button key={c.id} type="button" className="cl-opt" aria-pressed={complexity === c.id} onClick={() => setComplexity(c.id)}>
+                      {c.id}
+                      <small>{c.desc}</small>
+                    </button>
+                  ))}
+                </div>
+              </fieldset>
             </div>
 
-            <div className="space-y-3">
-              <span className="sg-mono block text-[#e01e1e]">04 — Scale &amp; Complexity</span>
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                {complexities.map((c) => {
-                  const active = complexity === c.id
-                  return (
-                    <button
-                      key={c.id}
-                      type="button"
-                      onClick={() => setComplexity(c.id)}
-                      className={`p-3.5 rounded-2xl border text-left cursor-pointer transition-colors ${
-                        active ? "bg-[#111111] text-white border-[#111111]" : "bg-white border-black/10"
-                      }`}
-                    >
-                      <strong className="block text-xs mb-1">{c.id}</strong>
-                      <span className={`text-[11px] leading-snug block ${active ? "text-white/80" : "text-[#555]"}`}>
-                        {c.desc}
-                      </span>
-                    </button>
-                  )
-                })}
-              </div>
-            </div>
+            <aside className="cl-calc-out" aria-live="polite">
+              <span className="cl-label">Indicative estimate</span>
+              <div className="cl-calc-figure">{calculation.rangeLabel.replace(" (indicative)", "")}</div>
+              <div className="cl-calc-sub">{calculation.timelineLabel} to deliver</div>
+              <p>Includes UI/UX wireframes, automated QA, CI/CD setup and sprint demos. 100% of the IP is yours.</p>
+              <a href="#get-quote" className="cl-btn">
+                Get the itemised breakdown
+              </a>
+              <Link href="/pricing" className="cl-calc-link">
+                Fixed price vs dedicated team →
+              </Link>
+            </aside>
           </div>
+        </div>
+      </section>
 
-          {/* Live Output & Lead Form */}
-          <div className="lg:col-span-5 space-y-6">
-            <div className="sg-glass p-7 sm:p-8 border-[#e01e1e]/25 space-y-5">
-              <div className="flex items-center justify-between">
-                <span className="sg-mono text-[#e01e1e] flex items-center gap-1.5">
-                  <Calculator className="w-4 h-4" /> Indicative Scope Output
-                </span>
-                <span className="sg-tag">100% IP Ownership</span>
-              </div>
-
-              <div>
-                <span className="text-xs text-[#6b6b6b] block">Estimated Investment Band</span>
-                <div className="text-3xl sm:text-4xl font-semibold text-[#111111] mt-1">{calculation.rangeLabel}</div>
-                <span className="text-xs text-[#6b6b6b] mt-1 block">
-                  Estimated Delivery: <strong className="text-[#e01e1e]">{calculation.timelineLabel}</strong> · Scoped to exact APIs &amp; workflows
-                </span>
-              </div>
-
-              <div className="pt-3 border-t border-black/10 text-xs text-[#4a4a4a] space-y-1.5">
-                <p>Included by default: UI/UX wireframes, automated QA, DevOps CI/CD setup, weekly sprint demos.</p>
-                <Link href="/pricing" className="text-[#e01e1e] font-semibold hover:underline inline-block">
-                  Compare Fixed-Price vs Dedicated Team Pricing →
-                </Link>
-              </div>
-            </div>
-
+      <section id="get-quote" className="cl-sec cl-sec--white scroll-mt-24">
+        <div className="cl-wrap">
+          <div className="cl-head max-w-3xl mb-10">
+            <span className="cl-label">Next step</span>
+            <h2 className="cl-title">Send us this estimate</h2>
+            <p className="cl-intro">We reply with an itemised scope, timeline and fixed price, under mutual NDA.</p>
+          </div>
+          <div className="cl-form-inner" style={{ marginLeft: 0 }}>
             <MultiStepEnquiryForm
-              compact
               defaultService={selectedType}
               estimateRange={`${calculation.rangeLabel} | ${calculation.timelineLabel}`}
               sourceLabel="cost_estimator"
             />
           </div>
         </div>
-
-        <div className="space-y-6 mt-14">
-          <ConversionCostRadialSvg />
-          <AnnotatedBlueprintSvg
-            eyebrow="Cost & Milestone Breakdown"
-            title="How Your Estimated Budget Translates Into Production Deliverables"
-            layers={[
-              "Scope & Wireframe Signoff",
-              "Core App & AI Modules",
-              "QA, Security & Load Tests",
-              "Zero-Downtime Cloud Launch",
-            ]}
-            imageSrc="/images/blog-business-analytics.svg"
-          />
-        </div>
-      </div>
+      </section>
     </StudioPage>
   )
 }

@@ -2,10 +2,8 @@
 
 import { useState } from "react"
 import Link from "next/link"
-import { ArrowRight, CheckCircle2, ClipboardCheck } from "lucide-react"
-import { StudioEyebrow, StudioPage } from "@/components/studio-shell"
-import TrustStrip from "@/components/trust-strip"
-import { SprintRoadmapSvg } from "@/components/animated-visuals"
+import { StudioPage } from "@/components/studio-shell"
+import { CleanHero } from "@/components/clean"
 import MultiStepEnquiryForm from "@/components/multi-step-enquiry-form"
 
 const questions = [
@@ -56,86 +54,81 @@ export default function ProjectReadinessQuizPage() {
       : "Fixed-Scope Phase 1 Discovery + Agile Sprints"
 
   return (
-    <StudioPage watermark="READINESS">
-      <div className="max-w-7xl mx-auto px-6 lg:px-8 pb-14">
-        <div className="max-w-4xl space-y-6 mb-12">
-          <StudioEyebrow>Interactive Diagnostic Tool</StudioEyebrow>
-          <h1 className="text-4xl sm:text-6xl font-semibold leading-[1.0] tracking-tight">
-            2-Minute Software &amp; AI Delivery Readiness Assessment.
-          </h1>
-          <p className="text-base sm:text-lg text-[#4a4a4a] leading-relaxed max-w-3xl">
-            Answer 3 focused engineering questions to match your risk profile, timezone, and goals to the safest
-            delivery architecture — then request a custom scoped proposal under NDA.
-          </p>
-        </div>
+    <StudioPage watermark="READINESS" clean>
+      <CleanHero
+        label="Readiness check"
+        title="Is your project ready to build?"
+        soft="Three questions, two minutes."
+        lead="Answer three questions to match your goals, risks and timezone to the safest way to deliver, then ask for a scoped proposal under NDA."
+      />
 
-        <TrustStrip />
-
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start mb-16">
-          <div className="lg:col-span-6 sg-glass p-7 sm:p-9 space-y-7">
-            {questions.map((q) => (
-              <div key={q.id} className="space-y-3">
-                <span className="text-sm font-semibold text-[#111111] block">{q.prompt}</span>
-                <div className="grid grid-cols-1 gap-2">
-                  {q.options.map((opt, idx) => {
-                    const active = answers[q.id] === idx
-                    return (
+      <section className="cl-sec" style={{ marginTop: 72 }}>
+        <div className="cl-wrap">
+          <div className="cl-calc">
+            <div className="cl-calc-steps">
+              {questions.map((q, qi) => (
+                <fieldset key={q.id}>
+                  <legend className="cl-label">
+                    {String(qi + 1).padStart(2, "0")} · {q.prompt}
+                  </legend>
+                  <div className="cl-opts">
+                    {q.options.map((opt, idx) => (
                       <button
                         key={opt.label}
                         type="button"
+                        className="cl-opt"
+                        aria-pressed={answers[q.id] === idx}
                         onClick={() => setAnswers((prev) => ({ ...prev, [q.id]: idx }))}
-                        className={`p-3.5 rounded-xl border text-left text-xs sm:text-sm font-medium flex items-center gap-2.5 cursor-pointer transition-colors ${
-                          active ? "bg-[#e01e1e]/10 border-[#e01e1e] text-[#111111]" : "bg-white border-black/10 hover:border-[#e01e1e]/40"
-                        }`}
                       >
-                        <CheckCircle2 className={`w-4 h-4 shrink-0 ${active ? "text-[#e01e1e]" : "text-black/20"}`} />
-                        <span>{opt.label}</span>
+                        {opt.label}
                       </button>
-                    )
-                  })}
-                </div>
-              </div>
-            ))}
-          </div>
-
-          <div className="lg:col-span-6 space-y-6">
-            <div className="sg-glass p-7 border-[#e01e1e]/25 space-y-4">
-              <div className="flex items-center justify-between">
-                <span className="sg-mono text-[#e01e1e] inline-flex items-center gap-1.5">
-                  <ClipboardCheck className="w-4 h-4" /> Recommended Architecture Fit
-                </span>
-                <span className="sg-tag">UK + 80 India Hub</span>
-              </div>
-              <h2 className="text-2xl font-semibold text-[#111111]">{selectedGoal.track}</h2>
-              <div className="space-y-2 text-sm text-[#3a3a3a]">
-                <p>
-                  <strong>Delivery Model:</strong> {matchedModel}
-                </p>
-                <p>
-                  <strong>Primary Safeguard:</strong> {selectedConstraint.note}
-                </p>
-                <p>
-                  <strong>Standup Overlap Window:</strong> {selectedRegion.label}
-                </p>
-              </div>
-              <Link href="/pricing" className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#e01e1e]">
-                Inspect Pricing Models <ArrowRight className="w-3.5 h-3.5" />
-              </Link>
+                    ))}
+                  </div>
+                </fieldset>
+              ))}
             </div>
 
+            <aside className="cl-calc-out" aria-live="polite">
+              <span className="cl-label">Recommended fit</span>
+              <div className="cl-calc-figure" style={{ fontSize: "clamp(28px, 2.8vw, 38px)" }}>
+                {selectedGoal.track}
+              </div>
+              <dl className="cl-calc-rows">
+                <div>
+                  <dt>Delivery model</dt>
+                  <dd>{matchedModel}</dd>
+                </div>
+                <div>
+                  <dt>Key safeguard</dt>
+                  <dd>{selectedConstraint.note}</dd>
+                </div>
+                <div>
+                  <dt>Live overlap</dt>
+                  <dd>{selectedRegion.label}</dd>
+                </div>
+              </dl>
+              <a href="#get-quote" className="cl-btn">
+                Get a scoped proposal
+              </a>
+              <Link href="/pricing" className="cl-calc-link">
+                See pricing models →
+              </Link>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <section id="get-quote" className="cl-sec cl-sec--white scroll-mt-24">
+        <div className="cl-wrap">
+          <div className="cl-form-inner" style={{ marginLeft: 0 }}>
             <MultiStepEnquiryForm
-              compact
               defaultService={selectedGoal.service}
               estimateRange={`Quiz Match: ${selectedGoal.track} | ${matchedModel} | ${selectedRegion.label}`}
               sourceLabel="project_readiness_quiz"
             />
           </div>
         </div>
-
-        <div className="space-y-6 mt-14">
-          <SprintRoadmapSvg />
-        </div>
-      </div>
+      </section>
     </StudioPage>
   )
 }

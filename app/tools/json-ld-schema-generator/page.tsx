@@ -3,10 +3,9 @@
 import { useMemo, useState } from "react"
 import Link from "next/link"
 import { Check, Code2, Copy } from "lucide-react"
-import { StudioEyebrow, StudioPage } from "@/components/studio-shell"
-import TrustStrip from "@/components/trust-strip"
+import { StudioPage } from "@/components/studio-shell"
+import "@/app/clean.css"
 import MultiStepEnquiryForm from "@/components/multi-step-enquiry-form"
-import { AnnotatedBlueprintSvg } from "@/components/animated-visuals"
 
 export default function JsonLdSchemaGeneratorPage() {
   const [orgName, setOrgName] = useState("Acme Software Corp")
@@ -72,18 +71,17 @@ export default function JsonLdSchemaGeneratorPage() {
   }
 
   return (
-    <StudioPage watermark="JSON-LD">
-      <div className="max-w-7xl mx-auto px-6 lg:px-8 pb-16 space-y-10">
-        <div className="space-y-3">
-          <StudioEyebrow>Free Browser SEO Tool</StudioEyebrow>
-          <h1 className="text-3xl sm:text-5xl font-semibold tracking-tight">
-            Free JSON-LD Schema Generator (Service, PriceSpecification &amp; FAQ)
+    <StudioPage watermark="JSON-LD" clean>
+      <section className="cl-hero">
+        <div className="cl-wrap">
+          <span className="cl-label">Free tool · structured data</span>
+          <h1 className="cl-h1">
+            JSON-LD schema generator.<span className="cl-soft"> Service, price and FAQ markup.</span>
           </h1>
-          <p className="text-sm sm:text-base text-[#4a4a4a] max-w-3xl">
-            Generate valid structured data ready for Google Search, AI Overviews &amp; ChatGPT Search visibility. Zero login required.
-          </p>
+          <p className="cl-lead">Generate valid structured data for Google Search and AI search results. No login required.</p>
         </div>
-
+      </section>
+      <div className="cl-wrap pb-24 space-y-12" style={{ marginTop: 72 }}>
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           <div className="lg:col-span-5 sg-glass p-6 space-y-4">
             <h2 className="text-lg font-semibold flex items-center gap-2">
@@ -157,21 +155,9 @@ export default function JsonLdSchemaGeneratorPage() {
           </div>
         </div>
 
-        <TrustStrip />
-
-        <AnnotatedBlueprintSvg
-          eyebrow="Technical SEO & Entity Architecture"
-          title="Structured Data Markup & Server-Rendered Core Web Vitals"
-          layers={[
-            "Canonical + Hreflang Map",
-            "Service & Offer Schema",
-            "FAQPage Rich Snippets",
-            "Next.js Edge Rendering",
-          ]}
-          imageSrc="/images/blog-data-analysis.svg"
-        />
-
-        <MultiStepEnquiryForm compact sourceLabel="tool_json_ld" />
+        <div className="cl-form-inner" style={{ marginLeft: 0 }}>
+          <MultiStepEnquiryForm sourceLabel="tool_json_ld" />
+        </div>
       </div>
     </StudioPage>
   )

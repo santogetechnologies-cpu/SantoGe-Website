@@ -93,7 +93,7 @@ export default function HeroAuditWidget({
 
   if (done) {
     return (
-      <div className="p-4 sm:p-5 rounded-2xl bg-white border border-[#e01e1e]/30 flex items-start gap-3">
+      <div className="p-4 sm:p-5 rounded-2xl bg-white border border-black/10 flex items-start gap-3">
         <CheckCircle2 className="w-5 h-5 text-[#e01e1e] shrink-0 mt-0.5" />
         <div className="text-xs sm:text-sm space-y-1">
           <strong className="block text-[#111111]">48-Hour 15-Point Audit Queued for {url}</strong>

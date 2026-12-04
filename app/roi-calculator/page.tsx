@@ -2,10 +2,8 @@
 
 import { useMemo, useState } from "react"
 import Link from "next/link"
-import { ArrowRight, TrendingUp } from "lucide-react"
-import { StudioEyebrow, StudioPage } from "@/components/studio-shell"
-import TrustStrip from "@/components/trust-strip"
-import { ConversionCostRadialSvg } from "@/components/animated-visuals"
+import { StudioPage } from "@/components/studio-shell"
+import { CleanHero } from "@/components/clean"
 import MultiStepEnquiryForm from "@/components/multi-step-enquiry-form"
 
 const regionHourlyBenchmarks: Record<string, { label: string; currency: string; onshoreRate: number }> = {
@@ -40,165 +38,99 @@ export default function RoiCalculatorPage() {
 
   const fmt = (n: number) => `$${n.toLocaleString("en-US")}`
 
+  const sliders = [
+    { id: "eng", label: "Engineers on the team", value: engineersCount, set: setEngineersCount, min: 1, max: 12, step: 1, show: `${engineersCount}` },
+    { id: "save", label: "Target engineering cost reduction", value: savingsPercent, set: setSavingsPercent, min: 35, max: 65, step: 5, show: `${savingsPercent}%` },
+    { id: "hrs", label: "Manual hours automated each week", value: manualHoursSavedWeekly, set: setManualHoursSavedWeekly, min: 0, max: 200, step: 10, show: `${manualHoursSavedWeekly} h` },
+    { id: "rate", label: "Loaded hourly staff cost (USD)", value: opsHourlyCost, set: setOpsHourlyCost, min: 15, max: 120, step: 5, show: `$${opsHourlyCost}` },
+  ]
+
   return (
-    <StudioPage watermark="ROI">
-      <div className="max-w-7xl mx-auto px-6 lg:px-8 pb-14">
-        <div className="max-w-4xl space-y-6 mb-12">
-          <StudioEyebrow>Interactive CFO / CTO Tool</StudioEyebrow>
-          <h1 className="text-4xl sm:text-6xl font-semibold leading-[1.0] tracking-tight">
-            Engineering &amp; AI Automation ROI Calculator.
-          </h1>
-          <p className="text-base sm:text-lg text-[#4a4a4a] leading-relaxed max-w-3xl">
-            Model the transparent 12-month financial impact of pairing written contracts with our 80-person India
-            engineering hub and automating repetitive operational hours.
-          </p>
-          <div className="flex flex-wrap gap-3">
-            <a href="#estimate" className="sg-pill-btn">
-              Verify Exact Quote <ArrowRight className="w-4 h-4" />
-            </a>
-            <Link href="/cost-estimator" className="sg-pill-btn-outline">
-              Estimate Build Budget
-            </Link>
+    <StudioPage watermark="ROI" clean>
+      <CleanHero
+        label="ROI calculator"
+        title="Model your 12-month return."
+        soft="Engineering and automation."
+        lead="See the financial impact of a dedicated team from our 80-person engineering centre, plus the hours your operations team gets back from automation."
+      />
+
+      <section className="cl-sec" style={{ marginTop: 72 }}>
+        <div className="cl-wrap">
+          <div className="cl-calc">
+            <div className="cl-calc-steps">
+              <fieldset>
+                <legend className="cl-label">Your region</legend>
+                <select value={region} onChange={(e) => setRegion(e.target.value)} className="cl-select" aria-label="Your region">
+                  {Object.entries(regionHourlyBenchmarks).map(([k, v]) => (
+                    <option key={k} value={k}>
+                      {v.label} · about ${v.onshoreRate}/hr onshore
+                    </option>
+                  ))}
+                </select>
+              </fieldset>
+              {sliders.map((sl) => (
+                <div key={sl.id} className="cl-range">
+                  <label htmlFor={`roi-${sl.id}`}>
+                    <span>{sl.label}</span>
+                    <strong>{sl.show}</strong>
+                  </label>
+                  <input
+                    id={`roi-${sl.id}`}
+                    type="range"
+                    min={sl.min}
+                    max={sl.max}
+                    step={sl.step}
+                    value={sl.value}
+                    onChange={(e) => sl.set(Number(e.target.value))}
+                  />
+                </div>
+              ))}
+            </div>
+
+            <aside className="cl-calc-out" aria-live="polite">
+              <span className="cl-label">Modelled annual impact</span>
+              <div className="cl-calc-figure">{fmt(calc.combinedAnnualImpact)}</div>
+              <div className="cl-calc-sub">per year</div>
+              <dl className="cl-calc-rows">
+                <div>
+                  <dt>Engineering savings</dt>
+                  <dd>{fmt(calc.estimatedAnnualEngineeringSavings)}</dd>
+                </div>
+                <div>
+                  <dt>Hours reclaimed by automation</dt>
+                  <dd>{fmt(calc.annualOpsAutomationValue)}</dd>
+                </div>
+                <div>
+                  <dt>Onshore baseline</dt>
+                  <dd>{fmt(calc.onshoreAnnual)}</dd>
+                </div>
+              </dl>
+              <p>An indicative scenario based on your inputs. Ask us for exact team pricing.</p>
+              <a href="#get-quote" className="cl-btn">
+                Get exact pricing
+              </a>
+              <Link href="/cost-estimator" className="cl-calc-link">
+                Estimate a build budget instead →
+              </Link>
+            </aside>
           </div>
         </div>
+      </section>
 
-        <TrustStrip />
-
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-16">
-          <div className="lg:col-span-6 sg-glass p-7 sm:p-9 space-y-6">
-            <span className="sg-mono text-[#e01e1e] block">01 — Your Cost &amp; Efficiency Inputs</span>
-
-            <div className="space-y-2">
-              <label htmlFor="roi-region" className="text-xs font-semibold uppercase tracking-wider text-[#333] block">
-                Your Company Region
-              </label>
-              <select
-                id="roi-region"
-                value={region}
-                onChange={(e) => setRegion(e.target.value)}
-                className="sg-input"
-              >
-                {Object.entries(regionHourlyBenchmarks).map(([k, v]) => (
-                  <option key={k} value={k}>
-                    {v.label} (~${v.onshoreRate}/hr typical onshore rate)
-                  </option>
-                ))}
-              </select>
-            </div>
-
-            <div className="space-y-2">
-              <div className="flex justify-between text-xs font-semibold">
-                <span>Engineering Squad Size</span>
-                <span className="text-[#e01e1e]">{engineersCount} Engineers</span>
-              </div>
-              <input
-                type="range"
-                min={1}
-                max={12}
-                value={engineersCount}
-                onChange={(e) => setEngineersCount(Number(e.target.value))}
-                className="w-full accent-[#e01e1e]"
-              />
-            </div>
-
-            <div className="space-y-2">
-              <div className="flex justify-between text-xs font-semibold">
-                <span>Target Engineering Cost Reduction (%)</span>
-                <span className="text-[#e01e1e]">{savingsPercent}%</span>
-              </div>
-              <input
-                type="range"
-                min={35}
-                max={65}
-                step={5}
-                value={savingsPercent}
-                onChange={(e) => setSavingsPercent(Number(e.target.value))}
-                className="w-full accent-[#e01e1e]"
-              />
-            </div>
-
-            <div className="space-y-2">
-              <div className="flex justify-between text-xs font-semibold">
-                <span>Weekly Manual Team Hours Automated by Software / AI</span>
-                <span className="text-[#e01e1e]">{manualHoursSavedWeekly} hrs/wk</span>
-              </div>
-              <input
-                type="range"
-                min={0}
-                max={200}
-                step={10}
-                value={manualHoursSavedWeekly}
-                onChange={(e) => setManualHoursSavedWeekly(Number(e.target.value))}
-                className="w-full accent-[#e01e1e]"
-              />
-            </div>
-
-            <div className="space-y-2">
-              <div className="flex justify-between text-xs font-semibold">
-                <span>Loaded Hourly Staff Cost ($ USD)</span>
-                <span className="text-[#e01e1e]">${opsHourlyCost}/hr</span>
-              </div>
-              <input
-                type="range"
-                min={15}
-                max={120}
-                step={5}
-                value={opsHourlyCost}
-                onChange={(e) => setOpsHourlyCost(Number(e.target.value))}
-                className="w-full accent-[#e01e1e]"
-              />
-            </div>
+      <section id="get-quote" className="cl-sec cl-sec--white scroll-mt-24">
+        <div className="cl-wrap">
+          <div className="cl-head max-w-3xl mb-10">
+            <span className="cl-label">Next step</span>
+            <h2 className="cl-title">Turn the model into a proposal</h2>
           </div>
-
-          <div className="lg:col-span-6 space-y-6">
-            <div className="sg-glass p-7 sm:p-9 border-[#e01e1e]/25 space-y-5">
-              <div className="flex items-center justify-between">
-                <span className="sg-mono text-[#e01e1e] inline-flex items-center gap-1.5">
-                  <TrendingUp className="w-4 h-4" /> Modeled Annual Financial Impact
-                </span>
-                <span className="sg-tag">Formula-Driven Model</span>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div className="p-4 rounded-2xl bg-white border border-black/10">
-                  <span className="text-xs text-[#6b6b6b] block">Est. Engineering Savings / Yr</span>
-                  <strong className="text-2xl font-semibold text-[#111111]">
-                    {fmt(calc.estimatedAnnualEngineeringSavings)}
-                  </strong>
-                </div>
-                <div className="p-4 rounded-2xl bg-white border border-black/10">
-                  <span className="text-xs text-[#6b6b6b] block">Automation Reclaimed / Yr</span>
-                  <strong className="text-2xl font-semibold text-[#111111]">
-                    {fmt(calc.annualOpsAutomationValue)}
-                  </strong>
-                </div>
-              </div>
-
-              <div className="p-5 rounded-2xl bg-[#FFF5F6] border border-[#e01e1e]/25">
-                <span className="text-xs uppercase font-mono tracking-wider text-[#4a4a4a] block">
-                  Combined Annual Operational Impact
-                </span>
-                <div className="text-3xl sm:text-4xl font-semibold text-[#e01e1e] mt-1">
-                  {fmt(calc.combinedAnnualImpact)} / yr
-                </div>
-                <p className="text-xs text-[#4a4a4a] mt-1">
-                  Indicative scenario based on your inputs vs {fmt(calc.onshoreAnnual)}/yr onshore baseline. Request a tailored proposal below for exact team pricing.
-                </p>
-              </div>
-            </div>
-
+          <div className="cl-form-inner" style={{ marginLeft: 0 }}>
             <MultiStepEnquiryForm
-              compact
               estimateRange={`ROI Model: ${fmt(calc.combinedAnnualImpact)}/yr impact (${engineersCount} engineers)`}
               sourceLabel="roi_calculator"
             />
           </div>
         </div>
-
-        <div className="space-y-6 mt-14">
-          <ConversionCostRadialSvg />
-        </div>
-      </div>
+      </section>
     </StudioPage>
   )
 }

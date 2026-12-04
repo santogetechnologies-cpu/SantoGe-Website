@@ -223,7 +223,7 @@ export default function GlobalCostCalculatorWidget({
 
       <div className="w-full h-2 rounded-full bg-black/10 overflow-hidden shadow-inner">
         <div
-          className="h-full bg-gradient-to-r from-[#e01e1e] to-[#ff6b8b] rounded-full transition-all duration-500 ease-out"
+          className="h-full bg-[#111111] rounded-full transition-all duration-500 ease-out"
           style={{ width: `${unlocked ? 100 : (step / 5) * 100}%` }}
         />
       </div>
@@ -241,7 +241,7 @@ export default function GlobalCostCalculatorWidget({
                   setStep(2)
                 }}
                 className={`p-4 rounded-2xl border text-left transition-all cursor-pointer ${
-                  platform === p.id ? "border-[#e01e1e] bg-[#e01e1e]/[0.05]" : "border-black/10 bg-white/80 hover:border-black/30"
+                  platform === p.id ? "border-[#111111] bg-white shadow-[inset_0_0_0_1px_#111111]" : "border-black/10 bg-white/80 hover:border-black/30"
                 }`}
               >
                 <strong className="block text-sm">{p.label}</strong>
@@ -269,7 +269,7 @@ export default function GlobalCostCalculatorWidget({
                   type="button"
                   onClick={() => toggleFeature(f.id)}
                   className={`p-3.5 rounded-2xl border text-left transition-all cursor-pointer flex items-start gap-2.5 ${
-                    active ? "border-[#e01e1e] bg-[#e01e1e]/[0.05]" : "border-black/10 bg-white/80 hover:border-black/30"
+                    active ? "border-[#111111] bg-white shadow-[inset_0_0_0_1px_#111111]" : "border-black/10 bg-white/80 hover:border-black/30"
                   }`}
                 >
                   <CheckCircle2 className={`w-4 h-4 shrink-0 mt-0.5 ${active ? "text-[#e01e1e]" : "text-black/25"}`} />
@@ -305,7 +305,7 @@ export default function GlobalCostCalculatorWidget({
                   setStep(4)
                 }}
                 className={`p-4 rounded-2xl border text-left transition-all cursor-pointer ${
-                  timeline === t.id ? "border-[#e01e1e] bg-[#e01e1e]/[0.05]" : "border-black/10 bg-white/80 hover:border-black/30"
+                  timeline === t.id ? "border-[#111111] bg-white shadow-[inset_0_0_0_1px_#111111]" : "border-black/10 bg-white/80 hover:border-black/30"
                 }`}
               >
                 <strong className="block text-sm">{t.label}</strong>
@@ -338,7 +338,7 @@ export default function GlobalCostCalculatorWidget({
                     setStep(5)
                   }}
                   className={`p-3.5 rounded-2xl border text-left transition-all cursor-pointer ${
-                    country === code ? "border-[#e01e1e] bg-[#e01e1e]/[0.05]" : "border-black/10 bg-white/80 hover:border-black/30"
+                    country === code ? "border-[#111111] bg-white shadow-[inset_0_0_0_1px_#111111]" : "border-black/10 bg-white/80 hover:border-black/30"
                   }`}
                 >
                   <strong className="block text-sm">{c.name}</strong>
@@ -417,7 +417,7 @@ export default function GlobalCostCalculatorWidget({
       )}
 
       {unlocked && (
-        <div className="bg-white rounded-2xl p-6 sm:p-8 border border-[#e01e1e]/30 space-y-5">
+        <div className="bg-white rounded-2xl p-6 sm:p-8 border border-black/10 space-y-5">
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div className="space-y-1">
               <span className="text-[11px] font-mono uppercase tracking-wider text-[#e01e1e]">

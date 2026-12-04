@@ -1,13 +1,7 @@
-"use client"
-
-import Link from "next/link"
-import { ArrowRight, CheckCircle2, Lock, ShieldCheck } from "lucide-react"
-import { StudioEyebrow, StudioPage } from "@/components/studio-shell"
-import TrustStrip from "@/components/trust-strip"
-import ProductPreview from "@/components/product-preview"
+import { StudioPage } from "@/components/studio-shell"
+import LiveInterface from "@/components/live-interface"
 import MultiStepEnquiryForm from "@/components/multi-step-enquiry-form"
-import FaqSection from "@/components/faq-section"
-import { ArchitecturePipelineSvg } from "@/components/animated-visuals"
+import { CleanCta, CleanFaq, CleanHero, CleanList, CleanSection, CleanShowcase } from "@/components/clean"
 import { securityFaqs } from "@/lib/faq-data"
 
 const controls = [
@@ -47,72 +41,50 @@ const controls = [
 
 export default function SecurityCompliancePage() {
   return (
-    <StudioPage watermark="SECURITY">
-      <div className="max-w-7xl mx-auto px-6 lg:px-8 pb-14">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start mb-12">
-          <div className="lg:col-span-7 space-y-6">
-            <StudioEyebrow>Enterprise Security &amp; Legal Trust</StudioEyebrow>
-            <h1 className="text-3xl sm:text-5xl font-semibold leading-[1.03] tracking-tight">
-              Security, GDPR Residency &amp; 100% Code Ownership Standards.
-            </h1>
-            <div className="p-5 sm:p-6 rounded-2xl bg-white border border-black/10 text-sm sm:text-base text-[#3a3a3a] leading-relaxed">
-              <strong className="text-[#111111] block mb-1">Answer-First Governance Overview</strong>
-              Enterprise legal, DPO, and CTO teams partner with SantoGe because all IP commits stay inside your repos,
-              regional EU/UK/US cloud deployments keep data strictly pinned to local borders, and direct
-              terms enforce clean NDA and IP assignment.
-            </div>
-            <div className="flex flex-wrap gap-3">
-              <Link href="/niches/iso-27001-soc2-multi-tenant-saas-remediation" className="sg-pill-btn">
-                SOC 2 / ISO Hardening Service <ArrowRight className="w-4 h-4" />
-              </Link>
-              <Link href="/free-architecture-audit" className="sg-pill-btn-outline">
-                Request Security &amp; Cloud Audit
-              </Link>
-            </div>
+    <StudioPage watermark="SECURITY" clean>
+      <CleanHero
+        label="Security and compliance"
+        title="Your code, your cloud, your data."
+        soft="Kept where it belongs."
+        lead="Every commit lands in your repositories, cloud deployments stay pinned to your region, and a written contract covers NDA and IP assignment from day one."
+        primary={{ href: "#get-quote", label: "Talk to an architect" }}
+        secondary={{ href: "/free-architecture-audit", label: "Free security and cloud audit" }}
+        facts={[
+          { label: "IP", value: "100% assigned to you" },
+          { label: "Data residency", value: "EU, UK, US or UAE regions" },
+          { label: "Frameworks", value: "GDPR · HIPAA · SOC 2 practices" },
+        ]}
+      />
+
+      <CleanShowcase label="Continuous controls" title="Security you can see in real time">
+        <LiveInterface kind="compliance" />
+      </CleanShowcase>
+
+      {controls.map((c, i) => (
+        <CleanSection key={c.title} label={`Control ${String(i + 1).padStart(2, "0")}`} title={c.title} tone={i % 2 ? "paper" : "white"}>
+          <CleanList items={c.points} />
+        </CleanSection>
+      ))}
+
+      <CleanSection label="FAQ" title="Procurement and DPO questions" tone="white">
+        <CleanFaq items={securityFaqs} />
+      </CleanSection>
+
+      <CleanCta
+        label="Next step"
+        title="Need our controls before you share a brief?"
+        text="We sign a mutual NDA first, then walk your team through our security and delivery controls."
+        primary={{ href: "#get-quote", label: "Request an NDA" }}
+        secondary={{ href: "/niches/iso-27001-soc2-multi-tenant-saas-remediation", label: "SOC 2 hardening service" }}
+      />
+
+      <section id="get-quote" className="cl-form scroll-mt-24">
+        <div className="cl-wrap">
+          <div className="cl-form-inner">
+            <MultiStepEnquiryForm sourceLabel="security_compliance_bottom" />
           </div>
-
-          <div className="lg:col-span-5">
-            <MultiStepEnquiryForm compact sourceLabel="hero_security_compliance" />
-          </div>
         </div>
-
-        <TrustStrip />
-
-        <ProductPreview
-          kind={"compliance"}
-          title={"Continuous security, visible in real time"}
-          intro={"Controls are monitored continuously, not checked once a year, and every change leaves an audit trail."}
-          points={["MFA, encryption and audit logs enforced by default", "Data residency pinned to your region", "Evidence ready for SOC 2, GDPR and HIPAA reviews", "Security scanning on every release"]}
-        />
-
-        <div className="mb-14">
-          <ArchitecturePipelineSvg countryShort="VPC" cloudRegion="EU / UK / US / UAE Sovereign VPC" compliance="GDPR · HIPAA · SOC 2 · NDA" />
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-16">
-          {controls.map((c) => (
-            <div key={c.title} className="sg-glass p-7 space-y-4">
-              <div className="flex items-center gap-2 text-[#e01e1e]">
-                <Lock className="w-4 h-4" />
-                <ShieldCheck className="w-4 h-4" />
-              </div>
-              <h2 className="text-xl font-semibold text-[#111111]">{c.title}</h2>
-              <ul className="space-y-2.5">
-                {c.points.map((p) => (
-                  <li key={p} className="flex items-start gap-2 text-sm text-[#3a3a3a]">
-                    <CheckCircle2 className="w-4 h-4 text-[#e01e1e] mt-0.5 shrink-0" />
-                    <span>{p}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
-
-        <FaqSection eyebrow="Security FAQs" heading="Procurement & DPO Questions" items={securityFaqs} />
-
-        <MultiStepEnquiryForm sourceLabel="security_compliance_bottom" />
-      </div>
+      </section>
     </StudioPage>
   )
 }

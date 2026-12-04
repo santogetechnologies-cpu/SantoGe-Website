@@ -174,7 +174,7 @@ export default function MobileNav() {
                       router.push("/contact#estimate")
                     }
                   }}
-                  className="w-full flex items-center justify-center px-8 py-4 bg-gradient-to-r from-[#e01e1e] to-[#ff6b8b] text-white rounded-xl shadow-lg text-base font-bold"
+                  className="w-full flex items-center justify-center px-8 py-4 bg-[#111111] hover:bg-[#e01e1e] text-white rounded-full transition-colors text-base font-bold"
                 >
                   {isHome ? "Request a Demo" : "Get a Free Estimate"}
                 </button>

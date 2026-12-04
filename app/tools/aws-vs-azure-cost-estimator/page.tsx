@@ -3,10 +3,9 @@
 import { useMemo, useState } from "react"
 import Link from "next/link"
 import { Cloud } from "lucide-react"
-import { StudioEyebrow, StudioPage } from "@/components/studio-shell"
-import TrustStrip from "@/components/trust-strip"
+import { StudioPage } from "@/components/studio-shell"
+import "@/app/clean.css"
 import MultiStepEnquiryForm from "@/components/multi-step-enquiry-form"
-import { AnnotatedBlueprintSvg, ConversionCostRadialSvg } from "@/components/animated-visuals"
 
 export default function AwsVsAzureEstimatorPage() {
   const [containers, setContainers] = useState(4)
@@ -36,18 +35,17 @@ export default function AwsVsAzureEstimatorPage() {
   }, [containers, dbGb, egressGb, llmTokensMillions])
 
   return (
-    <StudioPage watermark="CLOUD FINOPS">
-      <div className="max-w-7xl mx-auto px-6 lg:px-8 pb-16 space-y-10">
-        <div className="space-y-3">
-          <StudioEyebrow>Free Cloud Architecture Estimator</StudioEyebrow>
-          <h1 className="text-3xl sm:text-5xl font-semibold tracking-tight">
-            AWS vs. Azure Monthly Cloud &amp; AI Cost Estimator
+    <StudioPage watermark="CLOUD FINOPS" clean>
+      <section className="cl-hero">
+        <div className="cl-wrap">
+          <span className="cl-label">Free tool · cloud cost</span>
+          <h1 className="cl-h1">
+            AWS vs Azure monthly cost estimator.<span className="cl-soft"> Compute, data and AI inference.</span>
           </h1>
-          <p className="text-sm sm:text-base text-[#4a4a4a] max-w-3xl">
-            Model monthly US/UK/UAE VPC hosting spend across containers, managed databases, network egress, and private enterprise AI inference before committing infrastructure.
-          </p>
+          <p className="cl-lead">Model monthly hosting spend across containers, managed databases, network egress and private AI inference before you commit to infrastructure.</p>
         </div>
-
+      </section>
+      <div className="cl-wrap pb-24 space-y-12" style={{ marginTop: 72 }}>
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
           <div className="lg:col-span-5 sg-glass p-6 space-y-5">
             <h2 className="text-lg font-semibold flex items-center gap-2">
@@ -125,23 +123,9 @@ export default function AwsVsAzureEstimatorPage() {
           </div>
         </div>
 
-        <ConversionCostRadialSvg currencyCode="FINOPS" savingsLabel="25–45% Cloud & Inference Trim" />
-
-        <TrustStrip />
-
-        <AnnotatedBlueprintSvg
-          eyebrow="FinOps & Private VPC Architecture"
-          title="Autoscaling Compute, Managed Postgres & Private LLM Routing"
-          layers={[
-            "Autoscaled Container Mesh",
-            "Private Bedrock / Azure OpenAI",
-            "Multi-AZ Managed Postgres",
-            "Cost Telemetry & Reserved Plan",
-          ]}
-          imageSrc="/images/blog-software-collaboration.svg"
-        />
-
-        <MultiStepEnquiryForm compact sourceLabel="tool_aws_azure" />
+        <div className="cl-form-inner" style={{ marginLeft: 0 }}>
+          <MultiStepEnquiryForm sourceLabel="tool_aws_azure" />
+        </div>
       </div>
     </StudioPage>
   )
