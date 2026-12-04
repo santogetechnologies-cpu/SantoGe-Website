@@ -4,6 +4,7 @@ import Link from "next/link"
 import { ArrowRight, CheckCircle2 } from "lucide-react"
 import { StudioEyebrow, StudioPage } from "@/components/studio-shell"
 import TrustStrip from "@/components/trust-strip"
+import ProductPreview from "@/components/product-preview"
 import MultiStepEnquiryForm from "@/components/multi-step-enquiry-form"
 import FaqSection from "@/components/faq-section"
 import { LiveOverlapTimelineSvg } from "@/components/animated-visuals"
@@ -69,6 +70,13 @@ export default function WhySantoGePage() {
         </div>
 
         <TrustStrip />
+
+        <ProductPreview
+          kind={"sprint"}
+          title={"See the work as it happens"}
+          intro={"No black boxes: you get the same live board, pull requests and release pipeline our engineers use."}
+          points={["Shared sprint board with daily progress", "Pull requests reviewed in your GitHub", "Live overlap with your timezone", "Full IP transfer on every commit"]}
+        />
 
         <div className="mb-14">
           <LiveOverlapTimelineSvg countryName="International" overlapWindow="Live overlap across US, UK, UAE, CA & AU" />

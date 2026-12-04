@@ -4,6 +4,8 @@ import Link from "next/link"
 import { ArrowRight, CheckCircle2, ShieldAlert } from "lucide-react"
 import { StudioEyebrow, StudioPage } from "@/components/studio-shell"
 import TrustStrip from "@/components/trust-strip"
+import ProductPreview from "@/components/product-preview"
+import { interfaceForScene, sceneFor } from "@/lib/page-theme"
 import { AnnotatedBlueprintSvg, SprintRoadmapSvg } from "@/components/animated-visuals"
 import MultiStepEnquiryForm from "@/components/multi-step-enquiry-form"
 import FaqSection from "@/components/faq-section"
@@ -74,6 +76,13 @@ export default function SolutionDetailPage({ params }: { params: { slug: string 
         </div>
 
         <TrustStrip />
+
+        <ProductPreview
+          kind={interfaceForScene(sceneFor(params.slug))}
+          title={`What a ${sol.sector} platform looks like in production`}
+          intro={"Real-time operations, clean data flows and audit-ready controls, designed around how your teams work."}
+          points={["Role-based dashboards wired to your real data", "Automated tests and zero-downtime releases from day one", "Integrations with the tools your team already uses", "100% of the source code and IP in your own repositories"]}
+        />
 
         <div className="space-y-6 mb-14">
           <AnnotatedBlueprintSvg

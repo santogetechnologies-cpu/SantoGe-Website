@@ -5,6 +5,7 @@ import Link from "next/link"
 import { ArrowRight, CheckCircle2 } from "lucide-react"
 import { StudioEyebrow, StudioPage, StudioReveal } from "@/components/studio-shell"
 import TrustStrip from "@/components/trust-strip"
+import ProductPreview from "@/components/product-preview"
 import MultiStepEnquiryForm from "@/components/multi-step-enquiry-form"
 import FaqSection from "@/components/faq-section"
 import { AnnotatedBlueprintSvg, ArchitecturePipelineSvg, LiveOverlapTimelineSvg } from "@/components/animated-visuals"
@@ -65,6 +66,13 @@ export default function RegionLanding({
         </div>
 
         <TrustStrip />
+
+        <ProductPreview
+          kind={"sprint"}
+          title={"Your delivery board, in your timezone"}
+          intro={"A permanent pod working inside your tools, with a daily live overlap for stand-ups and reviews."}
+          points={["Shared sprint board with daily progress", "Pull requests merged into your repositories", "Fixed milestones or a monthly dedicated pod", "UK contract, mutual NDA and full IP transfer"]}
+        />
 
         <div className="space-y-6 mb-14">
           <LiveOverlapTimelineSvg countryName={region.countryName} overlapWindow={region.timezoneWindow} />

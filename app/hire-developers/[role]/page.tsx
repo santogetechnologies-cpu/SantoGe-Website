@@ -4,6 +4,7 @@ import Link from "next/link"
 import { ArrowRight, CheckCircle2 } from "lucide-react"
 import { StudioEyebrow, StudioPage, StudioReveal } from "@/components/studio-shell"
 import TrustStrip from "@/components/trust-strip"
+import ProductPreview from "@/components/product-preview"
 import MultiStepEnquiryForm from "@/components/multi-step-enquiry-form"
 import FaqSection from "@/components/faq-section"
 import { ConversionCostRadialSvg, LiveOverlapTimelineSvg } from "@/components/animated-visuals"
@@ -82,6 +83,13 @@ export default function HireRolePage({ params }: { params: { role: string } }) {
         </div>
 
         <TrustStrip />
+
+        <ProductPreview
+          kind={"sprint"}
+          title={"Your dedicated pod, visible every single day"}
+          intro={"Engineers work inside your tools. You see tickets move, pull requests merge and releases ship in real time."}
+          points={["Shared sprint board with daily progress", "Pull requests reviewed and merged in your GitHub", "Live overlap with your timezone for stand-ups", "Replace or scale engineers within days, not months"]}
+        />
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center mb-14">
           <div className="lg:col-span-8">

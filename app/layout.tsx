@@ -149,7 +149,6 @@ export default function RootLayout({
       className={`${urbanist.className} ${urbanist.variable} ${interTight.variable} ${jetbrainsMono.variable} scroll-smooth`}
     >
       <head>
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
         <link rel="icon" href="/favicon.ico" sizes="any" />
         <meta name="geo.region" content="IN-KL" />
         <meta name="geo.placename" content="Thiruvananthapuram" />

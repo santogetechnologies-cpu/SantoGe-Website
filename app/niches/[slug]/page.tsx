@@ -4,6 +4,8 @@ import Link from "next/link"
 import { ArrowRight, CheckCircle2, ShieldAlert } from "lucide-react"
 import { StudioEyebrow, StudioPage } from "@/components/studio-shell"
 import TrustStrip from "@/components/trust-strip"
+import ProductPreview from "@/components/product-preview"
+import { interfaceForScene, sceneFor } from "@/lib/page-theme"
 import { AnnotatedBlueprintSvg, ArchitecturePipelineSvg } from "@/components/animated-visuals"
 import MultiStepEnquiryForm from "@/components/multi-step-enquiry-form"
 import FaqSection from "@/components/faq-section"
@@ -74,6 +76,13 @@ export default function NicheDetailPage({ params }: { params: { slug: string } }
         </div>
 
         <TrustStrip />
+
+        <ProductPreview
+          kind={interfaceForScene(sceneFor(params.slug))}
+          title={"Specialist software, shipped to production"}
+          intro={"Domain-specific workflows, compliance controls and integrations, delivered as a product your operators enjoy using."}
+          points={["Role-based dashboards wired to your real data", "Automated tests and zero-downtime releases from day one", "Integrations with the tools your team already uses", "100% of the source code and IP in your own repositories"]}
+        />
 
         <div className="space-y-6 mb-14">
           <AnnotatedBlueprintSvg

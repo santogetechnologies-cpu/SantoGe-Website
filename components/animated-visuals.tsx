@@ -1,6 +1,9 @@
 "use client"
 
 import React, { useId } from "react"
+import { usePathname } from "next/navigation"
+import LiveInterface from "@/components/live-interface"
+import { interfaceForPath } from "@/lib/page-theme"
 
 /*
  * Shared animated visuals used across every inner page.
@@ -306,13 +309,10 @@ export function SprintRoadmapSvg({
   )
 }
 
-/* ─────────────────────────── Orbital capability mesh ─────────────────────────── */
+/* ─────────────────────────── Hub hero visual → live product interface ─────────────────────────── */
 export function HeroOrbitalVisualSvg({
-  eyebrow = "80+ Permanent Specialists",
-  title = "Full-Stack + Private AI Architecture",
-  nodes = ["Next.js / React", "Python / FastAPI", "AI RAG / MCP", "Playwright QA"],
-  footerLeft = "UK-Registered IP",
-  footerRight = "Mutual NDA · 100% Ownership",
+  footerLeft,
+  footerRight,
 }: {
   eyebrow?: string
   title?: string
@@ -320,82 +320,16 @@ export function HeroOrbitalVisualSvg({
   footerLeft?: string
   footerRight?: string
 }) {
-  const id = useUid("ho")
-  const pos = [
-    { x: 14, y: 22 },
-    { x: 262, y: 22 },
-    { x: 14, y: 198 },
-    { x: 262, y: 198 },
-  ]
-  const fills = ["f-a", "f-b", "f-c", "f-a"]
+  const pathname = usePathname() || "/"
   return (
-    <div className="sg-glass sg-glass-hover p-6 sm:p-7 space-y-4">
-      <div className="flex items-center justify-between gap-2">
-        <LiveLabel>{eyebrow}</LiveLabel>
-        <span className="sg-tag text-[10px]">Production mesh</span>
-      </div>
-      <svg
-        viewBox="0 0 420 270"
-        width={420}
-        height={270}
-        style={{ width: "100%", height: "auto", aspectRatio: "420 / 270" }}
-        className="sc block w-full h-auto select-none"
-        role="img"
-        aria-label={title}
-      >
-        <Defs id={id} />
-        <circle cx="210" cy="135" r="120" fill={`url(#${id}-glow)`} />
-        <g transform="translate(210 135)">
-          <circle r="98" fill="none" className="s-a an-dash-slow" strokeWidth="1.4" opacity="0.5" />
-          <g className="an-spin">
-            <circle r="98" fill="none" stroke="none" />
-            <circle cx="98" r="6" className="f-b" />
-            <circle cx="-98" r="4" className="f-c" />
-          </g>
-          <circle r="64" fill="none" className="s-b an-dash" strokeWidth="1.4" opacity="0.6" />
-          <g className="an-spin-r">
-            <circle r="64" fill="none" stroke="none" />
-            <circle cy="64" r="5" className="f-a" />
-          </g>
-        </g>
-        {pos.map((p, i) => {
-          const d = `M ${p.x + 72} ${p.y + 25} L 210 135`
-          return (
-            <g key={i}>
-              <path d={d} className={`${i % 2 ? "s-b" : "s-a"} an-dash`} strokeWidth="1.8" opacity="0.55" fill="none" />
-              <circle r="3.5" className={fills[i]}>
-                <animateMotion dur="2s" begin={`${-i * 0.5}s`} repeatCount="indefinite" path={d} />
-              </circle>
-            </g>
-          )
-        })}
-        <g transform="translate(210 135)">
-          <circle r="44" className="f-n s-a an-ping" strokeWidth="2" />
-          <circle r="36" fill={`url(#${id}-ab)`} filter={`url(#${id}-sh)`} />
-          <text y="-1" textAnchor="middle" fontSize="11" fontWeight="800" fill="#fff" fontFamily={MONO}>
-            SANTOGE
-          </text>
-          <text y="13" textAnchor="middle" fontSize="8.5" fill="rgba(255,255,255,0.85)" fontFamily={MONO}>
-            80+ CORE
-          </text>
-        </g>
-        {pos.map((p, i) => (
-          <g key={`n${i}`} transform={`translate(${p.x} ${p.y})`}>
-            <g className={i % 2 ? "an-float2" : "an-float"}>
-              <rect width="144" height="50" rx="16" fill="#fff" stroke="rgba(17,17,17,0.08)" filter={`url(#${id}-sh)`} />
-              <rect x="10" y="11" width="28" height="28" rx="9" className={fills[i]} opacity="0.16" />
-              <circle cx="24" cy="25" r="6" className={`${fills[i]} an-pulse d${i + 1}`} />
-              <text x="46" y="29" fontSize="11" fontWeight="600" fill="#1f1d29" fontFamily={SANS}>
-                {(nodes[i] || "Engineering").slice(0, 16)}
-              </text>
-            </g>
-          </g>
-        ))}
-      </svg>
-      <div className="pt-3 border-t border-black/10 flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-[#4a4a4a]">
-        <strong className="text-[#111111]">{footerLeft}</strong>
-        <span>{footerRight}</span>
-      </div>
+    <div className="space-y-3">
+      <LiveInterface kind={interfaceForPath(pathname)} />
+      {(footerLeft || footerRight) && (
+        <div className="flex flex-wrap items-center justify-between gap-2 px-1 text-[11px] font-mono text-[#6b6b6b]">
+          <strong className="text-[#111111]">{footerLeft}</strong>
+          <span>{footerRight}</span>
+        </div>
+      )}
     </div>
   )
 }

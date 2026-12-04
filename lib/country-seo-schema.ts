@@ -17,7 +17,8 @@ export async function buildCountrySlugMetadataAsync(code: CountryCode, slug: str
   const cleanTitle = page.metaTitle.replace(/\s*\|\s*SantoGe(\s+Technologies)?$/i, "")
 
   return {
-    title: cleanTitle,
+    // country layouts set a plain-string title, so the root "%s | SantoGe" template is not inherited
+    title: { absolute: cleanTitle.length <= 50 ? `${cleanTitle} | SantoGe` : cleanTitle },
     description: page.metaDescription,
     alternates: {
       canonical,
@@ -50,7 +51,8 @@ export function buildCountrySlugMetadata(code: CountryCode, slug: string): Metad
   const canonical = `https://santoge.com/${code}/${page.slug}`
   const cleanTitle = page.metaTitle.replace(/\s*\|\s*SantoGe(\s+Technologies)?$/i, "")
   return {
-    title: cleanTitle,
+    // country layouts set a plain-string title, so the root "%s | SantoGe" template is not inherited
+    title: { absolute: cleanTitle.length <= 50 ? `${cleanTitle} | SantoGe` : cleanTitle },
     description: page.metaDescription,
     alternates: {
       canonical,

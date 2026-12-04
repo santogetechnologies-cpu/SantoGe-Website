@@ -21,14 +21,14 @@ import MultiStepEnquiryForm from "@/components/multi-step-enquiry-form"
 import GlobalCostCalculatorWidget from "@/components/global-cost-calculator-widget"
 import HeroAuditWidget from "@/components/hero-audit-widget"
 import FaqSection from "@/components/faq-section"
-import { Scene } from "@/components/scenes"
+import LiveInterface from "@/components/live-interface"
 import {
   ArchitecturePipelineSvg,
   ConversionCostRadialSvg,
   SprintRoadmapSvg,
 } from "@/components/animated-visuals"
 import { COUNTRY_CONFIGS, type CountryCode, type CountryProgrammaticPage, getCountryPageBySlug, getCountryPages } from "@/lib/global-seo-data"
-import { sceneFor, themeFor } from "@/lib/page-theme"
+import { interfaceForScene, sceneFor, themeFor } from "@/lib/page-theme"
 
 const HERO_CLASS = ["sg-hero--deep", "sg-hero--light", "sg-hero--split"] as const
 
@@ -381,14 +381,14 @@ export default function CountryProgrammaticView({
               <i />
             </div>
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-              <div className="lg:col-span-7 space-y-6">
+              <div className="lg:col-span-6 space-y-6">
                 <div className="flex flex-wrap items-center gap-2.5">
                   <StudioEyebrow>{page.badge}</StudioEyebrow>
                   <span className={`sg-tag ${deepHero ? "" : "sg-tag-accent"}`} style={deepHero ? { background: "rgba(255,255,255,0.1)", color: "#fff", boxShadow: "inset 0 0 0 1px rgba(255,255,255,0.2)" } : undefined}>
                     UK-registered · 80+ in-house
                   </span>
                 </div>
-                <h1 className="text-[34px] sm:text-5xl lg:text-[58px] font-semibold leading-[1.02] tracking-tight">
+                <h1 className="text-[34px] sm:text-5xl lg:text-[54px] font-semibold leading-[1.02] tracking-tight">
                   {h1Lead}
                   <span className="sg-grad-text">{h1Tail}</span>
                 </h1>
@@ -416,11 +416,10 @@ export default function CountryProgrammaticView({
                 </div>
               </div>
 
-              <div className="lg:col-span-5 relative">
-                <div className="sg-hero-art">
-                  <Scene kind={scene} uid={`hero${theme.index}`} symbol={cfg.currencySymbol} tag={cfg.shortName} title={`${page.badge} illustration`} />
-                </div>
-                <div className="sg-hero-chip hidden sm:inline-flex -left-3 sm:-left-6 top-6">
+              <div className="lg:col-span-6 relative">
+                <LiveInterface kind={interfaceForScene(scene)} symbol={cfg.currencySymbol} region={cfg.name} />
+                <div className="flex flex-wrap gap-3 mt-4">
+                <div className="sg-hero-chip is-static">
                   <Wallet className="w-4 h-4 text-[#e01e1e]" />
                   <span>
                     <b>BUDGET</b>
@@ -428,13 +427,14 @@ export default function CountryProgrammaticView({
                     {page.priceRangeLocal}
                   </span>
                 </div>
-                <div className="sg-hero-chip hidden sm:inline-flex -right-2 sm:-right-4 bottom-6" style={{ animationDelay: "-3s" }}>
+                <div className="sg-hero-chip is-static">
                   <Clock className="w-4 h-4 text-[#e01e1e]" />
                   <span>
                     <b>TIMELINE</b>
                     <br />
                     {page.timeline}
                   </span>
+                </div>
                 </div>
               </div>
             </div>

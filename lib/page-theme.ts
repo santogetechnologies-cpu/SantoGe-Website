@@ -137,3 +137,52 @@ export function sceneFor(slug: string, matrix?: string): SceneKind {
   const all: SceneKind[] = ["code", "cloud", "ai", "analytics", "team", "city"]
   return all[hashString(s) % all.length]
 }
+
+export type InterfaceKind = "analytics" | "ai" | "commerce" | "devops" | "compliance" | "sprint"
+
+/** which live software interface best illustrates a page's subject */
+export function interfaceForScene(scene: SceneKind): InterfaceKind {
+  const map: Record<SceneKind, InterfaceKind> = {
+    analytics: "analytics",
+    cost: "analytics",
+    ai: "ai",
+    commerce: "commerce",
+    code: "devops",
+    migration: "devops",
+    cloud: "devops",
+    compliance: "compliance",
+    city: "sprint",
+    team: "sprint",
+  }
+  return map[scene] || "analytics"
+}
+
+/** interface choice for hub / static pages, keyed by first path segment */
+export function interfaceForPath(pathname: string): InterfaceKind {
+  const seg = (pathname || "/").split("/").filter(Boolean)
+  const first = seg[0] || ""
+  const fixed: Record<string, InterfaceKind> = {
+    pricing: "analytics",
+    "cost-estimator": "analytics",
+    "roi-calculator": "analytics",
+    reports: "analytics",
+    compare: "analytics",
+    tools: "devops",
+    tech: "devops",
+    services: "devops",
+    "how-we-work": "sprint",
+    "hire-developers": "sprint",
+    careers: "sprint",
+    about: "sprint",
+    "why-santoge": "sprint",
+    industries: "compliance",
+    "security-compliance": "compliance",
+    "services-industries": "compliance",
+    niches: "ai",
+    blog: "ai",
+    solutions: "commerce",
+    "case-studies": "analytics",
+  }
+  if (seg.length > 1) return interfaceForScene(sceneFor(seg[seg.length - 1]))
+  return fixed[first] || interfaceForScene(sceneFor(first))
+}

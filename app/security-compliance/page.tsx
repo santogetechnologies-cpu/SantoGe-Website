@@ -4,6 +4,7 @@ import Link from "next/link"
 import { ArrowRight, CheckCircle2, Lock, ShieldCheck } from "lucide-react"
 import { StudioEyebrow, StudioPage } from "@/components/studio-shell"
 import TrustStrip from "@/components/trust-strip"
+import ProductPreview from "@/components/product-preview"
 import MultiStepEnquiryForm from "@/components/multi-step-enquiry-form"
 import FaqSection from "@/components/faq-section"
 import { ArchitecturePipelineSvg } from "@/components/animated-visuals"
@@ -76,6 +77,13 @@ export default function SecurityCompliancePage() {
         </div>
 
         <TrustStrip />
+
+        <ProductPreview
+          kind={"compliance"}
+          title={"Continuous security, visible in real time"}
+          intro={"Controls are monitored continuously, not checked once a year, and every change leaves an audit trail."}
+          points={["MFA, encryption and audit logs enforced by default", "Data residency pinned to your region", "Evidence ready for SOC 2, GDPR and HIPAA reviews", "Security scanning on every release"]}
+        />
 
         <div className="mb-14">
           <ArchitecturePipelineSvg countryShort="VPC" cloudRegion="EU / UK / US / UAE Sovereign VPC" compliance="GDPR · HIPAA · SOC 2 · NDA" />

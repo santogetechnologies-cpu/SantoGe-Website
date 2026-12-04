@@ -4,6 +4,7 @@ import Link from "next/link"
 import { ArrowRight, Banknote, Building2, Car, Factory, GraduationCap, Heart, Plane, ShoppingCart } from "lucide-react"
 import { StudioEyebrow, StudioPage, StudioReveal } from "@/components/studio-shell"
 import TrustStrip from "@/components/trust-strip"
+import ProductPreview from "@/components/product-preview"
 import MultiStepEnquiryForm from "@/components/multi-step-enquiry-form"
 import { HeroOrbitalVisualSvg } from "@/components/animated-visuals"
 
@@ -112,6 +113,13 @@ export default function IndustriesPage() {
         </StudioReveal>
 
         <TrustStrip />
+
+        <ProductPreview
+          kind={"compliance"}
+          title={"Compliance you can see, not just read about"}
+          intro={"Regulated platforms ship with continuous control monitoring, audit logging and data-residency checks built in."}
+          points={["MFA, encryption and audit logs enforced by default", "Data residency pinned to your region", "Evidence ready for SOC 2, GDPR and HIPAA reviews", "Security scanning on every release"]}
+        />
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-20">
           {industries.map((industry, idx) => {

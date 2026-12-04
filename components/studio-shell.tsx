@@ -11,6 +11,7 @@ import { themeFor, themeStyle } from "@/lib/page-theme"
 import NonHomeStickyBar from "@/components/non-home-sticky-bar"
 import NonHomeAnalytics from "@/components/non-home-analytics"
 import NonHomeGeoTopBar from "@/components/non-home-geo-topbar"
+import { TechLogoCloud } from "@/components/tech-logo"
 import { trackConversionEvent } from "@/lib/analytics"
 
 export function StudioPage({
@@ -50,6 +51,10 @@ export function StudioPage({
         <NonHomeGeoTopBar />
 
         <div className="pt-8 md:pt-12">{children}</div>
+
+        <div className="max-w-7xl mx-auto px-6 lg:px-8 pt-16">
+          <TechLogoCloud />
+        </div>
 
         {/* Pre-Footer 3-Path Conversion Strip (Excluded from /) */}
         <section className="max-w-7xl mx-auto px-6 lg:px-8 pt-10" aria-label="Next Step Options">

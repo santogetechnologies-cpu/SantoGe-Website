@@ -4,6 +4,7 @@ import Link from "next/link"
 import { ArrowRight, CheckCircle2, ShieldCheck } from "lucide-react"
 import { StudioEyebrow, StudioPage } from "@/components/studio-shell"
 import TrustStrip from "@/components/trust-strip"
+import ProductPreview from "@/components/product-preview"
 import MultiStepEnquiryForm from "@/components/multi-step-enquiry-form"
 import FaqSection from "@/components/faq-section"
 import { ArchitecturePipelineSvg } from "@/components/animated-visuals"
@@ -53,6 +54,13 @@ export default function TechDetailPage({ params }: { params: { stack: string } }
         </div>
 
         <TrustStrip />
+
+        <ProductPreview
+          kind={"devops"}
+          title={"Production pipelines, not prototypes"}
+          intro={"Every stack we use ships with CI/CD, automated end-to-end tests and security scanning from the first sprint."}
+          points={["Build, test, scan and deploy on every merge", "End-to-end tests guarding every critical journey", "Container-based, zero-downtime releases", "Monitoring and alerting wired in before launch"]}
+        />
 
         <div className="mb-14">
           <ArchitecturePipelineSvg countryShort={tech.name.split(",")[0]} cloudRegion="AWS / Azure VPC" compliance="Typed Code + Playwright CI" />

@@ -4,6 +4,8 @@ import Link from "next/link"
 import { ArrowRight, CheckCircle2, ShieldCheck } from "lucide-react"
 import { StudioEyebrow, StudioPage, StudioReveal } from "@/components/studio-shell"
 import TrustStrip from "@/components/trust-strip"
+import ProductPreview from "@/components/product-preview"
+import { interfaceForScene, sceneFor } from "@/lib/page-theme"
 import MultiStepEnquiryForm from "@/components/multi-step-enquiry-form"
 import FaqSection from "@/components/faq-section"
 import { ArchitecturePipelineSvg, SprintRoadmapSvg } from "@/components/animated-visuals"
@@ -84,6 +86,13 @@ export default function ServiceDetailPage({ params }: { params: { slug: string }
         </div>
 
         <TrustStrip />
+
+        <ProductPreview
+          kind={interfaceForScene(sceneFor(params.slug))}
+          title={"A live look at the software we deliver"}
+          intro={"Every engagement ends in production software your team actually uses: fast, observable and fully documented."}
+          points={["Role-based dashboards wired to your real data", "Automated tests and zero-downtime releases from day one", "Integrations with the tools your team already uses", "100% of the source code and IP in your own repositories"]}
+        />
 
         <div className="space-y-4 mb-14">
           <ArchitecturePipelineSvg

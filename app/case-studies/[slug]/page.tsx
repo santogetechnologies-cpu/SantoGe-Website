@@ -5,6 +5,8 @@ import Image from "next/image"
 import { ArrowRight, CheckCircle2 } from "lucide-react"
 import { StudioEyebrow, StudioPage } from "@/components/studio-shell"
 import TrustStrip from "@/components/trust-strip"
+import ProductPreview from "@/components/product-preview"
+import { interfaceForScene, sceneFor } from "@/lib/page-theme"
 import { AnnotatedBlueprintSvg } from "@/components/animated-visuals"
 import MultiStepEnquiryForm from "@/components/multi-step-enquiry-form"
 import { caseStudiesBySlug } from "@/lib/case-studies-data"
@@ -51,6 +53,13 @@ export default function CaseStudyDetailPage({ params }: { params: { slug: string
         </div>
 
         <TrustStrip />
+
+        <ProductPreview
+          kind={interfaceForScene(sceneFor(params.slug))}
+          title={"The kind of interface we hand over"}
+          intro={"Representative example of the dashboards and tooling delivered on engagements like this one."}
+          points={["Role-based dashboards wired to your real data", "Automated tests and zero-downtime releases from day one", "Integrations with the tools your team already uses", "100% of the source code and IP in your own repositories"]}
+        />
 
         <div className="mb-10">
           <AnnotatedBlueprintSvg
