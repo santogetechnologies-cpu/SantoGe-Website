@@ -1,151 +1,136 @@
-"use client"
-
-import Link from "next/link"
-import { ArrowRight, CheckCircle2 } from "lucide-react"
-import { StudioEyebrow, StudioPage, StudioReveal } from "@/components/studio-shell"
-import TrustStrip from "@/components/trust-strip"
+import { StudioPage } from "@/components/studio-shell"
 import CinematicBand from "@/components/cinematic-band"
 import MultiStepEnquiryForm from "@/components/multi-step-enquiry-form"
-import FaqSection from "@/components/faq-section"
-import { ConversionCostRadialSvg, HeroOrbitalVisualSvg } from "@/components/animated-visuals"
+import { CleanCta, CleanFaq, CleanHero, CleanLinks, CleanSection } from "@/components/clean"
 import { pricingFaqs } from "@/lib/faq-data"
 
 const models = [
   {
-    name: "Fixed-Scope MVP / Feature",
-    fromPrice: "Fixed Milestone Proposal",
-    bestFor: "Defined web apps, AI agents, or Phase 1 ERPs with locked deliverables.",
+    name: "Fixed-scope project",
+    price: "Fixed milestone proposal",
+    bestFor: "Defined web apps, AI agents or a first ERP phase with locked deliverables.",
     bullets: [
-      "Detailed specification & wireframe sign-off upfront",
-      "Milestone-based invoicing (written contract)",
-      "Includes QA automation & cloud production rollout",
-      "100% source code & IP ownership from Day 1",
+      "Specification and wireframes signed off upfront",
+      "Milestone-based invoicing on a written contract",
+      "QA automation and production rollout included",
+      "100% of the source code and IP from day one",
     ],
   },
   {
-    name: "Dedicated Engineering Team",
-    fromPrice: "Flexible Monthly Pod Retainer",
-    bestFor: "Scaleups & enterprises needing continuous product velocity with our 80+ staff.",
+    name: "Dedicated team",
+    price: "Monthly retainer",
+    bestFor: "Scale-ups and enterprises that need continuous product delivery.",
     bullets: [
-      "Cross-functional pod: Devs + AI/ML + QA + PM/BA",
-      "Daily standups overlapping US/UK/AU/UAE/CET hours",
-      "Flexible scaling up/down with monthly cadence",
-      "Direct Slack/Teams & Jira/Linear collaboration",
+      "Developers, AI/ML, QA and a PM or BA",
+      "Daily stand-ups in your working hours",
+      "Scale up or down month to month",
+      "Works in your Slack, Teams, Jira or Linear",
     ],
   },
   {
-    name: "Hire Individual Engineers",
-    fromPrice: "Monthly / Dedicated Allocation",
-    bestFor: "Filling React, Python, AI/ML, Node.js, or Flutter capacity fast.",
+    name: "Individual engineers",
+    price: "Monthly allocation",
+    bestFor: "Adding React, Python, AI/ML, Node.js or Flutter capacity fast.",
     bullets: [
-      "Pre-vetted engineers from our 80-person India hub",
-      "Backed by senior internal architects & code review",
-      "Zero recruitment fees or payroll overhead",
-      "Rapid technical interview & sprint onboarding",
+      "Vetted engineers from our 80-person team",
+      "Senior architects and code review behind them",
+      "No recruitment fees or payroll overhead",
+      "Technical interview, then onboarding in days",
     ],
   },
 ]
 
 export default function PricingPage() {
   return (
-    <StudioPage watermark="PRICING">
-      <div className="max-w-7xl mx-auto px-6 lg:px-8 pb-14">
-        <StudioReveal>
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center mb-14 sg-hero-spotlight">
-            <div className="lg:col-span-7 space-y-6">
-              <StudioEyebrow>01 — Transparent Pricing</StudioEyebrow>
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-semibold leading-[1.02] tracking-tight">
-                Predictable engineering pricing built for international buyers.
-              </h1>
-              <p className="text-base sm:text-lg text-[#4a4a4a] leading-relaxed">
-                <strong>Answer-first overview:</strong> Contract directly with SantoGe while saving
-                40–60% vs onshore hiring through our 80-person engineering delivery centre in India. Start with an exact
-                scope estimate or use our instant calculator.
-              </p>
-              <div className="flex flex-wrap gap-3">
-                <Link href="/cost-estimator" className="sg-pill-btn">
-                  Try Cost Estimator
-                  <ArrowRight className="w-4 h-4" />
-                </Link>
-                <a href="#estimate" className="sg-pill-btn-outline">
-                  Request Custom Quote
-                </a>
-              </div>
-              <ConversionCostRadialSvg currencyCode="USD / GBP / AED" savingsLabel="40–65% Lower vs Domestic Agencies" />
-            </div>
-            <div className="lg:col-span-5">
-              <HeroOrbitalVisualSvg
-                eyebrow="Multi-Currency Billing"
-                title="Fixed Milestones or Monthly Pods in USD, GBP, AED, CAD & AUD"
-                nodes={["Fixed-Price MVP", "Dedicated Squad", "Direct Dev Hiring", "SLA Support"]}
-                footerLeft="Zero Hidden Markups"
-                footerRight="100% Client IP Ownership"
-              />
-            </div>
+    <StudioPage watermark="PRICING" clean>
+      <CleanHero
+        label="Pricing"
+        title="Predictable pricing."
+        soft="In your currency."
+        lead="Contract directly with SantoGe and save 40–60% against onshore hiring. Start with a scoped estimate, or try the instant calculator."
+        primary={{ href: "#get-quote", label: "Request a quote" }}
+        secondary={{ href: "/cost-estimator", label: "Try the cost estimator" }}
+        facts={[
+          { label: "Saving", value: "40–60% below onshore" },
+          { label: "Billing", value: "GBP, USD, EUR, AUD, CAD or AED" },
+          { label: "Ownership", value: "100% of code and IP is yours" },
+        ]}
+      />
+
+      <section className="cl-sec">
+        <div className="cl-wrap">
+          <div className="cl-head max-w-3xl mb-14">
+            <span className="cl-label">Engagement models</span>
+            <h2 className="cl-title">Three ways to work with us</h2>
           </div>
-        </StudioReveal>
-
-        <TrustStrip />
-
-        <CinematicBand
-          kicker="Pricing"
-          headline="Transparent milestones. No surprises."
-          sub="Fixed-price phases or a monthly dedicated pod, priced openly in your currency."
-          backdrop="PRICE"
-          tone="light"
-          stats={[{ value: "40–60%", label: "below onshore" }, { value: "Fixed", label: "milestones" }, { value: "Monthly", label: "pods" }]}
-        />
-
-        {/* Models */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-16">
-          {models.map((m, idx) => (
-            <div key={m.name} className="sg-glass p-8 flex flex-col justify-between space-y-6">
-              <div className="space-y-4">
-                <span className="sg-mono text-[#e01e1e]">0{idx + 1} — Engagement Model</span>
-                <h2 className="text-2xl font-semibold text-[#111111]">{m.name}</h2>
-                <div className="text-lg font-semibold text-[#e01e1e]">{m.fromPrice}</div>
-                <p className="text-sm text-[#4a4a4a] leading-relaxed">{m.bestFor}</p>
-                <ul className="space-y-2.5 pt-2">
+          <div className="cl-tiers">
+            {models.map((m, i) => (
+              <div key={m.name} className="cl-tier">
+                <span className="cl-index-top">
+                  <span>{String(i + 1).padStart(2, "0")}</span>
+                  <span>{m.price}</span>
+                </span>
+                <h3>{m.name}</h3>
+                <p>{m.bestFor}</p>
+                <ul>
                   {m.bullets.map((b) => (
-                    <li key={b} className="flex items-start gap-2.5 text-sm text-[#3a3a3a]">
-                      <CheckCircle2 className="w-4 h-4 text-[#e01e1e] mt-0.5 shrink-0" />
-                      <span>{b}</span>
-                    </li>
+                    <li key={b}>{b}</li>
                   ))}
                 </ul>
+                <a href="#get-quote" className="cl-btn cl-btn--ghost">
+                  Get a quote
+                </a>
               </div>
-              <a href="#estimate" className="sg-pill-btn-outline w-full text-sm">
-                Lock Quote Under NDA
-                <ArrowRight className="w-4 h-4" />
-              </a>
-            </div>
-          ))}
-        </div>
-
-        {/* Regional Currency Links */}
-        <div className="sg-glass p-8 mb-16 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div className="space-y-1">
-            <span className="sg-mono text-[#e01e1e]">Local Billing &amp; Currency Guides</span>
-            <p className="text-sm text-[#3a3a3a]">View local compliance, billing currency, and timezone overlap for your region:</p>
-          </div>
-          <div className="flex flex-wrap gap-2">
-            {[
-              { label: "UK (GBP)", href: "/uk" },
-              { label: "USA (USD)", href: "/us" },
-              { label: "Australia (AUD)", href: "/au" },
-              { label: "Canada (CAD)", href: "/ca" },
-            ].map((r) => (
-              <Link key={r.href} href={r.href} className="sg-tag hover:text-[#e01e1e]">
-                {r.label} →
-              </Link>
             ))}
           </div>
         </div>
+      </section>
 
-        <FaqSection eyebrow="02 — Pricing FAQs" heading="Commercial & Billing Questions" items={pricingFaqs} />
+      <CinematicBand
+        kicker="Pricing"
+        headline="Transparent milestones. No surprises."
+        sub="Fixed-price phases or a monthly dedicated team, priced openly in your currency."
+        backdrop="PRICE"
+        tone="dark"
+        stats={[
+          { value: "40–60%", label: "below onshore" },
+          { value: "Fixed", label: "milestones" },
+          { value: "Monthly", label: "teams" },
+        ]}
+      />
 
-        <MultiStepEnquiryForm sourceLabel="pricing_page" />
-      </div>
+      <CleanSection label="Local billing" title="Pricing by region" tone="white">
+        <CleanLinks
+          items={[
+            { href: "/uk", label: "United Kingdom", meta: "GBP" },
+            { href: "/us", label: "United States", meta: "USD" },
+            { href: "/eu", label: "Europe", meta: "EUR" },
+            { href: "/au", label: "Australia", meta: "AUD" },
+            { href: "/ca", label: "Canada", meta: "CAD" },
+            { href: "/ae", label: "United Arab Emirates", meta: "AED" },
+          ]}
+        />
+      </CleanSection>
+
+      <CleanSection label="FAQ" title="Commercial and billing questions">
+        <CleanFaq items={pricingFaqs} />
+      </CleanSection>
+
+      <CleanCta
+        label="Next step"
+        title="Get a fixed quote within 48 hours."
+        text="Tell us what you need. We reply with scope, timeline and price, under mutual NDA."
+        primary={{ href: "#get-quote", label: "Start your brief" }}
+        secondary={{ href: "/cost-estimator", label: "Estimate in 60 seconds" }}
+      />
+
+      <section id="get-quote" className="cl-form scroll-mt-24">
+        <div className="cl-wrap">
+          <div className="cl-form-inner">
+            <MultiStepEnquiryForm sourceLabel="pricing_page" />
+          </div>
+        </div>
+      </section>
     </StudioPage>
   )
 }

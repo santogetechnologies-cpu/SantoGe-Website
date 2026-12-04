@@ -311,3 +311,35 @@ export function CleanCta({
     </section>
   )
 }
+
+/** Editorial index: hairline grid of linked entries, no boxes. */
+export function CleanIndex({
+  items,
+  cols = 2,
+}: {
+  items: Array<{ href: string; title: string; text?: string; meta?: string }>
+  cols?: 2 | 3
+}) {
+  return (
+    <div className={`cl-index cl-index--${cols}`}>
+      {items.map((it, i) => (
+        <Link key={it.href} href={it.href} className="cl-index-item">
+          <span className="cl-index-top">
+            <span>{String(i + 1).padStart(2, "0")}</span>
+            {it.meta && <span>{it.meta}</span>}
+          </span>
+          <span className="cl-index-title">{it.title}</span>
+          {it.text && <span className="cl-index-text">{it.text}</span>}
+          <span className="cl-index-go" aria-hidden="true">
+            →
+          </span>
+        </Link>
+      ))}
+    </div>
+  )
+}
+
+/** Plain prose block for longer copy. */
+export function CleanProse({ children }: { children: React.ReactNode }) {
+  return <div className="cl-prose">{children}</div>
+}
