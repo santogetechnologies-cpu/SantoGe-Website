@@ -1,11 +1,27 @@
+import type React from "react"
 import Link from "next/link"
-import { ArrowRight, Calendar, CheckCircle2, Globe2, Layers, MessageCircle, ShieldAlert, ShieldCheck } from "lucide-react"
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Calendar,
+  CheckCircle2,
+  Clock,
+  Globe2,
+  Layers,
+  MessageCircle,
+  ShieldAlert,
+  ShieldCheck,
+  Sparkles,
+  Wallet,
+  X,
+} from "lucide-react"
 import { StudioEyebrow, StudioPage } from "@/components/studio-shell"
 import TrustStrip from "@/components/trust-strip"
 import MultiStepEnquiryForm from "@/components/multi-step-enquiry-form"
 import GlobalCostCalculatorWidget from "@/components/global-cost-calculator-widget"
 import HeroAuditWidget from "@/components/hero-audit-widget"
 import FaqSection from "@/components/faq-section"
+import { Scene } from "@/components/scenes"
 import {
   AnnotatedBlueprintSvg,
   ArchitecturePipelineSvg,
@@ -15,6 +31,60 @@ import {
   SprintRoadmapSvg,
 } from "@/components/animated-visuals"
 import { COUNTRY_CONFIGS, type CountryCode, type CountryProgrammaticPage, getCountryPageBySlug, getCountryPages } from "@/lib/global-seo-data"
+import { sceneFor, themeFor, type SceneKind } from "@/lib/page-theme"
+
+const HERO_CLASS = ["sg-hero--deep", "sg-hero--light", "sg-hero--split"] as const
+
+const SCENE_IMAGE: Record<SceneKind, string> = {
+  migration: "/images/blog-transformation.svg",
+  ai: "/images/blog-ai-automation.svg",
+  commerce: "/images/case-ecommerce.svg",
+  cost: "/images/blog-business-analytics.svg",
+  analytics: "/images/blog-data-analysis.svg",
+  compliance: "/images/blog-software-collaboration.svg",
+  city: "/images/blog-software-collaboration.svg",
+  cloud: "/images/case-web-systems.svg",
+  code: "/images/blog-software-development.svg",
+  team: "/images/blog-software-collaboration.svg",
+}
+
+/** split the H1 so the subject tail renders as animated gradient text */
+function splitHeadline(h1: string): [string, string] {
+  const m = h1.match(/^(.*?)(\s(?:for|in|across|with)\s.*)$/i)
+  if (m && m[1].length > 12) return [m[1], m[2]]
+  const words = h1.split(" ")
+  const cut = Math.max(1, words.length - 3)
+  return [words.slice(0, cut).join(" "), " " + words.slice(cut).join(" ")]
+}
+
+function SectionHead({
+  num,
+  eyebrow,
+  title,
+  light = false,
+  aside,
+}: {
+  num: string
+  eyebrow: string
+  title: React.ReactNode
+  light?: boolean
+  aside?: React.ReactNode
+}) {
+  return (
+    <div className="flex flex-wrap items-end justify-between gap-5">
+      <div className="sg-sec-head">
+        <span className="sg-sec-num" aria-hidden="true">
+          {num}
+        </span>
+        <div className="space-y-2 pb-1">
+          <StudioEyebrow>{eyebrow}</StudioEyebrow>
+          <h2 className={`text-2xl sm:text-3xl font-semibold max-w-3xl ${light ? "text-white" : ""}`}>{title}</h2>
+        </div>
+      </div>
+      {aside}
+    </div>
+  )
+}
 
 export default function CountryProgrammaticView({
   code,
@@ -41,285 +111,202 @@ export default function CountryProgrammaticView({
     )
   }
 
+  const seed = `/${code}/${page.slug}`
+  const theme = themeFor(seed)
+  const scene = sceneFor(page.slug, page.matrix)
+  const heroClass = HERO_CLASS[theme.heroVariant]
+  const deepHero = theme.heroVariant === 0
+  const [h1Lead, h1Tail] = splitHeadline(page.h1)
+
   const allCountryPages = getCountryPages(code)
   const related = page.relatedSlugs
     .map((s) => allCountryPages.find((p) => p.slug === s))
     .filter((p): p is NonNullable<typeof p> => Boolean(p))
 
   const calendlyUrl = process.env.NEXT_PUBLIC_CALENDLY_URL || "https://calendly.com/santoge"
+  const marqueeItems = [...page.localComplianceLaws, ...page.caseBlueprint.stack, ...cfg.complianceBodies]
+  const featuredTier = Math.min(1, page.pricingRows.length - 1)
 
-  const matrixIllustration =
-    page.matrix === "migration-rescue"
-      ? "/images/blog-transformation.svg"
-      : page.slug.includes("ai") || page.slug.includes("rag") || page.slug.includes("mcp")
-        ? "/images/blog-ai-automation.svg"
-        : page.slug.includes("erp") || page.slug.includes("ecommerce") || page.slug.includes("shopify") || page.slug.includes("magento")
-          ? "/images/case-ecommerce.svg"
-          : page.matrix === "cost-pricing"
-            ? "/images/blog-business-analytics.svg"
-            : "/images/blog-software-collaboration.svg"
-
-  return (
-    <StudioPage watermark={`${cfg.shortName} HUB`}>
-      <div className="max-w-7xl mx-auto px-6 lg:px-8 pb-16 space-y-12">
-        {/* Breadcrumb */}
-        <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 sg-mono">
-          <Link href={`/${code}`} className="hover:text-[#e01e1e]">
-            {cfg.name} Software Hub
-          </Link>
-          <span aria-hidden="true">/</span>
-          <span className="text-[#111111]">{page.badge}</span>
-        </nav>
-
-        {/* Balanced Split Hero: Executive Copy Left + Instant Enquiry Form Right */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start sg-hero-spotlight">
-          <div className="lg:col-span-7 space-y-5">
-            <div className="flex flex-wrap items-center gap-2.5">
-              <StudioEyebrow>{page.badge}</StudioEyebrow>
-              <span className="sg-tag sg-tag-accent">UK-Registered · 80+ In-House Staff</span>
-            </div>
-            <h1 className="text-3xl sm:text-5xl font-semibold leading-[1.04] tracking-tight">{page.h1}</h1>
-
-            <div className="p-5 sm:p-6 rounded-2xl bg-white border border-black/10 text-sm sm:text-base text-[#3a3a3a] leading-relaxed shadow-sm">
-              <strong className="text-[#111111] block mb-1">
-                {cfg.shortName} Executive Summary ({cfg.currencyCode})
-              </strong>
-              {page.answerFirst}
-            </div>
-
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-              {[
-                { val: "80+", label: "Permanent Staff" },
-                { val: "100%", label: "Git IP Ownership" },
-                { val: "48h", label: "Free Tech Audit" },
-                { val: cfg.currencyCode, label: "Direct Billing" },
-              ].map((stat) => (
-                <div key={stat.label} className="p-3 rounded-2xl bg-white border border-black/10 text-center">
-                  <strong className="block text-base sm:text-lg font-semibold text-[#e01e1e] sg-tabular">{stat.val}</strong>
-                  <span className="text-[11px] font-mono text-[#6b6b6b]">{stat.label}</span>
-                </div>
-              ))}
-            </div>
-
-            <div className="flex flex-wrap gap-3 pt-1">
-              <a href="#build-price-calculator" className="sg-pill-btn">
-                Build &amp; Price in {cfg.currencyCode} <ArrowRight className="w-4 h-4" />
-              </a>
-              <a
-                href={calendlyUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="sg-pill-btn-outline"
-              >
-                <Calendar className="w-4 h-4 text-[#e01e1e]" /> Book {cfg.timezoneLabel} Call
-              </a>
-            </div>
+  /* ───────────── sections (order adapts to the page's intent) ───────────── */
+  const sections: Record<string, (n: string) => React.ReactNode> = {
+    audit: (n) => (
+      <section id="audit-visuals" key="audit" className="space-y-8 scroll-mt-28">
+        <SectionHead num={n} eyebrow="Free 48h audit & delivery model" title={<>How we de-risk your {page.badge} build</>} />
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+          <div className="lg:col-span-7 flex flex-col justify-between gap-5">
+            <HeroAuditWidget countryName={cfg.name} topic={page.badge} />
+            <LiveOverlapTimelineSvg countryName={cfg.shortName} overlapWindow={cfg.overlapWindow} />
           </div>
-
           <div className="lg:col-span-5">
-            <MultiStepEnquiryForm compact formId={`${code}_hero_${page.slug}`} sourceLabel={`${code}_${page.slug}`} />
-          </div>
-        </div>
-
-        {/* Fast Buyer Section Jump Bar */}
-        <nav aria-label="Page sections" className="sg-quicknav">
-          <a href="#audit-visuals">48h Audit &amp; Architecture</a>
-          <a href="#compliance-pricing">{cfg.currencyCode} Pricing &amp; Laws</a>
-          <a href="#salary-benchmark">Cost Benchmarks</a>
-          <a href="#build-price-calculator">Interactive Calculator</a>
-          <a href="#sprint-roadmap">4-Stage Roadmap</a>
-          <a href="#case-blueprint">Blueprint</a>
-          <a href="#page-faqs">FAQs</a>
-        </nav>
-
-        {/* Country Key Specs */}
-        <div className="sg-spec-grid grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-black/10">
-          <div className="p-6 space-y-1">
-            <span className="sg-mono text-[#e01e1e]">{cfg.currencyCode} Investment Range</span>
-            <p className="text-sm font-semibold sg-tabular">{page.priceRangeLocal}</p>
-          </div>
-          <div className="p-6 space-y-1">
-            <span className="sg-mono text-[#e01e1e]">Delivery Timeline</span>
-            <p className="text-sm font-semibold">{page.timeline}</p>
-          </div>
-          <div className="p-6 space-y-1">
-            <span className="sg-mono text-[#e01e1e]">{cfg.timezoneLabel} Live Overlap</span>
-            <p className="text-sm font-semibold">{cfg.overlapWindow}</p>
-          </div>
-        </div>
-
-        <TrustStrip />
-
-        {/* Structured Visual Showcase: Free 48h Audit + Animated Engineering SVGs */}
-        <section id="audit-visuals" className="space-y-6 scroll-mt-28">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-            <div className="lg:col-span-7 flex flex-col justify-between gap-5">
-              <HeroAuditWidget countryName={cfg.name} topic={page.badge} />
-              <LiveOverlapTimelineSvg countryName={cfg.shortName} overlapWindow={cfg.overlapWindow} />
-            </div>
-            <div className="lg:col-span-5 sg-glass sg-glass-hover p-6 flex flex-col justify-between gap-4">
-              <div className="flex items-center justify-between">
-                <span className="sg-mono text-[#e01e1e]">Engineering Visual Blueprint</span>
-                <span className="sg-tag text-[10px]">{cfg.shortName} · {cfg.currencyCode}</span>
-              </div>
-              <div className="relative rounded-2xl bg-[#FAFAF7] border border-black/5 p-4 flex items-center justify-center min-h-[190px]">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={matrixIllustration}
-                  alt={`${page.badge} software architecture illustration`}
-                  className="w-full max-h-[180px] object-contain sg-svg-hero-img"
-                  loading="lazy"
-                />
-              </div>
-              <p className="text-xs text-[#4a4a4a] leading-relaxed">
-                Architected around <strong>{cfg.cloudRegion.split("/")[0].trim()}</strong> with automated Playwright QA and Day-1 Git IP ownership.
-              </p>
-            </div>
-          </div>
-
-          <ArchitecturePipelineSvg
-            countryShort={cfg.shortName}
-            cloudRegion={cfg.cloudRegion}
-            compliance={page.localComplianceLaws[0] || cfg.complianceBodies[0]}
-            stack={page.caseBlueprint.stack}
-          />
-        </section>
-
-        {/* Orbital Mesh + Country Compliance + Local Pricing Table */}
-        <div id="compliance-pricing" className="grid grid-cols-1 lg:grid-cols-12 gap-8 scroll-mt-28">
-          <div className="lg:col-span-5 space-y-6">
-            <div className="sg-glass sg-glass-hover p-7 sm:p-8 space-y-4">
-              <div className="flex items-center gap-2 sg-mono text-[#e01e1e]">
-                <ShieldCheck className="w-4 h-4" /> {cfg.name} Compliance &amp; Residency
-              </div>
-              <h2 className="text-xl sm:text-2xl font-semibold">Built around {cfg.shortName} legal &amp; security laws</h2>
-              <p className="text-xs sm:text-sm text-[#4a4a4a] leading-relaxed">{cfg.legalFraming}</p>
-              <ul className="space-y-2.5 pt-1">
-                {page.localComplianceLaws.map((law) => (
-                  <li key={law} className="flex items-start gap-2.5 text-sm text-[#111111]">
-                    <CheckCircle2 className="w-4 h-4 text-[#e01e1e] shrink-0 mt-0.5" />
-                    <span>{law}</span>
-                  </li>
-                ))}
-              </ul>
-              <div className="p-3.5 rounded-xl bg-black/[0.04] border border-black/10 text-xs font-mono">
-                Target Cloud Region: {cfg.cloudRegion}
-              </div>
-            </div>
-
             <HeroOrbitalVisualSvg
-              eyebrow={`${cfg.shortName} Dedicated Bench`}
-              title={`${page.badge} Capabilities`}
+              eyebrow={`${cfg.shortName} dedicated bench`}
+              title={`${page.badge} capabilities`}
               nodes={page.caseBlueprint.stack.slice(0, 4)}
               footerLeft={cfg.currencyCode}
               footerRight={page.timeline}
             />
           </div>
+        </div>
+        <ArchitecturePipelineSvg
+          countryShort={cfg.shortName}
+          cloudRegion={cfg.cloudRegion}
+          compliance={page.localComplianceLaws[0] || cfg.complianceBodies[0]}
+          stack={page.caseBlueprint.stack}
+        />
+      </section>
+    ),
 
-          <div className="lg:col-span-7 sg-glass p-7 sm:p-9 space-y-5">
-            <div className="flex items-center gap-2 sg-mono text-[#e01e1e]">
-              <Globe2 className="w-4 h-4" /> 2026 Local {cfg.currencyCode} Pricing Tiers
+    pricing: (n) => (
+      <section id="compliance-pricing" key="pricing" className="sg-band-soft p-6 sm:p-10 space-y-8 scroll-mt-28">
+        <SectionHead
+          num={n}
+          eyebrow={`2026 ${cfg.currencyCode} pricing tiers`}
+          title={
+            <>
+              {cfg.name} project cost, <span className="sg-grad-text">tier by tier</span>
+            </>
+          }
+          aside={
+            <span className="sg-tag sg-tag-accent">
+              <Wallet className="w-3.5 h-3.5" /> {page.priceRangeLocal}
+            </span>
+          }
+        />
+        <div className={`grid grid-cols-1 sm:grid-cols-2 ${page.pricingRows.length >= 4 ? "lg:grid-cols-4" : "lg:grid-cols-3"} gap-4`}>
+          {page.pricingRows.map((row, i) => (
+            <article key={row.tier} className={`sg-tier flex flex-col gap-3 ${i === featuredTier ? "is-featured" : ""}`}>
+              <div className="flex items-center justify-between">
+                <span className="text-[10.5px] font-mono uppercase tracking-wider sg-muted text-[#6b6b6b]">Tier 0{i + 1}</span>
+                {i === featuredTier && (
+                  <span className="text-[10px] font-mono uppercase tracking-wider px-2.5 py-1 rounded-full bg-white/15 text-white">Most chosen</span>
+                )}
+              </div>
+              <h3 className="text-lg font-semibold leading-snug">{row.tier}</h3>
+              <p className="sg-price">{row.localCost}</p>
+              <p className="text-sm text-[#4a4a4a] sg-muted leading-relaxed flex-1">{row.scope}</p>
+              <span className="inline-flex items-center gap-1.5 text-xs font-mono sg-muted text-[#6b6b6b]">
+                <Clock className="w-3.5 h-3.5" /> {row.duration}
+              </span>
+            </article>
+          ))}
+        </div>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div className="lg:col-span-7 space-y-3">
+            <div className="flex items-center gap-3">
+              <span className="sg-icon-chip">
+                <ShieldCheck className="w-5 h-5" />
+              </span>
+              <h3 className="text-xl font-semibold">Built around {cfg.shortName} legal &amp; security law</h3>
             </div>
-            <h2 className="text-2xl font-semibold">{cfg.name} Project Cost Table ({cfg.currencyCode})</h2>
-            <div className="overflow-x-auto rounded-2xl border border-black/10 bg-white/85">
-              <table className="w-full text-left text-xs sm:text-sm border-collapse min-w-[540px]">
-                <thead>
-                  <tr className="border-b border-black/10 bg-[#111111]/[0.03] text-[11px] font-mono uppercase tracking-wider text-[#6b6b6b]">
-                    <th className="py-3 px-4">Engagement Model</th>
-                    <th className="py-3 px-4">Included Scope</th>
-                    <th className="py-3 px-4">Estimated {cfg.currencyCode}</th>
-                    <th className="py-3 px-4">Timeline</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {page.pricingRows.map((row) => (
-                    <tr key={row.tier} className="border-b border-black/10 last:border-b-0 hover:bg-black/[0.02] transition-colors">
-                      <td className="py-3.5 px-4 font-semibold text-[#111111]">{row.tier}</td>
-                      <td className="py-3.5 px-4 text-[#4a4a4a]">{row.scope}</td>
-                      <td className="py-3.5 px-4 font-mono font-semibold text-[#e01e1e] whitespace-nowrap">{row.localCost}</td>
-                      <td className="py-3.5 px-4 font-mono text-xs whitespace-nowrap">{row.duration}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+            <p className="text-sm text-[#4a4a4a] leading-relaxed">{cfg.legalFraming}</p>
+            <div className="text-xs font-mono text-[#4a4a4a]">Target cloud region · {cfg.cloudRegion}</div>
+          </div>
+          <ul className="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            {page.localComplianceLaws.map((law) => (
+              <li key={law} className="flex items-start gap-2 text-sm p-3 rounded-2xl bg-white shadow-[inset_0_0_0_1px_rgba(17,17,17,0.06)]">
+                <CheckCircle2 className="w-4 h-4 text-[#e01e1e] shrink-0 mt-0.5" />
+                <span>{law}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    ),
+
+    salary: (n) => (
+      <section id="salary-benchmark" key="salary" className="sg-band-deep p-6 sm:p-10 space-y-7 scroll-mt-28">
+        <div className="sg-hero-mesh" aria-hidden="true">
+          <i />
+          <i />
+          <i />
+        </div>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
+          <div className="lg:col-span-8">
+            <SectionHead
+              num={n}
+              light
+              eyebrow={`${cfg.shortName} compensation vs dedicated pod`}
+              title={<>Why {cfg.name} CTOs pair local leadership with our 80+ in-house bench</>}
+            />
+          </div>
+          <div className="lg:col-span-4">
+            <ConversionCostRadialSvg currencyCode={cfg.currencyCode} savingsLabel={(cfg.salaryBenchmark[0]?.savingsPercent || "60% lower") + " vs onshore"} />
           </div>
         </div>
-
-        {/* Regional Tech Salary Benchmark Comparison (40%+ Unique Regional Data) */}
-        <section id="salary-benchmark" className="sg-glass p-7 sm:p-10 space-y-6 scroll-mt-28">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
-            <div className="lg:col-span-8 space-y-2">
-              <StudioEyebrow>{cfg.shortName} Tech Compensation vs. Dedicated Delivery Pod</StudioEyebrow>
-              <h2 className="text-2xl sm:text-3xl font-semibold">
-                Why {cfg.name} CTOs Pair Local Leadership with SantoGe&apos;s 80+ In-House Bench
-              </h2>
-            </div>
-            <div className="lg:col-span-4">
-              <ConversionCostRadialSvg
-                currencyCode={cfg.currencyCode}
-                savingsLabel={(cfg.salaryBenchmark[0]?.savingsPercent || "60% lower") + " vs Onshore"}
-              />
-            </div>
-          </div>
-          <div className="overflow-x-auto rounded-2xl border border-black/10 bg-white/85">
-            <table className="w-full text-left text-xs sm:text-sm border-collapse min-w-[660px]">
-              <thead>
-                <tr className="border-b border-black/10 bg-[#111111]/[0.03] text-[11px] font-mono uppercase tracking-wider text-[#6b6b6b]">
-                  <th className="py-3 px-4">Engineering Role</th>
-                  <th className="py-3 px-4">{cfg.name} Onshore Loaded Salary</th>
-                  <th className="py-3 px-4">{cfg.shortName} Monthly Onshore</th>
-                  <th className="py-3 px-4">SantoGe Dedicated ({cfg.currencyCode})</th>
-                  <th className="py-3 px-4">Capital Efficiency</th>
+        <div className="overflow-x-auto rounded-3xl border border-white/10 bg-white/[0.04]">
+          <table className="sg-table w-full text-left text-xs sm:text-sm border-collapse min-w-[660px]">
+            <thead>
+              <tr className="text-[11px] font-mono uppercase tracking-wider">
+                <th className="py-3.5 px-5">Engineering role</th>
+                <th className="py-3.5 px-5">{cfg.name} onshore loaded</th>
+                <th className="py-3.5 px-5">{cfg.shortName} monthly</th>
+                <th className="py-3.5 px-5">SantoGe dedicated</th>
+                <th className="py-3.5 px-5">Efficiency</th>
+              </tr>
+            </thead>
+            <tbody>
+              {cfg.salaryBenchmark.map((b) => (
+                <tr key={b.role} className="border-t transition-colors">
+                  <td className="py-4 px-5 font-semibold">{b.role}</td>
+                  <td className="py-4 px-5 text-white/70 whitespace-nowrap">{b.localOnshoreAnnual}</td>
+                  <td className="py-4 px-5 font-mono text-white/70 whitespace-nowrap">{b.localMonthlyApprox}</td>
+                  <td className="py-4 px-5 font-mono font-semibold whitespace-nowrap" style={{ color: "var(--accent-3)" }}>
+                    {b.santogeMonthly}
+                  </td>
+                  <td className="py-4 px-5 whitespace-nowrap">
+                    <span className="px-2.5 py-1 rounded-full text-xs font-semibold" style={{ background: "rgb(var(--accent-2-rgb) / 0.22)" }}>
+                      {b.savingsPercent}
+                    </span>
+                  </td>
                 </tr>
-              </thead>
-              <tbody>
-                {cfg.salaryBenchmark.map((b) => (
-                  <tr key={b.role} className="border-b border-black/10 last:border-b-0 hover:bg-black/[0.02] transition-colors">
-                    <td className="py-3.5 px-4 font-semibold text-[#111111]">{b.role}</td>
-                    <td className="py-3.5 px-4 text-[#4a4a4a] whitespace-nowrap">{b.localOnshoreAnnual}</td>
-                    <td className="py-3.5 px-4 font-mono text-[#4a4a4a] whitespace-nowrap">{b.localMonthlyApprox}</td>
-                    <td className="py-3.5 px-4 font-mono font-semibold text-[#e01e1e] whitespace-nowrap">{b.santogeMonthly}</td>
-                    <td className="py-3.5 px-4 font-semibold whitespace-nowrap">{b.savingsPercent}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-          <p className="text-[11px] text-[#4a4a4a]">
-            Indicative 2026 market compensation benchmarks vs. UK-contracted dedicated permanent engineering pods.
-          </p>
-        </section>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p className="text-[11px] sg-muted">Indicative 2026 compensation benchmarks vs UK-contracted dedicated permanent engineering pods.</p>
+      </section>
+    ),
 
-        {/* Interactive Build & Price Calculator (Work Email + Phone/WA Gate) */}
-        <GlobalCostCalculatorWidget defaultCountry={code} contextLabel={page.badge} />
+    roadmap: (n) => (
+      <section id="sprint-roadmap" key="roadmap" className="scroll-mt-28 space-y-6">
+        <SectionHead num={n} eyebrow="Execution cadence" title={<>From NDA to {cfg.shortName} go-live in {page.timeline}</>} />
+        <SprintRoadmapSvg countryShort={cfg.shortName} timeline={page.timeline} />
+      </section>
+    ),
 
-        {/* Animated 4-Stage Sprint Execution Roadmap */}
-        <section id="sprint-roadmap" className="scroll-mt-28 space-y-4">
-          <SprintRoadmapSvg countryShort={cfg.shortName} timeline={page.timeline} />
-        </section>
-
-        {/* Buyer Pain Points + Deliverables + Case Blueprint */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-          <div className="lg:col-span-6 sg-glass p-7 sm:p-9 space-y-5">
-            <StudioEyebrow>Key Technical Bottlenecks</StudioEyebrow>
-            <h2 className="text-2xl font-semibold">What triggers {cfg.name} teams to switch partners</h2>
+    shift: (n) => (
+      <section key="shift" className="space-y-6">
+        <SectionHead num={n} eyebrow="Before → after" title={<>What changes when {cfg.name} teams switch to SantoGe</>} />
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 relative">
+          <div className="sg-glass p-7 sm:p-9 space-y-5" style={{ background: "rgba(250,249,252,0.9)" }}>
+            <div className="flex items-center gap-3">
+              <span className="sg-icon-chip muted">
+                <ShieldAlert className="w-5 h-5" />
+              </span>
+              <h3 className="text-xl font-semibold text-[#55525f]">Today&apos;s bottlenecks</h3>
+            </div>
             <ul className="space-y-3">
               {page.painPoints.map((pt) => (
-                <li key={pt} className="flex items-start gap-3 text-sm text-[#3a3a3a]">
-                  <ShieldAlert className="w-4 h-4 text-[#e01e1e] shrink-0 mt-0.5" />
+                <li key={pt} className="flex items-start gap-3 text-sm text-[#5a5766] leading-relaxed">
+                  <X className="w-4 h-4 shrink-0 mt-0.5 text-[#a19dad]" />
                   <span>{pt}</span>
                 </li>
               ))}
             </ul>
           </div>
-
-          <div className="lg:col-span-6 sg-glass p-7 sm:p-9 space-y-5">
-            <StudioEyebrow>Production Deliverables</StudioEyebrow>
-            <h2 className="text-2xl font-semibold">Shipped cleanly inside your repositories</h2>
+          <div className="hidden lg:grid absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-10 w-12 h-12 rounded-full bg-white place-items-center shadow-xl">
+            <ArrowRight className="w-5 h-5 text-[#e01e1e]" />
+          </div>
+          <div className="sg-glass p-7 sm:p-9 space-y-5" style={{ background: "linear-gradient(160deg, #fff, var(--soft))" }}>
+            <div className="flex items-center gap-3">
+              <span className="sg-icon-chip">
+                <Sparkles className="w-5 h-5" />
+              </span>
+              <h3 className="text-xl font-semibold">Shipped into your repositories</h3>
+            </div>
             <ul className="space-y-3">
               {page.deliverables.map((d) => (
-                <li key={d} className="flex items-start gap-3 text-sm text-[#3a3a3a]">
+                <li key={d} className="flex items-start gap-3 text-sm text-[#2f2d38] leading-relaxed">
                   <CheckCircle2 className="w-4 h-4 text-[#e01e1e] shrink-0 mt-0.5" />
                   <span>{d}</span>
                 </li>
@@ -327,115 +314,283 @@ export default function CountryProgrammaticView({
             </ul>
           </div>
         </div>
+      </section>
+    ),
 
-        <section id="case-blueprint" className="sg-glass p-7 sm:p-10 space-y-5 scroll-mt-28">
-          <div className="flex items-center gap-2 sg-mono text-[#e01e1e]">
-            <Layers className="w-4 h-4" /> Reference Architecture Case Study Blueprint
-          </div>
-          <h2 className="text-2xl sm:text-3xl font-semibold">{page.caseBlueprint.title}</h2>
-          <AnnotatedBlueprintSvg
-            eyebrow={`${cfg.shortName} Regional Architecture Blueprint`}
-            title={page.caseBlueprint.title}
-            layers={[
-              page.caseBlueprint.stack[0] || "Edge UI & SSO Auth",
-              page.caseBlueprint.stack[1] || "AI & Domain API Mesh",
-              page.caseBlueprint.stack[2] || "Encrypted Cloud Data",
-              page.caseBlueprint.stack[3] || "CI/CD & Compliance",
-            ]}
-            imageSrc="/images/blog-transformation.svg"
-          />
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm text-[#3a3a3a]">
-            <div className="p-5 rounded-2xl bg-white/80 border border-black/10 space-y-1.5">
-              <strong className="block text-[#111111]">Problem &amp; Domain Constraints</strong>
-              <p>{page.caseBlueprint.problem}</p>
-            </div>
-            <div className="p-5 rounded-2xl bg-white/80 border border-black/10 space-y-1.5">
-              <strong className="block text-[#111111]">Cloud &amp; Engineering Architecture</strong>
-              <p>{page.caseBlueprint.architecture}</p>
-            </div>
-          </div>
-          <div className="flex flex-wrap gap-2">
-            {page.caseBlueprint.stack.map((tech) => (
-              <span key={tech} className="px-3 py-1 rounded-full bg-black/5 border border-black/10 text-xs font-mono">
-                {tech}
+    blueprint: (n) => (
+      <section id="case-blueprint" key="blueprint" className="space-y-6 scroll-mt-28">
+        <SectionHead num={n} eyebrow="Reference architecture blueprint" title={page.caseBlueprint.title} />
+        <AnnotatedBlueprintSvg
+          eyebrow={`${cfg.shortName} regional architecture`}
+          title={page.caseBlueprint.title}
+          layers={[
+            page.caseBlueprint.stack[0] || "Edge UI & SSO Auth",
+            page.caseBlueprint.stack[1] || "AI & Domain API Mesh",
+            page.caseBlueprint.stack[2] || "Encrypted Cloud Data",
+            page.caseBlueprint.stack[3] || "CI/CD & Compliance",
+          ]}
+          imageSrc={SCENE_IMAGE[scene]}
+        />
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5 text-sm text-[#3a3a3a]">
+          <div className="sg-glass p-6 space-y-2">
+            <div className="flex items-center gap-3">
+              <span className="sg-icon-chip alt">
+                <ShieldAlert className="w-4 h-4" />
               </span>
-            ))}
+              <strong className="text-[#111111]">Problem &amp; domain constraints</strong>
+            </div>
+            <p className="leading-relaxed">{page.caseBlueprint.problem}</p>
+          </div>
+          <div className="sg-glass p-6 space-y-2">
+            <div className="flex items-center gap-3">
+              <span className="sg-icon-chip">
+                <Layers className="w-4 h-4" />
+              </span>
+              <strong className="text-[#111111]">Cloud &amp; engineering architecture</strong>
+            </div>
+            <p className="leading-relaxed">{page.caseBlueprint.architecture}</p>
+          </div>
+        </div>
+      </section>
+    ),
+  }
+
+  const ORDER: Record<CountryProgrammaticPage["matrix"], string[]> = {
+    "cost-pricing": ["pricing", "salary", "audit", "roadmap", "shift", "blueprint"],
+    "compliance-industry": ["shift", "pricing", "audit", "blueprint", "salary", "roadmap"],
+    "migration-rescue": ["shift", "audit", "roadmap", "pricing", "blueprint", "salary"],
+    "city-hub": ["audit", "pricing", "salary", "shift", "roadmap", "blueprint"],
+    flagship: ["audit", "pricing", "salary", "roadmap", "shift", "blueprint"],
+  }
+  const order = ORDER[page.matrix] || ORDER.flagship
+  const calcAfter = order.indexOf("salary")
+
+  return (
+    <StudioPage watermark={`${cfg.shortName} HUB`} themeSeed={seed}>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 space-y-16">
+        {/* ───────────── HERO ───────────── */}
+        <div className="space-y-5">
+          <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 sg-mono px-2">
+            <Link href={`/${code}`} className="hover:text-[#e01e1e]">
+              {cfg.name} Software Hub
+            </Link>
+            <span aria-hidden="true">/</span>
+            <span className="text-[#111111]">{page.badge}</span>
+          </nav>
+
+          <header className={`sg-hero ${heroClass}`}>
+            <div className="sg-hero-mesh" aria-hidden="true">
+              <i />
+              <i />
+              <i />
+            </div>
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+              <div className="lg:col-span-7 space-y-6">
+                <div className="flex flex-wrap items-center gap-2.5">
+                  <StudioEyebrow>{page.badge}</StudioEyebrow>
+                  <span className={`sg-tag ${deepHero ? "" : "sg-tag-accent"}`} style={deepHero ? { background: "rgba(255,255,255,0.1)", color: "#fff", boxShadow: "inset 0 0 0 1px rgba(255,255,255,0.2)" } : undefined}>
+                    UK-registered · 80+ in-house
+                  </span>
+                </div>
+                <h1 className="text-[34px] sm:text-5xl lg:text-[58px] font-semibold leading-[1.02] tracking-tight">
+                  {h1Lead}
+                  <span className="sg-grad-text">{h1Tail}</span>
+                </h1>
+                <p className={`text-base sm:text-lg leading-relaxed max-w-2xl ${deepHero ? "sg-hero-muted" : "text-[#45424f]"}`}>{page.answerFirst}</p>
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                  {[
+                    { val: "80+", label: "Permanent staff" },
+                    { val: "100%", label: "Git IP yours" },
+                    { val: "48h", label: "Free audit" },
+                    { val: cfg.currencyCode, label: "Direct billing" },
+                  ].map((s) => (
+                    <div key={s.label} className="sg-stat">
+                      <strong className="sg-tabular">{s.val}</strong>
+                      <span>{s.label}</span>
+                    </div>
+                  ))}
+                </div>
+                <div className="flex flex-wrap gap-3 pt-1">
+                  <a href="#build-price-calculator" className="sg-pill-btn">
+                    Build &amp; price in {cfg.currencyCode} <ArrowRight className="w-4 h-4" />
+                  </a>
+                  <a href={calendlyUrl} target="_blank" rel="noopener noreferrer" className="sg-pill-btn-outline">
+                    <Calendar className="w-4 h-4" /> Book {cfg.timezoneLabel} call
+                  </a>
+                </div>
+              </div>
+
+              <div className="lg:col-span-5 relative">
+                <div className="sg-hero-art">
+                  <Scene kind={scene} uid={`hero${theme.index}`} symbol={cfg.currencySymbol} tag={cfg.shortName} title={`${page.badge} illustration`} />
+                </div>
+                <div className="sg-hero-chip hidden sm:inline-flex -left-3 sm:-left-6 top-6">
+                  <Wallet className="w-4 h-4 text-[#e01e1e]" />
+                  <span>
+                    <b>BUDGET</b>
+                    <br />
+                    {page.priceRangeLocal}
+                  </span>
+                </div>
+                <div className="sg-hero-chip hidden sm:inline-flex -right-2 sm:-right-4 bottom-6" style={{ animationDelay: "-3s" }}>
+                  <Clock className="w-4 h-4 text-[#e01e1e]" />
+                  <span>
+                    <b>TIMELINE</b>
+                    <br />
+                    {page.timeline}
+                  </span>
+                </div>
+              </div>
+            </div>
+          </header>
+
+          <nav aria-label="Page sections" className="sg-quicknav justify-center">
+            <a href="#get-quote">Free quote</a>
+            <a href="#audit-visuals">48h audit</a>
+            <a href="#compliance-pricing">{cfg.currencyCode} pricing</a>
+            <a href="#salary-benchmark">Benchmarks</a>
+            <a href="#build-price-calculator">Calculator</a>
+            <a href="#sprint-roadmap">Roadmap</a>
+            <a href="#case-blueprint">Blueprint</a>
+            <a href="#page-faqs">FAQs</a>
+          </nav>
+        </div>
+
+        {/* ───────────── QUOTE + KEY SPECS ───────────── */}
+        <section id="get-quote" className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start scroll-mt-28">
+          <div className="lg:col-span-7 space-y-4">
+            <StudioEyebrow>{cfg.shortName} engagement at a glance</StudioEyebrow>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              {[
+                { icon: Wallet, label: `${cfg.currencyCode} investment`, val: page.priceRangeLocal, cls: "" },
+                { icon: Clock, label: "Delivery timeline", val: page.timeline, cls: "alt" },
+                { icon: Globe2, label: `${cfg.timezoneLabel} overlap`, val: cfg.overlapWindow, cls: "" },
+              ].map((s) => (
+                <div key={s.label} className="sg-glass sg-glass-hover p-5 space-y-3">
+                  <span className={`sg-icon-chip ${s.cls}`}>
+                    <s.icon className="w-5 h-5" />
+                  </span>
+                  <span className="sg-mono block">{s.label}</span>
+                  <p className="text-sm font-semibold leading-snug">{s.val}</p>
+                </div>
+              ))}
+            </div>
+            <div className="sg-marquee py-1" aria-label="Compliance and technology coverage">
+              <div className="sg-marquee-track">
+                {[...marqueeItems, ...marqueeItems].map((m, i) => (
+                  <span key={`${m}-${i}`} className={`sg-tag whitespace-nowrap ${i % 3 === 0 ? "sg-tag-accent" : ""}`}>
+                    {m}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </div>
+          <div className="lg:col-span-5 lg:row-span-2">
+            <MultiStepEnquiryForm compact formId={`${code}_hero_${page.slug}`} sourceLabel={`${code}_${page.slug}`} />
           </div>
         </section>
+        <div className="-mt-6 [&>section]:mb-0">
+          <TrustStrip />
+        </div>
 
-        {/* Hub-and-Spoke Internal Link Velocity */}
-        <section className="space-y-5">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <StudioEyebrow>Related {cfg.name} &amp; Global Resources</StudioEyebrow>
-              <h2 className="text-2xl font-semibold">Continue exploring {cfg.currencyCode} solutions &amp; free tools</h2>
+        {/* ───────────── ADAPTIVE SECTIONS ───────────── */}
+        {order.map((key, i) => (
+          <div key={key} className="space-y-16">
+            {sections[key](String(i + 1).padStart(2, "0"))}
+            {i === calcAfter && <GlobalCostCalculatorWidget defaultCountry={code} contextLabel={page.badge} />}
+          </div>
+        ))}
+
+        {/* ───────────── RELATED ───────────── */}
+        <section className="space-y-6">
+          <div className="flex flex-wrap items-end justify-between gap-3">
+            <div className="space-y-2">
+              <StudioEyebrow>Related {cfg.name} &amp; global resources</StudioEyebrow>
+              <h2 className="text-2xl sm:text-3xl font-semibold">Keep exploring {cfg.currencyCode} solutions</h2>
             </div>
-            <Link href={`/${code}`} className="text-xs font-mono uppercase tracking-wider text-[#e01e1e] hover:underline">
-              Browse all {allCountryPages.length} {cfg.shortName} pages →
+            <Link href={`/${code}`} className="sg-tag sg-tag-accent hover:opacity-80">
+              Browse all {allCountryPages.length} {cfg.shortName} pages <ArrowUpRight className="w-3.5 h-3.5" />
             </Link>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-              {related.map((rel) => (
-              <Link
-                key={rel.slug}
-                href={`/${code}/${rel.slug}`}
-                className="sg-glass sg-glass-hover p-5 hover:border-[#e01e1e] transition-colors flex flex-col justify-between gap-2"
-              >
-                <span className="text-[11px] font-mono text-[#e01e1e]">{rel.badge}</span>
-                <strong className="text-base">{rel.h1}</strong>
-                <span className="text-xs font-mono text-[#4a4a4a]">{rel.priceRangeLocal} →</span>
+            {related.map((rel, i) => (
+              <Link key={rel.slug} href={`/${code}/${rel.slug}`} className="sg-link-card group">
+                <div className="flex items-center justify-between">
+                  <span className={`sg-icon-chip ${i % 2 ? "alt" : ""}`} style={{ width: 36, height: 36, borderRadius: 12 }}>
+                    <Layers className="w-4 h-4" />
+                  </span>
+                  <ArrowUpRight className="w-4 h-4 text-[#9a97a6] group-hover:text-[#e01e1e] transition-colors" />
+                </div>
+                <span className="text-[11px] font-mono uppercase tracking-wide text-[#e01e1e]">{rel.badge}</span>
+                <strong className="text-base leading-snug">{rel.h1}</strong>
+                <span className="text-xs font-mono text-[#6b6b6b]">{rel.priceRangeLocal}</span>
               </Link>
             ))}
-            <Link href="/reports/global-it-outsourcing-cost-index-2026" className="sg-glass p-5 hover:border-[#e01e1e] transition-colors flex flex-col justify-between gap-2">
-              <span className="text-[11px] font-mono text-[#e01e1e]">2026 Global Benchmark Study</span>
-              <strong className="text-base">Global IT Outsourcing Cost Index: US vs UK vs UAE vs India</strong>
-              <span className="text-xs font-mono text-[#4a4a4a]">Read annual report →</span>
+            <Link href="/reports/global-it-outsourcing-cost-index-2026" className="sg-link-card group">
+              <span className="sg-icon-chip" style={{ width: 36, height: 36, borderRadius: 12 }}>
+                <Globe2 className="w-4 h-4" />
+              </span>
+              <span className="text-[11px] font-mono uppercase tracking-wide text-[#e01e1e]">2026 global benchmark</span>
+              <strong className="text-base leading-snug">Global IT Outsourcing Cost Index: US vs UK vs UAE vs India</strong>
+              <span className="text-xs font-mono text-[#6b6b6b]">Read the report →</span>
             </Link>
-            <Link href="/tools" className="sg-glass p-5 hover:border-[#e01e1e] transition-colors flex flex-col justify-between gap-2">
-              <span className="text-[11px] font-mono text-[#e01e1e]">Free Engineering Micro-Tools</span>
-              <strong className="text-base">JSON-LD Schema Generator, AWS vs Azure &amp; Compliance Tools</strong>
-              <span className="text-xs font-mono text-[#4a4a4a]">Launch free tools →</span>
+            <Link href="/tools" className="sg-link-card group">
+              <span className="sg-icon-chip alt" style={{ width: 36, height: 36, borderRadius: 12 }}>
+                <Sparkles className="w-4 h-4" />
+              </span>
+              <span className="text-[11px] font-mono uppercase tracking-wide text-[#e01e1e]">Free engineering tools</span>
+              <strong className="text-base leading-snug">JSON-LD generator, AWS vs Azure &amp; compliance checklists</strong>
+              <span className="text-xs font-mono text-[#6b6b6b]">Launch tools →</span>
             </Link>
           </div>
         </section>
 
         <div id="page-faqs" className="scroll-mt-28">
-          <FaqSection items={page.faqs} title={`FAQs: ${page.badge}`} />
+          <FaqSection items={page.faqs} heading={`FAQs: ${page.badge}`} />
         </div>
 
-        {/* Light Executive Conversion Climax */}
-        <section className="sg-glass p-8 sm:p-12 border-[#e01e1e]/25 bg-gradient-to-br from-white via-[#FFF7F8] to-[#FFF0F2] flex flex-col lg:flex-row lg:items-center justify-between gap-8">
-          <div className="space-y-3 max-w-2xl">
-            <span className="inline-flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-wider text-[#e01e1e]">
-              <span className="w-2 h-2 rounded-full bg-[#e01e1e] sg-svg-pulse" />
-              Ready to Execute · {cfg.name} Engineering Desk
-            </span>
-            <h2 className="text-2xl sm:text-4xl font-semibold text-[#111111] leading-tight">
-              Launch your {page.badge} build under mutual NDA
-            </h2>
-            <p className="text-sm sm:text-base text-[#4a4a4a] leading-relaxed">
-              Skip agency markups and lock predictable {cfg.currencyCode} milestones ({page.priceRangeLocal}) with 80+
-              in-house developers, AI engineers &amp; Playwright QA.
-            </p>
+        {/* ───────────── CLOSING CTA ───────────── */}
+        <section className="sg-band-deep p-8 sm:p-12">
+          <div className="sg-hero-mesh" aria-hidden="true">
+            <i />
+            <i />
+            <i />
           </div>
-          <div className="flex flex-wrap gap-3 shrink-0">
-            <a href={calendlyUrl} target="_blank" rel="noopener noreferrer" className="sg-pill-btn text-sm">
-              Book {cfg.timezoneLabel} Call <ArrowRight className="w-4 h-4" />
-            </a>
-            <a
-              href={`https://wa.me/917708807942?text=${encodeURIComponent(`Hi SantoGe ${cfg.name} Desk, let's scope ${page.h1}.`)}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="px-6 py-4 rounded-full bg-[#25D366] hover:bg-[#20bd5a] text-white text-sm font-semibold inline-flex items-center gap-2 transition-colors"
-            >
-              <MessageCircle className="w-4 h-4" /> WhatsApp Now
-            </a>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div className="lg:col-span-7 space-y-5">
+              <span className="inline-flex items-center gap-2 text-[11px] font-mono uppercase tracking-wider text-white/80">
+                <span className="w-2 h-2 rounded-full animate-pulse" style={{ background: "var(--accent-3)" }} />
+                Ready to execute · {cfg.name} engineering desk
+              </span>
+              <h2 className="text-3xl sm:text-5xl font-semibold leading-[1.05]">
+                Launch your <span className="sg-grad-text" style={{ backgroundImage: "linear-gradient(100deg,#fff,var(--accent-3),var(--accent-2))" }}>{page.badge}</span> build under mutual NDA
+              </h2>
+              <p className="text-sm sm:text-base sg-muted leading-relaxed max-w-xl">
+                Skip agency markups and lock predictable {cfg.currencyCode} milestones ({page.priceRangeLocal}) with 80+ in-house developers, AI engineers &amp; Playwright QA.
+              </p>
+              <div className="flex flex-wrap gap-3">
+                <a href={calendlyUrl} target="_blank" rel="noopener noreferrer" className="sg-pill-btn text-sm">
+                  Book {cfg.timezoneLabel} call <ArrowRight className="w-4 h-4" />
+                </a>
+                <a
+                  href={`https://wa.me/917708807942?text=${encodeURIComponent(`Hi SantoGe ${cfg.name} Desk, let's scope ${page.h1}.`)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-6 py-4 rounded-full bg-[#25D366] hover:bg-[#20bd5a] text-white text-sm font-semibold inline-flex items-center gap-2 transition-colors"
+                >
+                  <MessageCircle className="w-4 h-4" /> WhatsApp now
+                </a>
+              </div>
+            </div>
+            <div className="lg:col-span-5">
+              <div className="sg-hero-art" style={{ background: "rgba(255,255,255,0.94)" }}>
+                <Scene kind={scene === "team" ? "city" : "team"} uid={`cta${theme.index}`} tag={cfg.shortName} />
+              </div>
+            </div>
           </div>
         </section>
 
-        <div className="pt-2">
-          <MultiStepEnquiryForm formId={`${code}_bottom_${page.slug}`} sourceLabel={`${code}_bottom_${page.slug}`} />
-        </div>
+        <MultiStepEnquiryForm formId={`${code}_bottom_${page.slug}`} sourceLabel={`${code}_bottom_${page.slug}`} />
       </div>
     </StudioPage>
   )

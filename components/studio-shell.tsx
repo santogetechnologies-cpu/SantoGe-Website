@@ -4,7 +4,10 @@ import type React from "react"
 import { useEffect, useRef, useState } from "react"
 import Link from "next/link"
 import { ArrowUpRight, Mail, MapPin, Phone } from "lucide-react"
+import { usePathname } from "next/navigation"
 import "@/app/studio.css"
+import "@/app/scenes.css"
+import { themeFor, themeStyle } from "@/lib/page-theme"
 import NonHomeStickyBar from "@/components/non-home-sticky-bar"
 import NonHomeAnalytics from "@/components/non-home-analytics"
 import NonHomeGeoTopBar from "@/components/non-home-geo-topbar"
@@ -14,14 +17,28 @@ import { trackConversionEvent } from "@/lib/analytics"
 export function StudioPage({
   watermark,
   children,
+  themeSeed,
 }: {
   watermark: string
   children: React.ReactNode
+  /** override the theme seed (defaults to the current pathname) */
+  themeSeed?: string
 }) {
+  const pathname = usePathname() || "/"
+  const theme = themeFor(themeSeed || pathname)
   return (
-    <div className="sg-page pb-24 lg:pb-0">
+    <div
+      className="sg-page pb-24 lg:pb-0"
+      data-palette={theme.palette.name}
+      data-pattern={theme.pattern}
+      style={themeStyle(theme)}
+    >
       <NonHomeAnalytics />
-      <div className="sg-backdrop" aria-hidden="true" />
+      <div className="sg-backdrop" aria-hidden="true">
+        <span className="sg-aurora a1" />
+        <span className="sg-aurora a2" />
+        <span className="sg-aurora a3" />
+      </div>
       <div
         className="sg-watermark"
         aria-hidden="true"
@@ -127,7 +144,7 @@ export function StudioFooter() {
               <span
                 className="w-4 h-4 rounded-full inline-block"
                 style={{
-                  background: "conic-gradient(from 200deg, #E01E1E, #111111, #E01E1E)",
+                  background: "conic-gradient(from 200deg, var(--accent), var(--accent-2), var(--accent))",
                   boxShadow: "inset 0 0 0 3px #FAFAF7, 0 0 0 1px #111111",
                 }}
                 aria-hidden="true"
