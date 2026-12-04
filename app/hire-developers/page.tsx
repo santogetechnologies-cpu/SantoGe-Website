@@ -4,6 +4,7 @@ import Link from "next/link"
 import { ArrowRight, CheckCircle2 } from "lucide-react"
 import { StudioEyebrow, StudioPage, StudioReveal } from "@/components/studio-shell"
 import TrustStrip from "@/components/trust-strip"
+import CinematicBand from "@/components/cinematic-band"
 import MultiStepEnquiryForm from "@/components/multi-step-enquiry-form"
 import FaqSection from "@/components/faq-section"
 import { HeroOrbitalVisualSvg, LiveOverlapTimelineSvg } from "@/components/animated-visuals"
@@ -51,6 +52,15 @@ export default function HireDevelopersPage() {
         </StudioReveal>
 
         <TrustStrip />
+
+        <CinematicBand
+          kicker="Hire developers"
+          headline="Senior engineers, inside your team, within days."
+          sub="Dedicated, permanent engineers who join your stand-ups, your repositories and your release train."
+          backdrop="HIRE"
+          tone="light"
+          stats={[{ value: "80+", label: "in-house bench" }, { value: "4–6h", label: "daily overlap" }, { value: "0", label: "freelancers" }]}
+        />
 
         <div className="mb-14">
           <LiveOverlapTimelineSvg countryName="Global Client" overlapWindow="4–7h daily live overlap + overnight builds" />

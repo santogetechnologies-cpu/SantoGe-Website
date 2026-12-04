@@ -6,6 +6,7 @@ import KineticBloom from "@/components/kinetic-bloom"
 import { StudioEyebrow, StudioPage, StudioReveal } from "@/components/studio-shell"
 import { AnnotatedBlueprintSvg, LiveOverlapTimelineSvg } from "@/components/animated-visuals"
 import TrustStrip from "@/components/trust-strip"
+import CinematicBand from "@/components/cinematic-band"
 import MultiStepEnquiryForm from "@/components/multi-step-enquiry-form"
 
 const teamBreakdown = [
@@ -64,6 +65,15 @@ export default function AboutPage() {
         </StudioReveal>
 
         <TrustStrip />
+
+        <CinematicBand
+          kicker="About SantoGe"
+          headline="A permanent team, engineering software that lasts."
+          sub="Eighty-plus in-house engineers, designers and architects, contracted through a UK-registered company and accountable for every release."
+          backdrop="TEAM"
+          tone="light"
+          stats={[{ value: "80+", label: "in-house engineers" }, { value: "6", label: "regions served" }, { value: "100%", label: "IP transferred" }]}
+        />
 
         {/* Honest 80-Person Team Makeup */}
         <StudioReveal delay={80}>

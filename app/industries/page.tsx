@@ -4,6 +4,7 @@ import Link from "next/link"
 import { ArrowRight, Banknote, Building2, Car, Factory, GraduationCap, Heart, Plane, ShoppingCart } from "lucide-react"
 import { StudioEyebrow, StudioPage, StudioReveal } from "@/components/studio-shell"
 import TrustStrip from "@/components/trust-strip"
+import CinematicBand from "@/components/cinematic-band"
 import ProductPreview from "@/components/product-preview"
 import MultiStepEnquiryForm from "@/components/multi-step-enquiry-form"
 import { HeroOrbitalVisualSvg } from "@/components/animated-visuals"
@@ -113,6 +114,15 @@ export default function IndustriesPage() {
         </StudioReveal>
 
         <TrustStrip />
+
+        <CinematicBand
+          kicker="Industries"
+          headline="Regulated by default. Fast by design."
+          sub="Healthcare, finance, retail and logistics platforms shipped with audit logs, encryption and residency built in."
+          backdrop="SECTORS"
+          tone="dark"
+          stats={[{ value: "GDPR", label: "ready" }, { value: "HIPAA", label: "aligned" }, { value: "SOC 2", label: "evidence" }]}
+        />
 
         <ProductPreview
           kind={"compliance"}

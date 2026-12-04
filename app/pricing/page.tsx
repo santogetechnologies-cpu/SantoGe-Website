@@ -4,6 +4,7 @@ import Link from "next/link"
 import { ArrowRight, CheckCircle2 } from "lucide-react"
 import { StudioEyebrow, StudioPage, StudioReveal } from "@/components/studio-shell"
 import TrustStrip from "@/components/trust-strip"
+import CinematicBand from "@/components/cinematic-band"
 import MultiStepEnquiryForm from "@/components/multi-step-enquiry-form"
 import FaqSection from "@/components/faq-section"
 import { ConversionCostRadialSvg, HeroOrbitalVisualSvg } from "@/components/animated-visuals"
@@ -85,6 +86,15 @@ export default function PricingPage() {
         </StudioReveal>
 
         <TrustStrip />
+
+        <CinematicBand
+          kicker="Pricing"
+          headline="Transparent milestones. No surprises."
+          sub="Fixed-price phases or a monthly dedicated pod, priced openly in your currency."
+          backdrop="PRICE"
+          tone="light"
+          stats={[{ value: "40–60%", label: "below onshore" }, { value: "Fixed", label: "milestones" }, { value: "Monthly", label: "pods" }]}
+        />
 
         {/* Models */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-16">

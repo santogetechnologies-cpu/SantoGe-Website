@@ -4,6 +4,7 @@ import Link from "next/link"
 import { ArrowRight, CheckCircle2 } from "lucide-react"
 import { StudioEyebrow, StudioPage, StudioReveal } from "@/components/studio-shell"
 import TrustStrip from "@/components/trust-strip"
+import CinematicBand from "@/components/cinematic-band"
 import MultiStepEnquiryForm from "@/components/multi-step-enquiry-form"
 import { HeroOrbitalVisualSvg } from "@/components/animated-visuals"
 import { solutionsData } from "@/lib/solutions-data"
@@ -46,6 +47,15 @@ export default function SolutionsHubPage() {
         </StudioReveal>
 
         <TrustStrip />
+
+        <CinematicBand
+          kicker="Solutions"
+          headline="Industry software that fits how your business actually works."
+          sub="Domain workflows, compliance controls and integrations, delivered as products your teams enjoy using."
+          backdrop="SOLVE"
+          tone="dark"
+          stats={[{ value: "10", label: "industries" }, { value: "GDPR", label: "HIPAA · SOC 2" }, { value: "100%", label: "IP yours" }]}
+        />
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-20">
           {solutionsData.map((sol, idx) => (

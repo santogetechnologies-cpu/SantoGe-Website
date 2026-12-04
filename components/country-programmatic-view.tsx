@@ -7,11 +7,8 @@ import {
   CheckCircle2,
   Clock,
   Globe2,
-  Layers,
   MessageCircle,
-  ShieldAlert,
   ShieldCheck,
-  Sparkles,
   Wallet,
   X,
 } from "lucide-react"
@@ -21,11 +18,10 @@ import MultiStepEnquiryForm from "@/components/multi-step-enquiry-form"
 import GlobalCostCalculatorWidget from "@/components/global-cost-calculator-widget"
 import HeroAuditWidget from "@/components/hero-audit-widget"
 import FaqSection from "@/components/faq-section"
+import CinematicBand from "@/components/cinematic-band"
 import LiveInterface from "@/components/live-interface"
 import {
-  ArchitecturePipelineSvg,
   ConversionCostRadialSvg,
-  SprintRoadmapSvg,
 } from "@/components/animated-visuals"
 import { COUNTRY_CONFIGS, type CountryCode, type CountryProgrammaticPage, getCountryPageBySlug, getCountryPages } from "@/lib/global-seo-data"
 import { interfaceForScene, sceneFor, themeFor } from "@/lib/page-theme"
@@ -109,6 +105,7 @@ export default function CountryProgrammaticView({
 
   const calendlyUrl = process.env.NEXT_PUBLIC_CALENDLY_URL || "https://calendly.com/santoge"
   const marqueeItems = [...page.localComplianceLaws, ...page.caseBlueprint.stack, ...cfg.complianceBodies]
+  const shortTimeline = (page.timeline.match(/\d+\s*[–-]\s*\d+\s*(weeks|months|days)/i) || [page.timeline])[0]
   const featuredTier = Math.min(1, page.pricingRows.length - 1)
 
   /* ───────────── sections (order adapts to the page's intent) ───────────── */
@@ -121,7 +118,9 @@ export default function CountryProgrammaticView({
             <HeroAuditWidget countryName={cfg.name} topic={page.badge} />
           </div>
           <div className="lg:col-span-5 sg-glass p-6 sm:p-7 space-y-4">
-            <span className="sg-mono block">What the audit covers</span>
+            <div className="flex items-center gap-3">
+              <span className="sg-mono block">What the audit covers</span>
+            </div>
             <ul className="space-y-3">
               {[
                 ["Code & architecture", "Dependency, schema and module boundary review"],
@@ -140,12 +139,6 @@ export default function CountryProgrammaticView({
             </ul>
           </div>
         </div>
-        <ArchitecturePipelineSvg
-          countryShort={cfg.shortName}
-          cloudRegion={cfg.cloudRegion}
-          compliance={page.localComplianceLaws[0] || cfg.complianceBodies[0]}
-          stack={page.caseBlueprint.stack}
-        />
       </section>
     ),
 
@@ -261,10 +254,20 @@ export default function CountryProgrammaticView({
     ),
 
     roadmap: (n) => (
-      <section id="sprint-roadmap" key="roadmap" className="scroll-mt-28 space-y-6">
-        <SectionHead num={n} eyebrow="Execution cadence" title={<>From NDA to {cfg.shortName} go-live in {page.timeline}</>} />
-        <SprintRoadmapSvg countryShort={cfg.shortName} timeline={page.timeline} />
-      </section>
+      <div id="sprint-roadmap" key="roadmap" className="scroll-mt-28" data-n={n}>
+        <CinematicBand
+          kicker={`${cfg.name} · execution cadence`}
+          headline={`From NDA to ${cfg.shortName} go-live in ${shortTimeline}.`}
+          sub={<>Week one locks scope and architecture. Then working software lands on staging every two weeks, reviewed live during your {cfg.timezoneLabel} working hours.</>}
+          backdrop={cfg.shortName}
+          tone={theme.heroVariant === 0 ? "light" : "dark"}
+          stats={[
+            { value: shortTimeline, label: "to production" },
+            { value: "2 wks", label: "release cadence" },
+            { value: "100%", label: "IP in your repos" },
+          ]}
+        />
+      </div>
     ),
 
     shift: (n) => (
@@ -273,9 +276,6 @@ export default function CountryProgrammaticView({
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 relative">
           <div className="sg-glass p-7 sm:p-9 space-y-5" style={{ background: "rgba(250,249,252,0.9)" }}>
             <div className="flex items-center gap-3">
-              <span className="sg-icon-chip muted">
-                <ShieldAlert className="w-5 h-5" />
-              </span>
               <h3 className="text-xl font-semibold text-[#55525f]">Today&apos;s bottlenecks</h3>
             </div>
             <ul className="space-y-3">
@@ -290,11 +290,8 @@ export default function CountryProgrammaticView({
           <div className="hidden lg:grid absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-10 w-12 h-12 rounded-full bg-white place-items-center shadow-xl">
             <ArrowRight className="w-5 h-5 text-[#e01e1e]" />
           </div>
-          <div className="sg-glass p-7 sm:p-9 space-y-5" style={{ background: "linear-gradient(160deg, #fff, var(--soft))" }}>
+          <div className="sg-glass p-7 sm:p-9 space-y-5" style={{ background: "#fff" }}>
             <div className="flex items-center gap-3">
-              <span className="sg-icon-chip">
-                <Sparkles className="w-5 h-5" />
-              </span>
               <h3 className="text-xl font-semibold">Shipped into your repositories</h3>
             </div>
             <ul className="space-y-3">
@@ -321,7 +318,6 @@ export default function CountryProgrammaticView({
             ["Quality & cloud", page.caseBlueprint.stack[3] || "CI/CD & compliance"],
           ].map(([layer, tech], i) => (
             <div key={layer} className="sg-step space-y-3">
-              <div className="sg-step-dot">{String(i + 1).padStart(2, "0")}</div>
               <span className="sg-mono block">{layer}</span>
               <p className="text-base font-semibold leading-snug">{tech}</p>
             </div>
@@ -330,18 +326,12 @@ export default function CountryProgrammaticView({
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5 text-sm text-[#3a3a3a]">
           <div className="sg-glass p-6 space-y-2">
             <div className="flex items-center gap-3">
-              <span className="sg-icon-chip alt">
-                <ShieldAlert className="w-4 h-4" />
-              </span>
               <strong className="text-[#111111]">Problem &amp; domain constraints</strong>
             </div>
             <p className="leading-relaxed">{page.caseBlueprint.problem}</p>
           </div>
           <div className="sg-glass p-6 space-y-2">
             <div className="flex items-center gap-3">
-              <span className="sg-icon-chip">
-                <Layers className="w-4 h-4" />
-              </span>
               <strong className="text-[#111111]">Cloud &amp; engineering architecture</strong>
             </div>
             <p className="leading-relaxed">{page.caseBlueprint.architecture}</p>
@@ -512,9 +502,6 @@ export default function CountryProgrammaticView({
             {related.map((rel, i) => (
               <Link key={rel.slug} href={`/${code}/${rel.slug}`} className="sg-link-card group">
                 <div className="flex items-center justify-between">
-                  <span className={`sg-icon-chip ${i % 2 ? "alt" : ""}`} style={{ width: 36, height: 36, borderRadius: 12 }}>
-                    <Layers className="w-4 h-4" />
-                  </span>
                   <ArrowUpRight className="w-4 h-4 text-[#9a97a6] group-hover:text-[#e01e1e] transition-colors" />
                 </div>
                 <span className="text-[11px] font-mono uppercase tracking-wide text-[#e01e1e]">{rel.badge}</span>
@@ -523,17 +510,11 @@ export default function CountryProgrammaticView({
               </Link>
             ))}
             <Link href="/reports/global-it-outsourcing-cost-index-2026" className="sg-link-card group">
-              <span className="sg-icon-chip" style={{ width: 36, height: 36, borderRadius: 12 }}>
-                <Globe2 className="w-4 h-4" />
-              </span>
               <span className="text-[11px] font-mono uppercase tracking-wide text-[#e01e1e]">2026 global benchmark</span>
               <strong className="text-base leading-snug">Global IT Outsourcing Cost Index: US vs UK vs UAE vs India</strong>
               <span className="text-xs font-mono text-[#6b6b6b]">Read the report →</span>
             </Link>
             <Link href="/tools" className="sg-link-card group">
-              <span className="sg-icon-chip alt" style={{ width: 36, height: 36, borderRadius: 12 }}>
-                <Sparkles className="w-4 h-4" />
-              </span>
               <span className="text-[11px] font-mono uppercase tracking-wide text-[#e01e1e]">Free engineering tools</span>
               <strong className="text-base leading-snug">JSON-LD generator, AWS vs Azure &amp; compliance checklists</strong>
               <span className="text-xs font-mono text-[#6b6b6b]">Launch tools →</span>

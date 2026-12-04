@@ -4,6 +4,7 @@ import Link from "next/link"
 import { ArrowRight, CheckCircle2 } from "lucide-react"
 import { StudioEyebrow, StudioPage } from "@/components/studio-shell"
 import TrustStrip from "@/components/trust-strip"
+import CinematicBand from "@/components/cinematic-band"
 import ProductPreview from "@/components/product-preview"
 import MultiStepEnquiryForm from "@/components/multi-step-enquiry-form"
 import FaqSection from "@/components/faq-section"
@@ -70,6 +71,15 @@ export default function WhySantoGePage() {
         </div>
 
         <TrustStrip />
+
+        <CinematicBand
+          kicker="Why SantoGe"
+          headline="No freelancers. No black boxes. Just shipped software."
+          sub="You see the same board, pull requests and pipeline our engineers use, every single day."
+          backdrop="WHY"
+          tone="dark"
+          stats={[{ value: "80+", label: "permanent staff" }, { value: "48h", label: "free audit" }, { value: "2 wks", label: "release cadence" }]}
+        />
 
         <ProductPreview
           kind={"sprint"}

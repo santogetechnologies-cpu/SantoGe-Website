@@ -164,7 +164,7 @@ export default function NonHomeStickyBar() {
         <button
           type="button"
           onClick={() => setDrawerOpen(true)}
-          className="h-9 px-4 rounded-full bg-gradient-to-r from-[#e01e1e] to-[#ff4b66] hover:shadow-xl text-white shadow-lg shadow-[#e01e1e]/25 flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider hover:-translate-y-0.5 transition-all cursor-pointer"
+          className="h-9 px-4 rounded-full bg-[#e01e1e] hover:bg-[#c81818] text-white shadow-lg flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider hover:-translate-y-0.5 transition-all cursor-pointer"
         >
           <Sparkles className="w-3 h-3 text-white" />
           <span>Free Estimate</span>

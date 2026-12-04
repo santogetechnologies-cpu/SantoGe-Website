@@ -77,36 +77,36 @@ export default function AIEthicsPage() {
                 </p>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  <div className="p-4 bg-green-50 rounded-lg border-l-4 border-green-400">
+                  <div className="p-4 bg-neutral-50 rounded-lg border-l-4 border-neutral-400">
                     <div className="flex items-center mb-2">
-                      <CheckCircle className="w-5 h-5 text-green-500 mr-2" />
-                      <h3 className="font-semibold text-green-800">Transparency</h3>
+                      <CheckCircle className="w-5 h-5 text-neutral-500 mr-2" />
+                      <h3 className="font-semibold text-neutral-800">Transparency</h3>
                     </div>
-                    <p className="text-sm text-green-700">Clear communication about AI capabilities and limitations</p>
+                    <p className="text-sm text-neutral-700">Clear communication about AI capabilities and limitations</p>
                   </div>
 
-                  <div className="p-4 bg-blue-50 rounded-lg border-l-4 border-blue-400">
+                  <div className="p-4 bg-neutral-50 rounded-lg border-l-4 border-neutral-400">
                     <div className="flex items-center mb-2">
-                      <CheckCircle className="w-5 h-5 text-blue-500 mr-2" />
-                      <h3 className="font-semibold text-blue-800">Fairness</h3>
+                      <CheckCircle className="w-5 h-5 text-neutral-500 mr-2" />
+                      <h3 className="font-semibold text-neutral-800">Fairness</h3>
                     </div>
-                    <p className="text-sm text-blue-700">Ensuring AI systems are free from bias and discrimination</p>
+                    <p className="text-sm text-neutral-700">Ensuring AI systems are free from bias and discrimination</p>
                   </div>
 
-                  <div className="p-4 bg-purple-50 rounded-lg border-l-4 border-purple-400">
+                  <div className="p-4 bg-neutral-50 rounded-lg border-l-4 border-neutral-400">
                     <div className="flex items-center mb-2">
-                      <CheckCircle className="w-5 h-5 text-purple-500 mr-2" />
-                      <h3 className="font-semibold text-purple-800">Privacy</h3>
+                      <CheckCircle className="w-5 h-5 text-neutral-500 mr-2" />
+                      <h3 className="font-semibold text-neutral-800">Privacy</h3>
                     </div>
-                    <p className="text-sm text-purple-700">Protecting user data and maintaining confidentiality</p>
+                    <p className="text-sm text-neutral-700">Protecting user data and maintaining confidentiality</p>
                   </div>
 
-                  <div className="p-4 bg-orange-50 rounded-lg border-l-4 border-orange-400">
+                  <div className="p-4 bg-neutral-50 rounded-lg border-l-4 border-neutral-400">
                     <div className="flex items-center mb-2">
-                      <CheckCircle className="w-5 h-5 text-orange-500 mr-2" />
-                      <h3 className="font-semibold text-orange-800">Accountability</h3>
+                      <CheckCircle className="w-5 h-5 text-neutral-500 mr-2" />
+                      <h3 className="font-semibold text-neutral-800">Accountability</h3>
                     </div>
-                    <p className="text-sm text-orange-700">
+                    <p className="text-sm text-neutral-700">
                       Taking responsibility for AI system outcomes and decisions
                     </p>
                   </div>

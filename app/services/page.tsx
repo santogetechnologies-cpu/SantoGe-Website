@@ -4,6 +4,7 @@ import Link from "next/link"
 import { ArrowRight, CheckCircle2 } from "lucide-react"
 import { StudioEyebrow, StudioPage, StudioReveal } from "@/components/studio-shell"
 import TrustStrip from "@/components/trust-strip"
+import CinematicBand from "@/components/cinematic-band"
 import MultiStepEnquiryForm from "@/components/multi-step-enquiry-form"
 import FaqSection from "@/components/faq-section"
 import { ArchitecturePipelineSvg, HeroOrbitalVisualSvg } from "@/components/animated-visuals"
@@ -54,6 +55,15 @@ export default function ServicesPage() {
         </StudioReveal>
 
         <TrustStrip />
+
+        <CinematicBand
+          kicker="Services"
+          headline="Custom software, AI and cloud, engineered to production."
+          sub="From first workshop to a monitored production release, with one accountable pod."
+          backdrop="BUILD"
+          tone="light"
+          stats={[{ value: "80+", label: "engineers" }, { value: "8–20", label: "weeks to launch" }, { value: "100%", label: "IP yours" }]}
+        />
 
         <div className="mb-14">
           <ArchitecturePipelineSvg countryShort="GLOBAL" cloudRegion="AWS / Azure VPC" compliance="Mutual NDA & SOC 2 Ready" />

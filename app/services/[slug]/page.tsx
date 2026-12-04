@@ -5,10 +5,10 @@ import { ArrowRight, CheckCircle2, ShieldCheck } from "lucide-react"
 import { StudioEyebrow, StudioPage, StudioReveal } from "@/components/studio-shell"
 import TrustStrip from "@/components/trust-strip"
 import ProductPreview from "@/components/product-preview"
-import { interfaceForScene, sceneFor } from "@/lib/page-theme"
+import CinematicBand from "@/components/cinematic-band"
+import { hashString, interfaceForScene, sceneFor } from "@/lib/page-theme"
 import MultiStepEnquiryForm from "@/components/multi-step-enquiry-form"
 import FaqSection from "@/components/faq-section"
-import { ArchitecturePipelineSvg, SprintRoadmapSvg } from "@/components/animated-visuals"
 import { serviceDetailsBySlug } from "@/lib/services-data"
 
 export default function ServiceDetailPage({ params }: { params: { slug: string } }) {
@@ -94,20 +94,23 @@ export default function ServiceDetailPage({ params }: { params: { slug: string }
           points={["Role-based dashboards wired to your real data", "Automated tests and zero-downtime releases from day one", "Integrations with the tools your team already uses", "100% of the source code and IP in your own repositories"]}
         />
 
-        <div className="space-y-4 mb-14">
-          <ArchitecturePipelineSvg
-            countryShort="GLOBAL"
-            cloudRegion="Client AWS / Azure VPC"
-            compliance="Mutual NDA & 100% IP"
-            stack={service.techStack?.[0]?.items.slice(0, 3) || ["Next.js", "Python", "PostgreSQL"]}
-          />
-          <SprintRoadmapSvg countryShort="CLOUD" timeline={service.timelineRange} />
-        </div>
+        <CinematicBand
+          kicker={service.eyebrow.split("— ")[1] || "How we deliver"}
+          headline={`From first workshop to production in ${service.timelineRange.split(" for")[0]}.`}
+          sub="One accountable pod, a fixed architecture sign-off in week one, and working software on staging every two weeks."
+          backdrop={(service.eyebrow.split("— ")[1] || "SHIP").split(" ")[0].toUpperCase()}
+          tone={hashString(params.slug) % 2 ? "dark" : "light"}
+          stats={[
+            { value: "80+", label: "in-house engineers" },
+            { value: "2 wks", label: "release cadence" },
+            { value: "100%", label: "IP transferred" },
+          ]}
+        />
 
         {/* Who It Is For & Deliverables */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-16">
           <div className="sg-glass p-8 space-y-4">
-            <StudioEyebrow>02 — Who This Is Built For</StudioEyebrow>
+            <StudioEyebrow>Who this is built for</StudioEyebrow>
             <h2 className="text-2xl font-semibold">Ideal buyer scenarios</h2>
             <ul className="space-y-3">
               {service.idealFor.map((item) => (
@@ -120,7 +123,7 @@ export default function ServiceDetailPage({ params }: { params: { slug: string }
           </div>
 
           <div className="sg-glass p-8 space-y-4">
-            <StudioEyebrow>03 — Concrete Deliverables</StudioEyebrow>
+            <StudioEyebrow>Concrete deliverables</StudioEyebrow>
             <h2 className="text-2xl font-semibold">What you actually receive</h2>
             <ul className="space-y-3">
               {service.deliverables.map((item) => (
@@ -136,11 +139,11 @@ export default function ServiceDetailPage({ params }: { params: { slug: string }
         {/* Process with Timelines */}
         <section className="mb-16 space-y-6">
           <div className="space-y-2">
-            <StudioEyebrow>04 — Execution &amp; Sprints</StudioEyebrow>
+            <StudioEyebrow>Execution &amp; sprints</StudioEyebrow>
             <h2 className="text-2xl sm:text-3xl font-semibold">Our 4-stage delivery cadence</h2>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
-            {service.processSteps.map((step) => (
+            {service.processSteps.map((step, i) => (
               <div key={step.stage} className="sg-glass p-6 space-y-2.5">
                 <span className="sg-mono text-[#e01e1e] block">{step.timing}</span>
                 <h3 className="text-base font-semibold text-[#111111]">{step.stage}</h3>
@@ -152,7 +155,7 @@ export default function ServiceDetailPage({ params }: { params: { slug: string }
 
         {/* Deep Architectural Substance */}
         <section className="sg-glass p-8 sm:p-10 mb-16 space-y-4">
-          <StudioEyebrow>05 — Engineering Perspective</StudioEyebrow>
+          <StudioEyebrow>Engineering perspective</StudioEyebrow>
           <h2 className="text-2xl sm:text-3xl font-semibold">Why engineering discipline drives lower TCO</h2>
           <div className="space-y-4 text-sm sm:text-base text-[#3a3a3a] leading-relaxed">
             {service.deepOverview.map((p) => (
@@ -187,7 +190,7 @@ export default function ServiceDetailPage({ params }: { params: { slug: string }
         {/* Tech Stack + Risk Matrix */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-16">
           <div className="lg:col-span-5 sg-glass p-7 space-y-5">
-            <StudioEyebrow>06 — Production Stack</StudioEyebrow>
+            <StudioEyebrow>Production stack</StudioEyebrow>
             <h2 className="text-xl font-semibold">Proven technologies</h2>
             <div className="space-y-4">
               {service.techStack.map((grp) => (
@@ -206,7 +209,7 @@ export default function ServiceDetailPage({ params }: { params: { slug: string }
           </div>
 
           <div className="lg:col-span-7 sg-glass p-7 space-y-5">
-            <StudioEyebrow>07 — Risk Control</StudioEyebrow>
+            <StudioEyebrow>Risk control</StudioEyebrow>
             <h2 className="text-xl font-semibold">Common delivery risks &amp; how we neutralize them</h2>
             <div className="space-y-3">
               {service.risksAndMitigation.map((r) => (
@@ -244,7 +247,7 @@ export default function ServiceDetailPage({ params }: { params: { slug: string }
           </div>
         </div>
 
-        <FaqSection eyebrow="08 — Service FAQs" heading={`${shortTitle} FAQs`} items={service.faqs} />
+        <FaqSection eyebrow="Service FAQs" heading={`${shortTitle} FAQs`} items={service.faqs} />
 
         <MultiStepEnquiryForm defaultService={shortTitle} sourceLabel={`service_${service.slug}`} />
       </div>

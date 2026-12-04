@@ -428,7 +428,7 @@ export function AnnotatedBlueprintSvg({
       </div>
 
       <div>
-        <div className="rounded-3xl p-3 sm:p-5" style={{ background: "linear-gradient(160deg, #fff, var(--soft))" }}>
+        <div className="rounded-3xl p-3 sm:p-5" style={{ background: "#fff" }}>
           <svg
             viewBox="0 0 720 260"
             width={720}

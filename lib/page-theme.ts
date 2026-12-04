@@ -24,16 +24,12 @@ export interface Palette {
   soft: string
 }
 
+/**
+ * One brand palette, shared with the homepage: SantoGe red on warm paper and
+ * near-black ink. Pages vary by layout and content, never by colour.
+ */
 export const PALETTES: Palette[] = [
-  // Analogous, restrained palettes with dark-slate deep tones for a premium, corporate feel.
-  { name: "crimson", a: "#D92D3A", b: "#EF5466", c: "#FBB4BC", ink: "#B4202C", deep: "#15161D", soft: "#FDF3F4" },
-  { name: "indigo", a: "#4F46E5", b: "#7468F0", c: "#C7D2FE", ink: "#4338CA", deep: "#131530", soft: "#F3F3FE" },
-  { name: "ocean", a: "#2563EB", b: "#3F8EF2", c: "#BFDBFE", ink: "#1D4ED8", deep: "#0E1729", soft: "#F0F5FF" },
-  { name: "teal", a: "#0D9488", b: "#14B8A6", c: "#99F6E4", ink: "#0F766E", deep: "#0C1D20", soft: "#EFFAF8" },
-  { name: "violet", a: "#7C3AED", b: "#9B6BF6", c: "#DDD6FE", ink: "#6D28D9", deep: "#171230", soft: "#F6F2FF" },
-  { name: "emerald", a: "#059669", b: "#10B981", c: "#A7F3D0", ink: "#047857", deep: "#0C1C17", soft: "#EFFAF5" },
-  { name: "sky", a: "#0284C7", b: "#0EA5E9", c: "#BAE6FD", ink: "#0369A1", deep: "#0C1824", soft: "#EFF8FD" },
-  { name: "rose", a: "#E11D48", b: "#F43F5E", c: "#FECDD3", ink: "#BE123C", deep: "#1A1318", soft: "#FFF2F4" },
+  { name: "brand", a: "#E01E1E", b: "#E01E1E", c: "#F0ECEA", ink: "#C81818", deep: "#111111", soft: "#F5F4F0" },
 ]
 
 export type SceneKind =
@@ -78,7 +74,7 @@ export function themeFor(seed: string): PageTheme {
     seed: clean,
     index,
     palette: PALETTES[index],
-    heroVariant: ((h >>> 5) % 3) as 0 | 1 | 2,
+    heroVariant: 1,
     pattern: ((h >>> 9) % 4) as 0 | 1 | 2 | 3,
     angle: (h >>> 13) % 360,
   }

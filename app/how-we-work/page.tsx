@@ -4,6 +4,7 @@ import Link from "next/link"
 import { ArrowRight, CheckCircle2 } from "lucide-react"
 import { StudioEyebrow, StudioPage, StudioReveal } from "@/components/studio-shell"
 import TrustStrip from "@/components/trust-strip"
+import CinematicBand from "@/components/cinematic-band"
 import MultiStepEnquiryForm from "@/components/multi-step-enquiry-form"
 import { HeroOrbitalVisualSvg, SprintRoadmapSvg } from "@/components/animated-visuals"
 
@@ -73,6 +74,15 @@ export default function HowWeWorkPage() {
         </StudioReveal>
 
         <TrustStrip />
+
+        <CinematicBand
+          kicker="How we work"
+          headline="Scope in week one. Working software every two weeks."
+          sub="Fixed architecture sign-off, bi-weekly staging releases and live demos inside your working hours."
+          backdrop="PROCESS"
+          tone="light"
+          stats={[{ value: "Week 1", label: "scope locked" }, { value: "2 wks", label: "sprint cadence" }, { value: "Day 1", label: "repo access" }]}
+        />
 
         <div className="mb-14">
           <SprintRoadmapSvg countryShort="GLOBAL" timeline="6–14 Weeks Phase 1" />

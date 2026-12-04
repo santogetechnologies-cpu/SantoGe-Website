@@ -41,7 +41,7 @@ export default function ProductPreview({
           ))}
         </ul>
       </div>
-      <div className={`lg:col-span-7 ${reverse ? "lg:order-1" : ""}`}>
+      <div className={`lg:col-span-7 sg-pp-art ${reverse ? "lg:order-1" : ""}`}>
         <LiveInterface kind={kind} symbol={symbol} region={region} />
       </div>
     </section>
