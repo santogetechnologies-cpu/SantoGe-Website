@@ -637,7 +637,7 @@
    DESIGN COMPONENTS
    ════════════════════════════════════════════════════════════════ */
 .sg-page .sg-grad-text {
-  background: linear-gradient(100deg, var(--accent) 0%, var(--accent-2) 55%, var(--accent-3) 110%);
+  background: linear-gradient(100deg, var(--accent-ink) 0%, var(--accent) 50%, var(--accent-2) 100%);
   background-size: 200% 100%;
   -webkit-background-clip: text;
   background-clip: text;
@@ -688,11 +688,11 @@
 
 /* variant 0 — deep immersive */
 .sg-page .sg-hero--deep {
-  background: linear-gradient(var(--mesh-angle, 135deg), var(--deep), color-mix(in srgb, var(--deep) 75%, var(--accent)));
+  background: linear-gradient(var(--mesh-angle, 135deg), var(--deep), color-mix(in srgb, var(--deep) 86%, var(--accent)));
   color: #fff;
   box-shadow: 0 40px 90px -40px color-mix(in srgb, var(--deep) 80%, transparent);
 }
-.sg-page .sg-hero--deep .sg-hero-mesh { opacity: 0.75; }
+.sg-page .sg-hero--deep .sg-hero-mesh { opacity: 0.5; }
 .sg-page .sg-hero--deep .sg-hero-mesh::after {
   content: "";
   position: absolute;
@@ -708,7 +708,7 @@
 .sg-page .sg-hero--deep .sg-eyebrow { color: rgba(255, 255, 255, 0.85); }
 .sg-page .sg-hero--deep .sg-mono { color: rgba(255, 255, 255, 0.7); }
 .sg-page .sg-hero--deep .sg-grad-text {
-  background-image: linear-gradient(100deg, #fff 0%, var(--accent-3) 45%, var(--accent-2) 100%);
+  background-image: linear-gradient(100deg, #fff 0%, var(--accent-3) 60%, #fff 100%);
 }
 .sg-page .sg-hero--deep .sg-pill-btn-outline {
   background: rgba(255, 255, 255, 0.1);
@@ -726,14 +726,14 @@
   background: linear-gradient(160deg, #fff, var(--soft));
   box-shadow: 0 30px 80px -50px rgb(var(--accent-rgb) / 0.5), inset 0 0 0 1px rgb(var(--accent-rgb) / 0.12);
 }
-.sg-page .sg-hero--light .sg-hero-mesh { opacity: 0.4; }
+.sg-page .sg-hero--light .sg-hero-mesh { opacity: 0.2; }
 
 /* variant 2 — tinted split */
 .sg-page .sg-hero--split {
   background: linear-gradient(105deg, #fff 0%, #fff 48%, var(--soft) 48.1%, color-mix(in srgb, var(--soft) 60%, rgb(var(--accent-2-rgb) / 0.25)) 100%);
   box-shadow: 0 30px 80px -50px rgb(var(--accent-rgb) / 0.45), inset 0 0 0 1px rgb(var(--accent-rgb) / 0.12);
 }
-.sg-page .sg-hero--split .sg-hero-mesh { opacity: 0.28; }
+.sg-page .sg-hero--split .sg-hero-mesh { opacity: 0.16; }
 
 .sg-page .sg-hero-art {
   position: relative;
@@ -806,7 +806,7 @@
   overflow: hidden;
   border-radius: 32px;
   color: #fff;
-  background: linear-gradient(var(--mesh-angle, 135deg), var(--deep), color-mix(in srgb, var(--deep) 82%, var(--accent-2)));
+  background: linear-gradient(var(--mesh-angle, 135deg), var(--deep), color-mix(in srgb, var(--deep) 90%, var(--accent)));
 }
 .sg-page .sg-band-deep h2,
 .sg-page .sg-band-deep h3,
@@ -840,7 +840,7 @@
 }
 .sg-page .sg-tier:hover { transform: translateY(-6px); box-shadow: 0 34px 70px -36px rgb(var(--accent-rgb) / 0.5), inset 0 0 0 1px rgb(var(--accent-rgb) / 0.25); }
 .sg-page .sg-tier.is-featured {
-  background: linear-gradient(160deg, var(--deep), color-mix(in srgb, var(--deep) 70%, var(--accent)));
+  background: linear-gradient(160deg, var(--deep), color-mix(in srgb, var(--deep) 84%, var(--accent)));
   color: #fff;
 }
 .sg-page .sg-tier.is-featured h3,

@@ -23,30 +23,14 @@ import HeroAuditWidget from "@/components/hero-audit-widget"
 import FaqSection from "@/components/faq-section"
 import { Scene } from "@/components/scenes"
 import {
-  AnnotatedBlueprintSvg,
   ArchitecturePipelineSvg,
   ConversionCostRadialSvg,
-  HeroOrbitalVisualSvg,
-  LiveOverlapTimelineSvg,
   SprintRoadmapSvg,
 } from "@/components/animated-visuals"
 import { COUNTRY_CONFIGS, type CountryCode, type CountryProgrammaticPage, getCountryPageBySlug, getCountryPages } from "@/lib/global-seo-data"
-import { sceneFor, themeFor, type SceneKind } from "@/lib/page-theme"
+import { sceneFor, themeFor } from "@/lib/page-theme"
 
 const HERO_CLASS = ["sg-hero--deep", "sg-hero--light", "sg-hero--split"] as const
-
-const SCENE_IMAGE: Record<SceneKind, string> = {
-  migration: "/images/blog-transformation.svg",
-  ai: "/images/blog-ai-automation.svg",
-  commerce: "/images/case-ecommerce.svg",
-  cost: "/images/blog-business-analytics.svg",
-  analytics: "/images/blog-data-analysis.svg",
-  compliance: "/images/blog-software-collaboration.svg",
-  city: "/images/blog-software-collaboration.svg",
-  cloud: "/images/case-web-systems.svg",
-  code: "/images/blog-software-development.svg",
-  team: "/images/blog-software-collaboration.svg",
-}
 
 /** split the H1 so the subject tail renders as animated gradient text */
 function splitHeadline(h1: string): [string, string] {
@@ -133,18 +117,27 @@ export default function CountryProgrammaticView({
       <section id="audit-visuals" key="audit" className="space-y-8 scroll-mt-28">
         <SectionHead num={n} eyebrow="Free 48h audit & delivery model" title={<>How we de-risk your {page.badge} build</>} />
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-          <div className="lg:col-span-7 flex flex-col justify-between gap-5">
+          <div className="lg:col-span-7">
             <HeroAuditWidget countryName={cfg.name} topic={page.badge} />
-            <LiveOverlapTimelineSvg countryName={cfg.shortName} overlapWindow={cfg.overlapWindow} />
           </div>
-          <div className="lg:col-span-5">
-            <HeroOrbitalVisualSvg
-              eyebrow={`${cfg.shortName} dedicated bench`}
-              title={`${page.badge} capabilities`}
-              nodes={page.caseBlueprint.stack.slice(0, 4)}
-              footerLeft={cfg.currencyCode}
-              footerRight={page.timeline}
-            />
+          <div className="lg:col-span-5 sg-glass p-6 sm:p-7 space-y-4">
+            <span className="sg-mono block">What the audit covers</span>
+            <ul className="space-y-3">
+              {[
+                ["Code & architecture", "Dependency, schema and module boundary review"],
+                ["Performance", "Core Web Vitals, API latency and query hotspots"],
+                ["Security & compliance", page.localComplianceLaws[0] || cfg.complianceBodies[0]],
+                [`${cfg.timezoneLabel} delivery plan`, cfg.overlapWindow],
+              ].map(([t, d]) => (
+                <li key={t} className="flex items-start gap-3">
+                  <CheckCircle2 className="w-4 h-4 text-[#e01e1e] shrink-0 mt-0.5" />
+                  <span className="text-sm leading-snug">
+                    <strong className="block text-[#111111] font-semibold">{t}</strong>
+                    <span className="text-[#5a5766]">{d}</span>
+                  </span>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
         <ArchitecturePipelineSvg
@@ -320,17 +313,20 @@ export default function CountryProgrammaticView({
     blueprint: (n) => (
       <section id="case-blueprint" key="blueprint" className="space-y-6 scroll-mt-28">
         <SectionHead num={n} eyebrow="Reference architecture blueprint" title={page.caseBlueprint.title} />
-        <AnnotatedBlueprintSvg
-          eyebrow={`${cfg.shortName} regional architecture`}
-          title={page.caseBlueprint.title}
-          layers={[
-            page.caseBlueprint.stack[0] || "Edge UI & SSO Auth",
-            page.caseBlueprint.stack[1] || "AI & Domain API Mesh",
-            page.caseBlueprint.stack[2] || "Encrypted Cloud Data",
-            page.caseBlueprint.stack[3] || "CI/CD & Compliance",
-          ]}
-          imageSrc={SCENE_IMAGE[scene]}
-        />
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          {[
+            ["Experience layer", page.caseBlueprint.stack[0] || "Edge UI & SSO"],
+            ["Service & AI layer", page.caseBlueprint.stack[1] || "Domain API mesh"],
+            ["Data layer", page.caseBlueprint.stack[2] || "Encrypted cloud data"],
+            ["Quality & cloud", page.caseBlueprint.stack[3] || "CI/CD & compliance"],
+          ].map(([layer, tech], i) => (
+            <div key={layer} className="sg-step space-y-3">
+              <div className="sg-step-dot">{String(i + 1).padStart(2, "0")}</div>
+              <span className="sg-mono block">{layer}</span>
+              <p className="text-base font-semibold leading-snug">{tech}</p>
+            </div>
+          ))}
+        </div>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5 text-sm text-[#3a3a3a]">
           <div className="sg-glass p-6 space-y-2">
             <div className="flex items-center gap-3">
@@ -563,7 +559,7 @@ export default function CountryProgrammaticView({
                 Ready to execute · {cfg.name} engineering desk
               </span>
               <h2 className="text-3xl sm:text-5xl font-semibold leading-[1.05]">
-                Launch your <span className="sg-grad-text" style={{ backgroundImage: "linear-gradient(100deg,#fff,var(--accent-3),var(--accent-2))" }}>{page.badge}</span> build under mutual NDA
+                Launch your <span style={{ color: "var(--accent-3)" }}>{page.badge}</span> build under mutual NDA
               </h2>
               <p className="text-sm sm:text-base sg-muted leading-relaxed max-w-xl">
                 Skip agency markups and lock predictable {cfg.currencyCode} milestones ({page.priceRangeLocal}) with 80+ in-house developers, AI engineers &amp; Playwright QA.
@@ -582,11 +578,21 @@ export default function CountryProgrammaticView({
                 </a>
               </div>
             </div>
-            <div className="lg:col-span-5">
-              <div className="sg-hero-art" style={{ background: "rgba(255,255,255,0.94)" }}>
-                <Scene kind={scene === "team" ? "city" : "team"} uid={`cta${theme.index}`} tag={cfg.shortName} />
-              </div>
-            </div>
+            <ul className="lg:col-span-5 space-y-3">
+              {[
+                ["Mutual NDA before discovery", "Signed before any code or data is shared"],
+                ["100% IP & Git ownership", "Every commit lands in your repositories"],
+                [`Fixed ${cfg.currencyCode} milestones`, page.priceRangeLocal],
+              ].map(([t, d]) => (
+                <li key={t} className="flex items-start gap-3 p-4 rounded-2xl bg-white/[0.06] border border-white/10">
+                  <CheckCircle2 className="w-5 h-5 shrink-0 mt-0.5" style={{ color: "var(--accent-3)" }} />
+                  <span className="text-sm">
+                    <strong className="block font-semibold">{t}</strong>
+                    <span className="sg-muted">{d}</span>
+                  </span>
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
 

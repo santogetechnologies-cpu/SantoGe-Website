@@ -1,8 +1,6 @@
 "use client"
 
 import React, { useId } from "react"
-import { Scene } from "@/components/scenes"
-import type { SceneKind } from "@/lib/page-theme"
 
 /*
  * Shared animated visuals used across every inner page.
@@ -81,15 +79,10 @@ export function ArchitecturePipelineSvg({
   ]
   const flows = [0, 1, 2].map((i) => `M ${nodes[i].x + 172} 104 C ${nodes[i].x + 200} 70, ${nodes[i + 1].x - 28} 138, ${nodes[i + 1].x} 104`)
   return (
-    <div className="sg-band-deep w-full p-5 sm:p-7">
-      <div className="sg-hero-mesh" aria-hidden="true">
-        <i />
-        <i />
-        <i />
-      </div>
+    <div className="w-full rounded-3xl bg-white border border-black/10 p-5 sm:p-7 shadow-[0_24px_60px_-40px_rgba(20,10,40,0.35)]">
       <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
-        <LiveLabel light>Live {countryShort} production delivery topology</LiveLabel>
-        <span className="text-[10.5px] font-mono text-white/60">{cloudRegion.split("/")[0].trim()}</span>
+        <LiveLabel>Live {countryShort} production delivery topology</LiveLabel>
+        <span className="text-[10.5px] font-mono text-[#6b6b6b]">{cloudRegion.split("/")[0].trim()}</span>
       </div>
       <svg
         viewBox="0 0 860 200"
@@ -105,7 +98,7 @@ export function ArchitecturePipelineSvg({
           <g key={d}>
             <path d={d} fill="none" stroke={`url(#${id}-h)`} strokeWidth="2.5" className="an-dash" opacity="0.9" />
             {[0, 1].map((k) => (
-              <circle key={k} r="4.5" className={k ? "f-c" : "f-w"}>
+              <circle key={k} r="4.5" className={k ? "f-b" : "f-a"}>
                 <animateMotion dur="2.2s" begin={`${-(i * 0.5 + k * 1.1)}s`} repeatCount="indefinite" path={d} />
               </circle>
             ))}
@@ -116,7 +109,7 @@ export function ArchitecturePipelineSvg({
           return (
             <g key={n.k} transform={`translate(${n.x} 34)`}>
               <g className={i % 2 ? "an-float2" : "an-float"}>
-                <rect width="172" height="140" rx="22" fill={hot ? `url(#${id}-ab)` : "rgba(255,255,255,0.08)"} stroke="rgba(255,255,255,0.18)" />
+                <rect width="172" height="140" rx="22" fill={hot ? `url(#${id}-ab)` : "var(--soft, #f7f6fb)"} stroke={hot ? "none" : "rgba(17,17,17,0.08)"} />
                 <rect x="16" y="16" width="34" height="34" rx="11" fill={hot ? "rgba(255,255,255,0.22)" : `url(#${id}-ab)`} />
                 {n.icon === "repo" && <path d="M 26 26 h 14 v 14 h -14 z M 30 22 v 4 M 36 22 v 4" className="f-n s-w" strokeWidth="2" strokeLinecap="round" transform="translate(0 2)" />}
                 {n.icon === "ai" && (
@@ -127,19 +120,19 @@ export function ArchitecturePipelineSvg({
                 )}
                 {n.icon === "qa" && <path d="M 25 33 l 5 5 l 11 -11" className="f-n s-w" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />}
                 {n.icon === "cloud" && <path d="M 24 38 a 6 6 0 0 1 3 -11 a 8 8 0 0 1 15 2 a 5 5 0 0 1 0 9 z" className="f-w" />}
-                <text x="62" y="31" fontSize="10" fontWeight="700" fill="rgba(255,255,255,0.65)" fontFamily={MONO} letterSpacing="1.2">
+                <text x="62" y="31" fontSize="10" fontWeight="700" fill={hot ? "rgba(255,255,255,0.75)" : "#8a8696"} fontFamily={MONO} letterSpacing="1.2">
                   {n.k}
                 </text>
-                <text x="62" y="46" fontSize="13" fontWeight="700" fill="#fff" fontFamily={SANS}>
+                <text x="62" y="46" fontSize="13" fontWeight="700" fill={hot ? "#fff" : "#14141a"} fontFamily={SANS}>
                   {n.t}
                 </text>
-                <text x="16" y="88" fontSize="11" fill="rgba(255,255,255,0.86)" fontFamily={SANS}>
+                <text x="16" y="88" fontSize="11" fill={hot ? "rgba(255,255,255,0.9)" : "#3d3a48"} fontFamily={SANS}>
                   {n.l1}
                 </text>
-                <text x="16" y="106" fontSize="11" fill="rgba(255,255,255,0.62)" fontFamily={SANS}>
+                <text x="16" y="106" fontSize="11" fill={hot ? "rgba(255,255,255,0.72)" : "#7a7788"} fontFamily={SANS}>
                   {n.l2}
                 </text>
-                <rect x="16" y="120" width="140" height="5" rx="2.5" fill="rgba(255,255,255,0.12)" />
+                <rect x="16" y="120" width="140" height="5" rx="2.5" fill={hot ? "rgba(255,255,255,0.2)" : "rgba(17,17,17,0.07)"} />
                 <rect x="16" y="120" width="140" height="5" rx="2.5" fill={hot ? "#fff" : `url(#${id}-h)`} className={`an-type w${i + 1}`} />
               </g>
             </g>
@@ -472,23 +465,6 @@ export function StudioSvgConstellationBanner() {
 }
 
 /* ─────────────────────────── Annotated blueprint ─────────────────────────── */
-const IMAGE_SCENE: Record<string, SceneKind> = {
-  "blog-transformation": "migration",
-  "blog-ai-automation": "ai",
-  "blog-ml-analytics": "ai",
-  "blog-business-analytics": "analytics",
-  "blog-data-analysis": "analytics",
-  "blog-data-analytics-team": "team",
-  "blog-software-collaboration": "team",
-  "blog-software-development": "code",
-  "case-ecommerce": "commerce",
-  "case-analytics": "analytics",
-  "case-automation": "cloud",
-  "case-marketing": "cost",
-  "case-software": "code",
-  "case-web-systems": "cloud",
-}
-
 export function AnnotatedBlueprintSvg({
   eyebrow = "Annotated Reference Architecture",
   title = "End-to-End Encrypted Cloud, AI & Product Topology",
@@ -501,8 +477,6 @@ export function AnnotatedBlueprintSvg({
   imageSrc?: string
 }) {
   const id = useUid("ab")
-  const key = imageSrc.split("/").pop()?.replace(/\.\w+$/, "") || ""
-  const kind = IMAGE_SCENE[key] || "code"
   const callouts = [
     { x: 20, y: 22, num: "01", t: "Presentation & SSO", s: layers[0] || "Next.js + RBAC" },
     { x: 470, y: 22, num: "02", t: "Service & AI Mesh", s: layers[1] || "FastAPI / MCP" },
@@ -519,8 +493,8 @@ export function AnnotatedBlueprintSvg({
         <span className="sg-tag text-[10px]">Annotated callouts · 01–04</span>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-        <div className="lg:col-span-8 rounded-3xl p-3 sm:p-4" style={{ background: "linear-gradient(160deg, #fff, var(--soft))" }}>
+      <div>
+        <div className="rounded-3xl p-3 sm:p-5" style={{ background: "linear-gradient(160deg, #fff, var(--soft))" }}>
           <svg
             viewBox="0 0 720 260"
             width={720}
@@ -581,16 +555,6 @@ export function AnnotatedBlueprintSvg({
           </svg>
         </div>
 
-        <div className="lg:col-span-4 rounded-3xl p-4 flex flex-col gap-3" style={{ background: "linear-gradient(160deg, var(--soft), #fff)" }}>
-          <div className="flex items-center justify-between text-[11px] font-mono">
-            <span className="text-[#e01e1e] uppercase font-semibold">Visual schematic</span>
-            <span className="text-[#6b6b6b]">UK + India 80+</span>
-          </div>
-          <Scene kind={kind} uid={`${id}s`} title={title} />
-          <p className="text-xs text-[#4a4a4a] leading-relaxed">
-            Every system ships with clean Git repositories, automated Playwright coverage and mutual NDA governance from day 1.
-          </p>
-        </div>
       </div>
     </section>
   )

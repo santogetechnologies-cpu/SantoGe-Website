@@ -3,7 +3,6 @@
 import Link from "next/link"
 import { ArrowRight, Calendar, Shield } from "lucide-react"
 import { StudioEyebrow, StudioPage, StudioReveal } from "@/components/studio-shell"
-import { AnnotatedBlueprintSvg } from "@/components/animated-visuals"
 
 export default function TermsPage() {
   return (
@@ -36,19 +35,6 @@ export default function TermsPage() {
           </div>
         </StudioReveal>
 
-        <div className="mb-12">
-          <AnnotatedBlueprintSvg
-            eyebrow="UK-Registered Contract Governance"
-            title="Transparent IP Transfer, Milestone Signoff & SLA Protection"
-            layers={[
-              "Signed MSA & Mutual NDA",
-              "Client-Owned GitHub / Azure",
-              "Milestone / Retainer Terms",
-              "100% Source IP Transfer",
-            ]}
-            imageSrc="/images/blog-transformation.svg"
-          />
-        </div>
 
         <div className="sg-glass p-7 sm:p-12 space-y-8">
           <section className="space-y-3">

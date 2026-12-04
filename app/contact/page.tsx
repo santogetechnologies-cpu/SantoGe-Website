@@ -3,7 +3,7 @@
 import Link from "next/link"
 import { ArrowRight, Calendar, Clock, Mail, MapPin, MessageCircle, Phone } from "lucide-react"
 import { StudioEyebrow, StudioPage, StudioReveal } from "@/components/studio-shell"
-import { AnnotatedBlueprintSvg, LiveOverlapTimelineSvg } from "@/components/animated-visuals"
+import { LiveOverlapTimelineSvg } from "@/components/animated-visuals"
 import TrustStrip from "@/components/trust-strip"
 import MultiStepEnquiryForm from "@/components/multi-step-enquiry-form"
 import { trackConversionEvent } from "@/lib/analytics"
@@ -143,17 +143,6 @@ export default function ContactPage() {
 
         <div className="space-y-6 mt-12">
           <LiveOverlapTimelineSvg />
-          <AnnotatedBlueprintSvg
-            eyebrow="Direct Engineering Onboarding"
-            title="From NDA & Architecture Call to Sprint One"
-            layers={[
-              "24h Response & Mutual NDA",
-              "Principal Tech Lead Scoping",
-              "Fixed Quote or Dedicated Pod",
-              "Weekly Git & Staging Signoff",
-            ]}
-            imageSrc="/images/blog-software-collaboration.svg"
-          />
         </div>
       </div>
     </StudioPage>

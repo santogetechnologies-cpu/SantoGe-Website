@@ -3,7 +3,6 @@
 import Link from "next/link"
 import { ArrowRight, Calendar, Database, Eye, Lock, Shield } from "lucide-react"
 import { StudioEyebrow, StudioPage, StudioReveal } from "@/components/studio-shell"
-import { AnnotatedBlueprintSvg } from "@/components/animated-visuals"
 
 export default function PrivacyPage() {
   return (
@@ -37,19 +36,6 @@ export default function PrivacyPage() {
           </div>
         </StudioReveal>
 
-        <div className="mb-12">
-          <AnnotatedBlueprintSvg
-            eyebrow="Zero-Retention & Encrypted Data Handling"
-            title="GDPR, Private VPC & Client Repository Data Protection Controls"
-            layers={[
-              "Mutual NDA Before Code Access",
-              "Zero Public LLM Training",
-              "TLS 1.3 + AES-256 Storage",
-              "Client-Owned Cloud & Git",
-            ]}
-            imageSrc="/images/case-ecommerce.svg"
-          />
-        </div>
 
         <div className="sg-glass p-7 sm:p-12 space-y-8">
           <section className="space-y-3">

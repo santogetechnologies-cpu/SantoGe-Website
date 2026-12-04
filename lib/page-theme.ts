@@ -25,18 +25,15 @@ export interface Palette {
 }
 
 export const PALETTES: Palette[] = [
-  { name: "ember", a: "#E5322D", b: "#FF8A3D", c: "#FFC145", ink: "#C0221D", deep: "#250A0A", soft: "#FFF3EE" },
-  { name: "indigo", a: "#4F46E5", b: "#8B5CF6", c: "#22D3EE", ink: "#4338CA", deep: "#13113A", soft: "#F1F0FF" },
-  { name: "lagoon", a: "#0E9F9A", b: "#22C55E", c: "#38BDF8", ink: "#0F766E", deep: "#05282A", soft: "#EAFBF7" },
-  { name: "saffron", a: "#EA8A0C", b: "#F43F5E", c: "#FACC15", ink: "#B45309", deep: "#2A1604", soft: "#FFF7E9" },
-  { name: "orchid", a: "#C026D3", b: "#6366F1", c: "#F472B6", ink: "#A21CAF", deep: "#260933", soft: "#FCF0FE" },
-  { name: "ocean", a: "#2563EB", b: "#06B6D4", c: "#34D399", ink: "#1D4ED8", deep: "#0A1A3F", soft: "#EEF4FF" },
-  { name: "jade", a: "#059669", b: "#84CC16", c: "#0EA5E9", ink: "#047857", deep: "#052419", soft: "#ECFBF3" },
-  { name: "sunset", a: "#F43F5E", b: "#F97316", c: "#A855F7", ink: "#E11D48", deep: "#2C0A18", soft: "#FFF0F3" },
-  { name: "cobalt", a: "#3B4FE0", b: "#EC4899", c: "#F59E0B", ink: "#3341C4", deep: "#10143D", soft: "#F0F2FF" },
-  { name: "aurora", a: "#7C3AED", b: "#06B6D4", c: "#10B981", ink: "#6D28D9", deep: "#170B36", soft: "#F4EFFF" },
-  { name: "coral", a: "#FF5A5F", b: "#FFB400", c: "#00A699", ink: "#DC2F35", deep: "#2B0F10", soft: "#FFF2F2" },
-  { name: "nebula", a: "#0891B2", b: "#A855F7", c: "#F472B6", ink: "#0E7490", deep: "#071E2A", soft: "#ECF9FC" },
+  // Analogous, restrained palettes with dark-slate deep tones for a premium, corporate feel.
+  { name: "crimson", a: "#D92D3A", b: "#EF5466", c: "#FBB4BC", ink: "#B4202C", deep: "#15161D", soft: "#FDF3F4" },
+  { name: "indigo", a: "#4F46E5", b: "#7468F0", c: "#C7D2FE", ink: "#4338CA", deep: "#131530", soft: "#F3F3FE" },
+  { name: "ocean", a: "#2563EB", b: "#3F8EF2", c: "#BFDBFE", ink: "#1D4ED8", deep: "#0E1729", soft: "#F0F5FF" },
+  { name: "teal", a: "#0D9488", b: "#14B8A6", c: "#99F6E4", ink: "#0F766E", deep: "#0C1D20", soft: "#EFFAF8" },
+  { name: "violet", a: "#7C3AED", b: "#9B6BF6", c: "#DDD6FE", ink: "#6D28D9", deep: "#171230", soft: "#F6F2FF" },
+  { name: "emerald", a: "#059669", b: "#10B981", c: "#A7F3D0", ink: "#047857", deep: "#0C1C17", soft: "#EFFAF5" },
+  { name: "sky", a: "#0284C7", b: "#0EA5E9", c: "#BAE6FD", ink: "#0369A1", deep: "#0C1824", soft: "#EFF8FD" },
+  { name: "rose", a: "#E11D48", b: "#F43F5E", c: "#FECDD3", ink: "#BE123C", deep: "#1A1318", soft: "#FFF2F4" },
 ]
 
 export type SceneKind =

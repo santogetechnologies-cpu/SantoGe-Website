@@ -64,15 +64,15 @@ function Frame({
           <stop offset="1" className="st-s" stopOpacity="1" />
         </linearGradient>
         <radialGradient id={`${id}-blobA`} cx="0.5" cy="0.5" r="0.5">
-          <stop offset="0" className="st-a" stopOpacity="0.32" />
+          <stop offset="0" className="st-a" stopOpacity="0.18" />
           <stop offset="1" className="st-a" stopOpacity="0" />
         </radialGradient>
         <radialGradient id={`${id}-blobB`} cx="0.5" cy="0.5" r="0.5">
-          <stop offset="0" className="st-b" stopOpacity="0.3" />
+          <stop offset="0" className="st-b" stopOpacity="0.16" />
           <stop offset="1" className="st-b" stopOpacity="0" />
         </radialGradient>
         <radialGradient id={`${id}-blobC`} cx="0.5" cy="0.5" r="0.5">
-          <stop offset="0" className="st-c" stopOpacity="0.34" />
+          <stop offset="0" className="st-c" stopOpacity="0.14" />
           <stop offset="1" className="st-c" stopOpacity="0" />
         </radialGradient>
         <filter id={`${id}-shadow`} filterUnits="userSpaceOnUse" x="-60" y="-60" width="680" height="560">
@@ -84,34 +84,49 @@ function Frame({
       <circle cx="430" cy="290" r="180" fill={`url(#${id}-blobB)`} className="an-float" />
       <circle cx="470" cy="80" r="110" fill={`url(#${id}-blobC)`} className="an-pulse" />
       {children}
-      <Sparkles />
     </svg>
-  )
-}
-
-function Sparkles() {
-  const pts = [
-    [42, 60, 3, "f-a", "d1"],
-    [512, 46, 2.5, "f-b", "d3"],
-    [520, 372, 3, "f-c", "d2"],
-    [36, 352, 2.5, "f-b", "d5"],
-    [292, 28, 2, "f-c", "d4"],
-    [280, 398, 2, "f-a", "d6"],
-  ] as const
-  return (
-    <g>
-      {pts.map(([x, y, r, f, d]) => (
-        <g key={`${x}-${y}`} className={`an-twinkle ${d}`}>
-          <circle cx={x} cy={y} r={r} className={f} />
-          <path d={`M ${x - r * 3} ${y} H ${x + r * 3} M ${x} ${y - r * 3} V ${y + r * 3}`} className={`s-${f.slice(2)}`} strokeWidth="1" strokeLinecap="round" opacity="0.6" />
-        </g>
-      ))}
-    </g>
   )
 }
 
 function Ground({ cx = 280, cy = 380, rx = 210 }: { cx?: number; cy?: number; rx?: number }) {
   return <ellipse cx={cx} cy={cy} rx={rx} ry={16} className="f-d" opacity="0.08" />
+}
+
+/** clean product-UI stat card used instead of cartoon props */
+function StatCard({
+  id,
+  x,
+  y,
+  w = 150,
+  label,
+  value,
+  bar = 0.72,
+  delay = "",
+}: {
+  id: string
+  x: number
+  y: number
+  w?: number
+  label: string
+  value: string
+  bar?: number
+  delay?: string
+}) {
+  return (
+    <g transform={`translate(${x} ${y})`}>
+      <g className={`an-float2 ${delay}`}>
+        <rect width={w} height="80" rx="16" className="f-w" filter={`url(#${id}-shadow)`} />
+        <text x="16" y="26" className="t-mono" fontSize="9.5" fontWeight="700" fill="#8a8696" letterSpacing="1.2">
+          {label}
+        </text>
+        <text x="16" y="51" className="t-sans f-d" fontSize="19" fontWeight="800" letterSpacing="-0.5">
+          {value}
+        </text>
+        <rect x="16" y="62" width={w - 32} height="5" rx="2.5" className="f-g" />
+        <rect x="16" y="62" width={Math.round((w - 32) * bar)} height="5" rx="2.5" fill={`url(#${id}-ab)`} className="an-type" />
+      </g>
+    </g>
+  )
 }
 
 /* ───────────────────────────── 1. MIGRATION ───────────────────────────── */
@@ -150,14 +165,7 @@ export function MigrationScene({ uid = "mig", title, className, style }: ScenePr
         </rect>
       ))}
 
-      {/* gear */}
-      <g transform="translate(282 118)">
-        <g className="an-spin-fast">
-          <circle r="26" className="f-n s-c" strokeWidth="10" strokeDasharray="9 7" />
-          <circle r="15" className="f-c" />
-          <circle r="6" className="f-w" />
-        </g>
-      </g>
+      <StatCard id={id} x={214} y={62} w={136} label="DOWNTIME" value="0 min" bar={1} />
 
       {/* modern stack */}
       <g className="an-float" filter={`url(#${id}-shadow)`}>
@@ -165,7 +173,7 @@ export function MigrationScene({ uid = "mig", title, className, style }: ScenePr
           <rect x="0" y="150" width="150" height="56" rx="16" className="f-d" />
           <text x="20" y="184" className="t-mono f-w" fontSize="12" fontWeight="700" letterSpacing="1.5">DATA</text>
           <circle cx="126" cy="178" r="5" className="f-c an-pulse" />
-          <rect x="0" y="84" width="150" height="58" rx="16" fill={`url(#${id}-bc)`} />
+          <rect x="0" y="84" width="150" height="58" rx="16" className="f-b" />
           <text x="20" y="119" className="t-mono f-w" fontSize="12" fontWeight="700" letterSpacing="1.5">API</text>
           <circle cx="126" cy="113" r="5" className="f-w an-pulse d2" />
           <rect x="0" y="16" width="150" height="60" rx="16" fill={`url(#${id}-ab)`} />
@@ -223,27 +231,7 @@ export function CostScene({ uid = "cost", symbol = "$", title, className, style 
         </text>
       </g>
 
-      {/* coin stack */}
-      <g transform="translate(402 268)">
-        <g className="an-bob">
-        {[0, 1, 2, 3].map((i) => (
-          <g key={i} transform={`translate(0 ${-i * 13})`}>
-            <ellipse cx="44" cy="62" rx="44" ry="14" className="f-c" />
-            <rect x="0" y="48" width="88" height="14" className="f-c" />
-            <ellipse cx="44" cy="48" rx="44" ry="14" fill={`url(#${id}-bc)`} />
-          </g>
-        ))}
-        <text x="44" y="15" textAnchor="middle" className="t-sans f-w" fontSize="20" fontWeight="800">
-          {symbol}
-        </text>
-      </g>
-      </g>
-      <g className="an-pop">
-        <rect x="236" y="52" width="92" height="34" rx="17" className="f-d" />
-        <text x="282" y="74" textAnchor="middle" className="t-mono f-w" fontSize="12" fontWeight="700">
-          −65% ↓
-        </text>
-      </g>
+      <StatCard id={id} x={378} y={258} w={164} label="MILESTONES" value={`Fixed ${symbol}`} bar={0.86} delay="d3" />
     </Frame>
   )
 }
@@ -319,15 +307,6 @@ export function CityScene({ uid = "city", tag = "HQ", title, className, style }:
   const arc = "M 300 150 C 360 40, 470 40, 500 128"
   return (
     <Frame id={id} title={title || "Animated city skyline connected to delivery hub"} className={className} style={style}>
-      <circle cx="140" cy="96" r="34" className="f-c an-pulse" opacity="0.9" />
-      {/* clouds */}
-      <g className="an-sway" opacity="0.9">
-        <ellipse cx="236" cy="70" rx="40" ry="14" className="f-w" />
-        <ellipse cx="256" cy="60" rx="24" ry="14" className="f-w" />
-      </g>
-      <g className="an-sway d4" opacity="0.7">
-        <ellipse cx="66" cy="176" rx="30" ry="10" className="f-w" />
-      </g>
       {/* skyline */}
       <g filter={`url(#${id}-shadow)`}>
         {buildings.map(([x, h, w], i) => {
@@ -346,8 +325,8 @@ export function CityScene({ uid = "city", tag = "HQ", title, className, style }:
                     width="6"
                     height="9"
                     rx="1.5"
-                    className={`${(r + c + i) % 3 === 0 ? "f-c" : "f-w"} an-twinkle d${((r * 3 + c + i) % 6) + 1}`}
-                    opacity="0.85"
+                    className={`${(r + c + i) % 7 === 0 ? "f-c" : "f-w"} an-twinkle d${((r * 3 + c + i) % 6) + 1}`}
+                    opacity="0.6"
                   />
                 )),
               )}
@@ -443,7 +422,6 @@ export function AiScene({ uid = "ai", title, className, style }: SceneProps) {
 /* ───────────────────────────── 6. COMMERCE ───────────────────────────── */
 export function CommerceScene({ uid = "com", symbol = "$", title, className, style }: SceneProps) {
   const id = `sc-${uid}`
-  const belt = "M 120 330 H 450"
   return (
     <Frame id={id} title={title || "Animated online store and order flow"} className={className} style={style}>
       <Ground />
@@ -474,25 +452,8 @@ export function CommerceScene({ uid = "com", symbol = "$", title, className, sty
           CHECKOUT →
         </text>
       </g>
-      {/* conveyor */}
-      <rect x="100" y="336" width="370" height="12" rx="6" className="f-d" opacity="0.85" />
-      {[0, 1, 2, 3].map((i) => (
-        <g key={i}>
-          <rect x="-15" y="-28" width="30" height="26" rx="5" className={i % 2 ? "f-b" : "f-c"} />
-          <path d="M -15 -18 H 15" className="s-w" strokeWidth="2" opacity="0.6" />
-          <animateMotion dur="4.8s" begin={`${-i * 1.2}s`} repeatCount="indefinite" path={belt} />
-        </g>
-      ))}
-      {/* cart */}
-      <g transform="translate(430 150)">
-        <g className="an-bob">
-        <circle r="70" className="f-n s-a an-ping" strokeWidth="2" />
-        <circle r="56" fill={`url(#${id}-ab)`} filter={`url(#${id}-shadow)`} />
-        <path d="M -26 -18 H -16 L -6 16 H 22 L 28 -8 H -12" className="f-n s-w" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />
-        <circle cx="-2" cy="26" r="5" className="f-w" />
-        <circle cx="18" cy="26" r="5" className="f-w" />
-      </g>
-      </g>
+      <StatCard id={id} x={388} y={96} w={150} label="ORDERS SYNCED" value="12,480" bar={0.8} />
+      <StatCard id={id} x={388} y={208} w={150} label="INVENTORY" value="Live · ERP" bar={0.64} delay="d3" />
     </Frame>
   )
 }
@@ -545,18 +506,7 @@ export function CodeScene({ uid = "code", title, className, style }: SceneProps)
         <rect x="320" y="310" width="170" height="8" rx="4" className="f-g" />
         <rect x="320" y="310" width="170" height="8" rx="4" fill={`url(#${id}-ab)`} className="an-type" />
       </g>
-      {/* rocket */}
-      <g transform="translate(456 120)">
-        <g className="an-float">
-        <g transform="rotate(35)">
-          <path d="M 0 -52 C 22 -30 22 10 14 30 H -14 C -22 10 -22 -30 0 -52 Z" fill={`url(#${id}-ab)`} />
-          <circle cy="-14" r="9" className="f-w" />
-          <circle cy="-14" r="5" className="f-d" />
-          <path d="M -14 14 L -28 34 L -14 30 Z M 14 14 L 28 34 L 14 30 Z" className="f-d" />
-          <path d="M -9 32 Q 0 64 9 32 Z" className="f-c an-pulse" />
-        </g>
-      </g>
-      </g>
+      <StatCard id={id} x={392} y={92} w={150} label="LIGHTHOUSE" value="98 / 100" bar={0.98} delay="d2" />
     </Frame>
   )
 }
@@ -661,14 +611,6 @@ export function TeamScene({ uid = "team", title, className, style }: SceneProps)
           </g>
         </g>
       ))}
-      <g transform="translate(450 70)">
-        <g className="an-pop">
-        <path d="M 0 0 H 70 a 14 14 0 0 1 14 14 V 30 a 14 14 0 0 1 -14 14 H 18 L 6 54 V 44 a 14 14 0 0 1 -6 -12 Z" className="f-d" />
-        <circle cx="26" cy="22" r="3.5" className="f-w an-blink d1" />
-        <circle cx="42" cy="22" r="3.5" className="f-w an-blink d2" />
-        <circle cx="58" cy="22" r="3.5" className="f-w an-blink d3" />
-      </g>
-      </g>
     </Frame>
   )
 }
@@ -712,15 +654,7 @@ export function AnalyticsScene({ uid = "ana", title, className, style }: ScenePr
         </g>
         <circle r="24" className="f-w" />
       </g>
-      {/* magnifier */}
-      <g transform="translate(450 296)">
-        <g className="an-bob">
-        <circle r="34" className="f-w s-d" strokeWidth="8" />
-        <circle r="34" fill={`url(#${id}-ab)`} opacity="0.2" />
-        <path d="M 24 24 L 52 52" className="s-d" strokeWidth="12" strokeLinecap="round" />
-        <path d="M -16 6 L -4 -6 L 6 2 L 18 -12" className="f-n s-a" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
-      </g>
-      </g>
+      <StatCard id={id} x={384} y={248} w={156} label="FORECAST" value="+18.4%" bar={0.76} delay="d3" />
     </Frame>
   )
 }
