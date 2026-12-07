@@ -6,7 +6,7 @@ import { caseStudies } from "@/lib/case-studies-data"
 export default function HubPage() {
   return (
     <StudioPage watermark="Case studies" clean>
-      <CleanHero
+      <CleanHero scene="rise"
         label="Case studies"
         title="How we solve hard operational problems."
         soft="Real builds, under NDA."

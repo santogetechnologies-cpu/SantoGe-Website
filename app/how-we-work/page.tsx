@@ -33,7 +33,7 @@ const stages = [
 export default function HowWeWorkPage() {
   return (
     <StudioPage watermark="PROCESS" clean>
-      <CleanHero
+      <CleanHero scene="loop"
         label="How we work"
         title="Scope in week one."
         soft="Working software every two weeks."

@@ -66,7 +66,7 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
   if (!post) {
     return (
       <StudioPage watermark="404" clean>
-        <CleanHero label="Not found" title="Guide not found" primary={{ href: "/blog", label: "Back to guides" }} />
+        <CleanHero visual={false} label="Not found" title="Guide not found" primary={{ href: "/blog", label: "Back to guides" }} />
       </StudioPage>
     )
   }
@@ -77,7 +77,7 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
 
   return (
     <StudioPage watermark="GUIDE" clean>
-      <CleanHero
+      <CleanHero scene="sheets" seed={params.slug}
         crumbs={[{ href: "/blog", label: "Buyer guides" }, { label: post.category }]}
         label={`${post.category} · ${post.readTime}`}
         title={post.title}

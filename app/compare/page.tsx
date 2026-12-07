@@ -6,7 +6,7 @@ import { compareData } from "@/lib/compare-data"
 export default function HubPage() {
   return (
     <StudioPage watermark="Comparisons" clean>
-      <CleanHero
+      <CleanHero scene="versus"
         label="Comparisons"
         title="Honest comparisons for buying decisions."
         soft="Build, buy or outsource."

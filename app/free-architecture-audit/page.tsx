@@ -12,7 +12,7 @@ const auditDeliverables = [
 export default function FreeArchitectureAuditPage() {
   return (
     <StudioPage watermark="AUDIT" clean>
-      <CleanHero
+      <CleanHero scene="scan"
         label="Free architecture audit"
         title="A one-page audit of your software, AI and cloud."
         soft="Free, under NDA."

@@ -8,14 +8,14 @@ export default function CompareDetailPage({ params }: { params: { slug: string }
   if (!item) {
     return (
       <StudioPage watermark="404" clean>
-        <CleanHero label="Not found" title="Comparison not found" primary={{ href: "/compare", label: "View comparisons" }} />
+        <CleanHero visual={false} label="Not found" title="Comparison not found" primary={{ href: "/compare", label: "View comparisons" }} />
       </StudioPage>
     )
   }
 
   return (
     <StudioPage watermark="COMPARE" clean>
-      <CleanHero
+      <CleanHero scene="versus" seed={params.slug}
         crumbs={[{ href: "/compare", label: "Comparisons" }, { label: `${item.optionA} vs ${item.optionB}` }]}
         label="Buyer comparison"
         title={item.h1}

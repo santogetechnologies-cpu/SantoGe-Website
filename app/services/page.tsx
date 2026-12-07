@@ -8,7 +8,7 @@ import { servicesFaqs } from "@/lib/faq-data"
 export default function ServicesPage() {
   return (
     <StudioPage watermark="SERVICES" clean>
-      <CleanHero
+      <CleanHero scene="tiles"
         label="Services"
         title="Custom software, AI and dedicated teams."
         soft="Built by 80+ in-house engineers."

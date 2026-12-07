@@ -8,7 +8,7 @@ import { whyFaqs } from "@/lib/faq-data"
 export default function WhySantoGePage() {
   return (
     <StudioPage watermark="WHY US" clean>
-      <CleanHero
+      <CleanHero scene="focus"
         label="Why SantoGe"
         title="Large enough to deliver."
         soft="Small enough to care."

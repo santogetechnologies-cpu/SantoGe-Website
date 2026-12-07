@@ -20,7 +20,7 @@ export default function BlogPage() {
 
   return (
     <StudioPage watermark="GUIDES" clean>
-      <CleanHero
+      <CleanHero scene="sheets"
         label="Buyer guides"
         title="Software costs, trade-offs and AI, explained."
         soft="Written for buyers."

@@ -62,7 +62,7 @@ const sections = [
 export default function AIEthicsPage() {
   return (
     <StudioPage watermark="ETHICS" clean>
-      <CleanHero
+      <CleanHero scene="neural"
         label="AI ethics"
         title="Responsible AI, by design."
         soft="Built to serve people."

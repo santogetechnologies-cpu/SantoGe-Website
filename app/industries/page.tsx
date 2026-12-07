@@ -66,7 +66,7 @@ const industries = [
 export default function IndustriesPage() {
   return (
     <StudioPage watermark="INDUSTRIES" clean>
-      <CleanHero
+      <CleanHero scene="radar"
         label="Industries"
         title="Software for regulated industries."
         soft="Compliant by default."

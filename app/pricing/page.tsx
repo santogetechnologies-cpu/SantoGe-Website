@@ -43,7 +43,7 @@ const models = [
 export default function PricingPage() {
   return (
     <StudioPage watermark="PRICING" clean>
-      <CleanHero
+      <CleanHero scene="stairs"
         label="Pricing"
         title="Predictable pricing."
         soft="In your currency."

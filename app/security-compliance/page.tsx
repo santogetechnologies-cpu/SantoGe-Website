@@ -42,7 +42,7 @@ const controls = [
 export default function SecurityCompliancePage() {
   return (
     <StudioPage watermark="SECURITY" clean>
-      <CleanHero
+      <CleanHero scene="shield"
         label="Security and compliance"
         title="Your code, your cloud, your data."
         soft="Kept where it belongs."

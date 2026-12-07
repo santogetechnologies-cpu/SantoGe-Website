@@ -55,7 +55,7 @@ export default function ProjectReadinessQuizPage() {
 
   return (
     <StudioPage watermark="READINESS" clean>
-      <CleanHero
+      <CleanHero scene="checklist"
         label="Readiness check"
         title="Is your project ready to build?"
         soft="Three questions, two minutes."

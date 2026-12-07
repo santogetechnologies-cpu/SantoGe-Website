@@ -6,7 +6,7 @@ import { techPractices } from "@/lib/tech-data"
 export default function HubPage() {
   return (
     <StudioPage watermark="Tech stacks" clean>
-      <CleanHero
+      <CleanHero scene="layers"
         label="Tech stacks"
         title="Proven stacks, built for clean handover."
         soft="Strongly typed, easy to maintain."

@@ -76,7 +76,7 @@ export default function CostEstimatorPage() {
 
   return (
     <StudioPage watermark="ESTIMATOR" clean>
-      <CleanHero
+      <CleanHero scene="gauge"
         label="Cost estimator"
         title="Estimate your build in 60 seconds."
         soft="Then get the real number."

@@ -19,14 +19,14 @@ export default function NicheDetailPage({ params }: { params: { slug: string } }
   if (!niche) {
     return (
       <StudioPage watermark="404" clean>
-        <CleanHero label="Not found" title="Niche solution not found" primary={{ href: "/niches", label: "Explore all niches" }} />
+        <CleanHero visual={false} label="Not found" title="Niche solution not found" primary={{ href: "/niches", label: "Explore all niches" }} />
       </StudioPage>
     )
   }
 
   return (
     <StudioPage watermark="SPECIALIST" clean>
-      <CleanHero
+      <CleanHero scene="constellation" seed={params.slug}
         crumbs={[{ href: "/niches", label: "Specialist niches" }, { label: niche.nicheTag }]}
         label={niche.nicheTag}
         title={niche.h1}

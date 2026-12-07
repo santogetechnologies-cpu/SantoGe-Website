@@ -14,7 +14,7 @@ const teamBreakdown = [
 export default function AboutPage() {
   return (
     <StudioPage watermark="ABOUT" clean>
-      <CleanHero
+      <CleanHero scene="orbit"
         label="About SantoGe"
         title="A software engineering studio."
         soft="80+ people, one standard."

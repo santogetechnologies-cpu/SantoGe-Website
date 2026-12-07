@@ -47,7 +47,7 @@ export default function RoiCalculatorPage() {
 
   return (
     <StudioPage watermark="ROI" clean>
-      <CleanHero
+      <CleanHero scene="gauge" seed={"roi"}
         label="ROI calculator"
         title="Model your 12-month return."
         soft="Engineering and automation."

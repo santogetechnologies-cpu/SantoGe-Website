@@ -39,7 +39,7 @@ export default function CountryProgrammaticView({
   if (!page) {
     return (
       <StudioPage watermark="404" clean>
-        <CleanHero
+        <CleanHero visual={false}
           label="Not found"
           title={`${cfg.name} engineering page not found`}
           primary={{ href: `/${code}`, label: `Explore ${cfg.name} solutions` }}
@@ -180,7 +180,7 @@ export default function CountryProgrammaticView({
 
   return (
     <StudioPage watermark={`${cfg.shortName} HUB`} themeSeed={seed} clean>
-      <CleanHero
+      <CleanHero scene="globe" seed={seed}
         crumbs={[{ href: `/${code}`, label: `${cfg.name}` }, { label: page.badge }]}
         label={page.badge}
         title={h1Lead}

@@ -9,7 +9,7 @@ export default function TechDetailPage({ params }: { params: { stack: string } }
   if (!tech) {
     return (
       <StudioPage watermark="404" clean>
-        <CleanHero label="Not found" title="Technology practice not found" primary={{ href: "/tech", label: "View all tech stacks" }} />
+        <CleanHero visual={false} label="Not found" title="Technology practice not found" primary={{ href: "/tech", label: "View all tech stacks" }} />
       </StudioPage>
     )
   }
@@ -17,7 +17,7 @@ export default function TechDetailPage({ params }: { params: { stack: string } }
 
   return (
     <StudioPage watermark="STACK" clean>
-      <CleanHero
+      <CleanHero scene="layers" seed={params.stack}
         crumbs={[{ href: "/tech", label: "Tech stacks" }, { label: tech.name }]}
         label="Stack practice"
         title={tech.h1}

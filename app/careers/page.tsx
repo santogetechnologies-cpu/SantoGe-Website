@@ -6,7 +6,7 @@ import Link from "next/link"
 import { ArrowRight, X } from "lucide-react"
 import { StudioPage } from "@/components/studio-shell"
 import "@/app/clean.css"
-import { HeroStage } from "@/components/hero-stage"
+import { Hero3D } from "@/components/hero-3d"
 
 const benefits = [
   {
@@ -140,7 +140,7 @@ export default function CareersPage() {
           </div>
           </div>
           <div className="cl-hero-visual">
-            <HeroStage seed="careers" />
+            <Hero3D scene="sprout" seed="careers" />
           </div>
           </div>
         </div>

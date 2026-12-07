@@ -36,7 +36,7 @@ export default function RegionLanding({
 }) {
   return (
     <StudioPage watermark={region.code.toUpperCase()} clean>
-      <CleanHero
+      <CleanHero scene="globe" seed={region.code}
         label={`${region.countryName} · billed in ${region.currency}`}
         title={region.h1}
         lead={region.answerFirst}

@@ -7,7 +7,7 @@ import { solutionsData } from "@/lib/solutions-data"
 export default function SolutionsHubPage() {
   return (
     <StudioPage watermark="SOLUTIONS" clean>
-      <CleanHero
+      <CleanHero scene="flow"
         label="Solutions"
         title="Industry software that fits how you work."
         soft="Built for measurable results."

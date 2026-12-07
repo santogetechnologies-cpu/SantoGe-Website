@@ -19,14 +19,14 @@ export default function SolutionDetailPage({ params }: { params: { slug: string 
   if (!sol) {
     return (
       <StudioPage watermark="404" clean>
-        <CleanHero label="Not found" title="Solution not found" primary={{ href: "/solutions", label: "View all solutions" }} />
+        <CleanHero visual={false} label="Not found" title="Solution not found" primary={{ href: "/solutions", label: "View all solutions" }} />
       </StudioPage>
     )
   }
 
   return (
     <StudioPage watermark="ARCHITECTURE" clean>
-      <CleanHero
+      <CleanHero scene="flow" seed={params.slug}
         crumbs={[{ href: "/solutions", label: "Solutions" }, { label: sol.sector }]}
         label={`${sol.sector} blueprint`}
         title={sol.h1}

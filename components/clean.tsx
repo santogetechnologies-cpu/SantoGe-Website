@@ -3,7 +3,8 @@ import Link from "next/link"
 import { ArrowRight } from "lucide-react"
 import type { FaqItem } from "@/lib/faq-data"
 import "@/app/clean.css"
-import { HeroStage } from "./hero-stage"
+import { Hero3D } from "./hero-3d"
+import { sceneFor, type SceneName } from "./hero-3d-names"
 
 /** Clean editorial building blocks for inner pages (server-safe, no client JS). */
 
@@ -36,6 +37,8 @@ export function CleanHero({
   primary,
   secondary,
   facts,
+  scene,
+  seed,
   visual = true,
 }: {
   crumbs?: Array<{ href?: string; label: string }>
@@ -47,7 +50,10 @@ export function CleanHero({
   primary?: Action
   secondary?: Action
   facts?: Array<{ label: string; value: React.ReactNode }>
-  /** show the animated chart stage beside the headline */
+  /** which illustration to show beside the headline (defaults to one picked from the title) */
+  scene?: SceneName
+  /** varies the illustration per page, e.g. the slug */
+  seed?: string
   visual?: boolean
 }) {
   return (
@@ -80,7 +86,7 @@ export function CleanHero({
         </div>
         {visual && (
           <div className="cl-hero-visual">
-            <HeroStage seed={title} />
+            <Hero3D scene={scene ?? sceneFor(title)} seed={seed ?? title} />
           </div>
         )}
         </div>

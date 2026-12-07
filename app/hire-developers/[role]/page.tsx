@@ -21,14 +21,14 @@ export default function HireRolePage({ params }: { params: { role: string } }) {
   if (!role) {
     return (
       <StudioPage watermark="404" clean>
-        <CleanHero label="Not found" title="Role not found" primary={{ href: "/hire-developers", label: "Back to hire developers" }} />
+        <CleanHero visual={false} label="Not found" title="Role not found" primary={{ href: "/hire-developers", label: "Back to hire developers" }} />
       </StudioPage>
     )
   }
 
   return (
     <StudioPage watermark="ENGINEERS" clean>
-      <CleanHero
+      <CleanHero scene="code" seed={params.role}
         crumbs={[{ href: "/hire-developers", label: "Hire developers" }, { label: role.roleName }]}
         label="Dedicated engineers · 80+ in-house"
         title={role.h1}

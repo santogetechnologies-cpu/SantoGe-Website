@@ -6,7 +6,7 @@ import { nicheDetails } from "@/lib/niches-data"
 export default function HubPage() {
   return (
     <StudioPage watermark="Specialist niches" clean>
-      <CleanHero
+      <CleanHero scene="constellation"
         label="Specialist niches"
         title="Specialist work generalist agencies avoid."
         soft="Solved properly, under NDA."

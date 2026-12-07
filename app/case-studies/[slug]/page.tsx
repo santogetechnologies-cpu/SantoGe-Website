@@ -10,14 +10,14 @@ export default function CaseStudyDetailPage({ params }: { params: { slug: string
   if (!study) {
     return (
       <StudioPage watermark="404" clean>
-        <CleanHero label="Not found" title="Case study not found" primary={{ href: "/case-studies", label: "Back to case studies" }} />
+        <CleanHero visual={false} label="Not found" title="Case study not found" primary={{ href: "/case-studies", label: "Back to case studies" }} />
       </StudioPage>
     )
   }
 
   return (
     <StudioPage watermark="DELIVERY" clean>
-      <CleanHero
+      <CleanHero scene="rise" seed={params.slug}
         crumbs={[{ href: "/case-studies", label: "Case studies" }, { label: study.industry }]}
         label={study.industry}
         title={study.title}

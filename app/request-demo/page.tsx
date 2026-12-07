@@ -14,7 +14,7 @@ const demoTopics = [
 export default function RequestDemoPage() {
   return (
     <StudioPage watermark="DEMO" clean>
-      <CleanHero
+      <CleanHero scene="cursor"
         label="Request a walkthrough"
         title="A live architecture walkthrough."
         soft="30 minutes, with an engineer."

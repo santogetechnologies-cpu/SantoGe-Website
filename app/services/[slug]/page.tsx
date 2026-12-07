@@ -20,7 +20,7 @@ export default function ServiceDetailPage({ params }: { params: { slug: string }
   if (!service) {
     return (
       <StudioPage watermark="404" clean>
-        <CleanHero label="Not found" title="Service not found" primary={{ href: "/services", label: "View all services" }} />
+        <CleanHero visual={false} label="Not found" title="Service not found" primary={{ href: "/services", label: "View all services" }} />
       </StudioPage>
     )
   }
@@ -30,7 +30,7 @@ export default function ServiceDetailPage({ params }: { params: { slug: string }
 
   return (
     <StudioPage watermark="ENGINEERING" clean>
-      <CleanHero
+      <CleanHero scene="blueprint" seed={params.slug}
         crumbs={[{ href: "/services", label: "Services" }, { label: shortTitle }]}
         label={shortTitle}
         title={h1Lead}

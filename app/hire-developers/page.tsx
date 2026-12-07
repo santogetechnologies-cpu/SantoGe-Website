@@ -8,7 +8,7 @@ import { hireHubFaqs } from "@/lib/faq-data"
 export default function HireDevelopersPage() {
   return (
     <StudioPage watermark="TALENT" clean>
-      <CleanHero
+      <CleanHero scene="team"
         label="Hire developers"
         title="Senior engineers, inside your team."
         soft="Within days, not months."
