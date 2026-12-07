@@ -3,6 +3,7 @@ import Link from "next/link"
 import { ArrowRight } from "lucide-react"
 import type { FaqItem } from "@/lib/faq-data"
 import "@/app/clean.css"
+import { HeroStage } from "./hero-stage"
 
 /** Clean editorial building blocks for inner pages (server-safe, no client JS). */
 
@@ -35,6 +36,7 @@ export function CleanHero({
   primary,
   secondary,
   facts,
+  visual = true,
 }: {
   crumbs?: Array<{ href?: string; label: string }>
   label: string
@@ -45,10 +47,14 @@ export function CleanHero({
   primary?: Action
   secondary?: Action
   facts?: Array<{ label: string; value: React.ReactNode }>
+  /** show the animated chart stage beside the headline */
+  visual?: boolean
 }) {
   return (
-    <section className="cl-hero">
+    <section className={`cl-hero ${visual ? "cl-hero--stage" : ""}`}>
       <div className="cl-wrap">
+        <div className="cl-hero-grid">
+        <div className="cl-hero-copy">
         {crumbs && crumbs.length > 0 && (
           <nav aria-label="Breadcrumb" className="cl-crumbs">
             {crumbs.map((c, i) => (
@@ -71,6 +77,13 @@ export function CleanHero({
             {secondary && <Btn a={secondary} ghost />}
           </div>
         )}
+        </div>
+        {visual && (
+          <div className="cl-hero-visual">
+            <HeroStage seed={title} />
+          </div>
+        )}
+        </div>
         {facts && facts.length > 0 && (
           <dl className="cl-facts">
             {facts.map((f) => (

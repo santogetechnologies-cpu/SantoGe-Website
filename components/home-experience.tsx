@@ -3,6 +3,7 @@
 import type React from "react"
 import { useEffect, useRef, useState } from "react"
 import type * as THREE_NS from "three"
+import { drawFront, drawLeft, drawRight, type ScreenDraw } from "./home-screens"
 import * as THREE_FALLBACK from "three"
 import { RoomEnvironment as RoomEnvFallback } from "three/examples/jsm/environments/RoomEnvironment.js"
 import { RoundedBoxGeometry as RoundedBoxFallback } from "three/examples/jsm/geometries/RoundedBoxGeometry.js"
@@ -313,6 +314,21 @@ export default function HomeExperience() {
     }
 
     const wins: WindowItem[] = []
+    interface ScreenItem {
+      mesh: THREE_NS.Mesh
+      cnv: HTMLCanvasElement
+      ctx: CanvasRenderingContext2D
+      tex: THREE_NS.CanvasTexture
+      hu: number
+      hv: number
+      ha: number
+      draw: ScreenDraw
+      win: number
+    }
+    const SCREENS: ScreenItem[] = []
+    let screenFrame = 0
+    let screenHot = false
+    let linkHot = false
     const parts: MachinePart[] = []
     const pipes: PipeItem[] = []
     const MACH: MachinePart[] = []
@@ -627,38 +643,24 @@ export default function HomeExperience() {
       }
       add(mesh(slab(w * 0.42, 0.095, 0.01, 0.047), M.porcelain), 0.15, T - 0.15, 0.08)
       add(mesh(slab(iw, 0.15, 0.012, 0.05), M.panel2), 0, T - 0.42, 0.066)
-      const ct = T - 0.58
-      const ch = ct - (B + m)
-      const hw = iw * 0.55
-      const hh = ch * 0.48
-      add(mesh(slab(hw, hh, 0.018, 0.07), M.panel), L + m + hw / 2, ct - hh / 2, 0.07)
-      add(mesh(slab(hw * 0.68, 0.055, 0.01, 0.027), M.ink), L + m + 0.1 + hw * 0.34, ct - 0.17, 0.088)
-      add(
-        mesh(slab(hw * 0.45, 0.055, 0.01, 0.027), M.inkSoft),
-        L + m + 0.1 + hw * 0.225,
-        ct - 0.29,
-        0.088,
-      )
-      add(mesh(slab(0.5, 0.14, 0.016, 0.07), M.ink), L + m + 0.25, ct - hh - 0.17, 0.072)
-      for (let i = 0; i < 3; i++) {
-        const lw = iw * 0.48 * (1 - i * 0.18)
-        add(mesh(slab(lw, 0.04, 0.008, 0.02), M.panel2), L + m + lw / 2, ct - hh - 0.38 - i * 0.1, 0.07)
-      }
-      const cx1 = L + m + iw * 0.62
-      const cw = w / 2 - m - cx1
-      add(mesh(slab(cw, ch, 0.02, 0.08), M.panel), cx1 + cw / 2, ct - ch / 2, 0.068)
-      const bl = B + m + 0.14
-      const avail = ct - bl - 0.22
-      const bw = cw / 6
-      ;[0.45, 0.82, 0.62].forEach((f, i) => {
-        const bh = avail * f
-        const b = mesh(new RoundedBoxGeometry(bw, bh, 0.06, 2, 0.02), [M.ink, M.metal, M.inkSoft][i], false)
-        add(b, cx1 + bw * (1 + i * 1.6), bl + bh / 2, 0.1, "bar").userData.h = bh
-      })
+      // live screen: charts drawn to a canvas every frame (see home-screens.ts)
+      const st = T - 0.54
+      const sh = st - (B + m)
+      const cw = front ? 960 : 640
+      const cnv = document.createElement("canvas")
+      cnv.width = cw
+      cnv.height = Math.round((cw * sh) / iw)
+      const tex = new THREE.CanvasTexture(cnv)
+      tex.colorSpace = THREE.SRGBColorSpace
+      tex.anisotropy = 4
+      const smat = new THREE.MeshBasicMaterial({ map: tex, transparent: true, toneMapped: false })
+      smat.clippingPlanes = [cutPlane]
+      const screen = mesh(new THREE.PlaneGeometry(iw, sh), smat)
+      add(screen, 0, st - sh / 2, 0.072)
       if (front) {
         add(mesh(new THREE.SphereGeometry(0.05, 24, 16), M.chrome), w / 2 - 0.25, T - 0.42, 0.09)
       }
-      return { g, els }
+      return { g, els, screen: { mesh: screen, cnv, ctx: cnv.getContext("2d")!, tex, hu: 0.5, hv: 0.5, ha: 0 } }
     }
 
     function buildWindows() {
@@ -670,7 +672,8 @@ export default function HomeExperience() {
         { w: 3.0, h: 1.9, web: [2.2, -0.4, -1.0], cy: -0.3, ey: -2.0, d: 0.3 },
       ]
       defs.forEach((d, i) => {
-        const { g, els } = windowModel(d.w, d.h, i === 0)
+        const { g, els, screen } = windowModel(d.w, d.h, i === 0)
+        SCREENS.push({ ...screen, draw: [drawFront, drawLeft, drawRight][i], win: i })
         machine.add(g)
         const pts = rr(d.w + 0.02, d.h + 0.02, 0.15)
           .getPoints(10)
@@ -1340,6 +1343,55 @@ export default function HomeExperience() {
       }
     }
 
+
+    let ray: THREE_NS.Raycaster | null = null
+    let rayNdc: THREE_NS.Vector2 | null = null
+    function updateScreens(dt: number) {
+      if (!SCREENS.length || !camera) return
+      if (!ray) {
+        ray = new THREE.Raycaster()
+        rayNdc = new THREE.Vector2()
+      }
+      // which screen is under the pointer (desktop only)
+      let hit: { s: ScreenItem; u: number; v: number } | null = null
+      const live = SCREENS.filter((sc) => sc.mesh.visible && (wins[sc.win].wf || 0) > 0.02)
+      if (FINE && !MOBILE && pointerOn && live.length) {
+        rayNdc!.set(mx, -my)
+        ray.setFromCamera(rayNdc!, camera)
+        const hits = ray.intersectObjects(
+          live.map((sc) => sc.mesh),
+          false,
+        )
+        const h = hits[0]
+        if (h && h.uv) {
+          const sc = live.find((x) => x.mesh === h.object)
+          if (sc) hit = { s: sc, u: h.uv.x, v: 1 - h.uv.y }
+        }
+      }
+      if (!!hit !== screenHot) {
+        screenHot = !!hit
+        ring?.classList.toggle("hot", screenHot || linkHot)
+      }
+      screenFrame++
+      const k = 1 - Math.exp(-dt * 10)
+      SCREENS.forEach((sc) => {
+        const target = hit && hit.s === sc ? 1 : 0
+        if (target) {
+          sc.hu += (hit!.u - sc.hu) * (sc.ha < 0.05 ? 1 : k * 1.6)
+          sc.hv += (hit!.v - sc.hv) * (sc.ha < 0.05 ? 1 : k * 1.6)
+        }
+        sc.ha += (target - sc.ha) * k
+        const w = wins[sc.win]
+        const p = w.wf || 0
+        if (!sc.mesh.visible || p < 0.001) return
+        // keep the texture upload light: 30 fps while hovered or building, 20 fps otherwise
+        const every = sc.ha > 0.02 || p < 0.999 ? 2 : 3
+        if ((screenFrame + sc.win) % every !== 0 && !RM) return
+        sc.draw(sc.ctx, sc.cnv.width, sc.cnv.height, RM ? 0 : time, p, sc.hu, sc.hv, sc.ha)
+        sc.tex.needsUpdate = true
+      })
+    }
+
     function frame(now: number) {
       if (!running || !renderer || !scene) return
       raf = requestAnimationFrame(frame)
@@ -1351,6 +1403,7 @@ export default function HomeExperience() {
       tilt.x += ((allow ? my * 6 * DEG : 0) - tilt.x) * 0.06
       tilt.y += ((allow ? mx * 6 * DEG : 0) - tilt.y) * 0.06
       update(dt)
+      updateScreens(dt)
       updUI()
       renderer.render(scene, camera)
       adaptQuality(dt)
@@ -1395,7 +1448,8 @@ export default function HomeExperience() {
       }
       if (cur) cur.style.transform = `translate3d(${cx}px,${cy}px,0)`
       if (ring) {
-        ring.classList.toggle("hot", !!(e.target as Element | null)?.closest("a,button"))
+        linkHot = !!(e.target as Element | null)?.closest("a,button")
+        ring.classList.toggle("hot", linkHot || screenHot)
       }
     }
 

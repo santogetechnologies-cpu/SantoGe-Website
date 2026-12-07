@@ -6,6 +6,7 @@ import Link from "next/link"
 import { ArrowRight, X } from "lucide-react"
 import { StudioPage } from "@/components/studio-shell"
 import "@/app/clean.css"
+import { HeroStage } from "@/components/hero-stage"
 
 const benefits = [
   {
@@ -118,8 +119,10 @@ export default function CareersPage() {
 
   return (
     <StudioPage watermark="CAREERS" clean>
-      <section className="cl-hero">
+      <section className="cl-hero cl-hero--stage">
         <div className="cl-wrap">
+          <div className="cl-hero-grid">
+          <div className="cl-hero-copy">
           <span className="cl-label">Careers</span>
           <h1 className="cl-h1">
             Build real software with a team of 80.<span className="cl-soft"> In Thiruvananthapuram.</span>
@@ -134,6 +137,11 @@ export default function CareersPage() {
             <Link href="/hire-developers" className="cl-btn cl-btn--ghost">
               Looking to hire engineers?
             </Link>
+          </div>
+          </div>
+          <div className="cl-hero-visual">
+            <HeroStage seed="careers" />
+          </div>
           </div>
         </div>
       </section>
