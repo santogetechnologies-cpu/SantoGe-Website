@@ -1,4 +1,5 @@
 import type React from "react"
+import { SiteLoader } from "@/components/site-loader"
 import type { Metadata, Viewport } from "next"
 import { Urbanist, Inter_Tight, JetBrains_Mono } from "next/font/google"
 import "./globals.css"
@@ -160,6 +161,7 @@ export default function RootLayout({
         />
       </head>
       <body className={`${urbanist.className} font-sans antialiased`}>
+        <SiteLoader />
         <Header />
         {children}
       </body>
