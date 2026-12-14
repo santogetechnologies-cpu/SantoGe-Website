@@ -1,6 +1,6 @@
 import { StudioPage } from "@/components/studio-shell"
 import MultiStepEnquiryForm from "@/components/multi-step-enquiry-form"
-import { CleanCta, CleanHero, CleanIndex, CleanSection } from "@/components/clean"
+import { CleanCta, CleanHero, CleanIndex, CleanSection, CleanSvgShowcase } from "@/components/clean"
 import { nicheDetails } from "@/lib/niches-data"
 
 export default function HubPage() {
@@ -13,6 +13,13 @@ export default function HubPage() {
         lead="From EU AI Act compliant RAG and MCP agent integrations to Excel-to-cloud ERP migrations and SOC 2 hardening: urgent, specialist problems handled by our 80-person team."
         primary={{ href: "#get-quote", label: "Get a free estimate" }}
         secondary={{ href: "/services", label: "All services" }}
+      />
+
+      <CleanSvgShowcase
+        label="Specialist Delivery"
+        title="Security-hardened, compliant engineering for complex workloads"
+        src="/images/svg-security-vault.svg"
+        alt="Animated enterprise security and compliance vault"
       />
 
       <CleanSection label="All Specialist niches" title="Browse the full list" wide>

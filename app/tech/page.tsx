@@ -1,6 +1,6 @@
 import { StudioPage } from "@/components/studio-shell"
 import MultiStepEnquiryForm from "@/components/multi-step-enquiry-form"
-import { CleanCta, CleanHero, CleanIndex, CleanSection } from "@/components/clean"
+import { CleanCta, CleanHero, CleanIndex, CleanSection, CleanSvgShowcase } from "@/components/clean"
 import { techPractices } from "@/lib/tech-data"
 
 export default function HubPage() {
@@ -13,6 +13,13 @@ export default function HubPage() {
         lead="Every system our 80-person team builds uses battle-tested, typed technology that any senior team can maintain after handover."
         primary={{ href: "#get-quote", label: "Get a free estimate" }}
         secondary={{ href: "/rfp-scope-generator", label: "Generate an RFP scope" }}
+      />
+
+      <CleanSvgShowcase
+        label="Production Stack"
+        title="Strongly typed web, API, data and cloud layers"
+        src="/images/svg-architecture-mesh.svg"
+        alt="Animated cloud and microservices architecture mesh"
       />
 
       <CleanSection label="All Tech stacks" title="Browse the full list" wide>

@@ -1,6 +1,6 @@
 import { StudioPage } from "@/components/studio-shell"
 import MultiStepEnquiryForm from "@/components/multi-step-enquiry-form"
-import { CleanCompare, CleanCta, CleanFaq, CleanHero, CleanLinks, CleanSection, CleanTable } from "@/components/clean"
+import { CleanCompare, CleanCta, CleanFaq, CleanHero, CleanLinks, CleanSection, CleanSvgShowcase, CleanTable } from "@/components/clean"
 import { compareBySlug } from "@/lib/compare-data"
 
 export default function CompareDetailPage({ params }: { params: { slug: string } }) {
@@ -22,6 +22,19 @@ export default function CompareDetailPage({ params }: { params: { slug: string }
         lead={item.answerFirst}
         primary={{ href: "#get-quote", label: "Get a recommendation" }}
         secondary={{ href: item.recommendedHref, label: item.recommendedLabel }}
+      />
+
+      <CleanSvgShowcase
+        label="TCO & Risk Model"
+        title={`Visualizing ${item.optionA} vs ${item.optionB}`}
+        src={
+          params.slug.includes("rag") || params.slug.includes("ai")
+            ? "/images/svg-ai-neural-engine.svg"
+            : params.slug.includes("cloud") || params.slug.includes("aws")
+              ? "/images/svg-cloud-finops.svg"
+              : "/images/industry-finance.svg"
+        }
+        alt={`${item.optionA} vs ${item.optionB} animated comparison`}
       />
 
       <CleanSection label="Side by side" title={`${item.optionA} vs ${item.optionB}`} tone="white" wide>

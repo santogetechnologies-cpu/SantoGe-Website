@@ -1,7 +1,7 @@
 import { StudioPage } from "@/components/studio-shell"
 import LiveInterface from "@/components/live-interface"
 import MultiStepEnquiryForm from "@/components/multi-step-enquiry-form"
-import { CleanCta, CleanFaq, CleanHero, CleanList, CleanSection, CleanShowcase } from "@/components/clean"
+import { CleanCta, CleanFaq, CleanHero, CleanList, CleanSection, CleanShowcase, CleanSvgShowcase } from "@/components/clean"
 import { securityFaqs } from "@/lib/faq-data"
 
 const controls = [
@@ -59,6 +59,13 @@ export default function SecurityCompliancePage() {
       <CleanShowcase label="Continuous controls" title="Security you can see in real time">
         <LiveInterface kind="compliance" />
       </CleanShowcase>
+
+      <CleanSvgShowcase
+        label="Security Vault"
+        title="Encrypted VPC isolation, PostgreSQL RLS and 100% IP transfer"
+        src="/images/svg-security-vault.svg"
+        alt="Animated enterprise security and compliance vault"
+      />
 
       {controls.map((c, i) => (
         <CleanSection key={c.title} label={`Control ${String(i + 1).padStart(2, "0")}`} title={c.title} tone={i % 2 ? "paper" : "white"}>

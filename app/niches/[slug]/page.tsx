@@ -10,6 +10,7 @@ import {
   CleanList,
   CleanSection,
   CleanShowcase,
+  CleanSvgShowcase,
 } from "@/components/clean"
 import { interfaceForScene, sceneFor } from "@/lib/page-theme"
 import { nicheDetailsBySlug } from "@/lib/niches-data"
@@ -43,6 +44,25 @@ export default function NicheDetailPage({ params }: { params: { slug: string } }
       <CleanShowcase label="In production" title="Specialist software, shipped to production">
         <LiveInterface kind={interfaceForScene(sceneFor(params.slug))} />
       </CleanShowcase>
+
+      <CleanSvgShowcase
+        label="Specialist Architecture"
+        title={`How we deliver ${niche.nicheTag.toLowerCase()} safely`}
+        src={
+          params.slug.includes("ai") || params.slug.includes("rag") || params.slug.includes("mcp")
+            ? "/images/svg-ai-neural-engine.svg"
+            : params.slug.includes("fhir") || params.slug.includes("hipaa") || params.slug.includes("clinic")
+              ? "/images/svg-healthcare-clinical.svg"
+              : params.slug.includes("soc2") || params.slug.includes("gdpr")
+                ? "/images/svg-security-vault.svg"
+                : params.slug.includes("erp") || params.slug.includes("excel")
+                  ? "/images/svg-erp-supplychain.svg"
+                  : params.slug.includes("saas")
+                    ? "/images/svg-saas-multitenant.svg"
+                    : "/images/blog-transformation.svg"
+        }
+        alt={`${niche.nicheTag} animated delivery blueprint`}
+      />
 
       <CleanSection label="Why teams call us" title="The problems that can't wait" tone="white">
         <CleanList items={niche.urgentProblems} />

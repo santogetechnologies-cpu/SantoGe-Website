@@ -11,6 +11,7 @@ import {
   CleanList,
   CleanSection,
   CleanShowcase,
+  CleanSvgShowcase,
   CleanTable,
 } from "@/components/clean"
 import { hireRolesBySlug } from "@/lib/hire-data"
@@ -45,6 +46,13 @@ export default function HireRolePage({ params }: { params: { role: string } }) {
       <CleanShowcase label="Day to day" title="Your dedicated engineers, visible every day">
         <LiveInterface kind="sprint" />
       </CleanShowcase>
+
+      <CleanSvgShowcase
+        label="Team Integration"
+        title={`How our ${role.roleName} collaborate inside your workflow`}
+        src={params.role.includes("ai") ? "/images/svg-ai-neural-engine.svg" : "/images/svg-sprint-velocity.svg"}
+        alt={`${role.roleName} animated delivery workflow`}
+      />
 
       <CleanSection
         label="Rates"

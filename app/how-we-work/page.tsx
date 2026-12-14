@@ -1,7 +1,7 @@
 import { StudioPage } from "@/components/studio-shell"
 import CinematicBand from "@/components/cinematic-band"
 import MultiStepEnquiryForm from "@/components/multi-step-enquiry-form"
-import { CleanCta, CleanHero, CleanSection, CleanTable } from "@/components/clean"
+import { CleanCta, CleanHero, CleanSection, CleanSvgShowcase, CleanTable } from "@/components/clean"
 
 const stages = [
   {
@@ -45,6 +45,13 @@ export default function HowWeWorkPage() {
           { label: "Every 2 weeks", value: "Working software on staging" },
           { label: "Day 1", value: "Access to your repositories" },
         ]}
+      />
+
+      <CleanSvgShowcase
+        label="Delivery Cadence"
+        title="Two-week sprints from NDA signoff to monitored launch"
+        src="/images/svg-sprint-velocity.svg"
+        alt="Animated sprint velocity and engineering pod delivery"
       />
 
       {stages.map((s, i) => (

@@ -1,7 +1,7 @@
 import { StudioPage } from "@/components/studio-shell"
 import CinematicBand from "@/components/cinematic-band"
 import MultiStepEnquiryForm from "@/components/multi-step-enquiry-form"
-import { CleanCta, CleanHero, CleanIndex, CleanSection } from "@/components/clean"
+import { CleanCta, CleanHero, CleanIndex, CleanSection, CleanSvgShowcase } from "@/components/clean"
 import { solutionsData } from "@/lib/solutions-data"
 
 export default function SolutionsHubPage() {
@@ -14,6 +14,13 @@ export default function SolutionsHubPage() {
         lead="Production architecture patterns from our 80-person engineering studio, across healthcare, fintech, commerce, manufacturing, legacy modernisation and private AI."
         primary={{ href: "#get-quote", label: "Get a solution estimate" }}
         secondary={{ href: "/free-architecture-audit", label: "Free architecture audit" }}
+      />
+
+      <CleanSvgShowcase
+        label="Industry Architecture"
+        title="Compliance, ERP workflows and private AI in one blueprint"
+        src="/images/blog-transformation.svg"
+        alt="Animated industry software architecture transformation"
       />
 
       <CleanSection label={`${solutionsData.length} industries`} title="Choose your industry" wide>

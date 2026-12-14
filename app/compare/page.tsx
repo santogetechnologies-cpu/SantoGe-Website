@@ -1,6 +1,6 @@
 import { StudioPage } from "@/components/studio-shell"
 import MultiStepEnquiryForm from "@/components/multi-step-enquiry-form"
-import { CleanCta, CleanHero, CleanIndex, CleanSection } from "@/components/clean"
+import { CleanCta, CleanHero, CleanIndex, CleanSection, CleanSvgShowcase } from "@/components/clean"
 import { compareData } from "@/lib/compare-data"
 
 export default function HubPage() {
@@ -13,6 +13,13 @@ export default function HubPage() {
         lead="Plain trade-off guides for founders, CTOs and finance leads, with costs, risks and when each option makes sense."
         primary={{ href: "#get-quote", label: "Get a free estimate" }}
         secondary={{ href: "/reports/global-it-outsourcing-cost-index-2026", label: "2026 cost index report" }}
+      />
+
+      <CleanSvgShowcase
+        label="Cost & ROI Index"
+        title="Compare 3-year total cost across delivery models"
+        src="/images/industry-finance.svg"
+        alt="Animated cost and savings comparison dashboard"
       />
 
       <CleanSection label="All Comparisons" title="Browse the full list" wide>

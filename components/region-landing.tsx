@@ -11,6 +11,7 @@ import {
   CleanList,
   CleanSection,
   CleanShowcase,
+  CleanSvgShowcase,
   CleanTable,
 } from "@/components/clean"
 import type { CountryProfile } from "@/lib/countries-data"
@@ -52,6 +53,13 @@ export default function RegionLanding({
       <CleanShowcase label="Day to day" title="Your delivery board, in your timezone">
         <LiveInterface kind="sprint" region={region.countryName} />
       </CleanShowcase>
+
+      <CleanSvgShowcase
+        label={`${region.countryName} Delivery Corridor`}
+        title={`Live ${region.timezoneWindow.split("(")[0].trim()} engineering overlap`}
+        src="/images/svg-global-corridor.svg"
+        alt={`Animated global engineering corridor for ${region.countryName}`}
+      />
 
       <CleanSection label="Why SantoGe" title={`Why ${region.countryName} teams work with us`} tone="white">
         <CleanList items={region.localBenefits.map((b) => ({ title: b.title, text: b.detail }))} />

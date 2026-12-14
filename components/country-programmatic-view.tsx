@@ -12,6 +12,7 @@ import {
   CleanList,
   CleanSection,
   CleanShowcase,
+  CleanSvgShowcase,
   CleanTable,
 } from "@/components/clean"
 import { COUNTRY_CONFIGS, type CountryCode, type CountryProgrammaticPage, getCountryPageBySlug, getCountryPages } from "@/lib/global-seo-data"
@@ -198,6 +199,33 @@ export default function CountryProgrammaticView({
       <CleanShowcase label="What you get" title="Production software your team can see working">
         <LiveInterface kind={interfaceForScene(scene)} symbol={cfg.currencySymbol} region={cfg.name} />
       </CleanShowcase>
+
+      <CleanSvgShowcase
+        label={`${cfg.shortName} Architecture`}
+        title={`How we engineer ${page.badge.toLowerCase()} for ${cfg.name} teams`}
+        src={
+          page.slug.includes("ai") || page.slug.includes("rag") || page.slug.includes("chatbot")
+            ? "/images/svg-ai-neural-engine.svg"
+            : page.slug.includes("health") || page.slug.includes("hipaa") || page.slug.includes("telehealth")
+              ? "/images/svg-healthcare-clinical.svg"
+              : page.slug.includes("flutter") || page.slug.includes("mobile") || page.slug.includes("ios") || page.slug.includes("android")
+                ? "/images/svg-mobile-flutter.svg"
+                : page.slug.includes("erp") || page.slug.includes("logistics")
+                  ? "/images/svg-erp-supplychain.svg"
+                  : page.slug.includes("saas") || page.slug.includes("mvp")
+                    ? "/images/svg-saas-multitenant.svg"
+                    : page.slug.includes("aws") || page.slug.includes("azure") || page.slug.includes("cloud") || page.slug.includes("devops")
+                      ? "/images/svg-cloud-finops.svg"
+                      : page.matrix === "cost-pricing"
+                        ? "/images/industry-finance.svg"
+                        : page.matrix === "compliance-industry"
+                          ? "/images/svg-security-vault.svg"
+                          : page.matrix === "migration-rescue"
+                            ? "/images/blog-transformation.svg"
+                            : "/images/svg-global-corridor.svg"
+        }
+        alt={`${page.badge} animated architecture for ${cfg.name}`}
+      />
 
       {order.map((k) => sections[k])}
 

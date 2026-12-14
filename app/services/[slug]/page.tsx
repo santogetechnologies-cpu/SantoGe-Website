@@ -10,6 +10,7 @@ import {
   CleanList,
   CleanSection,
   CleanShowcase,
+  CleanSvgShowcase,
 } from "@/components/clean"
 import { interfaceForScene, sceneFor } from "@/lib/page-theme"
 import { serviceDetailsBySlug } from "@/lib/services-data"
@@ -27,6 +28,22 @@ export default function ServiceDetailPage({ params }: { params: { slug: string }
 
   const shortTitle = service.eyebrow.split("— ")[1] || service.h1
   const [h1Lead, h1Tail] = service.h1.split(/\s+—\s+/)
+  const svgSrc =
+    params.slug.includes("ai")
+      ? "/images/svg-ai-neural-engine.svg"
+      : params.slug.includes("cloud")
+        ? "/images/svg-cloud-finops.svg"
+        : params.slug.includes("erp")
+          ? "/images/svg-erp-supplychain.svg"
+          : params.slug.includes("mobile")
+            ? "/images/svg-mobile-flutter.svg"
+            : params.slug.includes("ui-ux")
+              ? "/images/svg-uiux-designsystem.svg"
+              : params.slug.includes("qa")
+                ? "/images/svg-qa-playwright.svg"
+                : params.slug.includes("saas")
+                  ? "/images/svg-saas-multitenant.svg"
+                  : "/images/svg-architecture-mesh.svg"
 
   return (
     <StudioPage watermark="ENGINEERING" clean>
@@ -48,6 +65,13 @@ export default function ServiceDetailPage({ params }: { params: { slug: string }
       <CleanShowcase label="What you get" title="Production software your team can see working">
         <LiveInterface kind={interfaceForScene(sceneFor(params.slug))} />
       </CleanShowcase>
+
+      <CleanSvgShowcase
+        label="Reference Blueprint"
+        title={`How we structure ${shortTitle.toLowerCase()} for clean handover`}
+        src={svgSrc}
+        alt={`${shortTitle} animated system architecture`}
+      />
 
       <CleanSection label="The short answer" title={`${shortTitle}, explained`} wide>
         <p className="cl-statement">{service.answerFirst}</p>

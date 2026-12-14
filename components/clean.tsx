@@ -362,3 +362,37 @@ export function CleanIndex({
 export function CleanProse({ children }: { children: React.ReactNode }) {
   return <div className="cl-prose">{children}</div>
 }
+
+/** Editorial animated SVG showcase stage (renders SVG via <img> so inline CSS keyframes animate smoothly). */
+export function CleanSvgShowcase({
+  label = "Architecture",
+  title,
+  src,
+  alt,
+  caption,
+}: {
+  label?: string
+  title: string
+  src: string
+  alt: string
+  caption?: string
+}) {
+  return (
+    <section className="cl-show" aria-label={title}>
+      <div className="cl-wrap">
+        <div className="cl-show-caption">
+          <span className="cl-label">{label}</span>
+          <h2>{title}</h2>
+        </div>
+        <div
+          className="relative mx-auto max-w-[920px] rounded-3xl bg-[#FAFAF7] p-6 sm:p-10 flex flex-col items-center gap-4"
+          style={{ boxShadow: "inset 0 0 0 1px #e9e8e2, 0 24px 60px -36px rgba(17, 17, 17, 0.16)" }}
+        >
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={src} alt={alt} className="w-full max-w-[560px] h-auto block" loading="lazy" />
+          {caption && <p className="text-xs sm:text-sm text-[#4a4a4a] text-center max-w-xl">{caption}</p>}
+        </div>
+      </div>
+    </section>
+  )
+}

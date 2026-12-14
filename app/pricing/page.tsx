@@ -1,7 +1,7 @@
 import { StudioPage } from "@/components/studio-shell"
 import CinematicBand from "@/components/cinematic-band"
 import MultiStepEnquiryForm from "@/components/multi-step-enquiry-form"
-import { CleanCta, CleanFaq, CleanHero, CleanLinks, CleanSection } from "@/components/clean"
+import { CleanCta, CleanFaq, CleanHero, CleanLinks, CleanSection, CleanSvgShowcase } from "@/components/clean"
 import { pricingFaqs } from "@/lib/faq-data"
 
 const models = [
@@ -55,6 +55,13 @@ export default function PricingPage() {
           { label: "Billing", value: "GBP, USD, EUR, AUD, CAD or AED" },
           { label: "Ownership", value: "100% of code and IP is yours" },
         ]}
+      />
+
+      <CleanSvgShowcase
+        label="Predictable Economics"
+        title="40–60% capital efficiency without sacrificing senior architecture"
+        src="/images/industry-finance.svg"
+        alt="Animated cost and savings comparison dashboard"
       />
 
       <section className="cl-sec">

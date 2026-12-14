@@ -10,6 +10,7 @@ import {
   CleanList,
   CleanSection,
   CleanShowcase,
+  CleanSvgShowcase,
 } from "@/components/clean"
 import { interfaceForScene, sceneFor } from "@/lib/page-theme"
 import { solutionsBySlug } from "@/lib/solutions-data"
@@ -43,6 +44,29 @@ export default function SolutionDetailPage({ params }: { params: { slug: string 
       <CleanShowcase label="In production" title={`What a ${sol.sector.toLowerCase()} platform looks like`}>
         <LiveInterface kind={interfaceForScene(sceneFor(params.slug))} />
       </CleanShowcase>
+
+      <CleanSvgShowcase
+        label="Domain Topology"
+        title={`${sol.sector} architecture layers`}
+        src={
+          params.slug.includes("ai")
+            ? "/images/svg-ai-neural-engine.svg"
+            : params.slug.includes("health") || params.slug.includes("clinic")
+              ? "/images/svg-healthcare-clinical.svg"
+              : params.slug.includes("fintech") || params.slug.includes("finance")
+                ? "/images/industry-finance.svg"
+                : params.slug.includes("commerce") || params.slug.includes("retail")
+                  ? "/images/case-ecommerce.svg"
+                  : params.slug.includes("erp") || params.slug.includes("manufactur") || params.slug.includes("logistic")
+                    ? "/images/svg-erp-supplychain.svg"
+                    : params.slug.includes("real-estate") || params.slug.includes("proptech")
+                      ? "/images/svg-proptech-realestate.svg"
+                      : params.slug.includes("edu")
+                        ? "/images/svg-edtech-lms.svg"
+                        : "/images/svg-architecture-mesh.svg"
+        }
+        alt={`${sol.sector} animated system topology`}
+      />
 
       <CleanSection label="The problem" title="Bottlenecks we remove" tone="white">
         <CleanList items={sol.painPoints} />

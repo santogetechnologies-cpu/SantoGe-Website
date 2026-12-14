@@ -1,7 +1,7 @@
 import { StudioPage } from "@/components/studio-shell"
 import CinematicBand from "@/components/cinematic-band"
 import MultiStepEnquiryForm from "@/components/multi-step-enquiry-form"
-import { CleanCta, CleanFaq, CleanHero, CleanIndex, CleanList, CleanSection } from "@/components/clean"
+import { CleanCta, CleanFaq, CleanHero, CleanIndex, CleanList, CleanSection, CleanSvgShowcase } from "@/components/clean"
 import { serviceDetails } from "@/lib/services-data"
 import { servicesFaqs } from "@/lib/faq-data"
 
@@ -20,6 +20,14 @@ export default function ServicesPage() {
           { label: "Typical launch", value: "8–20 weeks to production" },
           { label: "Ownership", value: "100% of code and IP is yours" },
         ]}
+      />
+
+      <CleanSvgShowcase
+        label="Engineering Blueprint"
+        title="Full-stack systems, private AI and QA pipelines in one architecture"
+        src="/images/svg-architecture-mesh.svg"
+        alt="Animated cloud and microservices architecture mesh"
+        caption="Every service ships inside client-owned repositories with automated Playwright regression, CI/CD, and mutual NDA protection."
       />
 
       <CleanSection label="All services" title="What we build" intro="Pick a service to see scope, process, stack, pricing and FAQs." wide>

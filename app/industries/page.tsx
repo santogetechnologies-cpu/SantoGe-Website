@@ -2,7 +2,7 @@ import { StudioPage } from "@/components/studio-shell"
 import CinematicBand from "@/components/cinematic-band"
 import LiveInterface from "@/components/live-interface"
 import MultiStepEnquiryForm from "@/components/multi-step-enquiry-form"
-import { CleanCta, CleanHero, CleanIndex, CleanSection, CleanShowcase } from "@/components/clean"
+import { CleanCta, CleanHero, CleanIndex, CleanSection, CleanShowcase, CleanSvgShowcase } from "@/components/clean"
 
 const industries = [
   {
@@ -73,6 +73,13 @@ export default function IndustriesPage() {
         lead="Our 80-person engineering centre builds custom software, AI integrations and ERPs around the real workflows of healthcare, finance, retail, manufacturing, logistics and SaaS businesses."
         primary={{ href: "#get-quote", label: "Get an industry estimate" }}
         secondary={{ href: "/case-studies", label: "See case studies" }}
+      />
+
+      <CleanSvgShowcase
+        label="Finance & Operations"
+        title="Automated ledgers, margin analytics and compliance reporting"
+        src="/images/industry-finance.svg"
+        alt="Animated cost and savings dashboard"
       />
 
       <CleanSection label={`${industries.length} sectors`} title="Where we work" wide>

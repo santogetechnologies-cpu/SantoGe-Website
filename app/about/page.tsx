@@ -1,7 +1,7 @@
 import { StudioPage } from "@/components/studio-shell"
 import CinematicBand from "@/components/cinematic-band"
 import MultiStepEnquiryForm from "@/components/multi-step-enquiry-form"
-import { CleanCta, CleanHero, CleanLinks, CleanList, CleanSection, CleanTable } from "@/components/clean"
+import { CleanCta, CleanHero, CleanLinks, CleanList, CleanSection, CleanSvgShowcase, CleanTable } from "@/components/clean"
 
 const teamBreakdown = [
   { title: "Full-stack, web and mobile engineers", text: "React, Next.js, Node.js, Python, Flutter and cloud APIs." },
@@ -39,6 +39,13 @@ export default function AboutPage() {
           { value: "6", label: "regions served" },
           { value: "0", label: "freelancers" },
         ]}
+      />
+
+      <CleanSvgShowcase
+        label="Global Corridor"
+        title="UK entity governance paired with our 80+ India engineering centre"
+        src="/images/svg-global-corridor.svg"
+        alt="Animated global engineering delivery corridor"
       />
 
       <CleanSection

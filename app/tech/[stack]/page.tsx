@@ -1,7 +1,7 @@
 import { StudioPage } from "@/components/studio-shell"
 import LiveInterface from "@/components/live-interface"
 import MultiStepEnquiryForm from "@/components/multi-step-enquiry-form"
-import { CleanCta, CleanFaq, CleanHero, CleanLinks, CleanList, CleanSection, CleanShowcase } from "@/components/clean"
+import { CleanCta, CleanFaq, CleanHero, CleanLinks, CleanList, CleanSection, CleanShowcase, CleanSvgShowcase } from "@/components/clean"
 import { techPracticesBySlug } from "@/lib/tech-data"
 
 export default function TechDetailPage({ params }: { params: { stack: string } }) {
@@ -29,6 +29,21 @@ export default function TechDetailPage({ params }: { params: { stack: string } }
       <CleanShowcase label="Every project" title="Production pipelines, not prototypes">
         <LiveInterface kind="devops" />
       </CleanShowcase>
+
+      <CleanSvgShowcase
+        label="Stack Architecture"
+        title={`How our ${short} engineering pods ship cleanly`}
+        src={
+          params.stack.includes("python") || params.stack.includes("ai")
+            ? "/images/svg-ai-neural-engine.svg"
+            : params.stack.includes("aws") || params.stack.includes("cloud")
+              ? "/images/svg-cloud-finops.svg"
+              : params.stack.includes("flutter") || params.stack.includes("mobile")
+                ? "/images/svg-mobile-flutter.svg"
+                : "/images/svg-architecture-mesh.svg"
+        }
+        alt={`${tech.name} animated stack architecture`}
+      />
 
       <CleanSection label="Use cases" title={`Where ${tech.name} fits best`} tone="white">
         <CleanList items={tech.bestUseCases} />

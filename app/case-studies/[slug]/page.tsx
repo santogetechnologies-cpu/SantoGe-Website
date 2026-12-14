@@ -1,4 +1,3 @@
-import Image from "next/image"
 import { StudioPage } from "@/components/studio-shell"
 import MultiStepEnquiryForm from "@/components/multi-step-enquiry-form"
 import { CleanChips, CleanCta, CleanHero, CleanLinks, CleanList, CleanSection } from "@/components/clean"
@@ -31,8 +30,9 @@ export default function CaseStudyDetailPage({ params }: { params: { slug: string
 
       <section className="cl-show">
         <div className="cl-wrap">
-          <div className="relative mx-auto max-w-[980px] aspect-[16/9] rounded-2xl bg-white" style={{ boxShadow: "inset 0 0 0 1px #e9e8e2" }}>
-            <Image src={study.image} alt={study.title} fill className="object-contain p-8" />
+          <div className="relative mx-auto max-w-[980px] aspect-[16/9] rounded-2xl bg-[#FAFAF7] flex items-center justify-center p-6" style={{ boxShadow: "inset 0 0 0 1px #e9e8e2" }}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={study.image} alt={study.title} className="w-full h-full object-contain" />
           </div>
         </div>
       </section>

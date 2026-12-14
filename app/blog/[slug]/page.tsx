@@ -89,6 +89,17 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
         ]}
       />
 
+      {post.image && (
+        <section className="cl-show">
+          <div className="cl-wrap">
+            <div className="relative mx-auto max-w-[980px] aspect-[16/9] rounded-2xl bg-[#FAFAF7] flex items-center justify-center p-6" style={{ boxShadow: "inset 0 0 0 1px #e9e8e2" }}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={post.image} alt={post.title} className="w-full h-full object-contain" />
+            </div>
+          </div>
+        </section>
+      )}
+
       <article className="cl-article">
         <div className="cl-wrap">
           <div className="cl-article-body">

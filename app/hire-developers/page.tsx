@@ -1,7 +1,7 @@
 import { StudioPage } from "@/components/studio-shell"
 import CinematicBand from "@/components/cinematic-band"
 import MultiStepEnquiryForm from "@/components/multi-step-enquiry-form"
-import { CleanCta, CleanFaq, CleanHero, CleanIndex, CleanSection, CleanTable } from "@/components/clean"
+import { CleanCta, CleanFaq, CleanHero, CleanIndex, CleanSection, CleanSvgShowcase, CleanTable } from "@/components/clean"
 import { hireRoles } from "@/lib/hire-data"
 import { hireHubFaqs } from "@/lib/faq-data"
 
@@ -20,6 +20,14 @@ export default function HireDevelopersPage() {
           { label: "Overlap", value: "4–6 hours a day with your timezone" },
           { label: "Freelancers", value: "None. Every engineer is in-house" },
         ]}
+      />
+
+      <CleanSvgShowcase
+        label="Sprint Velocity"
+        title="Permanent senior engineers synced to your daily standups"
+        src="/images/svg-sprint-velocity.svg"
+        alt="Animated sprint velocity and engineering pod delivery"
+        caption="80+ in-house engineers across React, Next.js, Python, AI/ML, Node.js, Flutter, QA & DevOps — zero freelance outsourcing."
       />
 
       <CleanSection label="Roles" title="Choose a specialisation" wide>

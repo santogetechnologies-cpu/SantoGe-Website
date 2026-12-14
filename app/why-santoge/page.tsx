@@ -2,7 +2,7 @@ import { StudioPage } from "@/components/studio-shell"
 import CinematicBand from "@/components/cinematic-band"
 import LiveInterface from "@/components/live-interface"
 import MultiStepEnquiryForm from "@/components/multi-step-enquiry-form"
-import { CleanCta, CleanFaq, CleanHero, CleanSection, CleanShowcase, CleanTable } from "@/components/clean"
+import { CleanCta, CleanFaq, CleanHero, CleanSection, CleanShowcase, CleanSvgShowcase, CleanTable } from "@/components/clean"
 import { whyFaqs } from "@/lib/faq-data"
 
 export default function WhySantoGePage() {
@@ -25,6 +25,13 @@ export default function WhySantoGePage() {
       <CleanShowcase label="Full visibility" title="See the work as it happens">
         <LiveInterface kind="sprint" />
       </CleanShowcase>
+
+      <CleanSvgShowcase
+        label="In-House Pod"
+        title="80+ permanent engineers, zero middleman markups"
+        src="/images/blog-software-collaboration.svg"
+        alt="Animated distributed UK and India engineering pod collaboration"
+      />
 
       <CleanSection label="Side by side" title="SantoGe, marketplaces and large consultancies" tone="white" wide>
         <CleanTable
