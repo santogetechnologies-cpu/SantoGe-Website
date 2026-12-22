@@ -1408,3 +1408,8 @@
 .sg-page .sg-cine-word { white-space: nowrap; }
 .sg-page .sg-cine-copy { width: 100%; min-width: 0; }
 @media (max-width: 640px) { .sg-page .sg-cine-stats { flex-wrap: nowrap; } .sg-page .sg-cine-stats > div { padding: 18px 12px 0; flex: 1; } .sg-page .sg-cine-stats dd { font-size: 24px; } .sg-page .sg-cine-stats dt { font-size: 9px; text-align: center; } }
+
+/* thin bar while the next page is on its way */
+.sg-going { position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 9998; background: #e01e1e; transform-origin: 0 50%; animation: sg-going 8s cubic-bezier(0.1, 0.7, 0.2, 1) both; }
+@keyframes sg-going { from { transform: scaleX(0.05); } to { transform: scaleX(0.95); } }
+@media (prefers-reduced-motion: reduce) { .sg-going { animation: none; } }

@@ -9,6 +9,7 @@ import "@/app/studio.css"
 import "@/app/scenes.css"
 import { themeFor, themeStyle } from "@/lib/page-theme"
 import NonHomeStickyBar from "@/components/non-home-sticky-bar"
+import FastPages from "@/components/fast-pages"
 import NonHomeAnalytics from "@/components/non-home-analytics"
 import NonHomeGeoTopBar from "@/components/non-home-geo-topbar"
 import { TechLogoCloud } from "@/components/tech-logo"
@@ -36,6 +37,7 @@ export function StudioPage({
       data-pattern={theme.pattern}
       style={themeStyle(theme)}
     >
+      <FastPages />
       <NonHomeAnalytics />
       {!clean && (
         <>

@@ -1028,7 +1028,9 @@ export function Hero3D({ scene, seed }: { scene: SceneName; seed?: string }) {
       ([en]) => {
         if (!en.isIntersecting) return
         gate.disconnect()
-        start()
+        // let the page paint and take input before building the 3D scene
+        if (window.requestIdleCallback) window.requestIdleCallback(() => void (disposed || start()), { timeout: 1200 })
+        else window.setTimeout(() => void (disposed || start()), 200)
       },
       { rootMargin: "200px" },
     )
