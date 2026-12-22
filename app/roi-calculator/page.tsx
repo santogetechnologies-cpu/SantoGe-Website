@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react"
 import Link from "next/link"
 import { StudioPage } from "@/components/studio-shell"
-import { CleanHero } from "@/components/clean"
+import { CleanHero, CleanSvgShowcase } from "@/components/clean"
 import MultiStepEnquiryForm from "@/components/multi-step-enquiry-form"
 
 const regionHourlyBenchmarks: Record<string, { label: string; currency: string; onshoreRate: number }> = {
@@ -53,6 +53,8 @@ export default function RoiCalculatorPage() {
         soft="Engineering and automation."
         lead="See the financial impact of a dedicated team from our 80-person engineering centre, plus the hours your operations team gets back from automation."
       />
+
+      <CleanSvgShowcase label="Where the return comes from" title="Fewer manual hours, lower build cost" page="/roi-calculator" alt="Illustration: fewer manual hours, lower build cost" />
 
       <section className="cl-sec" style={{ marginTop: 72 }}>
         <div className="cl-wrap">

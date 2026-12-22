@@ -2,7 +2,7 @@ import type React from "react"
 import type { Metadata } from "next"
 
 export const metadata: Metadata = {
-  title: "2026 Global IT Outsourcing & Software Cost Index",
+  title: "2026 Software Outsourcing Cost Index",
   description:
     "Proprietary 2026 software development cost benchmark across USA (USD), UK (GBP), UAE (AED), Canada (CAD), Australia (AUD), and dedicated India pods.",
   alternates: {

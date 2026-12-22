@@ -1,5 +1,7 @@
 import type React from "react"
+import { clip, clipSentence } from "@/lib/text"
 import type { Metadata } from "next"
+import { notFound } from "next/navigation"
 import { caseStudies, caseStudiesBySlug } from "@/lib/case-studies-data"
 
 export function generateStaticParams() {
@@ -11,8 +13,8 @@ export async function generateMetadata({ params }: { params: { slug: string } })
   if (!study) return { title: "Case Study Not Found", robots: { index: false, follow: true } }
   const canonical = `https://santoge.com/case-studies/${study.slug}`
   return {
-    title: `${study.title} | Case Study`,
-    description: `${study.industry}: ${study.problem.slice(0, 110)} Explore stack, timeline & delivery.`,
+    title: { absolute: `${clip(study.title, 48)} | Case Study` },
+    description: clipSentence(`${study.industry}: ${study.problem}`, 155),
     alternates: { canonical },
     openGraph: {
       title: `${study.title} | SantoGe Technologies`,
@@ -31,6 +33,7 @@ export default function CaseStudySlugLayout({
   params: { slug: string }
 }) {
   const study = caseStudiesBySlug[params.slug]
+  if (!study) notFound()
   const jsonLd = study
     ? {
         "@context": "https://schema.org",

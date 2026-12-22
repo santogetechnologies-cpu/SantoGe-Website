@@ -25,7 +25,7 @@ export default function ServicesPage() {
       <CleanSvgShowcase
         label="Engineering Blueprint"
         title="Full-stack systems, private AI and QA pipelines in one architecture"
-        src="/images/svg-architecture-mesh.svg"
+        page="/services"
         alt="Animated cloud and microservices architecture mesh"
         caption="Every service ships inside client-owned repositories with automated Playwright regression, CI/CD, and mutual NDA protection."
       />

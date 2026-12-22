@@ -18,7 +18,7 @@ export default function HubPage() {
       <CleanSvgShowcase
         label="Cost & ROI Index"
         title="Compare 3-year total cost across delivery models"
-        src="/images/industry-finance.svg"
+        page="/compare"
         alt="Animated cost and savings comparison dashboard"
       />
 

@@ -2,7 +2,7 @@ import type React from "react"
 import type { Metadata } from "next"
 
 export const metadata: Metadata = {
-  title: "Industry Software & AI Solutions | Healthcare, Finance & Retail",
+  title: "Industry Software & AI Solutions",
   description:
     "Custom software, AI integration & ERP development tailored for Healthcare, Retail, Finance, Manufacturing, Education & Logistics. 80+ engineers.",
   alternates: { canonical: "https://santoge.com/industries" },

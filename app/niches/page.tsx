@@ -18,7 +18,7 @@ export default function HubPage() {
       <CleanSvgShowcase
         label="Specialist Delivery"
         title="Security-hardened, compliant engineering for complex workloads"
-        src="/images/svg-security-vault.svg"
+        page="/niches"
         alt="Animated enterprise security and compliance vault"
       />
 

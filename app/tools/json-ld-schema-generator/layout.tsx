@@ -2,7 +2,7 @@ import type React from "react"
 import type { Metadata } from "next"
 
 export const metadata: Metadata = {
-  title: "Free JSON-LD Schema Generator (Organization, Software, FAQ)",
+  title: "Free JSON-LD Schema Generator",
   description:
     "Generate clean Schema.org JSON-LD markup for SoftwareApplication, Organization, and FAQPage snippets to boost Google rich results and AI citations.",
   alternates: { canonical: "https://santoge.com/tools/json-ld-schema-generator" },

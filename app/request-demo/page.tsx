@@ -1,6 +1,6 @@
 import { StudioPage } from "@/components/studio-shell"
 import MultiStepEnquiryForm from "@/components/multi-step-enquiry-form"
-import { CleanHero, CleanList, CleanSection } from "@/components/clean"
+import { CleanHero, CleanList, CleanSection, CleanSvgShowcase } from "@/components/clean"
 
 const demoTopics = [
   "Custom software and SaaS architecture walkthrough",
@@ -22,6 +22,8 @@ export default function RequestDemoPage() {
         primary={{ href: "#get-quote", label: "Schedule a walkthrough" }}
         secondary={{ href: "/how-we-work", label: "How we work" }}
       />
+
+      <CleanSvgShowcase label="In the demo" title="See a working system, not slides" page="/request-demo" alt="Illustration: see a working system, not slides" />
 
       <CleanSection label="Agenda" title="What we can cover" intro="You speak directly with technical leadership, not a sales team.">
         <CleanList items={demoTopics} />

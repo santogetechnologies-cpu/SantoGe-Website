@@ -2,7 +2,7 @@ import type React from "react"
 import type { Metadata } from "next"
 
 export const metadata: Metadata = {
-  title: "Free 1-Page Software, AI & Cloud Architecture Audit",
+  title: "Free Software Architecture Audit",
   description:
     "Request a free technical audit under mutual NDA: identify legacy bottlenecks, AI ROI workflows, cloud cost savings & realistic build timelines.",
   alternates: { canonical: "https://santoge.com/free-architecture-audit" },

@@ -78,7 +78,7 @@ export default function IndustriesPage() {
       <CleanSvgShowcase
         label="Finance & Operations"
         title="Automated ledgers, margin analytics and compliance reporting"
-        src="/images/industry-finance.svg"
+        page="/industries"
         alt="Animated cost and savings dashboard"
       />
 

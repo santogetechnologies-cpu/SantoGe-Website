@@ -2,91 +2,96 @@
 
 import { useMemo, useState } from "react"
 import Link from "next/link"
-import { Search } from "lucide-react"
-import { COUNTRY_CONFIGS, type CountryCode, type CountryProgrammaticPage } from "@/lib/global-seo-data"
+import type { CountryCode, CountryProgrammaticPage } from "@/lib/global-seo-data"
+import { artSrc } from "@/lib/art-src"
 
+export type DirectoryEntry = Pick<CountryProgrammaticPage, "slug" | "h1" | "badge" | "matrix" | "priceRangeLocal">
+
+const FIRST = 24
+
+/** Every page is linked in the HTML; rows past the first 24 are hidden until asked for. */
 export default function CountryDirectoryHub({
   country,
+  name,
+  shortName,
+  currencyCode,
+  exampleCity,
   pages,
 }: {
   country: CountryCode
-  pages: CountryProgrammaticPage[]
+  name: string
+  shortName: string
+  currencyCode: string
+  exampleCity: string
+  pages: DirectoryEntry[]
 }) {
-  const cfg = COUNTRY_CONFIGS[country]
-  const [matrixFilter, setMatrixFilter] = useState<"all" | CountryProgrammaticPage["matrix"]>("all")
+  const [matrix, setMatrix] = useState<"all" | DirectoryEntry["matrix"]>("all")
   const [query, setQuery] = useState("")
+  const [open, setOpen] = useState(false)
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase()
-    return pages.filter((p) => {
-      if (matrixFilter !== "all" && p.matrix !== matrixFilter) return false
-      if (!q) return true
-      return (
-        p.h1.toLowerCase().includes(q) ||
-        p.badge.toLowerCase().includes(q) ||
-        p.slug.toLowerCase().includes(q)
-      )
-    })
-  }, [pages, matrixFilter, query])
+    return pages.filter(
+      (p) => (matrix === "all" || p.matrix === matrix) && (!q || `${p.h1} ${p.badge} ${p.slug}`.toLowerCase().includes(q)),
+    )
+  }, [pages, matrix, query])
+
+  const tabs = [
+    { id: "all", label: "All" },
+    { id: "compliance-industry", label: "Compliance and industry" },
+    { id: "migration-rescue", label: "Migration and rescue" },
+    { id: "cost-pricing", label: `${currencyCode} cost guides` },
+    { id: "city-hub", label: `${shortName} cities` },
+  ] as const
 
   return (
-    <section className="sg-glass p-6 sm:p-10 space-y-6">
-      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
-        <div className="space-y-2">
-          <span className="sg-mono text-[#e01e1e]">
-            {cfg.name} SEO Hub · {pages.length} Dedicated {cfg.currencyCode} Pages
+    <div className="cl-dir">
+      <div className="cl-dir-head">
+        <div>
+          <span className="cl-label">
+            {name} · {pages.length} services priced in {currencyCode}
           </span>
-          <h2 className="text-2xl sm:text-3xl font-semibold">
-            Browse Compliance Software, Migrations, Cost Guides &amp; {cfg.shortName} Regional Cities
-          </h2>
+          <h2>Find the page for your project</h2>
         </div>
-
-        <div className="relative w-full lg:w-72">
-          <Search className="w-4 h-4 text-[#4a4a4a] absolute left-3.5 top-1/2 -translate-y-1/2" />
-          <input
-            type="search"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder={`Filter ${cfg.cities[0].name}, AI, ERP, Cost...`}
-            className="sg-input pl-10 pr-4 py-2.5 text-sm"
-          />
-        </div>
+        <input
+          type="search"
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          aria-label={`Search ${name} pages`}
+          placeholder={`Try ${exampleCity}, ERP or cost`}
+          className="sg-input"
+        />
       </div>
 
-      <div className="flex flex-wrap gap-2">
-        {[
-          { id: "all", label: `All (${pages.length})` },
-          { id: "compliance-industry", label: "Compliance & Industry" },
-          { id: "migration-rescue", label: "Migrations & Project Rescue" },
-          { id: "cost-pricing", label: `${cfg.currencyCode} Cost Guides` },
-          { id: "city-hub", label: `${cfg.shortName} Cities` },
-        ].map((item) => (
-          <button
-            key={item.id}
-            type="button"
-            onClick={() => setMatrixFilter(item.id as typeof matrixFilter)}
-            className={`px-4 py-2 rounded-full text-xs font-mono transition-colors cursor-pointer ${
-              matrixFilter === item.id ? "bg-[#111111] text-white" : "bg-black/5 hover:bg-black/10 text-[#111111]"
-            }`}
-          >
-            {item.label}
+      <div className="cl-dir-tabs" role="group" aria-label="Filter by topic">
+        {tabs.map((t) => (
+          <button key={t.id} type="button" aria-pressed={matrix === t.id} onClick={() => setMatrix(t.id)}>
+            {t.label}
           </button>
         ))}
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 max-h-[680px] overflow-y-auto pr-1">
-        {filtered.map((p) => (
-          <Link
-            key={p.slug}
-            href={`/${country}/${p.slug}`}
-            className="p-4 rounded-2xl bg-white/90 border border-black/10 hover:border-[#111111] transition-all space-y-1.5"
-          >
-            <span className="block text-[10px] font-mono uppercase tracking-wider text-[#e01e1e]">{p.badge}</span>
-            <strong className="block text-sm text-[#111111] leading-snug">{p.h1}</strong>
-            <span className="block text-[11px] font-mono text-[#4a4a4a]">{p.priceRangeLocal}</span>
+      <p className="cl-dir-count" aria-live="polite">
+        {filtered.length === 0 ? "Nothing matches. Try a shorter search." : `${filtered.length} ${filtered.length === 1 ? "page" : "pages"}`}
+      </p>
+
+      <div className="cl-dir-grid">
+        {filtered.map((p, i) => (
+          <Link key={p.slug} href={`/${country}/${p.slug}`} prefetch={false} hidden={!open && i >= FIRST} className="cl-dir-item">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={artSrc(`/${country}/${p.slug}`)} alt="" width={960} height={600} loading="lazy" decoding="async" />
+            <span className="cl-dir-meta">{p.badge}</span>
+            <strong>{p.h1}</strong>
+            <span className="cl-dir-price">{p.priceRangeLocal}</span>
           </Link>
         ))}
       </div>
-    </section>
+
+      {!open && filtered.length > FIRST && (
+        <button type="button" className="cl-btn cl-btn--ghost" onClick={() => setOpen(true)}>
+          Show all {filtered.length}
+        </button>
+      )}
+    </div>
   )
 }

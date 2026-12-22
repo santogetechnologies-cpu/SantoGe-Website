@@ -1,5 +1,6 @@
 import type React from "react"
 import type { Metadata } from "next"
+import { notFound } from "next/navigation"
 import { compareBySlug, compareData } from "@/lib/compare-data"
 import { buildFaqSchema } from "@/lib/faq-data"
 
@@ -27,6 +28,7 @@ export default function CompareSlugLayout({
   params: { slug: string }
 }) {
   const item = compareBySlug[params.slug]
+  if (!item) notFound()
   const jsonLd = item
     ? {
         "@context": "https://schema.org",

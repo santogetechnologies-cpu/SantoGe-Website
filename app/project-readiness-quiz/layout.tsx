@@ -2,7 +2,7 @@ import type React from "react"
 import type { Metadata } from "next"
 
 export const metadata: Metadata = {
-  title: "Free Software & AI Readiness Quiz | Get Matched Roadmap",
+  title: "Free Software & AI Readiness Quiz",
   description:
     "Answer 5 quick questions to see whether Fixed-Price MVP, Dedicated Pod, or AI Integration fits best — and unlock a free custom roadmap.",
   alternates: { canonical: "https://santoge.com/project-readiness-quiz" },

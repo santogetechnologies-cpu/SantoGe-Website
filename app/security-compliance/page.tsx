@@ -63,7 +63,7 @@ export default function SecurityCompliancePage() {
       <CleanSvgShowcase
         label="Security Vault"
         title="Encrypted VPC isolation, PostgreSQL RLS and 100% IP transfer"
-        src="/images/svg-security-vault.svg"
+        page="/security-compliance"
         alt="Animated enterprise security and compliance vault"
       />
 

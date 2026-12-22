@@ -1,16 +1,23 @@
 import Link from "next/link"
 import { StudioPage } from "@/components/studio-shell"
-import "@/app/clean.css"
+import { PageArt } from "@/components/clean"
 
 export default function TermsPage() {
   return (
     <StudioPage watermark="TERMS" clean>
-      <section className="cl-hero">
+      <section className="cl-hero cl-hero--stage">
         <div className="cl-wrap">
+          <div className="cl-hero-grid">
+          <div className="cl-hero-copy">
           <span className="cl-label">Legal · updated 2026</span>
           <h1 className="cl-h1">Terms of service</h1>
           <p className="cl-lead">The commercial terms, IP ownership and acceptable use that govern custom software, AI engineering and dedicated team engagements with SantoGe Technologies.</p>
-        </div>
+          </div>
+          <div className="cl-hero-visual cl-hero-visual--art">
+            <PageArt page="/terms" eager />
+          </div>
+          </div>
+          </div>
       </section>
       <section className="cl-article">
         <div className="cl-wrap">

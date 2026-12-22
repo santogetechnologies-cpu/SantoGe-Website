@@ -50,7 +50,7 @@ export default function HireRolePage({ params }: { params: { role: string } }) {
       <CleanSvgShowcase
         label="Team Integration"
         title={`How our ${role.roleName} collaborate inside your workflow`}
-        src={params.role.includes("ai") ? "/images/svg-ai-neural-engine.svg" : "/images/svg-sprint-velocity.svg"}
+        page={`/hire-developers/${params.role}`}
         alt={`${role.roleName} animated delivery workflow`}
       />
 

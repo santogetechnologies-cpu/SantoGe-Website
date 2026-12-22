@@ -27,13 +27,7 @@ export default function CompareDetailPage({ params }: { params: { slug: string }
       <CleanSvgShowcase
         label="TCO & Risk Model"
         title={`Visualizing ${item.optionA} vs ${item.optionB}`}
-        src={
-          params.slug.includes("rag") || params.slug.includes("ai")
-            ? "/images/svg-ai-neural-engine.svg"
-            : params.slug.includes("cloud") || params.slug.includes("aws")
-              ? "/images/svg-cloud-finops.svg"
-              : "/images/industry-finance.svg"
-        }
+        page={`/compare/${params.slug}`}
         alt={`${item.optionA} vs ${item.optionB} animated comparison`}
       />
 

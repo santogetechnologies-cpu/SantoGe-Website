@@ -1,5 +1,6 @@
 import type React from "react"
 import type { Metadata } from "next"
+import { notFound } from "next/navigation"
 import { nicheDetails, nicheDetailsBySlug } from "@/lib/niches-data"
 import { buildFaqSchema } from "@/lib/faq-data"
 
@@ -28,6 +29,7 @@ export default function NicheSlugLayout({
   params: { slug: string }
 }) {
   const niche = nicheDetailsBySlug[params.slug]
+  if (!niche) notFound()
   const jsonLd = niche
     ? {
         "@context": "https://schema.org",

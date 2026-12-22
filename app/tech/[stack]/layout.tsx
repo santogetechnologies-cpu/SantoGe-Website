@@ -1,5 +1,6 @@
 import type React from "react"
 import type { Metadata } from "next"
+import { notFound } from "next/navigation"
 import { techPractices, techPracticesBySlug } from "@/lib/tech-data"
 import { buildFaqSchema } from "@/lib/faq-data"
 
@@ -28,6 +29,7 @@ export default function TechSlugLayout({
   params: { stack: string }
 }) {
   const item = techPracticesBySlug[params.stack]
+  if (!item) notFound()
   const jsonLd = item
     ? {
         "@context": "https://schema.org",

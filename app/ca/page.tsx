@@ -3,10 +3,11 @@ import HeroAuditWidget from "@/components/hero-audit-widget"
 import GlobalCostCalculatorWidget from "@/components/global-cost-calculator-widget"
 import CountryDirectoryHub from "@/components/country-directory-hub"
 import { countryProfiles } from "@/lib/countries-data"
-import { getCountryPages } from "@/lib/global-seo-data"
+import { COUNTRY_CONFIGS, getCountryPages } from "@/lib/global-seo-data"
 
 export default function CaPage() {
-  const pages = getCountryPages("ca")
+  const cfg = COUNTRY_CONFIGS["ca"]
+const pages = getCountryPages("ca").map(({ slug, h1, badge, matrix, priceRangeLocal }) => ({ slug, h1, badge, matrix, priceRangeLocal }))
   return (
     <RegionLanding
       region={countryProfiles.ca}
@@ -14,7 +15,14 @@ export default function CaPage() {
         <>
           <HeroAuditWidget countryName="Canada" topic="Canada Custom Software & AI" />
           <GlobalCostCalculatorWidget defaultCountry="ca" contextLabel="Canadian Custom Software & AI" />
-          <CountryDirectoryHub country="ca" pages={pages} />
+          <CountryDirectoryHub
+            country="ca"
+            name={cfg.name}
+            shortName={cfg.shortName}
+            currencyCode={cfg.currencyCode}
+            exampleCity={cfg.cities[0].name}
+            pages={pages}
+          />
         </>
       }
     />

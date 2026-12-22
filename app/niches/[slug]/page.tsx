@@ -1,3 +1,4 @@
+import { midSentence } from "@/lib/text"
 import { StudioPage } from "@/components/studio-shell"
 import LiveInterface from "@/components/live-interface"
 import MultiStepEnquiryForm from "@/components/multi-step-enquiry-form"
@@ -47,20 +48,8 @@ export default function NicheDetailPage({ params }: { params: { slug: string } }
 
       <CleanSvgShowcase
         label="Specialist Architecture"
-        title={`How we deliver ${niche.nicheTag.toLowerCase()} safely`}
-        src={
-          params.slug.includes("ai") || params.slug.includes("rag") || params.slug.includes("mcp")
-            ? "/images/svg-ai-neural-engine.svg"
-            : params.slug.includes("fhir") || params.slug.includes("hipaa") || params.slug.includes("clinic")
-              ? "/images/svg-healthcare-clinical.svg"
-              : params.slug.includes("soc2") || params.slug.includes("gdpr")
-                ? "/images/svg-security-vault.svg"
-                : params.slug.includes("erp") || params.slug.includes("excel")
-                  ? "/images/svg-erp-supplychain.svg"
-                  : params.slug.includes("saas")
-                    ? "/images/svg-saas-multitenant.svg"
-                    : "/images/blog-transformation.svg"
-        }
+        title={`How we deliver ${midSentence(niche.nicheTag)} safely`}
+        page={`/niches/${params.slug}`}
         alt={`${niche.nicheTag} animated delivery blueprint`}
       />
 

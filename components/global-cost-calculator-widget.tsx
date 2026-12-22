@@ -13,7 +13,7 @@ import {
   Lock,
   Sparkles,
 } from "lucide-react"
-import { COUNTRY_CONFIGS, type CountryCode } from "@/lib/global-seo-data"
+import { codeSuffix, COUNTRY_CONFIGS, type CountryCode } from "@/lib/global-seo-data"
 import { getStoredUtmParams, isDisposableEmail, trackConversionEvent } from "@/lib/analytics"
 
 const WEB3FORMS_KEY = "f8a5aa5a-9060-46de-bef6-cea11428b474"
@@ -88,8 +88,8 @@ export default function GlobalCostCalculatorWidget({
     return {
       platformLabel: pl.label,
       timelineLabel: `${wksMin}–${wksMax} weeks`,
-      rangeLabel: `${fmt(minUsd)} – ${fmt(maxUsd)} ${cfg.currencyCode}`,
-      onshoreComparison: `${fmt(minUsd * 2.4)} – ${fmt(maxUsd * 2.7)} ${cfg.currencyCode}`,
+      rangeLabel: `${fmt(minUsd)} – ${fmt(maxUsd)}${codeSuffix(cfg)}`,
+      onshoreComparison: `${fmt(minUsd * 2.4)} – ${fmt(maxUsd * 2.7)}${codeSuffix(cfg)}`,
       lines,
     }
   }, [platform, features, timeline, country, cfg])

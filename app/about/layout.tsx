@@ -2,7 +2,7 @@ import type React from "react"
 import type { Metadata } from "next"
 
 export const metadata: Metadata = {
-  title: "Software Engineering Company — 80+ India Engineers",
+  title: "About Our 80+ Engineer Software Company",
   description:
     "IT services business (UK & India) with 80+ engineers, AI/ML specialists, QA & DevOps in India. NDA first, 100% IP ownership. Request an estimate.",
   alternates: { canonical: "https://santoge.com/about" },

@@ -4,7 +4,7 @@ import Link from "next/link"
 import { ArrowRight } from "lucide-react"
 import { StudioPage } from "@/components/studio-shell"
 import MultiStepEnquiryForm from "@/components/multi-step-enquiry-form"
-import { CleanSection, CleanTable } from "@/components/clean"
+import { CleanSection, CleanTable, PageArt } from "@/components/clean"
 import { trackConversionEvent } from "@/lib/analytics"
 
 export default function ContactPage() {
@@ -12,8 +12,10 @@ export default function ContactPage() {
 
   return (
     <StudioPage watermark="CONTACT" clean>
-      <section className="cl-hero">
+      <section className="cl-hero cl-hero--stage">
         <div className="cl-wrap">
+          <div className="cl-hero-grid">
+          <div className="cl-hero-copy">
           <span className="cl-label">Contact</span>
           <h1 className="cl-h1">
             Tell us what you're building.<span className="cl-soft"> We'll reply within a business day.</span>
@@ -40,6 +42,11 @@ export default function ContactPage() {
             >
               Message us on WhatsApp
             </a>
+          </div>
+          </div>
+          <div className="cl-hero-visual cl-hero-visual--art">
+            <PageArt page="/contact" eager />
+          </div>
           </div>
           <dl className="cl-facts">
             <div>

@@ -37,11 +37,11 @@ export default function RegionLanding({
 }) {
   return (
     <StudioPage watermark={region.code.toUpperCase()} clean>
-      <CleanHero scene="globe" seed={region.code}
+      <CleanHero art={`/${region.code === "uae" ? "ae" : region.code}`}
         label={`${region.countryName} · billed in ${region.currency}`}
         title={region.h1}
         lead={region.answerFirst}
-        primary={{ href: "#get-quote", label: `Get a ${region.currency} quote` }}
+        primary={{ href: "#get-quote", label: `Get ${region.currency.startsWith("A") ? "an" : "a"} ${region.currency} quote` }}
         secondary={{ href: "/hire-developers", label: "Hire dedicated engineers" }}
         facts={[
           { label: "Live overlap", value: region.timezoneWindow },
@@ -57,7 +57,8 @@ export default function RegionLanding({
       <CleanSvgShowcase
         label={`${region.countryName} Delivery Corridor`}
         title={`Live ${region.timezoneWindow.split("(")[0].trim()} engineering overlap`}
-        src="/images/svg-global-corridor.svg"
+        page={`/${region.code === "uae" ? "ae" : region.code}`}
+        kind="system"
         alt={`Animated global engineering corridor for ${region.countryName}`}
       />
 
@@ -95,7 +96,7 @@ export default function RegionLanding({
       <CleanCta
         label="Next step"
         title="Get a fixed quote within 48 hours."
-        text={`Tell us what you need. We reply with scope, timeline and a ${region.currency} price, under mutual NDA.`}
+        text={`Tell us what you need. We reply with scope, timeline and ${region.currency.startsWith("A") ? "an" : "a"} ${region.currency} price, under mutual NDA.`}
         primary={{ href: "#get-quote", label: "Start your brief" }}
         secondary={{ href: "/cost-estimator", label: "Estimate in 60 seconds" }}
       />

@@ -3,7 +3,7 @@ import type { Metadata } from "next"
 import { buildFaqSchema, hireHubFaqs } from "@/lib/faq-data"
 
 export const metadata: Metadata = {
-  title: "Hire Pre-Vetted Developers & AI Engineers | 80+ India Bench",
+  title: "Hire Developers & AI Engineers in India",
   description:
     "Hire dedicated AI/ML, Python, React, Node.js & Flutter engineers or full agile pods from our 80+ India centre under UK contract. Request CVs & rates.",
   alternates: { canonical: "https://santoge.com/hire-developers" },

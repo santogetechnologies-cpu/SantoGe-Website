@@ -2,7 +2,7 @@ import type React from "react"
 import type { Metadata } from "next"
 
 export const metadata: Metadata = {
-  title: "AWS vs Azure Monthly Cloud Cost Estimator (2026)",
+  title: "AWS vs Azure Cost Estimator (2026)",
   description:
     "Compare estimated AWS vs Microsoft Azure monthly infrastructure spend for compute, managed PostgreSQL, AI endpoints, and FinOps savings.",
   alternates: { canonical: "https://santoge.com/tools/aws-vs-azure-cost-estimator" },

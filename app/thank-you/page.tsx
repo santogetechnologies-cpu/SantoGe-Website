@@ -4,7 +4,7 @@ import { useEffect, useState } from "react"
 import Link from "next/link"
 import { ArrowRight } from "lucide-react"
 import { StudioPage } from "@/components/studio-shell"
-import { CleanList, CleanSection } from "@/components/clean"
+import { CleanList, CleanSection, PageArt } from "@/components/clean"
 import { trackConversionEvent } from "@/lib/analytics"
 
 export default function ThankYouPage() {
@@ -23,8 +23,10 @@ export default function ThankYouPage() {
 
   return (
     <StudioPage watermark="CONFIRMED" clean>
-      <section className="cl-hero">
+      <section className="cl-hero cl-hero--stage">
         <div className="cl-wrap">
+          <div className="cl-hero-grid">
+          <div className="cl-hero-copy">
           <span className="cl-label">Enquiry received</span>
           <h1 className="cl-h1">
             Thank you, {leadName}.<span className="cl-soft"> Your {service} brief is with our engineering lead.</span>
@@ -52,7 +54,12 @@ export default function ThankYouPage() {
               Chat on WhatsApp
             </a>
           </div>
-        </div>
+          </div>
+          <div className="cl-hero-visual cl-hero-visual--art">
+            <PageArt page="/thank-you" eager />
+          </div>
+          </div>
+          </div>
       </section>
 
       <section className="cl-sec" style={{ marginTop: 96 }}>

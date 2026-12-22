@@ -50,7 +50,7 @@ export default function HowWeWorkPage() {
       <CleanSvgShowcase
         label="Delivery Cadence"
         title="Two-week sprints from NDA signoff to monitored launch"
-        src="/images/svg-sprint-velocity.svg"
+        page="/how-we-work"
         alt="Animated sprint velocity and engineering pod delivery"
       />
 

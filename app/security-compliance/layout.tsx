@@ -3,7 +3,7 @@ import type { Metadata } from "next"
 import { buildFaqSchema, securityFaqs } from "@/lib/faq-data"
 
 export const metadata: Metadata = {
-  title: "Security, GDPR, SOC 2 & IP Ownership Governance",
+  title: "Security, Compliance & IP Ownership",
   description:
     "How our 80-person India engineering team protects IP, GDPR/HIPAA/SOC 2 readiness, private VPC AI & encrypted DevOps pipelines.",
   alternates: { canonical: "https://santoge.com/security-compliance" },

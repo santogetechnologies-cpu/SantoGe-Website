@@ -44,7 +44,7 @@ export default function AboutPage() {
       <CleanSvgShowcase
         label="Global Corridor"
         title="UK entity governance paired with our 80+ India engineering centre"
-        src="/images/svg-global-corridor.svg"
+        page="/about"
         alt="Animated global engineering delivery corridor"
       />
 

@@ -18,7 +18,7 @@ export default function HubPage() {
       <CleanSvgShowcase
         label="Production Stack"
         title="Strongly typed web, API, data and cloud layers"
-        src="/images/svg-architecture-mesh.svg"
+        page="/tech"
         alt="Animated cloud and microservices architecture mesh"
       />
 

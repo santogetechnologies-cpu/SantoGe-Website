@@ -2,7 +2,7 @@ import type React from "react"
 import type { Metadata } from "next"
 
 export const metadata: Metadata = {
-  title: "Software & AI Cost Estimator | Instant Project Budget Calculator",
+  title: "Software & AI Cost Estimator",
   description:
     "Calculate your custom software, AI agent, ERP, web app, or mobile app budget & timeline in 60 seconds. Backed by SantoGe's 80+ engineers.",
   alternates: { canonical: "https://santoge.com/cost-estimator" },

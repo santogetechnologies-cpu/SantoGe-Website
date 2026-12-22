@@ -60,7 +60,7 @@ export default function PricingPage() {
       <CleanSvgShowcase
         label="Predictable Economics"
         title="40–60% capital efficiency without sacrificing senior architecture"
-        src="/images/industry-finance.svg"
+        page="/pricing"
         alt="Animated cost and savings comparison dashboard"
       />
 

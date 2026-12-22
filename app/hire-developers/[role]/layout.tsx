@@ -1,5 +1,6 @@
 import type React from "react"
 import type { Metadata } from "next"
+import { notFound } from "next/navigation"
 import { hireRoles, hireRolesBySlug } from "@/lib/hire-data"
 import { buildFaqSchema } from "@/lib/faq-data"
 
@@ -37,6 +38,7 @@ export default function HireRoleLayout({
   params: { role: string }
 }) {
   const role = hireRolesBySlug[params.role]
+  if (!role) notFound()
   const jsonLd = role
     ? {
         "@context": "https://schema.org",

@@ -1,5 +1,7 @@
 import type React from "react"
+import { clip, clipSentence } from "@/lib/text"
 import type { Metadata } from "next"
+import { notFound } from "next/navigation"
 import { blogPostsBySlug, buyerGuides } from "@/lib/blog-data"
 
 export function generateStaticParams() {
@@ -14,8 +16,8 @@ export async function generateMetadata({ params }: { params: { slug: string } })
 
   const canonical = `https://santoge.com/blog/${params.slug}`
   return {
-    title: entry.title.slice(0, 60),
-    description: entry.summary.slice(0, 155),
+    title: { absolute: clip(entry.title, 60) },
+    description: clipSentence(entry.summary, 155),
     keywords: entry.keywords,
     robots: entry.isBuyerGuide ? { index: true, follow: true } : { index: false, follow: true },
     alternates: { canonical },
@@ -40,6 +42,7 @@ export default function BlogSlugLayout({
   params: { slug: string }
 }) {
   const entry = blogPostsBySlug[params.slug]
+  if (!entry) notFound()
   const wordCount = entry ? entry.content.trim().split(/\s+/).length : 0
 
   const jsonLd = entry

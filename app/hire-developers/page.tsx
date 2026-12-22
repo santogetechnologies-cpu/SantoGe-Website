@@ -25,7 +25,7 @@ export default function HireDevelopersPage() {
       <CleanSvgShowcase
         label="Sprint Velocity"
         title="Permanent senior engineers synced to your daily standups"
-        src="/images/svg-sprint-velocity.svg"
+        page="/hire-developers"
         alt="Animated sprint velocity and engineering pod delivery"
         caption="80+ in-house engineers across React, Next.js, Python, AI/ML, Node.js, Flutter, QA & DevOps — zero freelance outsourcing."
       />

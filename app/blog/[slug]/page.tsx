@@ -2,7 +2,7 @@ import type React from "react"
 import Link from "next/link"
 import { StudioPage } from "@/components/studio-shell"
 import MultiStepEnquiryForm from "@/components/multi-step-enquiry-form"
-import { CleanCta, CleanHero, CleanLinks, CleanSection } from "@/components/clean"
+import { CleanCta, CleanHero, CleanLinks, CleanSection, CleanSvgShowcase } from "@/components/clean"
 import { blogPostsBySlug, buyerGuides } from "@/lib/blog-data"
 
 function renderBlock(trimmed: string): React.ReactNode {
@@ -51,7 +51,7 @@ function renderBlock(trimmed: string): React.ReactNode {
     const [first, ...rest] = trimmed.split("\n")
     return (
       <div className="cl-article-step">
-        <h3>{first}</h3>
+        <h2>{first}</h2>
         {rest.length > 0 && <p>{rest.join(" ")}</p>}
       </div>
     )
@@ -89,16 +89,7 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
         ]}
       />
 
-      {post.image && (
-        <section className="cl-show">
-          <div className="cl-wrap">
-            <div className="relative mx-auto max-w-[980px] aspect-[16/9] rounded-2xl bg-[#FAFAF7] flex items-center justify-center p-6" style={{ boxShadow: "inset 0 0 0 1px #e9e8e2" }}>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={post.image} alt={post.title} className="w-full h-full object-contain" />
-            </div>
-          </div>
-        </section>
-      )}
+      <CleanSvgShowcase label="In pictures" title="The idea at a glance" page={`/blog/${params.slug}`} alt={`Illustration: ${post.title}`} />
 
       <article className="cl-article">
         <div className="cl-wrap">

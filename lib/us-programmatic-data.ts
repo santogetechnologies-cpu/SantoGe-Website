@@ -1,3 +1,4 @@
+import { clip, clipSentence, midSentence } from "@/lib/text"
 import type { FaqItem } from "@/lib/faq-data"
 
 export interface UsProgrammaticPage {
@@ -450,10 +451,10 @@ function buildAllUsPages(): UsProgrammaticPage[] {
         slug,
         category: "industry-service",
         badge: `US ${ind.name} · ${svc.name}`,
-        metaTitle: `${ind.name} ${svc.name} USA | 80+ Devs · SantoGe`.slice(0, 60),
-        metaDescription: `${combinedTitle} for US ${ind.name.toLowerCase()} firms. ${ind.compliance.split("(")[0].trim()}. NDA first, USD pricing. Free 48h audit.`.slice(0, 155),
+        metaTitle: clip(`${ind.name} ${svc.name} USA | 80+ Devs · SantoGe`, 60),
+        metaDescription: clipSentence(`${combinedTitle} for US ${midSentence(ind.name)} firms. ${ind.compliance.split("(")[0].trim()}. NDA first, USD pricing. Free 48h audit.`, 155),
         h1: `${combinedTitle} Company for US Businesses — 80+ Engineers`,
-        answerFirst: `${svc.shortVerb} ${ind.name.toLowerCase()} software platforms built around ${ind.compliance}. Our 80-person India delivery hub contracts directly with you, with daily EST/PST overlap, transparent USD milestones (${svc.usdRange}), and 100% Day-1 Git IP ownership.`,
+        answerFirst: `${svc.shortVerb} ${midSentence(ind.name)} software platforms built around ${ind.compliance}. Our 80-person India delivery hub contracts directly with you, with daily EST/PST overlap, transparent USD milestones (${svc.usdRange}), and 100% Day-1 Git IP ownership.`,
         usdRange: svc.usdRange,
         timeline: svc.timeline,
         timezoneHighlight: "Daily 8:00 AM–12:30 PM EST live overlap + overnight PR velocity for US teams",
@@ -474,11 +475,11 @@ function buildAllUsPages(): UsProgrammaticPage[] {
         ],
         faqs: [
           {
-            question: `How much does ${combinedTitle.toLowerCase()} typically cost for a US business?`,
-            answer: `Phase 1 engagements generally range ${svc.usdRange} depending on integrations and ${ind.name.toLowerCase()} compliance scope — 40–60% lower outlay than purely onshore US agencies.`,
+            question: `How much does ${midSentence(combinedTitle)} typically cost for a US business?`,
+            answer: `Phase 1 engagements generally range ${svc.usdRange} depending on integrations and ${midSentence(ind.name)} compliance scope — 40–60% lower outlay than purely onshore US agencies.`,
           },
           {
-            question: `How do you handle ${ind.name.toLowerCase()} compliance and data residency in the US?`,
+            question: `How do you handle ${midSentence(ind.name)} compliance and data residency in the US?`,
             answer: `All infrastructure deploys strictly inside your own US AWS/Azure region (e.g., us-east-1 or us-west-2) following ${ind.compliance}.`,
           },
           {
@@ -506,8 +507,8 @@ function buildAllUsPages(): UsProgrammaticPage[] {
         slug,
         category: "tech-hire",
         badge: `US Talent · ${tech.name}`,
-        metaTitle: `${fullTitle} USA | From ${tech.rateTier.split(" ")[0]}/mo`.slice(0, 60),
-        metaDescription: `${fullTitle} for US teams. ${intent.angle.slice(0, 90)} Free estimate.`.slice(0, 155),
+        metaTitle: clip(`${fullTitle} USA | From ${tech.rateTier.split(" ")[0]}/mo`, 60),
+        metaDescription: clipSentence(`${fullTitle} for US teams. ${clipSentence(intent.angle, 90)} Free estimate.`, 155),
         h1: `${fullTitle} for US Companies — 80+ Permanent Engineering Hub`,
         answerFirst: `${intent.angle} Access vetted ${tech.name} specialists (${tech.skills.slice(0, 4).join(", ")}) at ${tech.rateTier} with daily EST/PST standups and zero freelance markup.`,
         usdRange: tech.rateTier,
@@ -526,7 +527,7 @@ function buildAllUsPages(): UsProgrammaticPage[] {
         architectureFocus: `Specialized production capabilities: ${tech.skills.join(", ")}. Primary US use cases: ${tech.useCases.join("; ")}.`,
         caseBlueprint: {
           title: `US ${tech.name} Delivery Pod Blueprint`,
-          problem: `Scaling ${tech.useCases[0].toLowerCase()} reliably without bloating US onshore engineering payroll.`,
+          problem: `Scaling ${midSentence(tech.useCases[0])} reliably without bloating US onshore engineering payroll.`,
           outcomeFocus: `Dedicated ${tech.name} pod shipping tested production releases bi-weekly at predictable USD cost.`,
           stack: tech.skills,
         },
@@ -557,8 +558,8 @@ function buildAllUsPages(): UsProgrammaticPage[] {
       slug: citySlug,
       category: "city-hub",
       badge: `US Hub · ${city.name}, ${city.state}`,
-      metaTitle: `Software & AI Development ${city.name} ${city.state} | SantoGe`.slice(0, 60),
-      metaDescription: `Custom software, ERP & AI engineering for ${city.name} (${city.localSectors.split(",")[0]}). 40-60% USD savings vs local agencies. Free 48h audit.`.slice(0, 155),
+      metaTitle: clip(`Software & AI Development ${city.name} ${city.state} | SantoGe`, 60),
+      metaDescription: clipSentence(`Custom software, ERP & AI engineering for ${city.name} (${city.localSectors.split(",")[0]}). 40-60% USD savings vs local agencies. Free 48h audit.`, 155),
       h1: `Custom Software & AI Development Partner for ${city.name}, ${city.state} Companies`,
       answerFirst: `${city.localContext} ${city.name} businesses partner with our 80-person engineering studio in the UK and India to ship bespoke web apps, ERPs, and AI agents at 40–60% lower cost than local ${city.name} agencies.`,
       usdRange: "$12,000 – $95,000+ USD (Fixed MVP or Monthly Pod)",
@@ -605,16 +606,16 @@ function buildAllUsPages(): UsProgrammaticPage[] {
         slug: fSlug,
         category: "city-focus",
         badge: `${city.name}, ${city.state} · ${focus.label}`,
-        metaTitle: `${focus.label} ${city.name}, ${city.state} | SantoGe`.slice(0, 60),
-        metaDescription: `${focus.label} tailored for ${city.name} (${city.localSectors.split(",")[0]}). ${focus.usdRange}. Free 48h audit & estimate.`.slice(0, 155),
-        h1: `${focus.label} for ${city.name}, ${city.state} Businesses`,
+        metaTitle: clip(`${focus.label} ${city.name}, ${city.state} | SantoGe`, 60),
+        metaDescription: clipSentence(`${focus.label} tailored for ${city.name} (${city.localSectors.split(",")[0]}). ${focus.usdRange}. Free 48h audit & estimate.`, 155),
+        h1: `${focus.key === "web-mobile-apps" ? "Custom Web and Mobile Apps" : focus.label} for ${city.name}, ${city.state} Businesses`,
         answerFirst: `${focus.angle} Designed specifically for fast-growing ${city.name} teams across ${city.localSectors} seeking ${city.tz.split("·")[0].trim()} collaboration and ${focus.usdRange} transparent scoping.`,
         usdRange: focus.usdRange,
         timeline: focus.timeline,
         timezoneHighlight: city.tz,
         painPoints: [
           city.localPain,
-          `Need fast ${focus.label.toLowerCase()} execution without spending 4 months recruiting in ${city.name}`,
+          `Need fast ${midSentence(focus.label)} execution without spending 4 months recruiting in ${city.name}`,
           "Zero tolerance for fragile contractor code or hidden agency markups",
         ],
         deliverables: [
@@ -636,7 +637,7 @@ function buildAllUsPages(): UsProgrammaticPage[] {
         ],
         faqs: [
           {
-            question: `What is the typical USD budget for ${focus.label.toLowerCase()} in ${city.name}?`,
+            question: `What is the typical USD budget for ${midSentence(focus.label)} in ${city.name}?`,
             answer: `Typical projects run ${focus.usdRange} depending on integrations — use our embedded 5-step US Cost Calculator below for an instant PDF breakdown.`,
           },
           {

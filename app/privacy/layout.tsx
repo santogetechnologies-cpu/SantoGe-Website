@@ -2,7 +2,7 @@ import type React from "react"
 import type { Metadata } from "next"
 
 export const metadata: Metadata = {
-  title: "Privacy Policy & Data Protection Governance",
+  title: "Privacy Policy & Data Protection",
   description:
     "Read how SantoGe Technologies (operating in the UK and India) handles personal data, zero-retention AI processing, Mutual NDAs, and UK/EU GDPR rights.",
   alternates: { canonical: "https://santoge.com/privacy" },

@@ -1,6 +1,6 @@
 import { StudioPage } from "@/components/studio-shell"
 import MultiStepEnquiryForm from "@/components/multi-step-enquiry-form"
-import { CleanCta, CleanHero, CleanIndex, CleanSection } from "@/components/clean"
+import { CleanCta, CleanHero, CleanIndex, CleanSection, CleanSvgShowcase } from "@/components/clean"
 import { caseStudies } from "@/lib/case-studies-data"
 
 export default function HubPage() {
@@ -14,6 +14,8 @@ export default function HubPage() {
         primary={{ href: "#get-quote", label: "Get a free estimate" }}
         secondary={{ href: "/cost-estimator", label: "Estimate your cost" }}
       />
+
+      <CleanSvgShowcase label="From problem to production" title="How a build takes shape" page="/case-studies" alt="Illustration: how a build takes shape" />
 
       <CleanSection label="All Case studies" title="Browse the full list" wide>
         <CleanIndex cols={2} items={caseStudies.map((c) => ({ href: `/case-studies/${c.slug}`, title: c.title, text: c.problem, meta: c.industry }))} />

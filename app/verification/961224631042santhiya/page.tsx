@@ -7,18 +7,18 @@ export const metadata = {
 
 export default function VerificationPage() {
   return (
-    <div className="min-h-screen bg-gradient-to-br from-green-50 to-blue-50 flex items-center justify-center px-4">
+    <div className="min-h-screen bg-[#FAFAF7] flex items-center justify-center px-4">
       <div className="w-full max-w-2xl">
-        <div className="bg-white rounded-2xl shadow-2xl p-12 text-center border-2 border-green-500">
+        <div className="bg-white rounded-2xl shadow-sm p-12 text-center border border-[#e9e8e2]">
           <div className="flex justify-center mb-6">
-            <CheckCircle className="w-24 h-24 text-green-500" />
+            <CheckCircle className="w-24 h-24 text-[#e01e1e]" />
           </div>
 
           <h1 className="text-4xl font-bold text-gray-900 mb-4">
             Verified Internship
           </h1>
 
-          <div className="bg-green-50 rounded-lg p-8 mb-8 border border-green-200">
+          <div className="bg-[#FAFAF7] rounded-lg p-8 mb-8 border border-[#e9e8e2]">
             <p className="text-lg text-gray-700 mb-4">
               This is to certify that
             </p>
@@ -30,7 +30,7 @@ export default function VerificationPage() {
             </p>
           </div>
 
-          <div className="bg-blue-50 rounded-lg p-6 border border-blue-200 mb-8">
+          <div className="bg-[#FAFAF7] rounded-lg p-6 border border-[#e9e8e2] mb-8">
             <p className="text-lg text-gray-700">
               Has successfully completed and is verified for completing an internship program at SantoGe Technologies.
             </p>

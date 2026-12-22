@@ -1,5 +1,6 @@
 import type { FaqItem } from "@/lib/faq-data"
 import { getAllUsPages } from "@/lib/us-programmatic-data"
+import { clip, clipSentence, midSentence } from "@/lib/text"
 
 export type CountryCode = "us" | "uk" | "ae" | "ca" | "au"
 
@@ -211,7 +212,7 @@ export const COUNTRY_CONFIGS: Record<CountryCode, CountryConfig> = {
     overlapWindow: "12:00 PM – 05:30 PM AEST / AWST full afternoon collaboration with India (4–5.5h overlap)",
     cloudRegion: "AWS ap-southeast-2 (Sydney) / ap-southeast-4 (Melbourne) / Azure Australia East",
     legalFraming: "UK & India studio billing transparently in AUD with 100% Australian IP ownership & NDA.",
-    complianceBodies: ["Australian Privacy Act 1988 (APPs)", "APRA CPS 234 Information Security", "My Health Record / Clinical Privacy", "Societies & Consumer Data Right (CDR)"],
+    complianceBodies: ["Australian Privacy Act 1988 (APPs)", "APRA CPS 234 Information Security", "My Health Record / Clinical Privacy", "Consumer Data Right (CDR)"],
     salaryBenchmark: [
       { role: "Senior Full-Stack Engineer (React / Node / Python)", localOnshoreAnnual: "A$145,000 – A$190,000/yr + 11.5% Super", localMonthlyApprox: "A$14,200 – A$18,500/mo", santogeMonthly: "A$4,900 – A$6,300/mo", savingsPercent: "60–68% lower" },
       { role: "Senior AI / ML & RAG Engineer", localOnshoreAnnual: "A$170,000 – A$225,000/yr + Super", localMonthlyApprox: "A$16,500 – A$21,800/mo", santogeMonthly: "A$5,850 – A$7,100/mo", savingsPercent: "62–68% lower" },
@@ -233,51 +234,61 @@ export const COUNTRY_CONFIGS: Record<CountryCode, CountryConfig> = {
   },
 }
 
+/** "$" needs its code; "£", "CA$", "A$" and "AED" already name the currency */
+export const codeSuffix = (cfg: CountryConfig) => (cfg.currencySymbol === "$" ? ` ${cfg.currencyCode}` : "")
+
+/** country name as it reads mid-sentence */
+export const inText = (cfg: CountryConfig) => (["us", "uk", "ae"].includes(cfg.code) ? `the ${cfg.name}` : cfg.name)
+/** country used as an adjective: "US companies", "Canadian companies" */
+export const asAdjective = (cfg: CountryConfig) => ({ ca: "Canadian", au: "Australian" })[cfg.code as string] ?? cfg.shortName
+/** "Austin, TX", but "Sharjah" rather than "Sharjah, Sharjah" */
+const placeName = (city: CountryConfig["cities"][number]) => (city.name.startsWith(city.region) ? city.name : `${city.name}, ${city.region}`)
+
 function fmtMoney(cfg: CountryConfig, usdAmount: number): string {
   const val = Math.round((usdAmount * cfg.rateMultiplier) / 500) * 500
   return `${cfg.currencySymbol}${val.toLocaleString("en-US")}`
 }
 
 const MATRIX_A_INDUSTRIES = [
-  { key: "healthcare", name: "Healthcare & Telehealth", focus: "encrypted EHR intake, HL7/FHIR sync, and zero-leakage clinical AI" },
-  { key: "fintech", name: "FinTech & Payments", focus: "double-entry ledgers, KYC/KYB onboarding, and immutable audit trails" },
-  { key: "ecommerce", name: "E-Commerce & B2B Retail", focus: "sub-second storefronts, multi-warehouse sync, and wholesale portals" },
-  { key: "manufacturing", name: "Manufacturing & ERP", focus: "multi-level BOM costing, shop-floor offline tablets, and RFQ automation" },
-  { key: "logistics", name: "Logistics & Fleet", focus: "offline driver POD mobile capture, dispatch boards, and EDI bridges" },
-  { key: "real-estate", name: "Real Estate & PropTech", focus: "owner/tenant portals, automated lease OCR, and MLS/CRM sync" },
-  { key: "saas", name: "B2B SaaS Platforms", focus: "multi-tenant PostgreSQL RLS, SAML SSO, and metered billing" },
-  { key: "insurance", name: "InsurTech & Claims", focus: "FNOL document AI triage, policy quoting engines, and broker portals" },
-  { key: "legal", name: "LegalTech & Compliance", focus: "matter-level ethical walls, private VPC contract RAG, and billing transparency" },
-  { key: "energy", name: "Energy, Construction & Field Ops", focus: "remote-site offline inspections, asset maintenance, and ESG reporting" },
+  { key: "healthcare", short: "Healthcare", name: "Healthcare & Telehealth", focus: "encrypted EHR intake, HL7/FHIR sync, and zero-leakage clinical AI" },
+  { key: "fintech", short: "FinTech", name: "FinTech & Payments", focus: "double-entry ledgers, KYC/KYB onboarding, and immutable audit trails" },
+  { key: "ecommerce", short: "E-Commerce", name: "E-Commerce & B2B Retail", focus: "sub-second storefronts, multi-warehouse sync, and wholesale portals" },
+  { key: "manufacturing", short: "Manufacturing", name: "Manufacturing & ERP", focus: "multi-level BOM costing, shop-floor offline tablets, and RFQ automation" },
+  { key: "logistics", short: "Logistics", name: "Logistics & Fleet", focus: "offline driver POD mobile capture, dispatch boards, and EDI bridges" },
+  { key: "real-estate", short: "Real Estate", name: "Real Estate & PropTech", focus: "owner/tenant portals, automated lease OCR, and MLS/CRM sync" },
+  { key: "saas", short: "B2B SaaS", name: "B2B SaaS Platforms", focus: "multi-tenant PostgreSQL RLS, SAML SSO, and metered billing" },
+  { key: "insurance", short: "Insurance", name: "InsurTech & Claims", focus: "FNOL document AI triage, policy quoting engines, and broker portals" },
+  { key: "legal", short: "LegalTech", name: "LegalTech & Compliance", focus: "matter-level ethical walls, private VPC contract RAG, and billing transparency" },
+  { key: "energy", short: "Energy & Field Ops", name: "Energy, Construction & Field Ops", focus: "remote-site offline inspections, asset maintenance, and ESG reporting" },
 ]
 
 const MATRIX_A_SERVICES = [
-  { key: "custom-software-development", name: "Custom Software Development", minUsd: 16000, maxUsd: 68000, wks: "8–16 weeks", stack: ["Next.js", "TypeScript", "Python / FastAPI", "PostgreSQL"] },
-  { key: "ai-agent-platform", name: "Private AI & Agent Systems", minUsd: 12000, maxUsd: 42000, wks: "5–10 weeks", stack: ["Azure OpenAI / Bedrock", "MCP Tools", "pgvector RAG", "Python"] },
-  { key: "erp-system-development", name: "Custom ERP Development", minUsd: 26000, maxUsd: 92000, wks: "12–22 weeks", stack: ["Python / Django", "Next.js", "PostgreSQL", "EDI / Accounting API"] },
-  { key: "mobile-app-development", name: "iOS & Android Mobile App", minUsd: 15000, maxUsd: 52000, wks: "8–14 weeks", stack: ["Flutter / Dart", "SQLite Offline", "Node.js", "Biometric Auth"] },
-  { key: "cloud-security-modernization", name: "Cloud & Compliance Hardening", minUsd: 8500, maxUsd: 34000, wks: "4–8 weeks", stack: ["AWS / Azure VPC", "Terraform IaC", "GitHub CI/CD", "Playwright QA"] },
+  { key: "custom-software-development", short: "Custom Software", name: "Custom Software Development", minUsd: 16000, maxUsd: 68000, wks: "8–16 weeks", stack: ["Next.js", "TypeScript", "Python / FastAPI", "PostgreSQL"] },
+  { key: "ai-agent-platform", short: "AI & Agent Development", name: "Private AI & Agent Systems", minUsd: 12000, maxUsd: 42000, wks: "5–10 weeks", stack: ["Azure OpenAI / Bedrock", "MCP Tools", "pgvector RAG", "Python"] },
+  { key: "erp-system-development", short: "ERP Development", name: "Custom ERP Development", minUsd: 26000, maxUsd: 92000, wks: "12–22 weeks", stack: ["Python / Django", "Next.js", "PostgreSQL", "EDI / Accounting API"] },
+  { key: "mobile-app-development", short: "Mobile Apps", name: "iOS & Android Mobile App", minUsd: 15000, maxUsd: 52000, wks: "8–14 weeks", stack: ["Flutter / Dart", "SQLite Offline", "Node.js", "Biometric Auth"] },
+  { key: "cloud-security-modernization", short: "Cloud & Compliance", name: "Cloud & Compliance Hardening", minUsd: 8500, maxUsd: 34000, wks: "4–8 weeks", stack: ["AWS / Azure VPC", "Terraform IaC", "GitHub CI/CD", "Playwright QA"] },
 ]
 
 const MATRIX_B_MIGRATIONS = [
-  { key: "legacy-php-to-nextjs", name: "Migrate Legacy PHP to Next.js & Node/Python", minUsd: 14000, maxUsd: 48000, stack: ["Next.js App Router", "TypeScript", "Python / Node", "Playwright E2E"] },
-  { key: "legacy-dotnet-to-azure", name: "Migrate Legacy .NET Framework to .NET 8 & Azure", minUsd: 16000, maxUsd: 58000, stack: [".NET 8", "Azure App Service", "Azure SQL", "Strangler Proxy"] },
-  { key: "magento-to-shopify-plus", name: "Magento to Shopify Plus & Headless Migration", minUsd: 12000, maxUsd: 44000, stack: ["Shopify Plus", "Hydrogen / Next.js", "ERP Webhook Sync", "301 SEO Preservation"] },
-  { key: "excel-access-to-cloud-erp", name: "Replace Excel & Access Databases with Cloud ERP", minUsd: 18000, maxUsd: 62000, stack: ["Next.js", "PostgreSQL", "Python FastAPI", "Automated CSV/SQL ETL"] },
-  { key: "monolith-to-microservices", name: "Strangler-Fig Monolith to Modular APIs Migration", minUsd: 20000, maxUsd: 72000, stack: ["Docker / ECS", "Kafka / Redis", "API Gateway", "Zero-Downtime Cutover"] },
-  { key: "wordpress-to-headless-nextjs", name: "WordPress / Slow CMS to Sub-Second Next.js", minUsd: 9000, maxUsd: 28000, stack: ["Next.js SSR", "Cloudflare Edge", "Structured CMS", "Core Web Vitals 95+"] },
-  { key: "failed-software-project-rescue", name: "Rescue Stalled or Failed Software Project", minUsd: 11000, maxUsd: 38000, stack: ["48h Code Audit", "Playwright Test Net", "Dedicated Pod", "Weekly Ship Cadence"] },
-  { key: "sql-server-to-postgresql-aws", name: "On-Prem SQL Server / Oracle to AWS PostgreSQL", minUsd: 12000, maxUsd: 42000, stack: ["AWS DMS", "PostgreSQL RLS", "Read Replicas", "Schema Parity Tests"] },
-  { key: "react-native-to-flutter", name: "Migrate Brittle Legacy App to Flutter iOS & Android", minUsd: 14000, maxUsd: 46000, stack: ["Flutter 3.x", "Riverpod", "Offline Sync", "Store Migration"] },
-  { key: "manual-ops-to-ai-workflow", name: "Legacy Manual Back-Office to Private AI & MCP Automation", minUsd: 12000, maxUsd: 39000, stack: ["MCP Tooling", "OCR Extraction", "Zero-Retention LLM", "Approval Queues"] },
+  { key: "legacy-php-to-nextjs", short: "PHP to Next.js Migration", name: "Migrate Legacy PHP to Next.js & Node/Python", minUsd: 14000, maxUsd: 48000, stack: ["Next.js App Router", "TypeScript", "Python / Node", "Playwright E2E"] },
+  { key: "legacy-dotnet-to-azure", short: ".NET to Azure Migration", name: "Migrate Legacy .NET Framework to .NET 8 & Azure", minUsd: 16000, maxUsd: 58000, stack: [".NET 8", "Azure App Service", "Azure SQL", "Strangler Proxy"] },
+  { key: "magento-to-shopify-plus", short: "Magento to Shopify Plus", name: "Magento to Shopify Plus & Headless Migration", minUsd: 12000, maxUsd: 44000, stack: ["Shopify Plus", "Hydrogen / Next.js", "ERP Webhook Sync", "301 SEO Preservation"] },
+  { key: "excel-access-to-cloud-erp", short: "Excel to Cloud ERP", name: "Replace Excel & Access Databases with Cloud ERP", minUsd: 18000, maxUsd: 62000, stack: ["Next.js", "PostgreSQL", "Python FastAPI", "Automated CSV/SQL ETL"] },
+  { key: "monolith-to-microservices", short: "Monolith to Modular APIs", name: "Strangler-Fig Monolith to Modular APIs Migration", minUsd: 20000, maxUsd: 72000, stack: ["Docker / ECS", "Kafka / Redis", "API Gateway", "Zero-Downtime Cutover"] },
+  { key: "wordpress-to-headless-nextjs", short: "WordPress to Next.js", name: "WordPress / Slow CMS to Sub-Second Next.js", minUsd: 9000, maxUsd: 28000, stack: ["Next.js SSR", "Cloudflare Edge", "Structured CMS", "Core Web Vitals 95+"] },
+  { key: "failed-software-project-rescue", short: "Software Project Rescue", name: "Rescue Stalled or Failed Software Project", minUsd: 11000, maxUsd: 38000, stack: ["48h Code Audit", "Playwright Test Net", "Dedicated Pod", "Weekly Ship Cadence"] },
+  { key: "sql-server-to-postgresql-aws", short: "SQL Server to PostgreSQL", name: "On-Prem SQL Server / Oracle to AWS PostgreSQL", minUsd: 12000, maxUsd: 42000, stack: ["AWS DMS", "PostgreSQL RLS", "Read Replicas", "Schema Parity Tests"] },
+  { key: "react-native-to-flutter", short: "React Native to Flutter", name: "Migrate Brittle Legacy App to Flutter iOS & Android", minUsd: 14000, maxUsd: 46000, stack: ["Flutter 3.x", "Riverpod", "Offline Sync", "Store Migration"] },
+  { key: "manual-ops-to-ai-workflow", short: "Manual Ops to AI Workflow", name: "Legacy Manual Back-Office to Private AI & MCP Automation", minUsd: 12000, maxUsd: 39000, stack: ["MCP Tooling", "OCR Extraction", "Zero-Retention LLM", "Approval Queues"] },
 ]
 
 const MATRIX_B_PATHS = [
-  { key: "service", label: "Turnkey Migration Service", mult: 1.0 },
-  { key: "zero-downtime", label: "Zero-Downtime Parallel Cutover", mult: 1.15 },
-  { key: "rescue-pod", label: "Dedicated Rescue Squad", mult: 0.9 },
-  { key: "enterprise", label: "Enterprise Governance Scope", mult: 1.35 },
-  { key: "audit-plan", label: "48h Audit + Fixed Roadmap", mult: 0.85 },
+  { key: "service", short: "Service", label: "Turnkey Migration Service", mult: 1.0 },
+  { key: "zero-downtime", short: "Zero Downtime", label: "Zero-Downtime Parallel Cutover", mult: 1.15 },
+  { key: "rescue-pod", short: "Rescue Team", label: "Dedicated Rescue Squad", mult: 0.9 },
+  { key: "enterprise", short: "Enterprise", label: "Enterprise Governance Scope", mult: 1.35 },
+  { key: "audit-plan", short: "Audit & Roadmap", label: "48h Audit + Fixed Roadmap", mult: 0.85 },
 ]
 
 const MATRIX_C_BUILDS = [
@@ -294,20 +305,20 @@ const MATRIX_C_BUILDS = [
 ]
 
 const MATRIX_C_ANGLES = [
-  { key: "cost-2026", label: "2026 Pricing Guide", mult: 1.0 },
-  { key: "cost-breakdown", label: "Itemized Cost Breakdown", mult: 1.0 },
-  { key: "agency-vs-offshore", label: "Onshore Agency vs Dedicated Pod Cost", mult: 0.95 },
-  { key: "enterprise-budget", label: "Production & Compliance Budget Guide", mult: 1.25 },
+  { key: "cost-2026", short: "Cost 2026", label: "2026 Pricing Guide", mult: 1.0 },
+  { key: "cost-breakdown", short: "Cost Breakdown", label: "Itemized Cost Breakdown", mult: 1.0 },
+  { key: "agency-vs-offshore", short: "Agency vs Pod Cost", label: "Onshore Agency vs Dedicated Pod Cost", mult: 0.95 },
+  { key: "enterprise-budget", short: "Enterprise Budget", label: "Production & Compliance Budget Guide", mult: 1.25 },
 ]
 
 const MATRIX_D_FOCUSES = [
-  { key: "hub", label: "Custom Software & AI Hub", minUsd: 14000, maxUsd: 65000, wks: "6–16 weeks" },
+  { key: "hub", h1: "Custom Software & AI Partner", label: "Custom Software & AI Hub", minUsd: 14000, maxUsd: 65000, wks: "6–16 weeks" },
   { key: "custom-software-development", label: "Custom Software Agency", minUsd: 15000, maxUsd: 75000, wks: "8–16 weeks" },
   { key: "ai-integration", label: "AI Integration & RAG Services", minUsd: 10000, maxUsd: 42000, wks: "4–9 weeks" },
   { key: "erp-development", label: "Custom ERP Development", minUsd: 26000, maxUsd: 95000, wks: "12–22 weeks" },
   { key: "saas-mvp-development", label: "SaaS MVP Development", minUsd: 12000, maxUsd: 38000, wks: "6–10 weeks" },
   { key: "mobile-app-development", label: "Web & Mobile App Development", minUsd: 15000, maxUsd: 54000, wks: "8–14 weeks" },
-  { key: "hire-dedicated-developers", label: "Hire Dedicated Engineers", minUsd: 3400, maxUsd: 14000, wks: "1–2 wk kickoff" },
+  { key: "hire-dedicated-developers", h1: "Dedicated Software Engineers", label: "Hire Dedicated Engineers", minUsd: 3400, maxUsd: 14000, wks: "1–2 wk kickoff" },
 ]
 
 function buildPricingRows(cfg: CountryConfig, minUsd: number, maxUsd: number): CountryProgrammaticPage["pricingRows"] {
@@ -319,10 +330,10 @@ function buildPricingRows(cfg: CountryConfig, minUsd: number, maxUsd: number): C
   const entMax = fmtMoney(cfg, Math.round(maxUsd * 1.65))
   const podRate = fmtMoney(cfg, 3400)
   return [
-    { tier: "Phase 1 Focused MVP / Audit", scope: "Core production workflow, auth, CI/CD & cloud VPC setup", localCost: `${mvpMin} – ${mvpMax} ${cfg.currencyCode}`, duration: "6–10 weeks" },
-    { tier: "Production Growth Release", scope: "Multi-role UX, ERP/API sync, automated Playwright E2E suite", localCost: `${midMin} – ${midMax} ${cfg.currencyCode}`, duration: "10–16 weeks" },
-    { tier: "Enterprise Regulated Rollout", scope: `${cfg.complianceBodies[0]}, SSO/RBAC, multi-region HA`, localCost: `${entMin} – ${entMax}+ ${cfg.currencyCode}`, duration: "16–24 weeks" },
-    { tier: "Dedicated Monthly Engineer", scope: "Full-time permanent developer overlapping your timezone", localCost: `From ${podRate}/mo ${cfg.currencyCode}`, duration: "Rolling monthly" },
+    { tier: "Phase 1 Focused MVP / Audit", scope: "Core production workflow, auth, CI/CD & cloud VPC setup", localCost: `${mvpMin} – ${mvpMax}${codeSuffix(cfg)}`, duration: "6–10 weeks" },
+    { tier: "Production Growth Release", scope: "Multi-role UX, ERP/API sync, automated Playwright E2E suite", localCost: `${midMin} – ${midMax}${codeSuffix(cfg)}`, duration: "10–16 weeks" },
+    { tier: "Enterprise Regulated Rollout", scope: `${cfg.complianceBodies[0]}, SSO/RBAC, multi-region HA`, localCost: `${entMin} – ${entMax}+${codeSuffix(cfg)}`, duration: "16–24 weeks" },
+    { tier: "Dedicated Monthly Engineer", scope: "Full-time permanent developer overlapping your timezone", localCost: `From ${podRate}${codeSuffix(cfg)}/mo`, duration: "Rolling monthly" },
   ]
 }
 
@@ -346,9 +357,9 @@ function buildFlagships(cfg: CountryConfig): CountryProgrammaticPage[] {
     {
       slug: "migrate-legacy-php-to-nextjs",
       badge: `${cfg.shortName} Migration · PHP → Next.js`,
-      h1: `Migrate Legacy PHP to Next.js & TypeScript for ${cfg.name} Teams`,
-      metaTitle: `Migrate Legacy PHP to Next.js ${cfg.shortName} | SantoGe`.slice(0, 60),
-      metaDesc: `Zero-downtime PHP/Laravel migration to Next.js for ${cfg.name} companies (${cfg.currencyCode} pricing, ${cfg.complianceBodies[0]}). Free 48h audit.`.slice(0, 155),
+      h1: `Migrate Legacy PHP to Next.js & TypeScript for ${asAdjective(cfg)} Teams`,
+      metaTitle: clip(`Migrate Legacy PHP to Next.js ${cfg.shortName} | SantoGe`, 60),
+      metaDesc: `Zero-downtime PHP/Laravel migration to Next.js for ${asAdjective(cfg)} companies (${cfg.currencyCode} pricing, ${cfg.complianceBodies[0]}). Free 48h audit.`,
       matrix: "migration-rescue",
       minUsd: 14000,
       maxUsd: 48000,
@@ -359,9 +370,9 @@ function buildFlagships(cfg: CountryConfig): CountryProgrammaticPage[] {
     {
       slug: "rescue-failed-software-project",
       badge: `${cfg.shortName} Project Rescue · 48h Triage`,
-      h1: `Rescue a Stalled or Failed Software Project in ${cfg.name}`,
-      metaTitle: `Rescue Failed Software Project ${cfg.shortName} | SantoGe`.slice(0, 60),
-      metaDesc: `Take over broken vendor or agency codebases for ${cfg.name} teams. 48-hour code audit, Playwright test safety net & ${cfg.currencyCode} sprints.`.slice(0, 155),
+      h1: `Rescue a Stalled or Failed Software Project in ${inText(cfg)}`,
+      metaTitle: clip(`Rescue Failed Software Project ${cfg.shortName} | SantoGe`, 60),
+      metaDesc: `Take over broken vendor or agency codebases for ${asAdjective(cfg)} teams. 48-hour code audit, Playwright test safety net & ${cfg.currencyCode} sprints.`,
       matrix: "migration-rescue",
       minUsd: 11000,
       maxUsd: 38000,
@@ -373,8 +384,8 @@ function buildFlagships(cfg: CountryConfig): CountryProgrammaticPage[] {
       slug: "magento-to-shopify-plus-migration",
       badge: `${cfg.shortName} Commerce · Magento → Shopify Plus`,
       h1: `Magento to Shopify Plus & Custom ERP Migration (${cfg.name})`,
-      metaTitle: `Magento to Shopify Plus Migration ${cfg.shortName} | SantoGe`.slice(0, 60),
-      metaDesc: `Zero-SEO-loss Magento 2 to Shopify Plus migration in ${cfg.currencyCode} for ${cfg.name} merchants. ERP sync + <1.5s speed.`.slice(0, 155),
+      metaTitle: clip(`Magento to Shopify Plus Migration ${cfg.shortName} | SantoGe`, 60),
+      metaDesc: `Zero-SEO-loss Magento 2 to Shopify Plus migration in ${cfg.currencyCode} for ${asAdjective(cfg)} merchants. ERP sync + <1.5s speed.`,
       matrix: "migration-rescue",
       minUsd: 12000,
       maxUsd: 44000,
@@ -385,9 +396,9 @@ function buildFlagships(cfg: CountryConfig): CountryProgrammaticPage[] {
     {
       slug: "cost-to-build-ai-saas-mvp",
       badge: `${cfg.shortName} Cost Index · AI SaaS MVP`,
-      h1: `Cost to Build an AI SaaS MVP in ${cfg.name} (${cfg.currencyCode} 2026 Breakdown)`,
-      metaTitle: `Cost to Build AI SaaS MVP ${cfg.shortName} (${cfg.currencySymbol} 2026)`.slice(0, 60),
-      metaDesc: `Real ${cfg.currencyCode} cost breakdown for building an AI SaaS MVP in ${cfg.name}. Compare onshore vs 80+ engineer pod + instant calculator.`.slice(0, 155),
+      h1: `Cost to Build an AI SaaS MVP in ${inText(cfg)} (${cfg.currencyCode} 2026 Breakdown)`,
+      metaTitle: clip(`Cost to Build AI SaaS MVP ${cfg.shortName} (${cfg.currencySymbol} 2026)`, 60),
+      metaDesc: `Real ${cfg.currencyCode} cost breakdown for building an AI SaaS MVP in ${inText(cfg)}. Compare onshore vs 80+ engineer pod + instant calculator.`,
       matrix: "cost-pricing",
       minUsd: 14000,
       maxUsd: 38000,
@@ -565,11 +576,11 @@ function buildFlagships(cfg: CountryConfig): CountryProgrammaticPage[] {
       slug: s.slug,
       matrix: s.matrix,
       badge: s.badge,
-      metaTitle: s.metaTitle.slice(0, 60),
-      metaDescription: s.metaDesc.slice(0, 155),
+      metaTitle: clip(s.metaTitle, 60),
+      metaDescription: clipSentence(s.metaDesc, 155),
       h1: s.h1,
-      answerFirst: `Tailored for ${cfg.name} decision-makers: transparent ${localMin}–${localMax} ${cfg.currencyCode} milestones, hosted strictly in ${cfg.cloudRegion} around ${cfg.complianceBodies[0]}, engineered by 80+ permanent developers with ${cfg.overlapWindow}.`,
-      priceRangeLocal: `${localMin} – ${localMax} ${cfg.currencyCode}`,
+      answerFirst: `Tailored for ${asAdjective(cfg)} decision-makers: transparent ${localMin}–${localMax}${codeSuffix(cfg)} milestones, hosted strictly in ${cfg.cloudRegion} around ${cfg.complianceBodies[0]}, engineered by 80+ permanent developers with ${cfg.overlapWindow}.`,
+      priceRangeLocal: `${localMin} – ${localMax}${codeSuffix(cfg)}`,
       minNumericPrice: Math.round(s.minUsd * cfg.rateMultiplier),
       maxNumericPrice: Math.round(s.maxUsd * cfg.rateMultiplier),
       timeline: s.wks,
@@ -577,7 +588,7 @@ function buildFlagships(cfg: CountryConfig): CountryProgrammaticPage[] {
       pricingRows: buildPricingRows(cfg, s.minUsd, s.maxUsd),
       painPoints: [
         s.problem,
-        `High ${cfg.name} onshore agency day rates forcing delays on critical roadmap modules`,
+        `High ${asAdjective(cfg)} onshore agency day rates forcing delays on critical roadmap modules`,
         `Strict need for ${cfg.complianceBodies[0]} & Day-1 source-code IP ownership`,
       ],
       deliverables: [
@@ -599,11 +610,11 @@ function buildFlagships(cfg: CountryConfig): CountryProgrammaticPage[] {
       ],
       faqs: [
         {
-          question: `What is the realistic ${cfg.currencyCode} investment in ${cfg.name}?`,
-          answer: `Phase 1 engagements typically sit between ${localMin} and ${localMax} ${cfg.currencyCode} depending on third-party integrations and ${cfg.complianceBodies[0]} scope.`,
+          question: `What is the realistic ${cfg.currencyCode} investment in ${inText(cfg)}?`,
+          answer: `Phase 1 engagements typically sit between ${localMin} and ${localMax}${codeSuffix(cfg)} depending on third-party integrations and ${cfg.complianceBodies[0]} scope.`,
         },
         {
-          question: `How does ${cfg.name} IP protection & data residency work?`,
+          question: `How does ${asAdjective(cfg)} IP protection & data residency work?`,
           answer: `${cfg.legalFraming} Infrastructure runs strictly inside ${cfg.cloudRegion}.`,
         },
       ],
@@ -639,20 +650,20 @@ function buildCountryPages(code: CountryCode): CountryProgrammaticPage[] {
         slug,
         matrix: "compliance-industry",
         badge: `${cfg.shortName} Compliance · ${ind.name}`,
-        metaTitle: `${ind.name} ${svc.name} ${cfg.shortName} (${cfg.currencySymbol}) | SantoGe`.slice(0, 60),
-        metaDescription: `${ind.name} ${svc.name} for ${cfg.name} (${cfg.complianceBodies[0]}). ${localMin}–${localMax} ${cfg.currencyCode}. Free 48h audit.`.slice(0, 155),
-        h1: `${ind.name} ${svc.name} for ${cfg.name} Companies`,
-        answerFirst: `We architect compliant ${ind.name.toLowerCase()} platforms in ${cfg.name} focused on ${ind.focus}. Delivered by 80+ permanent engineers with ${cfg.overlapWindow}, ${localMin}–${localMax} ${cfg.currencyCode} pricing, and ${cfg.complianceBodies[0]}.`,
-        priceRangeLocal: `${localMin} – ${localMax} ${cfg.currencyCode}`,
+        metaTitle: clip(`${ind.short} ${svc.short} ${cfg.shortName} (${cfg.currencyCode}) | SantoGe`, 60),
+        metaDescription: clipSentence(`${ind.name} ${svc.name} for ${inText(cfg)} (${cfg.complianceBodies[0]}). ${localMin}–${localMax}${codeSuffix(cfg)}. Free 48h audit.`, 155),
+        h1: `${ind.name} ${svc.name} for ${asAdjective(cfg)} Companies`,
+        answerFirst: `We architect compliant ${midSentence(ind.name)} platforms in ${inText(cfg)} focused on ${ind.focus}. Delivered by 80+ permanent engineers with ${cfg.overlapWindow}, ${localMin}–${localMax}${codeSuffix(cfg)} pricing, and ${cfg.complianceBodies[0]}.`,
+        priceRangeLocal: `${localMin} – ${localMax}${codeSuffix(cfg)}`,
         minNumericPrice: Math.round(svc.minUsd * cfg.rateMultiplier),
         maxNumericPrice: Math.round(svc.maxUsd * cfg.rateMultiplier),
         timeline: svc.wks,
         localComplianceLaws: cfg.complianceBodies,
         pricingRows: buildPricingRows(cfg, svc.minUsd, svc.maxUsd),
         painPoints: [
-          `Manual operational bottlenecks slowing ${ind.name.toLowerCase()} teams around ${ind.focus}`,
-          `Procurements stalling over missing ${cfg.complianceBodies[0]} & ${cfg.complianceBodies[1]} controls`,
-          `Inflated ${cfg.name} agency quotes exhausting seed or quarterly IT budgets`,
+          `Manual operational bottlenecks slowing ${midSentence(ind.name)} teams around ${ind.focus}`,
+          `Procurement stalling over missing ${cfg.complianceBodies[0]} & ${cfg.complianceBodies[1]} controls`,
+          `Inflated ${asAdjective(cfg)} agency quotes exhausting seed or quarterly IT budgets`,
         ],
         deliverables: [
           `Cloud architecture hosted inside ${cfg.cloudRegion}`,
@@ -661,7 +672,7 @@ function buildCountryPages(code: CountryCode): CountryProgrammaticPage[] {
         ],
         caseBlueprint: {
           title: `${cfg.shortName} ${ind.name} Reference Stack`,
-          problem: `${cfg.name} ${ind.name.toLowerCase()} operators replacing disconnected spreadsheets and non-compliant tools.`,
+          problem: `${asAdjective(cfg)} ${midSentence(ind.name)} operators replacing disconnected spreadsheets and non-compliant tools.`,
           architecture: `Enforces ${cfg.complianceBodies[0]} with encrypted PostgreSQL storage inside ${cfg.cloudRegion}.`,
           stack: svc.stack,
         },
@@ -673,11 +684,11 @@ function buildCountryPages(code: CountryCode): CountryProgrammaticPage[] {
         ],
         faqs: [
           {
-            question: `How much does ${ind.name.toLowerCase()} ${svc.name.toLowerCase()} cost in ${cfg.name}?`,
-            answer: `Typical Phase 1 launches cost ${localMin}–${localMax} ${cfg.currencyCode} (${svc.wks}), saving 50–65% versus local onshore rates.`,
+            question: `How much does ${midSentence(ind.name)} ${midSentence(svc.name)} cost in ${inText(cfg)}?`,
+            answer: `Typical Phase 1 launches cost ${localMin}–${localMax}${codeSuffix(cfg)} (${svc.wks}), saving 50–65% versus local onshore rates.`,
           },
           {
-            question: `Where is our ${cfg.name} production data stored?`,
+            question: `Where is our ${asAdjective(cfg)} production data stored?`,
             answer: `Strictly inside your corporate cloud account in ${cfg.cloudRegion} aligned with ${cfg.complianceBodies.slice(0, 2).join(" and ")}.`,
           },
         ],
@@ -698,11 +709,11 @@ function buildCountryPages(code: CountryCode): CountryProgrammaticPage[] {
         slug,
         matrix: "migration-rescue",
         badge: `${cfg.shortName} Migration · ${path.label}`,
-        metaTitle: `${mig.name.slice(0, 32)} ${cfg.shortName} (${cfg.currencyCode})`.slice(0, 60),
-        metaDescription: `${path.label}: ${mig.name} for ${cfg.name} businesses. ${localMin}–${localMax} ${cfg.currencyCode}, zero-downtime cutover.`.slice(0, 155),
+        metaTitle: clip(`${mig.short}: ${path.short} ${cfg.shortName}`, 60),
+        metaDescription: clipSentence(`${path.label}: ${mig.name} for ${asAdjective(cfg)} businesses. ${localMin}–${localMax}${codeSuffix(cfg)}, zero-downtime cutover.`, 155),
         h1: `${mig.name} — ${path.label} (${cfg.name})`,
-        answerFirst: `Modernize brittle legacy codebases in ${cfg.name} cleanly without halting revenue. Under mutual NDA, our 80+ engineers deliver ${path.label.toLowerCase()} starting from ${localMin} ${cfg.currencyCode} inside ${cfg.cloudRegion}.`,
-        priceRangeLocal: `${localMin} – ${localMax} ${cfg.currencyCode}`,
+        answerFirst: `Modernize brittle legacy codebases in ${inText(cfg)} cleanly without halting revenue. Under mutual NDA, our 80+ engineers deliver ${midSentence(path.label)} starting from ${localMin}${codeSuffix(cfg)} inside ${cfg.cloudRegion}.`,
+        priceRangeLocal: `${localMin} – ${localMax}${codeSuffix(cfg)}`,
         minNumericPrice: Math.round(sMin * cfg.rateMultiplier),
         maxNumericPrice: Math.round(sMax * cfg.rateMultiplier),
         timeline: "6–16 weeks incremental cutover",
@@ -720,7 +731,7 @@ function buildCountryPages(code: CountryCode): CountryProgrammaticPage[] {
         ],
         caseBlueprint: {
           title: `${cfg.shortName} ${path.label} Modernization Flow`,
-          problem: `Replacing slow legacy systems without corrupting historical ${cfg.name} financial or customer records.`,
+          problem: `Replacing slow legacy systems without corrupting historical ${asAdjective(cfg)} financial or customer records.`,
           architecture: `Blue-green reverse proxy routing + parity verification scripts in ${cfg.cloudRegion}.`,
           stack: mig.stack,
         },
@@ -736,7 +747,7 @@ function buildCountryPages(code: CountryCode): CountryProgrammaticPage[] {
             answer: "Yes — we use a strangler-fig API bridge and Playwright safety net so customers stay live throughout migration.",
           },
           {
-            question: `What currency and legal contract protects ${cfg.name} clients?`,
+            question: `What currency and legal contract protects ${asAdjective(cfg)} clients?`,
             answer: cfg.legalFraming,
           },
         ],
@@ -757,11 +768,11 @@ function buildCountryPages(code: CountryCode): CountryProgrammaticPage[] {
         slug,
         matrix: "cost-pricing",
         badge: `${cfg.shortName} ${cfg.currencyCode} Cost · ${b.name}`,
-        metaTitle: `${b.name} Cost ${cfg.name} (${cfg.currencyCode} 2026)`.slice(0, 60),
-        metaDescription: `${ang.label} for ${b.name} in ${cfg.name}: ${localMin}–${localMax} ${cfg.currencyCode} (${b.wks}). Interactive ${cfg.currencyCode} calculator inside.`.slice(0, 155),
-        h1: `${b.name} — ${ang.label} for ${cfg.name} (${cfg.currencyCode})`,
-        answerFirst: `Real 2026 ${cfg.currencyCode} pricing data: building a production ${b.name} for ${cfg.name} organizations ranges ${localMin}–${localMax} ${cfg.currencyCode} (${b.wks}) with a dedicated 80-person India engineering hub under UK IP governance.`,
-        priceRangeLocal: `${localMin} – ${localMax} ${cfg.currencyCode}`,
+        metaTitle: clip(`${b.name} ${ang.short} ${cfg.shortName} (${cfg.currencyCode})`, 60),
+        metaDescription: clipSentence(`${ang.label} for ${b.name} in ${inText(cfg)}: ${localMin}–${localMax}${codeSuffix(cfg)} (${b.wks}). Interactive ${cfg.currencyCode} calculator inside.`, 155),
+        h1: `${b.name} — ${ang.label} for ${inText(cfg)} (${cfg.currencyCode})`,
+        answerFirst: `Real 2026 ${cfg.currencyCode} pricing data: building a production ${b.name} for ${asAdjective(cfg)} organizations ranges ${localMin}–${localMax}${codeSuffix(cfg)} (${b.wks}) with a dedicated 80-person India engineering hub under UK IP governance.`,
+        priceRangeLocal: `${localMin} – ${localMax}${codeSuffix(cfg)}`,
         minNumericPrice: Math.round(sMin * cfg.rateMultiplier),
         maxNumericPrice: Math.round(sMax * cfg.rateMultiplier),
         timeline: b.wks,
@@ -773,13 +784,13 @@ function buildCountryPages(code: CountryCode): CountryProgrammaticPage[] {
           `Confusion comparing onshore hires vs freelance marketplaces vs accountable engineering pods`,
         ],
         deliverables: [
-          `Itemized ${cfg.currencyCode} milestone breakdown + interactive calculator PDF export`,
+          `Itemized ${cfg.currencyCode} milestone breakdown, with a cost calculator on this page`,
           "Full-stack architecture + automated QA + DevOps included inside fixed milestones",
           `Weekly live sprint demos overlapping ${cfg.overlapWindow}`,
         ],
         caseBlueprint: {
           title: `${cfg.shortName} Cost-Optimized ${b.name} Blueprint`,
-          problem: `${cfg.name} buyers evaluating whether to spend 6 months recruiting locally or ship in ${b.wks}.`,
+          problem: `${asAdjective(cfg)} buyers evaluating whether to spend 6 months recruiting locally or ship in ${b.wks}.`,
           architecture: `Modular Next.js / Python / PostgreSQL core deployed in ${cfg.cloudRegion} to minimize cloud & engineering TCO.`,
           stack: ["Next.js", "Python / Node", "PostgreSQL", cfg.cloudRegion.split(" ")[1] || "AWS VPC"],
         },
@@ -791,7 +802,7 @@ function buildCountryPages(code: CountryCode): CountryProgrammaticPage[] {
         ],
         faqs: [
           {
-            question: `Why is SantoGe 50–65% more affordable than domestic ${cfg.name} agencies?`,
+            question: `Why is SantoGe 50–65% more affordable than domestic ${asAdjective(cfg)} agencies?`,
             answer: `We operate an 80-person permanent engineering center in India paired with direct contracting—eliminating coastal office & multi-layer middleman markups while maintaining strict QA.`,
           },
           {
@@ -813,12 +824,12 @@ function buildCountryPages(code: CountryCode): CountryProgrammaticPage[] {
         country: code,
         slug,
         matrix: "city-hub",
-        badge: `${city.name}, ${city.region} · ${focus.label}`,
-        metaTitle: `${focus.label} ${city.name} ${cfg.shortName} (${cfg.currencySymbol})`.slice(0, 60),
-        metaDescription: `${focus.label} for ${city.name}, ${city.region} businesses (${city.sectors.split(",")[0]}). ${localMin}–${localMax} ${cfg.currencyCode}. Free 48h audit.`.slice(0, 155),
-        h1: `${focus.label} Partner for ${city.name}, ${city.region} Businesses`,
-        answerFirst: `${city.name} organizations across ${city.sectors} partner with SantoGe's 80-person engineering team to launch bespoke software, AI, and ERPs from ${localMin} ${cfg.currencyCode} with ${cfg.overlapWindow}.`,
-        priceRangeLocal: `${localMin} – ${localMax} ${cfg.currencyCode}`,
+        badge: `${placeName(city)} · ${focus.label}`,
+        metaTitle: clip(`${focus.label} ${city.name} ${cfg.shortName}`, 60),
+        metaDescription: clipSentence(`${focus.label} for ${placeName(city)} businesses (${city.sectors.split(",")[0]}). ${localMin}–${localMax}${codeSuffix(cfg)}. Free 48h audit.`, 155),
+        h1: `${"h1" in focus ? focus.h1 : focus.label} for ${placeName(city)} Businesses`,
+        answerFirst: `${city.name} organizations across ${city.sectors} partner with SantoGe's 80-person engineering team to launch bespoke software, AI, and ERPs from ${localMin}${codeSuffix(cfg)} with ${cfg.overlapWindow}.`,
+        priceRangeLocal: `${localMin} – ${localMax}${codeSuffix(cfg)}`,
         minNumericPrice: Math.round(focus.minUsd * cfg.rateMultiplier),
         maxNumericPrice: Math.round(focus.maxUsd * cfg.rateMultiplier),
         timeline: focus.wks,
@@ -835,7 +846,7 @@ function buildCountryPages(code: CountryCode): CountryProgrammaticPage[] {
           "Optional Free 48-Hour Speed, Security & Code Audit on your live product",
         ],
         caseBlueprint: {
-          title: `${city.name}, ${city.region} Sector Delivery Blueprint`,
+          title: `${placeName(city)} Sector Delivery Blueprint`,
           problem: city.pain,
           architecture: `Deployed in ${cfg.cloudRegion} serving ${city.sectors} with automated CI/CD & Playwright QA.`,
           stack: ["Next.js", "Python / FastAPI", "PostgreSQL", "Flutter", "AI / RAG"],
@@ -853,7 +864,7 @@ function buildCountryPages(code: CountryCode): CountryProgrammaticPage[] {
           },
           {
             question: `What is typical ${cfg.currencyCode} budgeting in ${city.name}?`,
-            answer: `Most ${city.name} projects start around ${localMin}–${localMax} ${cfg.currencyCode}—check our regional compensation table and calculator below.`,
+            answer: `Most ${city.name} projects start around ${localMin}–${localMax}${codeSuffix(cfg)}—compare it with the hiring cost benchmark on this page.`,
           },
         ],
       })

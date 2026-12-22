@@ -2,7 +2,7 @@ import type React from "react"
 import type { Metadata } from "next"
 
 export const metadata: Metadata = {
-  title: "Careers at SantoGe | Join Our 80+ India Engineering Hub",
+  title: { absolute: "Careers at SantoGe: Join Our India Studio" },
   description:
     "Explore software engineering, AI/ML, QA, UI/UX, and DevOps careers at SantoGe Technologies' Thiruvananthapuram delivery centre. UK & India studio.",
   alternates: { canonical: "https://santoge.com/careers" },

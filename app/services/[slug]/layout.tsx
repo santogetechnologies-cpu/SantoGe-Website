@@ -1,5 +1,6 @@
 import type React from "react"
 import type { Metadata } from "next"
+import { notFound } from "next/navigation"
 import { serviceDetails, serviceDetailsBySlug } from "@/lib/services-data"
 import { buildFaqSchema } from "@/lib/faq-data"
 
@@ -39,6 +40,7 @@ export default function ServiceSlugLayout({
   params: { slug: string }
 }) {
   const service = serviceDetailsBySlug[params.slug]
+  if (!service) notFound()
   const jsonLd = service
     ? {
         "@context": "https://schema.org",

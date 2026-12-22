@@ -3,7 +3,7 @@ import type { Metadata } from "next"
 import { buildFaqSchema, servicesFaqs } from "@/lib/faq-data"
 
 export const metadata: Metadata = {
-  title: "IT Services Company | Custom Software, AI & ERP (80+ Devs)",
+  title: "IT Services: Custom Software, AI & ERP",
   description:
     "Full-cycle custom software, AI integration, ERP, web/mobile apps, Cloud/DevOps & dedicated developers. UK & India studio, India delivery. Get estimate.",
   alternates: { canonical: "https://santoge.com/services" },

@@ -2,7 +2,7 @@ import type React from "react"
 import type { Metadata } from "next"
 
 export const metadata: Metadata = {
-  title: "How We Work | 80+ India Engineers, Owner-Led Governance",
+  title: "How We Work: Owner-Led Engineering",
   description:
     "Inside SantoGe's 4-stage software and AI delivery process: mutual NDA, architecture sprint, weekly demos, automated QA, DevOps CI/CD, and timezone overlap.",
   alternates: { canonical: "https://santoge.com/how-we-work" },

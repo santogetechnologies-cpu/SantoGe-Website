@@ -3,7 +3,7 @@ import type { Metadata } from "next"
 import { buildFaqSchema, whyFaqs } from "@/lib/faq-data"
 
 export const metadata: Metadata = {
-  title: "Why SantoGe — 80+ India Engineers + Owner-Led Governance vs Agencies",
+  title: { absolute: "Why SantoGe: 80+ Engineers, Owner-Led" },
   description:
     "Compare SantoGe (UK & India studio, 80+ in-house India team) vs global mega-consultancies, costly onshore agencies & risky freelance platforms.",
   alternates: { canonical: "https://santoge.com/why-santoge" },

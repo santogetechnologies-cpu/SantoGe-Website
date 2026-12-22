@@ -207,7 +207,11 @@ export function StudioFooter() {
                   { label: "Solutions Directory", href: "/solutions" },
                   { label: "DACH (DE / AT / CH · CET)", href: "/eu-dach" },
                   { label: "Nordics & Benelux (CET)", href: "/eu-nordics" },
-                  { label: "UK · US · AU · CA · UAE", href: "/uk" },
+                  { label: "United States", href: "/us" },
+                  { label: "United Kingdom", href: "/uk" },
+                  { label: "UAE", href: "/ae" },
+                  { label: "Canada", href: "/ca" },
+                  { label: "Australia", href: "/au" },
                 ].map((item) => (
                   <li key={item.href}>
                     <Link href={item.href} className="text-[#4a4a4a] hover:text-[#e01e1e] transition-colors">

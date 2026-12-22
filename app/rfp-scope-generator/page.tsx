@@ -1,11 +1,9 @@
 "use client"
 
 import { useState } from "react"
-import { Check, Copy, FileText } from "lucide-react"
-import { StudioEyebrow, StudioPage } from "@/components/studio-shell"
-import TrustStrip from "@/components/trust-strip"
-import { AnnotatedBlueprintSvg, SprintRoadmapSvg } from "@/components/animated-visuals"
+import { StudioPage } from "@/components/studio-shell"
 import MultiStepEnquiryForm from "@/components/multi-step-enquiry-form"
+import { CleanHero, CleanSvgShowcase } from "@/components/clean"
 
 const domains = ["Custom Web / SaaS Platform", "Custom ERP System", "AI Agent / Private RAG", "Mobile App (iOS & Android)"]
 const integrations = ["Stripe / Multi-Currency", "Xero / QuickBooks", "Salesforce / HubSpot", "SAP / Legacy SQL", "Shopify / ERP Sync", "SSO / SAML Auth"]
@@ -32,122 +30,97 @@ export default function RfpGeneratorPage() {
    - Full source code & IP ownership transferred upon completion
 5. Contracting Preference: owner-led governance + 80+ India engineering delivery team`
 
+  const copyBrief = async () => {
+    try {
+      await navigator.clipboard.writeText(generatedBrief)
+      setCopied(true)
+      setTimeout(() => setCopied(false), 2000)
+    } catch {
+      // clipboard unavailable: the brief stays selectable on the page
+    }
+  }
+
   return (
-    <StudioPage watermark="RFP">
-      <div className="max-w-7xl mx-auto px-6 lg:px-8 pb-14">
-        <div className="max-w-4xl space-y-6 mb-12">
-          <StudioEyebrow>Free CTO &amp; Procurement Tool</StudioEyebrow>
-          <h1 className="text-4xl sm:text-6xl font-semibold leading-[1.0] tracking-tight">
-            Instant Software &amp; AI Scope / RFP Generator.
-          </h1>
-          <p className="text-base sm:text-lg text-[#4a4a4a] leading-relaxed max-w-3xl">
-            Skip writing blank Word documents. Configure your project domain, integrations, and compliance boundaries
-            below to produce a clean engineering brief — copy it for internal review or submit directly for an NDA
-            proposal.
-          </p>
-        </div>
+    <StudioPage watermark="RFP" clean>
+      <CleanHero
+        art="/rfp-scope-generator"
+        crumbs={[{ href: "/tools", label: "Free tools" }, { label: "RFP generator" }]}
+        label="Free tool · procurement"
+        title="Software and AI scope generator."
+        soft="A clear brief in two minutes."
+        lead="Choose your system type, integrations and compliance needs. You get a clean engineering brief to copy for internal review, or send to us for a proposal under NDA."
+        primary={{ href: "#builder", label: "Build your brief" }}
+        secondary={{ href: "/cost-estimator", label: "Estimate the cost first" }}
+      />
 
-        <TrustStrip />
-
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-16">
-          <div className="lg:col-span-6 sg-glass p-7 sm:p-9 space-y-6">
-            <span className="sg-mono text-[#e01e1e] block">01 — Configure Brief Parameters</span>
-
-            <div className="space-y-2">
-              <span className="text-xs font-semibold uppercase tracking-wider text-[#333] block">Core System Type</span>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                {domains.map((d) => (
-                  <button
-                    key={d}
-                    type="button"
-                    onClick={() => setDomain(d)}
-                    className={`p-3 rounded-xl border text-left text-xs font-semibold cursor-pointer ${
-                      domain === d ? "bg-[#e01e1e] text-white border-[#e01e1e]" : "bg-white border-black/15"
-                    }`}
-                  >
-                    {d}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            <div className="space-y-2">
-              <span className="text-xs font-semibold uppercase tracking-wider text-[#333] block">Key Integrations</span>
-              <div className="flex flex-wrap gap-2">
-                {integrations.map((intg) => {
-                  const active = selectedIntegrations.includes(intg)
-                  return (
-                    <button
-                      key={intg}
-                      type="button"
-                      onClick={() => toggle(intg)}
-                      className={`px-3 py-1.5 rounded-full text-xs font-medium border cursor-pointer ${
-                        active ? "bg-[#111111] text-white border-[#111111]" : "bg-white border-black/15"
-                      }`}
-                    >
-                      {intg}
+      <section id="builder" className="cl-sec scroll-mt-24" style={{ marginTop: 72 }}>
+        <div className="cl-wrap">
+          <div className="cl-calc">
+            <div className="cl-calc-steps">
+              <fieldset>
+                <legend className="cl-label">1 · System type</legend>
+                <div className="cl-opts cl-opts--2">
+                  {domains.map((d) => (
+                    <button key={d} type="button" className="cl-opt" aria-pressed={domain === d} onClick={() => setDomain(d)}>
+                      {d}
                     </button>
-                  )
-                })}
-              </div>
+                  ))}
+                </div>
+              </fieldset>
+
+              <fieldset>
+                <legend className="cl-label">2 · Key integrations</legend>
+                <div className="cl-opts cl-opts--2">
+                  {integrations.map((x) => (
+                    <button key={x} type="button" className="cl-opt" aria-pressed={selectedIntegrations.includes(x)} onClick={() => toggle(x)}>
+                      {x}
+                    </button>
+                  ))}
+                </div>
+              </fieldset>
+
+              <fieldset>
+                <legend className="cl-label">3 · Compliance and data residency</legend>
+                <select aria-label="Compliance and data residency" value={compliance} onChange={(e) => setCompliance(e.target.value)} className="cl-select">
+                  {compliances.map((c) => (
+                    <option key={c} value={c}>
+                      {c}
+                    </option>
+                  ))}
+                </select>
+              </fieldset>
+
+              <fieldset>
+                <legend className="cl-label">4 · Primary 90-day goal</legend>
+                <textarea aria-label="Primary 90-day goal" rows={3} value={goal} onChange={(e) => setGoal(e.target.value)} className="sg-input resize-none" />
+              </fieldset>
             </div>
 
-            <div className="space-y-2">
-              <label htmlFor="rfp-comp" className="text-xs font-semibold uppercase tracking-wider text-[#333] block">
-                Compliance / Data Residency
-              </label>
-              <select
-                id="rfp-comp"
-                value={compliance}
-                onChange={(e) => setCompliance(e.target.value)}
-                className="sg-input"
-              >
-                {compliances.map((c) => (
-                  <option key={c} value={c}>
-                    {c}
-                  </option>
-                ))}
-              </select>
-            </div>
-
-            <div className="space-y-2">
-              <label htmlFor="rfp-goal" className="text-xs font-semibold uppercase tracking-wider text-[#333] block">
-                Primary 90-Day Goal
-              </label>
-              <textarea
-                id="rfp-goal"
-                rows={2}
-                value={goal}
-                onChange={(e) => setGoal(e.target.value)}
-                className="sg-input resize-none"
-              />
-            </div>
-
-            <div className="p-4 rounded-2xl bg-white border border-black/15 space-y-3">
-              <div className="flex items-center justify-between">
-                <span className="sg-mono inline-flex items-center gap-1.5 text-[#e01e1e]">
-                  <FileText className="w-3.5 h-3.5" /> Live RFP Preview
-                </span>
-                <button
-                  type="button"
-                  onClick={() => {
-                    navigator.clipboard.writeText(generatedBrief)
-                    setCopied(true)
-                    setTimeout(() => setCopied(false), 2000)
-                  }}
-                  className="inline-flex items-center gap-1 text-xs font-semibold text-[#111111] hover:text-[#e01e1e] cursor-pointer"
-                >
-                  {copied ? <Check className="w-3.5 h-3.5 text-[#e01e1e]" /> : <Copy className="w-3.5 h-3.5" />}
-                  {copied ? "Copied!" : "Copy Brief"}
-                </button>
-              </div>
-              <pre className="whitespace-pre-wrap text-xs font-mono text-[#3a3a3a] leading-relaxed">
-                {generatedBrief}
-              </pre>
-            </div>
+            <aside className="cl-calc-out">
+              <span className="cl-label">Your brief</span>
+              <pre className="cl-brief">{generatedBrief}</pre>
+              <button type="button" onClick={copyBrief} className="cl-btn">
+                {copied ? "Copied" : "Copy brief"}
+              </button>
+              <a href="#get-quote" className="cl-calc-link">
+                Send it to us for a proposal →
+              </a>
+            </aside>
           </div>
+        </div>
+      </section>
 
-          <div className="lg:col-span-6">
+      <CleanSvgShowcase
+        label="From brief to build"
+        title="What happens to your scope"
+        page="/rfp-scope-generator"
+        kind="system"
+        alt="Illustration of a scope document becoming a working system"
+      />
+
+      <section id="get-quote" className="cl-form scroll-mt-24" style={{ paddingTop: 72 }}>
+        <div className="cl-wrap">
+          <div className="cl-form-inner">
             <MultiStepEnquiryForm
               defaultService={domain.includes("AI") ? "AI Solution" : domain.includes("ERP") ? "ERP Development" : "Custom Software"}
               estimateRange={`RFP Brief: ${domain} | ${compliance}`}
@@ -155,22 +128,7 @@ export default function RfpGeneratorPage() {
             />
           </div>
         </div>
-
-        <div className="space-y-6 mt-14">
-          <AnnotatedBlueprintSvg
-            eyebrow="RFP Architecture Companion"
-            title="Target Topology Mapped to Your Compliance & Integration Selections"
-            layers={[
-              domain,
-              selectedIntegrations[0] || "SSO & REST Webhooks",
-              compliance,
-              "CI/CD & Staging Telemetry",
-            ]}
-            imageSrc="/images/blog-software-collaboration.svg"
-          />
-          <SprintRoadmapSvg />
-        </div>
-      </div>
+      </section>
     </StudioPage>
   )
 }

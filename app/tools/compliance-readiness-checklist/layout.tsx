@@ -2,7 +2,7 @@ import type React from "react"
 import type { Metadata } from "next"
 
 export const metadata: Metadata = {
-  title: "SOC 2, GDPR, HIPAA & UAE PDPL Compliance Checklist",
+  title: "GDPR & HIPAA Compliance Checklist",
   description:
     "Interactive 2026 software security & regional residency readiness checklist for SOC 2 Type II, UK/EU GDPR, healthcare HIPAA, and UAE PDPL.",
   alternates: { canonical: "https://santoge.com/tools/compliance-readiness-checklist" },

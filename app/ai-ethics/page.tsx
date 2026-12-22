@@ -1,5 +1,5 @@
 import { StudioPage } from "@/components/studio-shell"
-import { CleanCta, CleanHero, CleanList, CleanSection } from "@/components/clean"
+import { CleanCta, CleanHero, CleanList, CleanSection, CleanSvgShowcase } from "@/components/clean"
 
 const sections = [
   {
@@ -68,6 +68,8 @@ export default function AIEthicsPage() {
         soft="Built to serve people."
         lead="How we design, build and deploy AI systems that are useful, fair and safe, while respecting individual rights."
       />
+
+      <CleanSvgShowcase label="In practice" title="People stay in control" page="/ai-ethics" alt="Illustration: people stay in control" />
 
       {sections.map((s, i) => (
         <CleanSection key={s.label} label={s.label} title={s.title} tone={i % 2 ? "white" : "paper"}>

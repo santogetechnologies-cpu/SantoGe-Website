@@ -1,16 +1,23 @@
 import Link from "next/link"
 import { StudioPage } from "@/components/studio-shell"
-import "@/app/clean.css"
+import { PageArt } from "@/components/clean"
 
 export default function PrivacyPage() {
   return (
     <StudioPage watermark="PRIVACY" clean>
-      <section className="cl-hero">
+      <section className="cl-hero cl-hero--stage">
         <div className="cl-wrap">
+          <div className="cl-hero-grid">
+          <div className="cl-hero-copy">
           <span className="cl-label">Legal · updated 2026</span>
           <h1 className="cl-h1">Privacy policy</h1>
           <p className="cl-lead">How SantoGe Technologies, operating in the UK and India, collects, processes and protects personal and project data under UK GDPR, EU GDPR and international controls.</p>
-        </div>
+          </div>
+          <div className="cl-hero-visual cl-hero-visual--art">
+            <PageArt page="/privacy" eager />
+          </div>
+          </div>
+          </div>
       </section>
       <section className="cl-article">
         <div className="cl-wrap">

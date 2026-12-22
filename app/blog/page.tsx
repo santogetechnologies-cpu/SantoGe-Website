@@ -4,7 +4,7 @@ import { useState } from "react"
 import Link from "next/link"
 import { StudioPage } from "@/components/studio-shell"
 import MultiStepEnquiryForm from "@/components/multi-step-enquiry-form"
-import { CleanCta, CleanHero } from "@/components/clean"
+import { CleanCta, CleanHero, PageArt, CleanSvgShowcase } from "@/components/clean"
 import { blogCategories, buyerGuides } from "@/lib/blog-data"
 
 export default function BlogPage() {
@@ -28,6 +28,8 @@ export default function BlogPage() {
         primary={{ href: "#get-quote", label: "Get a custom estimate" }}
         secondary={{ href: "/cost-estimator", label: "Estimate in 60 seconds" }}
       />
+
+      <CleanSvgShowcase label="For buyers" title="Research you can act on" page="/blog" alt="Illustration: research you can act on" />
 
       <section className="cl-sec" style={{ marginTop: 72 }}>
         <div className="cl-wrap">
@@ -55,6 +57,7 @@ export default function BlogPage() {
                   <span>{post.category}</span>
                   <span>{post.readTime}</span>
                 </span>
+                <PageArt page={`/blog/${post.slug}`} className="cl-index-art" />
                 <h2>{post.title}</h2>
                 <p>{post.summary}</p>
                 <span className="cl-post-meta">

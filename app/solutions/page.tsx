@@ -19,7 +19,7 @@ export default function SolutionsHubPage() {
       <CleanSvgShowcase
         label="Industry Architecture"
         title="Compliance, ERP workflows and private AI in one blueprint"
-        src="/images/blog-transformation.svg"
+        page="/solutions"
         alt="Animated industry software architecture transformation"
       />
 

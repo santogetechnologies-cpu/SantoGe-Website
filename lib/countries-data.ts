@@ -26,7 +26,7 @@ export const countryProfiles: Record<
     hreflang: "en-GB",
     countryName: "United Kingdom",
     currency: "GBP (£)",
-    metaTitle: "UK Bespoke Software & AI Development Company",
+    metaTitle: "UK Bespoke Software & AI Development",
     metaDescription:
       "software & AI development business (UK & India) with an 80-person India delivery centre. GBP invoicing, UK GDPR ready. Get a free quote.",
     h1: "Bespoke Software & AI Engineering for UK Organisations — 80+ Engineers",
@@ -67,7 +67,7 @@ export const countryProfiles: Record<
     hreflang: "en-US",
     countryName: "United States",
     currency: "USD ($)",
-    metaTitle: "US Custom Software & AI Development Partner | 80+ Team",
+    metaTitle: "US Custom Software & AI Development",
     metaDescription:
       "Scale US product engineering & AI integration with 80+ in-house India engineers under contractual IP protection. EST/PST overlap, NDA first. Get USD quote.",
     h1: "Custom Software, AI & Dedicated Teams for US Businesses — 80+ Engineers",
@@ -107,7 +107,7 @@ export const countryProfiles: Record<
     hreflang: "en-AU",
     countryName: "Australia",
     currency: "AUD (A$)",
-    metaTitle: "Custom Software & AI Company Australia | 6+ Hr Overlap",
+    metaTitle: "Custom Software & AI Company Australia",
     metaDescription:
       "Same-day Australia collaboration with 80+ India engineers & owner-led governance. Bespoke ERP, web/mobile apps & AI in AUD. Free quote.",
     h1: "Custom Software & AI Development for Australian Teams — Same-Day Collaboration",
@@ -146,7 +146,7 @@ export const countryProfiles: Record<
     hreflang: "en-CA",
     countryName: "Canada",
     currency: "CAD (CA$)",
-    metaTitle: "Custom Software & AI Development Canada | 80+ Engineers",
+    metaTitle: "Custom Software & AI Development Canada",
     metaDescription:
       "Build bespoke web/mobile apps, ERPs & AI workflows for Canadian companies. UK & India studio, 80+ India team, CAD billing, PIPEDA aligned.",
     h1: "Custom Software, AI & Dedicated Engineering for Canadian Companies",
@@ -185,7 +185,7 @@ export const countryProfiles: Record<
     hreflang: "en-AE",
     countryName: "United Arab Emirates",
     currency: "AED / USD",
-    metaTitle: "Custom Software, ERP & AI Company UAE & Dubai",
+    metaTitle: "Custom Software, ERP & AI in UAE & Dubai",
     metaDescription:
       "Bespoke ERP, AI automation & mobile/web engineering for Dubai & Abu Dhabi firms. UK & India studio, 80+ India team, full GST overlap. Free estimate.",
     h1: "Custom Software, ERP & AI Systems for UAE Enterprises — Full GST Overlap",
@@ -224,7 +224,7 @@ export const countryProfiles: Record<
     hreflang: "en",
     countryName: "Europe (EU)",
     currency: "EUR (€)",
-    metaTitle: "Custom Software & GDPR-Ready AI Engineering Europe",
+    metaTitle: "Custom Software & GDPR-Ready AI Europe",
     metaDescription:
       "EU GDPR-conscious bespoke software, ERP modernization & AI systems built by our 80+ India engineers under owner-led governance. EUR billing, CET overlap.",
     h1: "GDPR-Ready Custom Software, AI & Dedicated Teams for European Companies",
@@ -263,7 +263,7 @@ export const countryProfiles: Record<
     hreflang: "en",
     countryName: "DACH (Germany, Austria, Switzerland)",
     currency: "EUR (€) / CHF",
-    metaTitle: "DACH Custom Software, DSGVO AI & ERP Partner | CET Overlap",
+    metaTitle: "DACH Custom Software, DSGVO AI & ERP",
     metaDescription:
       "Solve Germany, Austria & Switzerland developer shortages with 80+ engineers overlapping CET hours. DSGVO/EU AI Act VPC, UK contract. Free quote.",
     h1: "DSGVO-Compliant Software, ERP & AI Delivery for DACH Companies (CET Overlap)",
@@ -302,7 +302,7 @@ export const countryProfiles: Record<
     hreflang: "en",
     countryName: "Nordics (Sweden, Norway, Denmark, Finland)",
     currency: "EUR (€) / SEK / NOK / DKK",
-    metaTitle: "Nordic SaaS, AI & Engineering Teams | Stockholm CET Overlap",
+    metaTitle: "Nordic SaaS, AI & Engineering Teams",
     metaDescription:
       "Scale Nordic SaaS, fintech & AI products with 80+ English-fluent India engineers under owner-led governance. Stockholm eu-north-1 VPC, CET overlap.",
     h1: "Software, AI & Dedicated Engineering Pods for Nordic Scaleups (CET Timezone)",
@@ -341,7 +341,7 @@ export const countryProfiles: Record<
     hreflang: "en",
     countryName: "Benelux (Netherlands, Belgium, Luxembourg)",
     currency: "EUR (€)",
-    metaTitle: "Benelux Software, Logistics ERP & AI Engineers",
+    metaTitle: "Benelux Software, AI & Logistics ERP",
     metaDescription:
       "Bespoke wholesale ERPs, EDI integrations, multilingual NL/FR/EN portals & GDPR AI for Amsterdam, Rotterdam & Brussels firms. Get EUR quote.",
     h1: "Software, Logistics ERP & Multilingual AI Systems for Benelux (CET Overlap)",

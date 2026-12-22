@@ -29,7 +29,7 @@ export default function WhySantoGePage() {
       <CleanSvgShowcase
         label="In-House Pod"
         title="80+ permanent engineers, zero middleman markups"
-        src="/images/blog-software-collaboration.svg"
+        page="/why-santoge"
         alt="Animated distributed UK and India engineering pod collaboration"
       />
 

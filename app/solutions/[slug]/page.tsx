@@ -1,3 +1,4 @@
+import { midSentence } from "@/lib/text"
 import { StudioPage } from "@/components/studio-shell"
 import LiveInterface from "@/components/live-interface"
 import MultiStepEnquiryForm from "@/components/multi-step-enquiry-form"
@@ -41,30 +42,14 @@ export default function SolutionDetailPage({ params }: { params: { slug: string 
         ]}
       />
 
-      <CleanShowcase label="In production" title={`What a ${sol.sector.toLowerCase()} platform looks like`}>
+      <CleanShowcase label="In production" title={`What a ${midSentence(sol.sector)} platform looks like`}>
         <LiveInterface kind={interfaceForScene(sceneFor(params.slug))} />
       </CleanShowcase>
 
       <CleanSvgShowcase
         label="Domain Topology"
         title={`${sol.sector} architecture layers`}
-        src={
-          params.slug.includes("ai")
-            ? "/images/svg-ai-neural-engine.svg"
-            : params.slug.includes("health") || params.slug.includes("clinic")
-              ? "/images/svg-healthcare-clinical.svg"
-              : params.slug.includes("fintech") || params.slug.includes("finance")
-                ? "/images/industry-finance.svg"
-                : params.slug.includes("commerce") || params.slug.includes("retail")
-                  ? "/images/case-ecommerce.svg"
-                  : params.slug.includes("erp") || params.slug.includes("manufactur") || params.slug.includes("logistic")
-                    ? "/images/svg-erp-supplychain.svg"
-                    : params.slug.includes("real-estate") || params.slug.includes("proptech")
-                      ? "/images/svg-proptech-realestate.svg"
-                      : params.slug.includes("edu")
-                        ? "/images/svg-edtech-lms.svg"
-                        : "/images/svg-architecture-mesh.svg"
-        }
+        page={`/solutions/${params.slug}`}
         alt={`${sol.sector} animated system topology`}
       />
 
@@ -98,7 +83,7 @@ export default function SolutionDetailPage({ params }: { params: { slug: string 
       <CleanCta
         label="Next step"
         title="Get a fixed quote within 48 hours."
-        text={`Share your ${sol.sector.toLowerCase()} requirements. We reply with scope, timeline and price, under mutual NDA.`}
+        text={`Share your ${midSentence(sol.sector)} requirements. We reply with scope, timeline and price, under mutual NDA.`}
         primary={{ href: "#get-quote", label: "Start your brief" }}
         secondary={{ href: "/cost-estimator", label: "Estimate in 60 seconds" }}
       />

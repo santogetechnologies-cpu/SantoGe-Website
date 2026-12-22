@@ -469,7 +469,7 @@ export default function MultiStepEnquiryForm({
       {step === 1 && (
         <div className="space-y-4">
           <div>
-            <h3 className="text-lg sm:text-xl font-semibold text-[#111111]">What do you need built or staffed?</h3>
+            <h2 className="text-lg sm:text-xl font-semibold text-[#111111]">What do you need built or staffed?</h2>
             <p className="text-xs sm:text-sm text-[#4a4a4a] mt-0.5">
               Written contract · 80+ engineers in India. Pick a track:
             </p>
@@ -543,7 +543,7 @@ export default function MultiStepEnquiryForm({
       {step === 2 && (
         <div className="space-y-4">
           <div>
-            <h3 className="text-lg sm:text-xl font-semibold text-[#111111]">Estimated budget &amp; timeline</h3>
+            <h2 className="text-lg sm:text-xl font-semibold text-[#111111]">Estimated budget &amp; timeline</h2>
             <p className="text-xs text-[#4a4a4a] mt-0.5">
               Track: <strong className="text-[#111111]">{service}</strong>
               {estimateRange ? ` · ${estimateRange}` : ""}
@@ -605,7 +605,7 @@ export default function MultiStepEnquiryForm({
       {step === 3 && (
         <form onSubmit={handleSubmit} className="space-y-3.5">
           <div className="flex items-center justify-between">
-            <h3 className="text-lg font-semibold text-[#111111]">Where should we send your proposal?</h3>
+            <h2 className="text-lg font-semibold text-[#111111]">Where should we send your proposal?</h2>
             <button type="button" onClick={() => setStep(2)} className="text-xs font-medium text-[#4a4a4a] hover:text-[#e01e1e] cursor-pointer">
               Edit scope
             </button>

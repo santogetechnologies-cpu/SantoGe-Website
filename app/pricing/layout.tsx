@@ -3,7 +3,7 @@ import type { Metadata } from "next"
 import { buildFaqSchema, pricingFaqs } from "@/lib/faq-data"
 
 export const metadata: Metadata = {
-  title: "IT Services Pricing & Engagement Models | Dedicated Teams & Fixed-Price",
+  title: "IT Services Pricing & Engagement Models",
   description:
     "Transparent software & AI engagement models from SantoGe: fixed-price MVPs, dedicated developer teams, and support SLAs. 80+ engineers, NDA first.",
   alternates: { canonical: "https://santoge.com/pricing" },

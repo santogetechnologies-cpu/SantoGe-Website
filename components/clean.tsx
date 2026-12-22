@@ -5,6 +5,7 @@ import type { FaqItem } from "@/lib/faq-data"
 import "@/app/clean.css"
 import { Hero3D } from "./hero-3d"
 import { sceneFor, type SceneName } from "./hero-3d-names"
+import { artSrc } from "@/lib/art-src"
 
 /** Clean editorial building blocks for inner pages (server-safe, no client JS). */
 
@@ -39,6 +40,7 @@ export function CleanHero({
   facts,
   scene,
   seed,
+  art,
   visual = true,
 }: {
   crumbs?: Array<{ href?: string; label: string }>
@@ -54,6 +56,8 @@ export function CleanHero({
   scene?: SceneName
   /** varies the illustration per page, e.g. the slug */
   seed?: string
+  /** page path: show that page's illustration instead of a 3D object */
+  art?: string
   visual?: boolean
 }) {
   return (
@@ -85,8 +89,8 @@ export function CleanHero({
         )}
         </div>
         {visual && (
-          <div className="cl-hero-visual">
-            <Hero3D scene={scene ?? sceneFor(title)} seed={seed ?? title} />
+          <div className={`cl-hero-visual ${art ? "cl-hero-visual--art" : ""}`}>
+            {art ? <PageArt page={art} eager /> : <Hero3D scene={scene ?? sceneFor(title)} seed={seed ?? title} />}
           </div>
         )}
         </div>
@@ -102,6 +106,26 @@ export function CleanHero({
         )}
       </div>
     </section>
+  )
+}
+
+/** The animated illustration that belongs to a page (see lib/page-art.ts). Decorative unless `alt` is given. */
+export function PageArt({
+  page,
+  kind,
+  alt = "",
+  eager = false,
+  className = "",
+}: {
+  page: string
+  kind?: "subject" | "system"
+  alt?: string
+  eager?: boolean
+  className?: string
+}) {
+  return (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img src={artSrc(page, kind)} alt={alt} width={960} height={600} className={`cl-art ${className}`} loading={eager ? "eager" : "lazy"} decoding="async" />
   )
 }
 
@@ -347,6 +371,7 @@ export function CleanIndex({
             <span>{String(i + 1).padStart(2, "0")}</span>
             {it.meta && <span>{it.meta}</span>}
           </span>
+          {it.href.startsWith("/") && <PageArt page={it.href} className="cl-index-art" />}
           <span className="cl-index-title">{it.title}</span>
           {it.text && <span className="cl-index-text">{it.text}</span>}
           <span className="cl-index-go" aria-hidden="true">
@@ -363,35 +388,34 @@ export function CleanProse({ children }: { children: React.ReactNode }) {
   return <div className="cl-prose">{children}</div>
 }
 
-/** Editorial animated SVG showcase stage (renders SVG via <img> so inline CSS keyframes animate smoothly). */
+/** Full-width stage for a page's illustration. */
 export function CleanSvgShowcase({
   label = "Architecture",
   title,
-  src,
+  page,
+  kind,
   alt,
   caption,
 }: {
   label?: string
   title: string
-  src: string
+  /** path of the page the drawing belongs to */
+  page: string
+  kind?: "subject" | "system"
   alt: string
   caption?: string
 }) {
   return (
-    <section className="cl-show" aria-label={title}>
+    <section className="cl-show cl-show--art" aria-label={title}>
       <div className="cl-wrap">
         <div className="cl-show-caption">
           <span className="cl-label">{label}</span>
           <h2>{title}</h2>
         </div>
-        <div
-          className="relative mx-auto max-w-[920px] rounded-3xl bg-[#FAFAF7] p-6 sm:p-10 flex flex-col items-center gap-4"
-          style={{ boxShadow: "inset 0 0 0 1px #e9e8e2, 0 24px 60px -36px rgba(17, 17, 17, 0.16)" }}
-        >
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={src} alt={alt} className="w-full max-w-[560px] h-auto block" loading="lazy" />
-          {caption && <p className="text-xs sm:text-sm text-[#4a4a4a] text-center max-w-xl">{caption}</p>}
-        </div>
+        <figure className="cl-stage">
+          <PageArt page={page} kind={kind} alt={alt} />
+          {caption && <figcaption>{caption}</figcaption>}
+        </figure>
       </div>
     </section>
   )

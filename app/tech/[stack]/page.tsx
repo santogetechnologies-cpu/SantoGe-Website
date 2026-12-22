@@ -33,15 +33,7 @@ export default function TechDetailPage({ params }: { params: { stack: string } }
       <CleanSvgShowcase
         label="Stack Architecture"
         title={`How our ${short} engineering pods ship cleanly`}
-        src={
-          params.stack.includes("python") || params.stack.includes("ai")
-            ? "/images/svg-ai-neural-engine.svg"
-            : params.stack.includes("aws") || params.stack.includes("cloud")
-              ? "/images/svg-cloud-finops.svg"
-              : params.stack.includes("flutter") || params.stack.includes("mobile")
-                ? "/images/svg-mobile-flutter.svg"
-                : "/images/svg-architecture-mesh.svg"
-        }
+        page={`/tech/${params.stack}`}
         alt={`${tech.name} animated stack architecture`}
       />
 

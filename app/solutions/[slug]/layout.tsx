@@ -1,5 +1,6 @@
 import type React from "react"
 import type { Metadata } from "next"
+import { notFound } from "next/navigation"
 import { solutionsBySlug, solutionsData } from "@/lib/solutions-data"
 import { buildFaqSchema } from "@/lib/faq-data"
 
@@ -28,6 +29,7 @@ export default function SolutionSlugLayout({
   params: { slug: string }
 }) {
   const sol = solutionsBySlug[params.slug]
+  if (!sol) notFound()
   const jsonLd = sol
     ? {
         "@context": "https://schema.org",

@@ -1,6 +1,6 @@
 import { StudioPage } from "@/components/studio-shell"
 import MultiStepEnquiryForm from "@/components/multi-step-enquiry-form"
-import { CleanHero, CleanList, CleanSection } from "@/components/clean"
+import { CleanHero, CleanList, CleanSection, CleanSvgShowcase } from "@/components/clean"
 
 const auditDeliverables = [
   { title: "Bottleneck and legacy risk diagnosis", text: "Database, APIs, authentication and front-end Core Web Vitals." },
@@ -20,6 +20,8 @@ export default function FreeArchitectureAuditPage() {
         primary={{ href: "#get-quote", label: "Claim my free audit" }}
         secondary={{ href: "/cost-estimator", label: "Run the cost estimator first" }}
       />
+
+      <CleanSvgShowcase label="What we look at" title="Your system, reviewed layer by layer" page="/free-architecture-audit" alt="Illustration: your system, reviewed layer by layer" />
 
       <CleanSection label="What you receive" title="No sales pitch. Just engineering clarity." intro="Mutual NDA signed upfront on request. No obligation to hire us afterwards.">
         <CleanList items={auditDeliverables} />

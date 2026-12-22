@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react"
 import Link from "next/link"
 import { StudioPage } from "@/components/studio-shell"
-import { CleanHero } from "@/components/clean"
+import { CleanHero, CleanSvgShowcase } from "@/components/clean"
 import MultiStepEnquiryForm from "@/components/multi-step-enquiry-form"
 import { trackConversionEvent } from "@/lib/analytics"
 
@@ -82,6 +82,8 @@ export default function CostEstimatorPage() {
         soft="Then get the real number."
         lead="Pick your scope below for an indicative budget and timeline. For an itemised breakdown, send the estimate to us and we reply under NDA."
       />
+
+      <CleanSvgShowcase label="How a budget comes together" title="Scope, milestones, fixed price" page="/cost-estimator" alt="Illustration: scope, milestones, fixed price" />
 
       <section className="cl-sec" style={{ marginTop: 72 }}>
         <div className="cl-wrap">

@@ -1,12 +1,9 @@
 "use client"
 
 import { useState } from "react"
-import Link from "next/link"
-import { CheckSquare, ShieldCheck, Square } from "lucide-react"
-import { StudioEyebrow, StudioPage } from "@/components/studio-shell"
-import TrustStrip from "@/components/trust-strip"
+import { StudioPage } from "@/components/studio-shell"
 import MultiStepEnquiryForm from "@/components/multi-step-enquiry-form"
-import { AnnotatedBlueprintSvg } from "@/components/animated-visuals"
+import { CleanHero, CleanLinks, CleanSection } from "@/components/clean"
 
 const CONTROLS = [
   "Customer data stored solely inside sovereign regional VPC (AWS us-east-1, London eu-west-2, Dubai me-central-1, etc.)",
@@ -20,7 +17,7 @@ const CONTROLS = [
 ]
 
 export default function ComplianceChecklistPage() {
-  const [checked, setChecked] = useState<number[]>([0, 6])
+  const [checked, setChecked] = useState<number[]>([])
 
   const toggle = (idx: number) => {
     setChecked((prev) => (prev.includes(idx) ? prev.filter((x) => x !== idx) : [...prev, idx]))
@@ -29,80 +26,69 @@ export default function ComplianceChecklistPage() {
   const score = Math.round((checked.length / CONTROLS.length) * 100)
 
   return (
-    <StudioPage watermark="COMPLIANCE">
-      <div className="max-w-7xl mx-auto px-6 lg:px-8 pb-16 space-y-10">
-        <div className="space-y-3">
-          <StudioEyebrow>Free Regulated Engineering Tool</StudioEyebrow>
-          <h1 className="text-3xl sm:text-5xl font-semibold tracking-tight">
-            GDPR, HIPAA, FINRA, FCA &amp; DIFC Technical Compliance Checklist
-          </h1>
-          <p className="text-sm sm:text-base text-[#4a4a4a] max-w-3xl">
-            Audit your current SaaS, fintech, or telehealth stack against 8 mandatory enterprise procurement &amp; regulator engineering controls.
-          </p>
-        </div>
+    <StudioPage watermark="COMPLIANCE" clean>
+      <CleanHero
+        art="/tools/compliance-readiness-checklist"
+        crumbs={[{ href: "/tools", label: "Free tools" }, { label: "Compliance checklist" }]}
+        label="Free tool · security"
+        title="Compliance readiness checklist."
+        soft="GDPR, HIPAA, FINRA, FCA and DIFC."
+        lead="Check your SaaS, fintech or telehealth stack against 8 engineering controls that enterprise procurement teams and regulators ask about."
+        primary={{ href: "#checklist", label: "Start the checklist" }}
+        secondary={{ href: "/free-architecture-audit", label: "Request a free audit" }}
+      />
 
-        <div className="sg-glass p-7 space-y-5">
-          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-black/10 pb-4">
-            <div className="flex items-center gap-2.5">
-              <ShieldCheck className="w-6 h-6 text-[#e01e1e]" />
-              <strong className="text-xl font-semibold">Readiness Score: {score}%</strong>
+      <section id="checklist" className="cl-sec scroll-mt-24" style={{ marginTop: 72 }}>
+        <div className="cl-wrap">
+          <div className="cl-calc">
+            <div>
+              <span className="cl-label">Tick what is already in place</span>
+              <div className="cl-opts" style={{ marginTop: 18 }}>
+                {CONTROLS.map((ctrl, idx) => (
+                  <button key={ctrl} type="button" onClick={() => toggle(idx)} aria-pressed={checked.includes(idx)} className="cl-opt">
+                    {ctrl}
+                  </button>
+                ))}
+              </div>
             </div>
-            <span className="text-xs font-mono px-3 py-1 rounded-full bg-black/5">
-              {checked.length} of {CONTROLS.length} Controls Verified
-            </span>
-          </div>
 
-          <div className="space-y-2.5">
-            {CONTROLS.map((ctrl, idx) => {
-              const ok = checked.includes(idx)
-              return (
-                <button
-                  key={ctrl}
-                  type="button"
-                  onClick={() => toggle(idx)}
-                  className={`w-full p-4 rounded-2xl border text-left flex items-start gap-3 transition-colors cursor-pointer ${
-                    ok ? "border-[#e01e1e] bg-[#e01e1e]/[0.04]" : "border-black/10 bg-white/80 hover:border-black/30"
-                  }`}
-                >
-                  {ok ? <CheckSquare className="w-5 h-5 text-[#e01e1e] shrink-0 mt-0.5" /> : <Square className="w-5 h-5 text-black/30 shrink-0 mt-0.5" />}
-                  <span className="text-sm text-[#111111]">{ctrl}</span>
-                </button>
-              )
-            })}
-          </div>
-
-          <div className="flex flex-wrap gap-3 pt-3">
-            <Link href="/us/hipaa-compliant-telehealth-app-development" className="sg-pill-btn text-xs">
-              US HIPAA Engineering
-            </Link>
-            <Link href="/uk/fca-fintech-software-agency" className="sg-pill-btn-outline text-xs">
-              UK FCA &amp; GDPR Systems
-            </Link>
-            <Link href="/ae/difc-fintech-app-development" className="sg-pill-btn-outline text-xs">
-              UAE DIFC Engineering
-            </Link>
-            <Link href="/free-architecture-audit" className="sg-pill-btn-outline text-xs">
-              Request 48h Security Audit
-            </Link>
+            <aside className="cl-calc-out" aria-live="polite">
+              <span className="cl-label">Readiness score</span>
+              <div className="cl-calc-figure">{score}%</div>
+              <div className="cl-calc-sub">
+                {checked.length} of {CONTROLS.length} controls in place
+              </div>
+              <p>
+                {checked.length === CONTROLS.length
+                  ? "Every control is covered. An independent review is the next sensible step."
+                  : "Each open control is a question a security reviewer is likely to raise. We can help you close them."}
+              </p>
+              <a href="#get-quote" className="cl-btn">
+                Close the gaps
+              </a>
+            </aside>
           </div>
         </div>
+      </section>
 
-        <TrustStrip />
-
-        <AnnotatedBlueprintSvg
-          eyebrow="Regulated Security Blueprint"
-          title="SOC 2, UK/EU GDPR, HIPAA & UAE PDPL Multi-Tenant Isolation"
-          layers={[
-            "SAML SSO & Strict MFA",
-            "Zero-Retention Private AI",
-            "PostgreSQL Tenant RLS",
-            "Immutable Audit & CI Checks",
+      <CleanSection label="By regulation" title="Regulated engineering" tone="white">
+        <CleanLinks
+          items={[
+            { href: "/us/hipaa-compliant-telehealth-app-development", label: "HIPAA telehealth development", meta: "US" },
+            { href: "/uk/fca-fintech-software-agency", label: "FCA fintech systems", meta: "UK" },
+            { href: "/ae/difc-fintech-app-development", label: "DIFC fintech development", meta: "UAE" },
+            { href: "/security-compliance", label: "How we handle security and compliance", meta: "Read" },
           ]}
-          imageSrc="/images/case-ecommerce.svg"
         />
+      </CleanSection>
 
-        <MultiStepEnquiryForm compact sourceLabel="tool_compliance" />
-      </div>
+      <section id="get-quote" className="cl-form scroll-mt-24" style={{ paddingTop: 96 }}>
+        <div className="cl-wrap">
+          <div className="cl-form-inner">
+            <MultiStepEnquiryForm sourceLabel="tool_compliance" />
+          </div>
+        </div>
+      </section>
     </StudioPage>
   )
 }

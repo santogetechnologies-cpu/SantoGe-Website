@@ -1,3 +1,4 @@
+import { midSentence } from "@/lib/text"
 import { StudioPage } from "@/components/studio-shell"
 import LiveInterface from "@/components/live-interface"
 import MultiStepEnquiryForm from "@/components/multi-step-enquiry-form"
@@ -28,22 +29,6 @@ export default function ServiceDetailPage({ params }: { params: { slug: string }
 
   const shortTitle = service.eyebrow.split("— ")[1] || service.h1
   const [h1Lead, h1Tail] = service.h1.split(/\s+—\s+/)
-  const svgSrc =
-    params.slug.includes("ai")
-      ? "/images/svg-ai-neural-engine.svg"
-      : params.slug.includes("cloud")
-        ? "/images/svg-cloud-finops.svg"
-        : params.slug.includes("erp")
-          ? "/images/svg-erp-supplychain.svg"
-          : params.slug.includes("mobile")
-            ? "/images/svg-mobile-flutter.svg"
-            : params.slug.includes("ui-ux")
-              ? "/images/svg-uiux-designsystem.svg"
-              : params.slug.includes("qa")
-                ? "/images/svg-qa-playwright.svg"
-                : params.slug.includes("saas")
-                  ? "/images/svg-saas-multitenant.svg"
-                  : "/images/svg-architecture-mesh.svg"
 
   return (
     <StudioPage watermark="ENGINEERING" clean>
@@ -68,8 +53,8 @@ export default function ServiceDetailPage({ params }: { params: { slug: string }
 
       <CleanSvgShowcase
         label="Reference Blueprint"
-        title={`How we structure ${shortTitle.toLowerCase()} for clean handover`}
-        src={svgSrc}
+        title={`How we structure ${midSentence(shortTitle)} for clean handover`}
+        page={`/services/${params.slug}`}
         alt={`${shortTitle} animated system architecture`}
       />
 
@@ -135,7 +120,7 @@ export default function ServiceDetailPage({ params }: { params: { slug: string }
       <CleanCta
         label="Next step"
         title="Get a fixed quote within 48 hours."
-        text={`Tell us what you need. We reply with scope, timeline and price for your ${shortTitle.toLowerCase()} project, under mutual NDA.`}
+        text={`Tell us what you need. We reply with scope, timeline and price for your ${midSentence(shortTitle)} project, under mutual NDA.`}
         primary={{ href: "#get-quote", label: "Start your brief" }}
         secondary={{ href: "/cost-estimator", label: "Estimate in 60 seconds" }}
       />

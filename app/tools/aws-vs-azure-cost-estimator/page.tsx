@@ -4,7 +4,7 @@ import { useMemo, useState } from "react"
 import Link from "next/link"
 import { Cloud } from "lucide-react"
 import { StudioPage } from "@/components/studio-shell"
-import "@/app/clean.css"
+import { PageArt } from "@/components/clean"
 import MultiStepEnquiryForm from "@/components/multi-step-enquiry-form"
 
 export default function AwsVsAzureEstimatorPage() {
@@ -36,14 +36,21 @@ export default function AwsVsAzureEstimatorPage() {
 
   return (
     <StudioPage watermark="CLOUD FINOPS" clean>
-      <section className="cl-hero">
+      <section className="cl-hero cl-hero--stage">
         <div className="cl-wrap">
+          <div className="cl-hero-grid">
+          <div className="cl-hero-copy">
           <span className="cl-label">Free tool · cloud cost</span>
           <h1 className="cl-h1">
             AWS vs Azure monthly cost estimator.<span className="cl-soft"> Compute, data and AI inference.</span>
           </h1>
           <p className="cl-lead">Model monthly hosting spend across containers, managed databases, network egress and private AI inference before you commit to infrastructure.</p>
-        </div>
+          </div>
+          <div className="cl-hero-visual cl-hero-visual--art">
+            <PageArt page="/tools/aws-vs-azure-cost-estimator" eager />
+          </div>
+          </div>
+          </div>
       </section>
       <div className="cl-wrap pb-24 space-y-12" style={{ marginTop: 72 }}>
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">

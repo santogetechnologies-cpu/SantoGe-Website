@@ -1,7 +1,9 @@
 import type React from "react"
+import { midSentence } from "@/lib/text"
 import { StudioPage } from "@/components/studio-shell"
 import MultiStepEnquiryForm from "@/components/multi-step-enquiry-form"
 import LiveInterface from "@/components/live-interface"
+import GlobalCostCalculatorWidget from "@/components/global-cost-calculator-widget"
 import {
   CleanCompare,
   CleanCta,
@@ -15,7 +17,7 @@ import {
   CleanSvgShowcase,
   CleanTable,
 } from "@/components/clean"
-import { COUNTRY_CONFIGS, type CountryCode, type CountryProgrammaticPage, getCountryPageBySlug, getCountryPages } from "@/lib/global-seo-data"
+import { asAdjective, COUNTRY_CONFIGS, inText, type CountryCode, type CountryProgrammaticPage, getCountryPageBySlug, getCountryPages } from "@/lib/global-seo-data"
 import { interfaceForScene, sceneFor } from "@/lib/page-theme"
 
 /** split the H1 so the audience tail ("for UK teams") renders lighter */
@@ -43,7 +45,7 @@ export default function CountryProgrammaticView({
         <CleanHero visual={false}
           label="Not found"
           title={`${cfg.name} engineering page not found`}
-          primary={{ href: `/${code}`, label: `Explore ${cfg.name} solutions` }}
+          primary={{ href: `/${code}`, label: `Explore ${asAdjective(cfg)} services` }}
         />
       </StudioPage>
     )
@@ -63,7 +65,7 @@ export default function CountryProgrammaticView({
   /* ───────── sections: the order adapts to the page's intent ───────── */
   const sections: Record<string, React.ReactNode> = {
     answer: (
-      <CleanSection key="answer" label="The short answer" title={<>What {cfg.name} teams get</>} wide>
+      <CleanSection key="answer" label="The short answer" title={<>What {asAdjective(cfg)} teams get</>} wide>
         <p className="cl-statement">{page.answerFirst}</p>
       </CleanSection>
     ),
@@ -73,7 +75,7 @@ export default function CountryProgrammaticView({
         key="shift"
         label="Before and after"
         title={<>What changes when you work with SantoGe</>}
-        intro={`The problems ${cfg.name} teams bring to us, and what lands in their repositories instead.`}
+        intro={`The problems ${asAdjective(cfg)} teams bring to us, and what lands in their repositories instead.`}
         wide
       >
         <CleanCompare
@@ -91,7 +93,7 @@ export default function CountryProgrammaticView({
         id="pricing"
         label={`2026 pricing · ${cfg.currencyCode}`}
         title={<>What it costs, tier by tier</>}
-        intro={`Fixed-price milestones, invoiced in ${cfg.currencyCode}. Most ${page.badge} projects land between ${page.priceRangeLocal}.`}
+        intro={`Fixed-price milestones, invoiced in ${cfg.currencyCode}. Most ${page.badge} projects land in the ${page.priceRangeLocal} range.`}
         tone="white"
         wide
       >
@@ -144,7 +146,7 @@ export default function CountryProgrammaticView({
       <CleanSection
         key="compliance"
         label="Compliance"
-        title={<>Built around {cfg.shortName} law from day one</>}
+        title={<>Built around {asAdjective(cfg)} law from day one</>}
         intro="Encryption, audit logging and data residency are designed in, not bolted on before launch."
       >
         <CleanChips items={[...page.localComplianceLaws, ...cfg.complianceBodies.filter((b) => !page.localComplianceLaws.includes(b))]} />
@@ -155,7 +157,7 @@ export default function CountryProgrammaticView({
       <CleanSection
         key="salary"
         label="Cost benchmark"
-        title={<>{cfg.name} hiring costs vs a dedicated SantoGe pod</>}
+        title={<>{asAdjective(cfg)} hiring costs vs a dedicated SantoGe pod</>}
         intro="Monthly cost of a senior engineer, compared with a permanent engineer from our 80-person delivery centre."
         tone="ink"
         wide
@@ -181,13 +183,13 @@ export default function CountryProgrammaticView({
 
   return (
     <StudioPage watermark={`${cfg.shortName} HUB`} themeSeed={seed} clean>
-      <CleanHero scene="globe" seed={seed}
+      <CleanHero art={seed}
         crumbs={[{ href: `/${code}`, label: `${cfg.name}` }, { label: page.badge }]}
         label={page.badge}
         title={h1Lead}
         soft={h1Tail}
         lead={page.metaDescription}
-        primary={{ href: "#get-quote", label: `Get a ${cfg.currencyCode} quote` }}
+        primary={{ href: "#get-quote", label: `Get ${cfg.currencyCode.startsWith("A") ? "an" : "a"} ${cfg.currencyCode} quote` }}
         secondary={{ href: calendlyUrl, label: "Book a call", external: true }}
         facts={[
           { label: "Budget", value: page.priceRangeLocal },
@@ -201,33 +203,22 @@ export default function CountryProgrammaticView({
       </CleanShowcase>
 
       <CleanSvgShowcase
-        label={`${cfg.shortName} Architecture`}
-        title={`How we engineer ${page.badge.toLowerCase()} for ${cfg.name} teams`}
-        src={
-          page.slug.includes("ai") || page.slug.includes("rag") || page.slug.includes("chatbot")
-            ? "/images/svg-ai-neural-engine.svg"
-            : page.slug.includes("health") || page.slug.includes("hipaa") || page.slug.includes("telehealth")
-              ? "/images/svg-healthcare-clinical.svg"
-              : page.slug.includes("flutter") || page.slug.includes("mobile") || page.slug.includes("ios") || page.slug.includes("android")
-                ? "/images/svg-mobile-flutter.svg"
-                : page.slug.includes("erp") || page.slug.includes("logistics")
-                  ? "/images/svg-erp-supplychain.svg"
-                  : page.slug.includes("saas") || page.slug.includes("mvp")
-                    ? "/images/svg-saas-multitenant.svg"
-                    : page.slug.includes("aws") || page.slug.includes("azure") || page.slug.includes("cloud") || page.slug.includes("devops")
-                      ? "/images/svg-cloud-finops.svg"
-                      : page.matrix === "cost-pricing"
-                        ? "/images/industry-finance.svg"
-                        : page.matrix === "compliance-industry"
-                          ? "/images/svg-security-vault.svg"
-                          : page.matrix === "migration-rescue"
-                            ? "/images/blog-transformation.svg"
-                            : "/images/svg-global-corridor.svg"
-        }
-        alt={`${page.badge} animated architecture for ${cfg.name}`}
+        label="How it fits together"
+        title={`How we engineer ${midSentence(page.badge)} for ${asAdjective(cfg)} teams`}
+        page={seed}
+        kind="system"
+        alt={`${page.badge} system diagram for ${inText(cfg)}`}
       />
 
       {order.map((k) => sections[k])}
+
+      {page.matrix === "cost-pricing" && (
+        <section className="cl-sec cl-extra" aria-label="Cost calculator">
+          <div className="cl-wrap">
+            <GlobalCostCalculatorWidget defaultCountry={code} contextLabel={page.badge} />
+          </div>
+        </section>
+      )}
 
       <CleanSection key="faq" id="page-faqs" label="FAQ" title={<>Questions about {page.badge}</>}>
         <CleanFaq items={page.faqs} />
@@ -238,7 +229,7 @@ export default function CountryProgrammaticView({
           <CleanLinks
             items={[
               ...related.map((r) => ({ href: `/${code}/${r.slug}`, label: r.h1, meta: r.priceRangeLocal })),
-              { href: `/${code}`, label: `All ${allCountryPages.length} ${cfg.shortName} services`, meta: "Browse" },
+              { href: `/${code}`, label: `All ${allCountryPages.length} ${asAdjective(cfg)} services`, meta: "Browse" },
             ]}
           />
         </CleanSection>
@@ -247,7 +238,7 @@ export default function CountryProgrammaticView({
       <CleanCta
         label="Next step"
         title="Get a fixed quote within 48 hours."
-        text={`Tell us what you need. We reply with scope, timeline and a ${cfg.currencyCode} price, under mutual NDA.`}
+        text={`Tell us what you need. We reply with scope, timeline and ${cfg.currencyCode.startsWith("A") ? "an" : "a"} ${cfg.currencyCode} price, under mutual NDA.`}
         primary={{ href: "#get-quote", label: "Start your brief" }}
         secondary={{ href: calendlyUrl, label: "Book a call", external: true }}
       />

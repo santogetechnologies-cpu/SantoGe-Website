@@ -3,7 +3,7 @@
 import { useState } from "react"
 import Link from "next/link"
 import { StudioPage } from "@/components/studio-shell"
-import { CleanHero } from "@/components/clean"
+import { CleanHero, CleanSvgShowcase } from "@/components/clean"
 import MultiStepEnquiryForm from "@/components/multi-step-enquiry-form"
 
 const questions = [
@@ -61,6 +61,8 @@ export default function ProjectReadinessQuizPage() {
         soft="Three questions, two minutes."
         lead="Answer three questions to match your goals, risks and timezone to the safest way to deliver, then ask for a scoped proposal under NDA."
       />
+
+      <CleanSvgShowcase label="What you walk away with" title="A plan matched to your answers" page="/project-readiness-quiz" alt="Illustration: a plan matched to your answers" />
 
       <section className="cl-sec" style={{ marginTop: 72 }}>
         <div className="cl-wrap">

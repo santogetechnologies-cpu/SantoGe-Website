@@ -1,6 +1,6 @@
 import { StudioPage } from "@/components/studio-shell"
 import MultiStepEnquiryForm from "@/components/multi-step-enquiry-form"
-import { CleanCta, CleanFaq, CleanHero, CleanIndex, CleanLinks, CleanSection } from "@/components/clean"
+import { CleanCta, CleanFaq, CleanHero, CleanIndex, CleanLinks, CleanSection, CleanSvgShowcase } from "@/components/clean"
 import { serviceDetails } from "@/lib/services-data"
 import { hireRoles } from "@/lib/hire-data"
 import { servicesFaqs } from "@/lib/faq-data"
@@ -16,6 +16,8 @@ export default function ServicesIndustriesPage() {
         primary={{ href: "#get-quote", label: "Get a free estimate" }}
         secondary={{ href: "/industries", label: "All industries" }}
       />
+
+      <CleanSvgShowcase label="One team" title="Every service under one roof" page="/services-industries" alt="Illustration: every service under one roof" />
 
       <CleanSection label="Services" title="Engineering practices" wide>
         <CleanIndex

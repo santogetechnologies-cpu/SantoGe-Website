@@ -5,7 +5,7 @@ import { useRef, useState } from "react"
 import Link from "next/link"
 import { ArrowRight, X } from "lucide-react"
 import { StudioPage } from "@/components/studio-shell"
-import "@/app/clean.css"
+import { CleanSvgShowcase } from "@/components/clean"
 import { Hero3D } from "@/components/hero-3d"
 
 const benefits = [
@@ -145,6 +145,8 @@ export default function CareersPage() {
           </div>
         </div>
       </section>
+
+      <CleanSvgShowcase label="The studio" title="Where the work happens" page="/careers" alt="Illustration of the SantoGe engineering team at work" />
 
       {submitStatus && (
         <div className="cl-wrap" style={{ marginTop: 48 }}>
