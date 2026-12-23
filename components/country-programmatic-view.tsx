@@ -1,6 +1,7 @@
 import { BOOKING_URL } from "@/lib/booking"
 import type React from "react"
 import { midSentence } from "@/lib/text"
+import { faqsFor, guideFor } from "@/lib/page-guides"
 import { getOtherCountryPages, getPrimaryPages, getRelatedPages } from "@/lib/seo-links"
 import { StudioPage } from "@/components/studio-shell"
 import MultiStepEnquiryForm from "@/components/multi-step-enquiry-form"
@@ -70,6 +71,7 @@ export default function CountryProgrammaticView({
 
   const allCountryPages = getPrimaryPages(code)
   const related = getRelatedPages(code, page)
+  const guide = guideFor(page)
   const elsewhere = getOtherCountryPages(code, page.slug)
 
   /* ───────── sections: the order adapts to the page's intent ───────── */
@@ -123,14 +125,25 @@ export default function CountryProgrammaticView({
         title={<>From NDA to go-live in {shortTimeline}</>}
         intro={`Live reviews during ${cfg.timezoneLabel} working hours, with working software on staging every two weeks.`}
       >
-        <CleanList
-          items={[
-            { title: "Discovery and NDA", text: "Mutual NDA, a scoping workshop and a fixed architecture sign-off in week one." },
-            { title: "Design and data model", text: "Clickable prototype, database schema and API contracts reviewed with your team." },
-            { title: "Two-week sprints", text: "Working software on staging every fortnight, covered by automated end-to-end tests." },
-            { title: "Launch and handover", text: "Zero-downtime release, documentation, training and the full source code in your repositories." },
-          ]}
-        />
+        <CleanList items={guide.steps} />
+      </CleanSection>
+    ),
+
+    drivers: (
+      <CleanSection key="drivers" label="Your budget" title={<>What moves the price of {guide.topicName}</>} intro="Two projects with the same name can cost very different amounts. These are the usual reasons." tone="white">
+        <CleanList numbered={false} items={guide.drivers} />
+      </CleanSection>
+    ),
+
+    industry: guide.industry && (
+      <CleanSection key="industry" label="Industry detail" title={<>What {guide.industry.name} software has to cope with</>}>
+        <CleanList numbered={false} items={guide.industry.items} />
+      </CleanSection>
+    ),
+
+    angle: guide.angle && (
+      <CleanSection key="angle" label={guide.angle.label} title={guide.angle.title}>
+        <CleanList numbered={false} items={guide.angle.items} />
       </CleanSection>
     ),
 
@@ -183,11 +196,11 @@ export default function CountryProgrammaticView({
   }
 
   const ORDER: Record<CountryProgrammaticPage["matrix"], string[]> = {
-    "cost-pricing": ["answer", "pricing", "salary", "shift", "process", "architecture", "compliance"],
-    "compliance-industry": ["answer", "compliance", "shift", "architecture", "pricing", "process", "salary"],
-    "migration-rescue": ["answer", "shift", "process", "architecture", "pricing", "compliance", "salary"],
-    "city-hub": ["answer", "shift", "pricing", "process", "salary", "architecture", "compliance"],
-    flagship: ["answer", "shift", "pricing", "process", "architecture", "salary", "compliance"],
+    "cost-pricing": ["answer", "pricing", "drivers", "angle", "salary", "shift", "industry", "process", "architecture", "compliance"],
+    "compliance-industry": ["answer", "industry", "compliance", "angle", "shift", "architecture", "pricing", "drivers", "process", "salary"],
+    "migration-rescue": ["answer", "angle", "shift", "process", "architecture", "pricing", "drivers", "compliance", "salary"],
+    "city-hub": ["answer", "shift", "pricing", "drivers", "process", "angle", "salary", "architecture", "compliance"],
+    flagship: ["answer", "shift", "pricing", "drivers", "process", "industry", "angle", "architecture", "salary", "compliance"],
   }
   const order = ORDER[page.matrix] || ORDER.flagship
 
@@ -231,7 +244,7 @@ export default function CountryProgrammaticView({
       )}
 
       <CleanSection key="faq" id="page-faqs" label="FAQ" title={<>Questions about {page.badge}</>}>
-        <CleanFaq items={page.faqs} />
+        <CleanFaq items={faqsFor(page)} />
       </CleanSection>
 
       {related.length > 0 && (

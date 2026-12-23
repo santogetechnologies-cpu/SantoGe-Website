@@ -1,5 +1,6 @@
 "use client"
 
+import { sendLead } from "@/lib/send-lead"
 import type React from "react"
 import { useEffect, useState } from "react"
 import Link from "next/link"
@@ -100,12 +101,9 @@ export default function NonHomeStickyBar() {
     }
     setMagnetSending(true)
     const utm = getStoredUtmParams()
+    let delivered = false
     try {
-      await Promise.allSettled([
-        fetch("https://api.web3forms.com/submit", {
-          method: "POST",
-          headers: { "Content-Type": "application/json", Accept: "application/json" },
-          body: JSON.stringify({
+      delivered = await sendLead({
             access_key: WEB3FORMS_KEY,
             subject: `[US Exit Magnet Lead] 2026 Rate Card Request — ${clean}`,
             from_name: "SantoGe US Rate Card Exit Magnet",
@@ -116,12 +114,7 @@ export default function NonHomeStickyBar() {
             landing_page: pathname,
             utm_source: utm.utm_source || "direct",
             message: `Unlocked 2026 US Software Outsourcing Rate Card & Checklist from ${pathname}`,
-          }),
-        }),
-        fetch("/api/lead", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
+          }, {
             service: "2026 US Rate Card Magnet",
             budget: "Exploring",
             timeline: "Exploring",
@@ -133,14 +126,14 @@ export default function NonHomeStickyBar() {
             ndaRequested: false,
             formType: "us_exit_rate_card_magnet",
             landingPage: pathname,
-            utm,
-          }),
-        }),
-      ])
+            utmSource: utm.utm_source || "direct",
+            utmMedium: utm.utm_medium || "",
+            utmCampaign: utm.utm_campaign || "",
+          })
     } catch {
       // ignore network jitter and reveal magnet
     }
-    trackConversionEvent("generate_lead", { placement: "us_exit_rate_card", path: pathname })
+    if (delivered) trackConversionEvent("generate_lead", { placement: "us_exit_rate_card", path: pathname })
     setMagnetSending(false)
     setMagnetUnlocked(true)
   }
@@ -409,47 +402,39 @@ export default function NonHomeStickyBar() {
                 if (!clean || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(clean) || isDisposableEmail(clean)) return
                 setScrollSending(true)
                 const utm = getStoredUtmParams()
+                let delivered = false
                 try {
-                  await Promise.allSettled([
-                    fetch("https://api.web3forms.com/submit", {
-                      method: "POST",
-                      headers: { "Content-Type": "application/json", Accept: "application/json" },
-                      body: JSON.stringify({
+                  delivered = await sendLead({
                         access_key: WEB3FORMS_KEY,
                         subject: `[60% Scroll Rate Card Lead] ${clean}`,
                         from_name: "SantoGe Scroll Micro-Offer",
                         replyto: clean,
                         email: clean,
-                        service: "2026 Tech Stack & Rate Card PDF",
+                        service: "2026 Tech Stack & Rate Card",
                         landing_page: pathname,
                         utm_source: utm.utm_source || "direct",
-                        message: `Requested 2026 Tech Stack & Rate Card PDF from 60% scroll offer on ${pathname}`,
-                      }),
-                    }),
-                    fetch("/api/lead", {
-                      method: "POST",
-                      headers: { "Content-Type": "application/json" },
-                      body: JSON.stringify({
+                        message: `Requested 2026 Tech Stack & Rate Card from 60% scroll offer on ${pathname}`,
+                      }, {
                         service: "2026 Rate Card Scroll Magnet",
                         email: clean,
                         name: clean.split("@")[0],
                         formType: "scroll_60_rate_card",
                         landingPage: pathname,
-                        utm,
-                      }),
-                    }),
-                  ])
+                        utmSource: utm.utm_source || "direct",
+            utmMedium: utm.utm_medium || "",
+            utmCampaign: utm.utm_campaign || "",
+                      })
                 } catch {
                   // show unlocked state gracefully
                 }
-                trackConversionEvent("generate_lead", { placement: "scroll_60_rate_card", path: pathname })
+                if (delivered) trackConversionEvent("generate_lead", { placement: "scroll_60_rate_card", path: pathname })
                 setScrollSending(false)
                 setScrollUnlocked(true)
               }}
               className="space-y-2"
             >
               <p className="text-xs font-medium leading-snug">
-                Want our 2026 Tech Stack &amp; Rate Card PDF? Enter your email:
+                Want our 2026 tech stack and rate card? Enter your email to open it:
               </p>
               <div className="flex gap-2">
                 <input
@@ -465,7 +450,7 @@ export default function NonHomeStickyBar() {
                   disabled={scrollSending}
                   className="px-4 py-2 rounded-xl bg-[#e01e1e] hover:bg-[#c81818] text-white text-xs font-semibold cursor-pointer shrink-0"
                 >
-                  {scrollSending ? "..." : "Send PDF"}
+                  {scrollSending ? "..." : "Open it"}
                 </button>
               </div>
             </form>

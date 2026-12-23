@@ -1,5 +1,6 @@
 "use client"
 
+import { sendLead } from "@/lib/send-lead"
 import { BOOKING_URL } from "@/lib/booking"
 import type React from "react"
 import { useMemo, useState } from "react"
@@ -122,12 +123,10 @@ export default function GlobalCostCalculatorWidget({
     const pagePath = typeof window !== "undefined" ? window.location.pathname : `/${country}`
     const breakdownText = `Build & Price Calculator (${contextLabel}) | Country: ${cfg.name} (${cfg.currencyCode}) | Platform: ${estimate.platformLabel} | Features: ${features.join(", ")} | Timeline: ${estimate.timelineLabel} | Total: ${estimate.rangeLabel} | Phone/WA: ${cleanPhone}`
 
+    let delivered = false
+
     try {
-      await Promise.allSettled([
-        fetch("https://api.web3forms.com/submit", {
-          method: "POST",
-          headers: { "Content-Type": "application/json", Accept: "application/json" },
-          body: JSON.stringify({
+      delivered = await sendLead({
             access_key: WEB3FORMS_KEY,
             subject: `[${cfg.shortName} Cost Calculator] ${estimate.rangeLabel} — ${cleanEmail}`,
             from_name: "SantoGe Global Project Calculator",
@@ -141,12 +140,7 @@ export default function GlobalCostCalculatorWidget({
             landing_page: pagePath,
             utm_source: utm.utm_source || "direct",
             message: breakdownText,
-          }),
-        }),
-        fetch("/api/lead", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
+          }, {
             service: estimate.platformLabel,
             budget: estimate.rangeLabel,
             timeline: estimate.timelineLabel,
@@ -159,15 +153,15 @@ export default function GlobalCostCalculatorWidget({
             estimateRange: estimate.rangeLabel,
             formType: "global_build_price_calculator",
             landingPage: pagePath,
-            utm,
-          }),
-        }),
-      ])
+            utmSource: utm.utm_source || "direct",
+            utmMedium: utm.utm_medium || "",
+            utmCampaign: utm.utm_campaign || "",
+          })
     } catch {
       // ignore webhook timeout
     }
 
-    trackConversionEvent("cost_estimate", {
+    if (delivered) trackConversionEvent("cost_estimate", {
       country,
       range: estimate.rangeLabel,
       context: contextLabel,

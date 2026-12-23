@@ -24,9 +24,36 @@ export interface LeadPayload {
   estimateRange?: string
 }
 
+/** Limits repeat posts from one address. Kept in memory, so it is a brake on floods, not a guarantee. */
+const WINDOW_MS = 10 * 60 * 1000
+const MAX_PER_WINDOW = 8
+const recent = new Map<string, number[]>()
+function tooMany(ip: string) {
+  const now = Date.now()
+  if (recent.size > 5000) recent.clear()
+  const hits = (recent.get(ip) || []).filter((t) => now - t < WINDOW_MS)
+  hits.push(now)
+  recent.set(ip, hits)
+  return hits.length > MAX_PER_WINDOW
+}
+
+/** Trims every text field to a sane length; only the message may be long. */
+function tidy(raw: unknown): LeadPayload {
+  const out: Record<string, unknown> = {}
+  for (const [k, v] of Object.entries((raw || {}) as Record<string, unknown>)) {
+    if (typeof v === "string") out[k] = k === "message" ? v.slice(0, 5000) : v.replace(/[\r\n]+/g, " ").slice(0, 300)
+    else if (typeof v === "boolean") out[k] = v
+  }
+  return out as LeadPayload
+}
+
 export async function POST(request: Request) {
   try {
-    const data = (await request.json()) as LeadPayload
+    const ip = (request.headers.get("x-forwarded-for") || "").split(",")[0].trim()
+    if (ip && tooMany(ip)) {
+      return NextResponse.json({ success: false, message: "Too many requests. Please try again in a few minutes." }, { status: 429 })
+    }
+    const data = tidy(await request.json())
 
     if (data.website_hp && data.website_hp.trim().length > 0) {
       return NextResponse.json({ success: true, filtered: true })
@@ -174,7 +201,7 @@ export async function POST(request: Request) {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
-            text: `*New Lead (${leadRecord.country})* | *${leadRecord.service}* (${leadRecord.budget})\n${leadRecord.name} (${leadRecord.email}) · ${leadRecord.company} | NDA: ${leadRecord.ndaRequested ? "Yes" : "No"} | Page: ${leadRecord.landingPage}`,
+            text: `*New Lead (${leadRecord.country})* | *${leadRecord.service}* (${leadRecord.budget})\n${leadRecord.name} (${leadRecord.email}) · ${leadRecord.company} | NDA: ${leadRecord.ndaRequested ? "Yes" : "No"} | Page: ${leadRecord.landingPage}\n${leadRecord.message}`,
           }),
         })
           .then((r) => r.ok)
@@ -188,7 +215,6 @@ export async function POST(request: Request) {
     return NextResponse.json({
       success: true,
       deliveredServerSide,
-      lead: leadRecord,
     })
   } catch {
     return NextResponse.json(

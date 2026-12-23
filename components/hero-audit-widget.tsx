@@ -1,5 +1,6 @@
 "use client"
 
+import { LEAD_FAILED, sendLead } from "@/lib/send-lead"
 import type React from "react"
 import { useState } from "react"
 import { CheckCircle2, Loader2, ShieldAlert, Sparkles } from "lucide-react"
@@ -44,12 +45,10 @@ export default function HeroAuditWidget({
     const landingPage = typeof window !== "undefined" ? window.location.pathname : "/"
     const msg = `Free 15-Point 48-Hour Code, Speed & Security Audit requested for ${cleanUrl} (${countryName} · ${topic})`
 
+    let delivered = false
+
     try {
-      await Promise.allSettled([
-        fetch("https://api.web3forms.com/submit", {
-          method: "POST",
-          headers: { "Content-Type": "application/json", Accept: "application/json" },
-          body: JSON.stringify({
+      delivered = await sendLead({
             access_key: WEB3FORMS_KEY,
             subject: `[48h Hero Audit · ${countryName}] ${cleanUrl} — ${cleanEmail}`,
             from_name: "SantoGe Hero 48h Technical Audit",
@@ -61,12 +60,7 @@ export default function HeroAuditWidget({
             landing_page: landingPage,
             utm_source: utm.utm_source || "direct",
             message: msg,
-          }),
-        }),
-        fetch("/api/lead", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
+          }, {
             service: "48-Hour 15-Point Audit",
             budget: "Free Teardown",
             timeline: "48 Hours",
@@ -78,12 +72,18 @@ export default function HeroAuditWidget({
             ndaRequested: true,
             formType: "hero_48h_technical_audit",
             landingPage,
-            utm,
-          }),
-        }),
-      ])
+            utmSource: utm.utm_source || "direct",
+            utmMedium: utm.utm_medium || "",
+            utmCampaign: utm.utm_campaign || "",
+          })
     } catch {
       // show confirmation cleanly
+    }
+
+    if (!delivered) {
+      setError(LEAD_FAILED)
+      setLoading(false)
+      return
     }
 
     trackConversionEvent("generate_lead", { placement: "hero_48h_audit", country: countryName })

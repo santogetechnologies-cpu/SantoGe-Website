@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import { COUNTRY_CONFIGS, type CountryCode, type CountryProgrammaticPage, getCountryPageBySlug } from "@/lib/global-seo-data"
 import { getEquivalentCountryHreflangs, getSeoPage } from "@/lib/seo-repository"
 import { buildFaqSchema } from "@/lib/faq-data"
+import { faqsFor } from "@/lib/page-guides"
 import { primarySlug } from "@/lib/seo-links"
 
 export async function buildCountrySlugMetadataAsync(code: CountryCode, slug: string): Promise<Metadata> {
@@ -117,7 +118,7 @@ export function buildCountrySlugJsonLd(code: CountryCode, page: CountryProgramma
           { "@type": "ListItem", position: 3, name: page.badge, item: canonical },
         ],
       },
-      buildFaqSchema(page.faqs),
+      buildFaqSchema(faqsFor(page)),
     ],
   }
 }

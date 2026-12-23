@@ -65,7 +65,7 @@ async function dispatchEnquiry(payload: {
   const landingPage = typeof window !== "undefined" ? window.location.pathname : "/"
 
   // 1. Direct browser-to-Web3Forms dispatch (avoids Cloudflare server-IP blocking)
-  const web3Promise = fetch("https://api.web3forms.com/submit", {
+  const web3Request = () => fetch("https://api.web3forms.com/submit", {
     method: "POST",
     headers: { "Content-Type": "application/json", Accept: "application/json" },
     body: JSON.stringify({
@@ -96,6 +96,13 @@ async function dispatchEnquiry(payload: {
       return Boolean(j.success)
     })
     .catch(() => false)
+
+  // one more try after a dropped connection or a busy relay, so a brief network fault does not lose the enquiry
+  const web3Promise = web3Request().then(async (ok) => {
+    if (ok) return true
+    await new Promise((done) => setTimeout(done, 1200))
+    return web3Request()
+  })
 
   // 2. Parallel server pipeline (/api/lead for Resend / Supabase / CRM / Slack when configured)
   const apiPromise = fetch("/api/lead", {

@@ -5,8 +5,8 @@
 .sg-page.is-clean {
   --paper: #fafaf7;
   --ink: #111111;
-  --ink-2: #6b6b6b;
-  --ink-3: #a9a8a2;
+  --ink-2: #525250;
+  --ink-3: #73736d;
   --line: #e9e8e2;
   --red: #e01e1e;
   background: var(--paper);

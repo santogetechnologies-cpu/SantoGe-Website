@@ -1,5 +1,6 @@
 "use client"
 
+import { sendLead } from "@/lib/send-lead"
 import { BOOKING_URL } from "@/lib/booking"
 import type React from "react"
 import { useMemo, useState } from "react"
@@ -121,12 +122,10 @@ export default function UsCostCalculatorWidget({
     const pagePath = typeof window !== "undefined" ? window.location.pathname : "/us"
     const summaryText = `US Calculator Breakdown (${contextLabel}) -> Type: ${calc.projectLabel} | Platform: ${calc.platformLabel} | Complexity: ${calc.complexityLabel} | Features: ${calc.featureLabels.join(", ") || "Core"} | Est USD: ${calc.rangeLabel} | Timeline: ${calc.timelineLabel}`
 
+    let delivered = false
+
     try {
-      await Promise.allSettled([
-        fetch("https://api.web3forms.com/submit", {
-          method: "POST",
-          headers: { "Content-Type": "application/json", Accept: "application/json" },
-          body: JSON.stringify({
+      delivered = await sendLead({
             access_key: WEB3FORMS_KEY,
             subject: `[US Cost Calculator Lead] ${calc.projectLabel} (${calc.rangeLabel}) — ${cleanEmail}`,
             from_name: "SantoGe US Cost Calculator",
@@ -140,12 +139,7 @@ export default function UsCostCalculatorWidget({
             landing_page: pagePath,
             utm_source: utm.utm_source || "direct",
             message: summaryText,
-          }),
-        }),
-        fetch("/api/lead", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
+          }, {
             service: calc.projectLabel,
             budget: calc.rangeLabel,
             timeline: calc.timelineLabel,
@@ -158,15 +152,15 @@ export default function UsCostCalculatorWidget({
             estimateRange: calc.rangeLabel,
             formType: "us_cost_calculator_widget",
             landingPage: pagePath,
-            utm,
-          }),
-        }),
-      ])
+            utmSource: utm.utm_source || "direct",
+            utmMedium: utm.utm_medium || "",
+            utmCampaign: utm.utm_campaign || "",
+          })
     } catch {
       // Allow unlock display even if webhook is slow
     }
 
-    trackConversionEvent("cost_estimate", {
+    if (delivered) trackConversionEvent("cost_estimate", {
       context: contextLabel,
       estimate_range: calc.rangeLabel,
       project_type: calc.projectLabel,

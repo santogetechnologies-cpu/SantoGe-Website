@@ -1,5 +1,6 @@
 "use client"
 
+import { LEAD_FAILED, sendLead } from "@/lib/send-lead"
 import { BOOKING_URL } from "@/lib/booking"
 import type React from "react"
 import { useEffect, useState } from "react"
@@ -72,12 +73,10 @@ export default function UsTrustSignals({ cityOrTopic = "US Businesses" }: { city
     const landingPage = typeof window !== "undefined" ? window.location.pathname : "/us"
     const auditNotes = `Requested Free 48-Hour Website Speed, Security & UX Audit for ${cleanUrl} (Context: ${cityOrTopic})`
 
+    let delivered = false
+
     try {
-      await Promise.allSettled([
-        fetch("https://api.web3forms.com/submit", {
-          method: "POST",
-          headers: { "Content-Type": "application/json", Accept: "application/json" },
-          body: JSON.stringify({
+      delivered = await sendLead({
             access_key: WEB3FORMS_KEY,
             subject: `[Free 48h Audit Request · US] ${cleanUrl} — ${cleanEmail}`,
             from_name: "SantoGe 48h US Audit Offer",
@@ -89,12 +88,7 @@ export default function UsTrustSignals({ cityOrTopic = "US Businesses" }: { city
             landing_page: landingPage,
             utm_source: utm.utm_source || "direct",
             message: auditNotes,
-          }),
-        }),
-        fetch("/api/lead", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
+          }, {
             service: "Free 48-Hour Speed, Security & UX Audit",
             budget: "Free Audit -> Scope",
             timeline: "48 Hours",
@@ -107,12 +101,18 @@ export default function UsTrustSignals({ cityOrTopic = "US Businesses" }: { city
             estimateRange: "$0 Free Audit",
             formType: "us_free_48h_audit",
             landingPage,
-            utm,
-          }),
-        }),
-      ])
+            utmSource: utm.utm_source || "direct",
+            utmMedium: utm.utm_medium || "",
+            utmCampaign: utm.utm_campaign || "",
+          })
     } catch {
       // display confirmation gracefully
+    }
+
+    if (!delivered) {
+      setAuditError(LEAD_FAILED)
+      setSubmitting(false)
+      return
     }
 
     trackConversionEvent("generate_lead", {
