@@ -1,5 +1,6 @@
 "use client"
 
+import { CALENDAR_URL, BOOKING_URL } from "@/lib/booking"
 import { useEffect, useState } from "react"
 import Link from "next/link"
 import { ArrowRight } from "lucide-react"
@@ -14,12 +15,16 @@ export default function ThankYouPage() {
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search)
-    if (params.get("name")) setLeadName(params.get("name") || "there")
+    try {
+      setLeadName(sessionStorage.getItem("sg_lead_name") || "there")
+    } catch {
+      // storage unavailable: keep the general greeting
+    }
     if (params.get("service")) setService(params.get("service") || "your project")
     setNda(params.get("nda") !== "0")
   }, [])
 
-  const calendlyUrl = process.env.NEXT_PUBLIC_CALENDLY_URL || "https://calendly.com/santoge"
+  const calendlyUrl = BOOKING_URL
 
   return (
     <StudioPage watermark="CONFIRMED" clean>
@@ -62,6 +67,7 @@ export default function ThankYouPage() {
           </div>
       </section>
 
+      {CALENDAR_URL ? (
       <section className="cl-sec" style={{ marginTop: 96 }}>
         <div className="cl-wrap">
           <div className="cl-head max-w-3xl mb-10">
@@ -71,12 +77,15 @@ export default function ThankYouPage() {
           <div className="bg-white" style={{ boxShadow: "inset 0 0 0 1px #e9e8e2", borderRadius: 16, overflow: "hidden" }}>
             <iframe
               title="Schedule a discovery call with SantoGe Technologies"
-              src={`${calendlyUrl}?hide_landing_page_details=1&hide_gdpr_banner=1`}
+              src={`${CALENDAR_URL}?hide_landing_page_details=1&hide_gdpr_banner=1`}
               className="w-full h-[620px] border-0"
             />
           </div>
         </div>
       </section>
+      ) : (
+        <div style={{ height: 96 }} />
+      )}
 
       <CleanSection label="Before the call" title="Three questions for a sharper estimate" tone="white">
         <CleanList

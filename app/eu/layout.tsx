@@ -4,19 +4,10 @@ import { countryProfiles } from "@/lib/countries-data"
 import { buildFaqSchema } from "@/lib/faq-data"
 
 const profile = countryProfiles.eu
-const sharedLanguages = {
-  "en-GB": "https://santoge.com/uk",
-  "en-US": "https://santoge.com/us",
-  "en-AU": "https://santoge.com/au",
-  "en-CA": "https://santoge.com/ca",
-  "en-AE": "https://santoge.com/ae",
-  "x-default": "https://santoge.com/eu",
-}
-
 export const metadata: Metadata = {
   title: profile.metaTitle,
   description: profile.metaDescription,
-  alternates: { canonical: "https://santoge.com/eu", languages: sharedLanguages },
+  alternates: { canonical: "https://santoge.com/eu" },
   openGraph: { title: profile.metaTitle, description: profile.metaDescription, url: "https://santoge.com/eu", type: "website" },
 }
 

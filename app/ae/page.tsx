@@ -3,11 +3,12 @@ import HeroAuditWidget from "@/components/hero-audit-widget"
 import GlobalCostCalculatorWidget from "@/components/global-cost-calculator-widget"
 import CountryDirectoryHub from "@/components/country-directory-hub"
 import { countryProfiles } from "@/lib/countries-data"
-import { COUNTRY_CONFIGS, getCountryPages } from "@/lib/global-seo-data"
+import { COUNTRY_CONFIGS } from "@/lib/global-seo-data"
+import { getPrimaryPages } from "@/lib/seo-links"
 
 export default function AePage() {
   const cfg = COUNTRY_CONFIGS["ae"]
-const pages = getCountryPages("ae").map(({ slug, h1, badge, matrix, priceRangeLocal }) => ({ slug, h1, badge, matrix, priceRangeLocal }))
+const pages = getPrimaryPages("ae").map(({ slug, h1, badge, matrix, priceRangeLocal }) => ({ slug, h1, badge, matrix, priceRangeLocal }))
   return (
     <RegionLanding
       region={countryProfiles.uae}

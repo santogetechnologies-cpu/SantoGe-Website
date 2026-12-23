@@ -1,5 +1,6 @@
 "use client"
 
+import { BOOKING_URL } from "@/lib/booking"
 import type React from "react"
 import { useEffect, useState } from "react"
 import {
@@ -45,7 +46,7 @@ export default function UsTrustSignals({ cityOrTopic = "US Businesses" }: { city
     }
   }, [])
 
-  const calendlyUrl = process.env.NEXT_PUBLIC_CALENDLY_URL || "https://calendly.com/santoge"
+  const calendlyUrl = BOOKING_URL
 
   const handleAuditSubmit = async (e: React.FormEvent) => {
     e.preventDefault()

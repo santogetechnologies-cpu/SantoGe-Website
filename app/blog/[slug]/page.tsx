@@ -73,7 +73,9 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
 
   const paragraphs = post.content.split("\n\n").map((p) => p.trim()).filter(Boolean)
   const mid = Math.max(2, Math.floor(paragraphs.length / 2))
-  const related = buyerGuides.filter((g) => g.slug !== post.slug).slice(0, 4)
+  // the next guides in the list, wrapping round, so every guide gets linked
+  const at = buyerGuides.findIndex((g) => g.slug === post.slug)
+  const related = [1, 2, 3, 4].map((d) => buyerGuides[(at + d + buyerGuides.length) % buyerGuides.length])
 
   return (
     <StudioPage watermark="GUIDE" clean>

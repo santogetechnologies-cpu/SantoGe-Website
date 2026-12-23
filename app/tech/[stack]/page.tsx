@@ -2,7 +2,8 @@ import { StudioPage } from "@/components/studio-shell"
 import LiveInterface from "@/components/live-interface"
 import MultiStepEnquiryForm from "@/components/multi-step-enquiry-form"
 import { CleanCta, CleanFaq, CleanHero, CleanLinks, CleanList, CleanSection, CleanShowcase, CleanSvgShowcase } from "@/components/clean"
-import { techPracticesBySlug } from "@/lib/tech-data"
+import { techPractices, techPracticesBySlug } from "@/lib/tech-data"
+import { nextInRing } from "@/lib/ring"
 
 export default function TechDetailPage({ params }: { params: { stack: string } }) {
   const tech = techPracticesBySlug[params.stack]
@@ -52,6 +53,7 @@ export default function TechDetailPage({ params }: { params: { stack: string } }
       <CleanSection label="Keep exploring" title="Related">
         <CleanLinks
           items={[
+            ...nextInRing(techPractices, tech.slug).map((x) => ({ href: `/tech/${x.slug}`, label: x.h1, meta: "Stack" })),
             { href: `/services/${tech.relatedServiceSlug}`, label: "The related engineering service", meta: "Service" },
             { href: `/hire-developers/${tech.relatedHireSlug}`, label: `Dedicated ${short} engineers`, meta: "Hire" },
             { href: "/roi-calculator", label: "ROI calculator", meta: "Tool" },

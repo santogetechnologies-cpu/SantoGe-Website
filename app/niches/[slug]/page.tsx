@@ -14,7 +14,8 @@ import {
   CleanSvgShowcase,
 } from "@/components/clean"
 import { interfaceForScene, sceneFor } from "@/lib/page-theme"
-import { nicheDetailsBySlug } from "@/lib/niches-data"
+import { nicheDetails, nicheDetailsBySlug } from "@/lib/niches-data"
+import { nextInRing } from "@/lib/ring"
 
 export default function NicheDetailPage({ params }: { params: { slug: string } }) {
   const niche = nicheDetailsBySlug[params.slug]
@@ -72,6 +73,7 @@ export default function NicheDetailPage({ params }: { params: { slug: string } }
       <CleanSection label="Keep exploring" title="Related" tone="white">
         <CleanLinks
           items={[
+            ...nextInRing(nicheDetails, niche.slug).map((x) => ({ href: `/niches/${x.slug}`, label: x.h1, meta: "Niche" })),
             { href: `/services/${niche.relatedServiceSlug}`, label: "The core engineering service", meta: "Service" },
             { href: "/rfp-scope-generator", label: "Generate an RFP brief", meta: "Tool" },
             { href: "/niches", label: "All specialist niches", meta: "Browse" },

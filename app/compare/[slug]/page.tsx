@@ -1,7 +1,8 @@
 import { StudioPage } from "@/components/studio-shell"
 import MultiStepEnquiryForm from "@/components/multi-step-enquiry-form"
 import { CleanCompare, CleanCta, CleanFaq, CleanHero, CleanLinks, CleanSection, CleanSvgShowcase, CleanTable } from "@/components/clean"
-import { compareBySlug } from "@/lib/compare-data"
+import { compareData, compareBySlug } from "@/lib/compare-data"
+import { nextInRing } from "@/lib/ring"
 
 export default function CompareDetailPage({ params }: { params: { slug: string } }) {
   const item = compareBySlug[params.slug]
@@ -51,6 +52,7 @@ export default function CompareDetailPage({ params }: { params: { slug: string }
       <CleanSection label="Keep exploring" title="Related">
         <CleanLinks
           items={[
+            ...nextInRing(compareData, item.slug).map((x) => ({ href: `/compare/${x.slug}`, label: x.h1, meta: "Compare" })),
             { href: item.recommendedHref, label: item.recommendedLabel, meta: "Next" },
             { href: "/compare", label: "All comparisons", meta: "Browse" },
             { href: "/pricing", label: "Pricing and engagement models", meta: "Pricing" },

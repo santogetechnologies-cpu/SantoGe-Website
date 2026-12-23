@@ -1,3 +1,4 @@
+import { BOOKING_URL } from "@/lib/booking"
 import { NextResponse } from "next/server"
 import { isDisposableEmail } from "@/lib/analytics"
 
@@ -11,6 +12,7 @@ export interface LeadPayload {
   country?: string
   message?: string
   attachmentName?: string
+  phone?: string
   ndaRequested?: boolean
   landingPage?: string
   utmSource?: string
@@ -71,7 +73,8 @@ export async function POST(request: Request) {
       email,
       company: data.company || "Not provided",
       country: data.country || "Unknown",
-      message: data.message || "",
+      // kept inside the message so an existing "leads" table needs no new column
+      message: [data.phone ? `Phone/WhatsApp: ${data.phone}` : "", data.message || ""].filter(Boolean).join("\n"),
       attachmentName: data.attachmentName || "None",
       ndaRequested: Boolean(data.ndaRequested),
       estimateRange: data.estimateRange || "N/A",
@@ -118,7 +121,7 @@ export async function POST(request: Request) {
             from: `SantoGe Engineering <${fromAddr}>`,
             to: [leadRecord.email],
             subject: `Received: Your ${leadRecord.service} enquiry — SantoGe Technologies`,
-            text: `Hi ${leadRecord.name},\n\nThank you for contacting SantoGe Technologies (UK & India studio with an 80-person engineering delivery centre in India).\n\n${leadRecord.ndaRequested ? "We have prepared your request for a Mutual NDA first.\n\n" : ""}Book a discovery call directly: ${process.env.NEXT_PUBLIC_CALENDLY_URL || "https://calendly.com/santoge"}\n\nBest regards,\nSantoGe Technologies\nhttps://santoge.com/services`,
+            text: `Hi ${leadRecord.name},\n\nThank you for contacting SantoGe Technologies (UK & India studio with an 80-person engineering delivery centre in India).\n\n${leadRecord.ndaRequested ? "We have prepared your request for a Mutual NDA first.\n\n" : ""}Book a discovery call: ${BOOKING_URL}\n\nBest regards,\nSantoGe Technologies\nhttps://santoge.com/services`,
           }),
         })
           .then((r) => r.ok)

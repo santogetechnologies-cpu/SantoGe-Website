@@ -1,5 +1,6 @@
 "use client"
 
+import { BOOKING_URL } from "@/lib/booking"
 import type React from "react"
 import { useMemo, useState } from "react"
 import {
@@ -191,7 +192,7 @@ export default function GlobalCostCalculatorWidget({
       `OVERLAP WINDOW: ${cfg.overlapWindow}`,
       "",
       "Legal & IP: written contract, mutual NDA, 100% source code ownership from Sprint 1.",
-      "Book Architecture Review: https://calendly.com/santoge | WhatsApp: +91 7708807942",
+      "Book Architecture Review: https://santoge.com/contact | WhatsApp: +91 7708807942",
     ].join("\n")
 
     const blob = new Blob([doc], { type: "text/plain;charset=utf-8" })
@@ -203,7 +204,7 @@ export default function GlobalCostCalculatorWidget({
     URL.revokeObjectURL(url)
   }
 
-  const calendlyUrl = process.env.NEXT_PUBLIC_CALENDLY_URL || "https://calendly.com/santoge"
+  const calendlyUrl = BOOKING_URL
 
   return (
     <section id="build-price-calculator" className="sg-glass p-6 sm:p-10 space-y-6">

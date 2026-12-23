@@ -54,7 +54,7 @@ export default function BlogSlugLayout({
             headline: entry.title,
             description: entry.summary,
             datePublished: entry.date,
-            dateModified: "2026-12-02",
+            dateModified: entry.date,
             articleSection: entry.category,
             wordCount,
             image: `https://santoge.com${entry.image}`,

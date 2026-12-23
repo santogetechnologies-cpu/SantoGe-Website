@@ -1,7 +1,8 @@
 import { StudioPage } from "@/components/studio-shell"
 import MultiStepEnquiryForm from "@/components/multi-step-enquiry-form"
 import { CleanChips, CleanCta, CleanHero, CleanLinks, CleanList, CleanSection, CleanSvgShowcase } from "@/components/clean"
-import { caseStudiesBySlug } from "@/lib/case-studies-data"
+import { caseStudies, caseStudiesBySlug } from "@/lib/case-studies-data"
+import { nextInRing } from "@/lib/ring"
 
 export default function CaseStudyDetailPage({ params }: { params: { slug: string } }) {
   const study = caseStudiesBySlug[params.slug]
@@ -53,6 +54,7 @@ export default function CaseStudyDetailPage({ params }: { params: { slug: string
       <CleanSection label="Keep exploring" title="Related">
         <CleanLinks
           items={[
+            ...nextInRing(caseStudies, study.slug).map((x) => ({ href: `/case-studies/${x.slug}`, label: x.title, meta: "Case study" })),
             { href: `/services/${study.relatedServiceSlug}`, label: "The service behind this project", meta: "Service" },
             { href: "/case-studies", label: "All case studies", meta: "Browse" },
             { href: "/pricing", label: "Pricing and engagement models", meta: "Pricing" },

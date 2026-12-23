@@ -1,5 +1,7 @@
+import { BOOKING_URL } from "@/lib/booking"
 import type React from "react"
 import { midSentence } from "@/lib/text"
+import { getOtherCountryPages, getPrimaryPages, getRelatedPages } from "@/lib/seo-links"
 import { StudioPage } from "@/components/studio-shell"
 import MultiStepEnquiryForm from "@/components/multi-step-enquiry-form"
 import LiveInterface from "@/components/live-interface"
@@ -25,6 +27,15 @@ function splitHeadline(h1: string): [string, string | undefined] {
   const m = h1.match(/^(.*?)\s((?:for|in|across)\s.*)$/i)
   if (m && m[1].length > 12) return [m[1], m[2]]
   return [h1, undefined]
+}
+
+/** Preselects the enquiry form's first step when the page already says what the visitor wants. */
+function serviceForSlug(slug: string) {
+  if (/^hire-|dedicated-|-team/.test(slug)) return "Hire Developers"
+  if (/\berp\b/.test(slug)) return "ERP Development"
+  if (/\b(ai|rag|mcp|chatbot)\b/.test(slug)) return "AI Solution"
+  if (/\b(mobile|flutter|app)\b/.test(slug)) return "Web or Mobile App"
+  return undefined
 }
 
 export default function CountryProgrammaticView({
@@ -55,12 +66,11 @@ export default function CountryProgrammaticView({
   const scene = sceneFor(page.slug, page.matrix)
   const [h1Lead, h1Tail] = splitHeadline(page.h1)
   const shortTimeline = (page.timeline.match(/\d+\s*[–-]\s*\d+\s*(weeks|months|days)/i) || [page.timeline])[0]
-  const calendlyUrl = process.env.NEXT_PUBLIC_CALENDLY_URL || "https://calendly.com/santoge"
+  const calendlyUrl = BOOKING_URL
 
-  const allCountryPages = getCountryPages(code)
-  const related = page.relatedSlugs
-    .map((s) => allCountryPages.find((p) => p.slug === s))
-    .filter((p): p is NonNullable<typeof p> => Boolean(p))
+  const allCountryPages = getPrimaryPages(code)
+  const related = getRelatedPages(code, page)
+  const elsewhere = getOtherCountryPages(code, page.slug)
 
   /* ───────── sections: the order adapts to the page's intent ───────── */
   const sections: Record<string, React.ReactNode> = {
@@ -235,6 +245,14 @@ export default function CountryProgrammaticView({
         </CleanSection>
       )}
 
+      {elsewhere.length > 0 && (
+        <CleanSection label="Other countries" title="The same service, priced locally">
+          <CleanLinks
+            items={elsewhere.map((e) => ({ href: `/${e.code}/${e.page.slug}`, label: e.page.h1, meta: e.page.priceRangeLocal }))}
+          />
+        </CleanSection>
+      )}
+
       <CleanCta
         label="Next step"
         title="Get a fixed quote within 48 hours."
@@ -246,7 +264,7 @@ export default function CountryProgrammaticView({
       <section id="get-quote" className="cl-form scroll-mt-24">
         <div className="cl-wrap">
           <div className="cl-form-inner">
-            <MultiStepEnquiryForm formId={`${code}_bottom_${page.slug}`} sourceLabel={`${code}_bottom_${page.slug}`} />
+            <MultiStepEnquiryForm defaultService={serviceForSlug(page.slug)} formId={`${code}_bottom_${page.slug}`} sourceLabel={`${code}_bottom_${page.slug}`} />
           </div>
         </div>
       </section>

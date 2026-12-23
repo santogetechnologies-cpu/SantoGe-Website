@@ -7,6 +7,7 @@ import { ArrowUpRight, Mail, MapPin, Phone } from "lucide-react"
 import { usePathname } from "next/navigation"
 import "@/app/studio.css"
 import "@/app/scenes.css"
+import { breadcrumbFor } from "@/lib/breadcrumb-names"
 import { themeFor, themeStyle } from "@/lib/page-theme"
 import NonHomeStickyBar from "@/components/non-home-sticky-bar"
 import FastPages from "@/components/fast-pages"
@@ -30,6 +31,7 @@ export function StudioPage({
 }) {
   const pathname = usePathname() || "/"
   const theme = themeFor(themeSeed || pathname)
+  const crumbs = breadcrumbFor(pathname)
   return (
     <div
       className={`sg-page pb-24 lg:pb-0 ${clean ? "is-clean" : ""}`}
@@ -38,6 +40,7 @@ export function StudioPage({
       style={themeStyle(theme)}
     >
       <FastPages />
+      {crumbs && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(crumbs) }} />}
       <NonHomeAnalytics />
       {!clean && (
         <>
@@ -190,6 +193,8 @@ export function StudioFooter() {
                   { label: "ERP Development", href: "/services/erp-development" },
                   { label: "SaaS & MVP", href: "/services/saas-mvp-development" },
                   { label: "Cloud & DevOps", href: "/services/cloud-devops" },
+                  { label: "All Services", href: "/services" },
+                  { label: "Services by Sector", href: "/services-industries" },
                 ].map((item) => (
                   <li key={item.href}>
                     <Link href={item.href} className="text-[#4a4a4a] hover:text-[#e01e1e] transition-colors">
@@ -234,7 +239,14 @@ export function StudioFooter() {
                   { label: "Free Architecture Audit", href: "/free-architecture-audit" },
                   { label: "Security & GDPR / IP", href: "/security-compliance" },
                   { label: "Why SantoGe (80+ Team)", href: "/why-santoge" },
-                  { label: "Case Studies & Pricing", href: "/case-studies" },
+                  { label: "Case Studies", href: "/case-studies" },
+                  { label: "Buyer Guides", href: "/blog" },
+                  { label: "Compare Options", href: "/compare" },
+                  { label: "Readiness Quiz", href: "/project-readiness-quiz" },
+                  { label: "Request a Demo", href: "/request-demo" },
+                  { label: "All Free Tools", href: "/tools" },
+                  { label: "2026 Cost Index", href: "/reports/global-it-outsourcing-cost-index-2026" },
+                  { label: "Industries", href: "/industries" },
                 ].map((item) => (
                   <li key={item.href}>
                     <Link href={item.href} className="text-[#4a4a4a] hover:text-[#e01e1e] transition-colors">
@@ -279,7 +291,13 @@ export function StudioFooter() {
           <p className="sg-mono">
             © {new Date().getFullYear()} SantoGe Technologies · UK & India · Delivery Centre in India
           </p>
-          <div className="flex items-center gap-5">
+          <div className="flex flex-wrap items-center gap-5">
+            <Link href="/privacy" className="sg-mono hover:text-[#e01e1e]">
+              Privacy
+            </Link>
+            <Link href="/terms" className="sg-mono hover:text-[#e01e1e]">
+              Terms
+            </Link>
             <Link href="/careers" className="sg-mono hover:text-[#e01e1e]">
               Careers
             </Link>

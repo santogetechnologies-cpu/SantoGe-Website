@@ -14,7 +14,8 @@ import {
   CleanSvgShowcase,
   CleanTable,
 } from "@/components/clean"
-import { hireRolesBySlug } from "@/lib/hire-data"
+import { hireRoles, hireRolesBySlug } from "@/lib/hire-data"
+import { nextInRing } from "@/lib/ring"
 
 export default function HireRolePage({ params }: { params: { role: string } }) {
   const role = hireRolesBySlug[params.role]
@@ -108,6 +109,7 @@ export default function HireRolePage({ params }: { params: { role: string } }) {
       <CleanSection label="Keep exploring" title="Related">
         <CleanLinks
           items={[
+            ...nextInRing(hireRoles, role.slug).map((x) => ({ href: `/hire-developers/${x.slug}`, label: `Hire ${x.roleName}`, meta: "Hire" })),
             { href: `/services/${role.relatedService}`, label: "Fixed-scope project delivery", meta: "Service" },
             { href: "/hire-developers", label: "All roles we staff", meta: "Browse" },
             { href: "/pricing", label: "Pricing and engagement models", meta: "Pricing" },

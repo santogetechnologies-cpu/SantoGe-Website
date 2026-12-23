@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import { COUNTRY_CONFIGS, type CountryCode, type CountryProgrammaticPage, getCountryPageBySlug } from "@/lib/global-seo-data"
 import { getEquivalentCountryHreflangs, getSeoPage } from "@/lib/seo-repository"
 import { buildFaqSchema } from "@/lib/faq-data"
+import { primarySlug } from "@/lib/seo-links"
 
 export async function buildCountrySlugMetadataAsync(code: CountryCode, slug: string): Promise<Metadata> {
   const cfg = COUNTRY_CONFIGS[code]
@@ -13,7 +14,9 @@ export async function buildCountrySlugMetadataAsync(code: CountryCode, slug: str
     }
   }
   const canonical = `https://santoge.com/${code}/${page.slug}`
-  const languages = await getEquivalentCountryHreflangs(code, page.slug)
+  const primary = primarySlug(code, page.slug)
+  // hreflang belongs to canonical pages only
+  const languages = primary === page.slug ? await getEquivalentCountryHreflangs(code, page.slug) : undefined
   const cleanTitle = page.metaTitle.replace(/\s*\|\s*SantoGe(\s+Technologies)?$/i, "")
 
   return {
@@ -21,7 +24,7 @@ export async function buildCountrySlugMetadataAsync(code: CountryCode, slug: str
     title: { absolute: cleanTitle.length <= 50 ? `${cleanTitle} | SantoGe` : cleanTitle },
     description: page.metaDescription,
     alternates: {
-      canonical,
+      canonical: `https://santoge.com/${code}/${primary}`,
       languages,
     },
     openGraph: {
@@ -85,15 +88,6 @@ export function buildCountrySlugJsonLd(code: CountryCode, page: CountryProgramma
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "Organization",
-        "@id": "https://santoge.com/#organization",
-        name: "SantoGe Technologies",
-        url: "https://santoge.com",
-        email: "hello@santoge.com",
-        telephone: "+91-7708807942",
-        areaServed: ["US", "GB", "AE", "CA", "AU", "EU"],
-      },
-      {
         "@type": "Service",
         name: page.h1,
         serviceType: page.badge,
@@ -116,26 +110,11 @@ export function buildCountrySlugJsonLd(code: CountryCode, page: CountryProgramma
         },
       },
       {
-        "@type": "SoftwareApplication",
-        name: `${page.badge} Software Architecture`,
-        applicationCategory: "BusinessApplication",
-        operatingSystem: "Web, iOS, Android, Cloud",
-        offers: {
-          "@type": "Offer",
-          priceCurrency: cfg.currencyCode,
-          priceSpecification: {
-            "@type": "PriceSpecification",
-            priceCurrency: cfg.currencyCode,
-            minPrice: page.minNumericPrice,
-            maxPrice: page.maxNumericPrice,
-          },
-        },
-      },
-      {
         "@type": "BreadcrumbList",
         itemListElement: [
-          { "@type": "ListItem", position: 1, name: `${cfg.name} Engineering`, item: `https://santoge.com/${code}` },
-          { "@type": "ListItem", position: 2, name: page.badge, item: canonical },
+          { "@type": "ListItem", position: 1, name: "Home", item: "https://santoge.com" },
+          { "@type": "ListItem", position: 2, name: cfg.name, item: `https://santoge.com/${code}` },
+          { "@type": "ListItem", position: 3, name: page.badge, item: canonical },
         ],
       },
       buildFaqSchema(page.faqs),

@@ -16,7 +16,7 @@ export const metadata: Metadata = {
       "en-AU": "https://santoge.com/au",
       "en-CA": "https://santoge.com/ca",
       "en-AE": "https://santoge.com/ae",
-      "x-default": "https://santoge.com/eu",
+      "x-default": "https://santoge.com/us",
     },
   },
   openGraph: { title: profile.metaTitle, description: profile.metaDescription, url: "https://santoge.com/us", type: "website" },

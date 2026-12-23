@@ -1,5 +1,6 @@
 "use client"
 
+import { BOOKING_URL } from "@/lib/booking"
 import type React from "react"
 import { useMemo, useState } from "react"
 import {
@@ -197,7 +198,7 @@ export default function UsCostCalculatorWidget({
       "- 4+ hours daily US EST/PST morning standup overlap",
       "- Bi-weekly staging demos + automated Playwright & API QA",
       "",
-      "Book EST/PST Architecture Review: https://calendly.com/santoge",
+      "Book EST/PST Architecture Review: https://santoge.com/contact",
       "Direct Engineering Desk: contact@santoge.com | WhatsApp: +91 7708807942",
     ].join("\n")
 
@@ -210,7 +211,7 @@ export default function UsCostCalculatorWidget({
     URL.revokeObjectURL(url)
   }
 
-  const calendlyUrl = process.env.NEXT_PUBLIC_CALENDLY_URL || "https://calendly.com/santoge"
+  const calendlyUrl = BOOKING_URL
 
   return (
     <section id="us-cost-calculator" className="sg-glass p-6 sm:p-10 space-y-6 border-black/15">

@@ -1,6 +1,6 @@
 import { buildUrlSetResponse } from "@/lib/sitemap-xml"
 import { compareData } from "@/lib/compare-data"
-import { blogPosts } from "@/lib/blog-data"
+import { buyerGuides } from "@/lib/blog-data"
 import { nicheDetails } from "@/lib/niches-data"
 import { solutionsData } from "@/lib/solutions-data"
 import { techPractices } from "@/lib/tech-data"
@@ -65,7 +65,8 @@ export function GET() {
     "https://santoge.com/eu-nordics",
     "https://santoge.com/eu-benelux",
     "https://santoge.com/blog",
-    ...blogPosts.map((p) => `https://santoge.com/blog/${p.slug}`),
+    // older posts are noindex, so they stay out
+    ...buyerGuides.map((p) => `https://santoge.com/blog/${p.slug}`),
   ]
 
   return buildUrlSetResponse(

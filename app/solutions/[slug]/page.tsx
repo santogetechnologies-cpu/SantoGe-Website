@@ -14,7 +14,8 @@ import {
   CleanSvgShowcase,
 } from "@/components/clean"
 import { interfaceForScene, sceneFor } from "@/lib/page-theme"
-import { solutionsBySlug } from "@/lib/solutions-data"
+import { solutionsData, solutionsBySlug } from "@/lib/solutions-data"
+import { nextInRing } from "@/lib/ring"
 
 export default function SolutionDetailPage({ params }: { params: { slug: string } }) {
   const sol = solutionsBySlug[params.slug]
@@ -72,6 +73,7 @@ export default function SolutionDetailPage({ params }: { params: { slug: string 
       <CleanSection label="Keep exploring" title="Related reading" tone="white">
         <CleanLinks
           items={[
+            ...nextInRing(solutionsData, sol.slug).map((x) => ({ href: `/solutions/${x.slug}`, label: x.h1, meta: "Solution" })),
             { href: `/services/${sol.relatedServiceSlug}`, label: "The engineering service behind this", meta: "Service" },
             { href: `/case-studies/${sol.relatedCaseSlug}`, label: "A related case study", meta: "Proof" },
             { href: "/compare", label: "Build vs buy comparisons", meta: "Compare" },

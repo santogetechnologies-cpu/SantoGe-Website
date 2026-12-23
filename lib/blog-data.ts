@@ -561,10 +561,10 @@ Our engineers isolate PHI in encrypted PostgreSQL schemas with immutable audit l
       "hire .NET Azure modernization developers US",
     ],
     isBuyerGuide: true,
-    relatedServiceHref: "/us/aws-devops-consulting",
+    relatedServiceHref: "/us/aws-devops-development-company",
     relatedHireHref: "/niches/legacy-php-laravel-dotnet-to-nextjs-python",
     sources: [
-      { label: "US AWS & Azure Cloud Migration Consulting", href: "/us/aws-devops-consulting" },
+      { label: "US AWS & Azure Cloud Migration Consulting", href: "/us/aws-devops-development-company" },
       { label: "Claim Free 48h Architecture Audit", href: "/us#us-cost-calculator" },
     ],
     content: `4-Step Zero-Downtime .NET Framework to Azure Migration Plan

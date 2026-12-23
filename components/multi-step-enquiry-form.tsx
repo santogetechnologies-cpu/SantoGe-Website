@@ -12,7 +12,6 @@ import {
   CheckCircle2,
   Code2,
   Database,
-  FileUp,
   Layers,
   Loader2,
   MessageCircle,
@@ -56,7 +55,7 @@ async function dispatchEnquiry(payload: {
   company: string
   country: string
   message: string
-  attachmentName: string
+  phone: string
   ndaRequested: boolean
   estimateRange: string
   honeypot: string
@@ -83,7 +82,7 @@ async function dispatchEnquiry(payload: {
       timeline: payload.timeline,
       nda_requested: payload.ndaRequested ? "Yes" : "No",
       estimate_range: payload.estimateRange || "N/A",
-      attachment: payload.attachmentName || "None",
+      phone: payload.phone || "Not provided",
       landing_page: landingPage,
       utm_source: utm.utm_source || "direct",
       utm_medium: utm.utm_medium || "",
@@ -111,7 +110,7 @@ async function dispatchEnquiry(payload: {
       company: payload.company,
       country: payload.country,
       message: payload.message,
-      attachmentName: payload.attachmentName,
+      phone: payload.phone,
       ndaRequested: payload.ndaRequested,
       estimateRange: payload.estimateRange,
       landingPage,
@@ -160,7 +159,7 @@ export default function MultiStepEnquiryForm({
   const [company, setCompany] = useState("")
   const [country, setCountry] = useState("United Kingdom")
   const [message, setMessage] = useState("")
-  const [attachmentName, setAttachmentName] = useState("")
+  const [phone, setPhone] = useState("")
   const [ndaRequested, setNdaRequested] = useState(true)
   const [honeypot, setHoneypot] = useState("")
   const [fastEmail, setFastEmail] = useState("")
@@ -195,7 +194,7 @@ export default function MultiStepEnquiryForm({
         company: "Via Fast Rate Bar",
         country,
         message: "Requested engagement rates and mutual NDA.",
-        attachmentName: "",
+        phone: "",
         ndaRequested: true,
         estimateRange,
         honeypot,
@@ -234,10 +233,6 @@ export default function MultiStepEnquiryForm({
       setError("Temporary/disposable email domains are not accepted.")
       return
     }
-    if (!company.trim()) {
-      setError("Please enter your company or organization name.")
-      return
-    }
 
     setError(null)
     setSubmitting(true)
@@ -252,7 +247,7 @@ export default function MultiStepEnquiryForm({
         company: company.trim(),
         country,
         message: message.trim(),
-        attachmentName,
+        phone: phone.trim(),
         ndaRequested,
         estimateRange,
         honeypot,
@@ -272,10 +267,15 @@ export default function MultiStepEnquiryForm({
 
       const q = new URLSearchParams({
         service,
-        name: name.trim(),
         nda: ndaRequested ? "1" : "0",
         country,
       })
+      // the name stays in this tab: in the address it would reach analytics and browser history
+      try {
+        sessionStorage.setItem("sg_lead_name", name.trim())
+      } catch {
+        // storage unavailable: the page greets without a name
+      }
       router.push(`/thank-you?${q.toString()}`)
     } catch {
       setError("Email delivery was interrupted by a network/blocker rule. Use instant WhatsApp or Mailto below so we get your brief right away.")
@@ -348,6 +348,7 @@ export default function MultiStepEnquiryForm({
             <input
               type="text"
               required
+              autoComplete="name"
               aria-label="Your Name"
               value={name}
               onChange={(e) => setName(e.target.value)}
@@ -357,6 +358,7 @@ export default function MultiStepEnquiryForm({
             <input
               type="email"
               required
+              autoComplete="email"
               aria-label="Work Email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
@@ -368,11 +370,11 @@ export default function MultiStepEnquiryForm({
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             <input
               type="text"
-              required
+              autoComplete="organization"
               aria-label="Company Name"
               value={company}
               onChange={(e) => setCompany(e.target.value)}
-              placeholder="Company Name *"
+              placeholder="Company (optional)"
               className="sg-input py-2.5 text-sm"
             />
             <select
@@ -388,6 +390,16 @@ export default function MultiStepEnquiryForm({
               ))}
             </select>
           </div>
+
+          <input
+            type="tel"
+            autoComplete="tel"
+            aria-label="Phone or WhatsApp number (optional)"
+            value={phone}
+            onChange={(e) => setPhone(e.target.value)}
+            placeholder="Phone or WhatsApp (optional)"
+            className="sg-input py-2.5 text-sm"
+          />
 
           <textarea
             rows={2}
@@ -512,6 +524,8 @@ export default function MultiStepEnquiryForm({
                 type="email"
                 value={fastEmail}
                 onChange={(e) => setFastEmail(e.target.value)}
+                autoComplete="email"
+                aria-label="Work email for rate card and NDA"
                 placeholder="Fast track: enter work email for rate card + NDA"
                 className="flex-1 px-3 py-2 rounded-xl bg-white border border-black/15 text-xs focus:outline-none focus:border-[#e01e1e]"
               />
@@ -625,6 +639,7 @@ export default function MultiStepEnquiryForm({
             <input
               type="text"
               required
+              autoComplete="name"
               aria-label="Full Name"
               value={name}
               onChange={(e) => setName(e.target.value)}
@@ -634,6 +649,7 @@ export default function MultiStepEnquiryForm({
             <input
               type="email"
               required
+              autoComplete="email"
               aria-label="Work Email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
@@ -645,11 +661,11 @@ export default function MultiStepEnquiryForm({
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <input
               type="text"
-              required
+              autoComplete="organization"
               aria-label="Company Name"
               value={company}
               onChange={(e) => setCompany(e.target.value)}
-              placeholder="Company Name *"
+              placeholder="Company (optional)"
               className="sg-input py-2.5 text-sm"
             />
             <select
@@ -676,19 +692,15 @@ export default function MultiStepEnquiryForm({
           />
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 items-center">
-            <label className="flex items-center gap-2 px-3 py-2 rounded-xl bg-black/[0.03] border border-black/10 cursor-pointer text-xs text-[#3a3a3a]">
-              <FileUp className="w-3.5 h-3.5 text-[#e01e1e] shrink-0" />
-              <span className="truncate">{attachmentName || "Attach brief / RFP (optional)"}</span>
-              <input
-                type="file"
-                className="hidden"
-                accept=".pdf,.doc,.docx,.txt,.png,.jpg"
-                onChange={(e) => {
-                  const file = e.target.files?.[0]
-                  if (file) setAttachmentName(`${file.name} (${Math.ceil(file.size / 1024)} KB)`)
-                }}
-              />
-            </label>
+            <input
+              type="tel"
+              autoComplete="tel"
+              aria-label="Phone or WhatsApp number (optional)"
+              value={phone}
+              onChange={(e) => setPhone(e.target.value)}
+              placeholder="Phone or WhatsApp (optional)"
+              className="sg-input py-2.5 text-sm"
+            />
 
             <label className="flex items-center gap-2 px-3 py-2 rounded-xl bg-[#e01e1e]/[0.04] border border-[#e01e1e]/20 cursor-pointer text-xs font-medium text-[#111111]">
               <input

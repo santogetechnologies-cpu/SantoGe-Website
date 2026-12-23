@@ -1,5 +1,6 @@
 "use client"
 
+import { BOOKING_URL } from "@/lib/booking"
 import Link from "next/link"
 import { ArrowRight } from "lucide-react"
 import { StudioPage } from "@/components/studio-shell"
@@ -8,7 +9,7 @@ import { CleanSection, CleanTable, PageArt } from "@/components/clean"
 import { trackConversionEvent } from "@/lib/analytics"
 
 export default function ContactPage() {
-  const calendlyUrl = process.env.NEXT_PUBLIC_CALENDLY_URL || "https://calendly.com/santoge"
+  const calendlyUrl = BOOKING_URL
 
   return (
     <StudioPage watermark="CONTACT" clean>
